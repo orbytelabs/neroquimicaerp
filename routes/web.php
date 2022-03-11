@@ -13,6 +13,21 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
+Auth::routes(["verify" => true]);
+
+Route::get("/", function () {
+    return redirect(route("home"));
+});
+
+Route::group(["middleware" => ["auth"]], function () {
+    // User
+    Route::group(["prefix" => "users"], function () {
+        Route::get("/",                                            ["as" => "users.index",   "uses" => "UserController@index", 'middleware'   =>  ['role:super_admin']]);
+        Route::get("/create",                                      ["as" => "users.create",  "uses" => "UserController@create", 'middleware'  =>  ['role:super_admin']]);
+        Route::post("/",                                           ["as" => "users.store",   "uses" => "UserController@store", 'middleware'   =>  ['role:super_admin']]);
+        Route::get("/{user_id}",                                   ["as" => "users.show",    "uses" => "UserController@show", 'middleware'    =>  ['role:super_admin|seller']]);
+        Route::match(["put", "patch"], "/{user_id}",               ["as" => "users.update",  "uses" => "UserController@update", 'middleware'  =>  ['role:super_admin|seller']]);
+        Route::delete("/{user_id}",                                ["as" => "users.destroy", "uses" => "UserController@destroy", 'middleware' =>  ['role:super_admin']]);
+        Route::get("/{user_id}/edit",                              ["as" => "users.edit",    "uses" => "UserController@edit", 'middleware'    =>  ['role:super_admin|seller']]);        
+    });
 });

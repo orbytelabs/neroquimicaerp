@@ -3,8 +3,84 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Model\User;
 
 class UserController extends Controller
 {
-    //
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    public function index(){
+        // puxar os dados necessarios para retornar junta da tela de usuarios (possivelmente um datatable)
+        return view("users.idex"); // retornar para a index de users
+    }
+
+    public function create(){
+        // puxar os dados necessarios para retornar junta da tela de cadastro
+        // provavelmente serao dados necessarios nos selects
+        return view("users.create");
+    }
+
+    public function store(StoreUser $request){
+        $input = $request->all();
+        
+        try{
+            $user = User::create($input);
+            Flash::success('Usuario criado com sucesso.');
+        }
+        catch(Exception $e){
+            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
+            return redirect(route("users.create", $input));
+        }
+        
+
+        return view("users.create");
+    }
+
+    public function edit($user_id){
+        // puxar os dados necessarios para retornar junta da tela de cadastro
+        // provavelmente serao dados necessarios nos selects
+
+        return view("users.edit");
+    }
+
+    public function update(UpdateUser $request, $user_id){
+        $input = $request->all();
+        $user = User::find($user_id);
+        
+        try{
+            $user = $user::update($input);
+            Flash::success('Usuario atualizado com sucesso.');
+        }
+        catch(Exception $e){
+            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
+            return redirect(route("users.create", $input));
+        }
+        
+
+        return view("users.create");
+    }
+
+    public function show($user_id){
+        $user = User::find($user_id);
+
+        return view("users.show", compact('user'));
+    }
+
+    public function destroy($user_id){
+        $user = User::find($user_id);
+
+        try{
+            $user->delete();
+            Flash::success('Usuario deletado com sucesso.');
+        }
+        catch(Exception $e){
+            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
+            return view('users.delete');
+        }
+
+        return view('users.delete');
+    }
 }
