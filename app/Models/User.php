@@ -33,6 +33,8 @@ class User extends Authenticatable
         'user_api_token',
         'created_by',
         'id_status',
+        'deleted_at',
+        'updated_at',
         'id_department'
     ];
 

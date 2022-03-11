@@ -15,25 +15,25 @@ return new class extends Migration
     {
         Schema::create('sys_users', function (Blueprint $table) {
             $table->increments('id_user');
-            $table->char('user_f_name', 256);
-            $table->char('user_s_name', 256);
+            $table->string('user_f_name');
+            $table->string('user_s_name');
             $table->integer('user_cpf');
-            $table->char('user_email', 256);
-            $table->char('username', 256);
+            $table->string('user_email');
+            $table->string('username');
             $table->string('user_password');
             $table->integer('user_attempts');
-            $table->char('user_img', 256)->nullable();
+            $table->string('user_img')->nullable();
             $table->string('user_verify_token')->nullable();
             $table->string('user_api_token');
             
-            $table->integer('created_by');
-            $table->foreign('created_by')->references('id')->on('sys_users');
+            $table->integer('created_by')->unsigned()->nullable();
+            $table->foreign('created_by')->references('id_user')->on('sys_users');
             
-            $table->integer('id_status');
-            $table->foreign('id_status')->references('id')->on('sys_status')->onDelete('restrict')->onUpdate('restrict');
+            $table->integer('id_status')->unsigned();
+            $table->foreign('id_status')->references('id_status')->on('sys_status')->onDelete('restrict')->onUpdate('restrict');
 
-            $table->integer('id_department');
-            $table->foreign('id_department')->references('id')->on('sys_department')->onDelete('restrict')->onUpdate('restrict');;
+            // $table->integer('id_department')->unsigned();
+            // $table->foreign('id_department')->references('id_department')->on('sys_department')->onDelete('restrict')->onUpdate('restrict');;
 
             $table->softDeletes();
             $table->timestamps();

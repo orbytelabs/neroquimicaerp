@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,11 +16,17 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes(["verify" => true]);
 
-Route::get("/", function () {
-    return redirect(route("home"));
-});
+// Route::get("/", function () {
+//     return redirect(route("home"));
+// });
 
-Route::group(["middleware" => ["auth"]], function () {
+Route::get('/', ["as" => 'index', "uses" => 'DashboardController@index']);
+Route::get('/login', ["as" => 'login', "uses" => 'Auth\LoginController@login']);
+Route::post('/login', ["as" => 'authenticate', "uses" => 'Auth\LoginController@authenticate']);
+
+Route::group(["middleware" => "auth"], function () {
+    Route::get("/home", ["as" => "home", "uses" => "HomeController@index"]);
+
     // User
     Route::group(["prefix" => "users"], function () {
         Route::get("/",                                            ["as" => "users.index",   "uses" => "UserController@index", 'middleware'   =>  ['role:super_admin']]);

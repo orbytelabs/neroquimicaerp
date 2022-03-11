@@ -25,9 +25,13 @@ class UserController extends Controller
 
     public function store(StoreUser $request){
         $input = $request->all();
+
+        // criptografia basica do laravel
+        $input['user_password'] = bycript($input['user_password']);
         
         try{
             $user = User::create($input);
+            // chamar a função para enviar o email de confirmação de cadastro
             Flash::success('Usuario criado com sucesso.');
         }
         catch(Exception $e){
@@ -49,6 +53,9 @@ class UserController extends Controller
     public function update(UpdateUser $request, $user_id){
         $input = $request->all();
         $user = User::find($user_id);
+
+        // criptografia basica do laravel
+        $input['user_password'] = bycript($input['user_password']);
         
         try{
             $user = $user::update($input);
