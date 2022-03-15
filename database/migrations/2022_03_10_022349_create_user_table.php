@@ -32,8 +32,8 @@ return new class extends Migration
             $table->integer('id_status')->unsigned();
             $table->foreign('id_status')->references('id_status')->on('sys_status')->onDelete('restrict')->onUpdate('restrict');
 
-            // $table->integer('id_department')->unsigned();
-            // $table->foreign('id_department')->references('id_department')->on('sys_department')->onDelete('restrict')->onUpdate('restrict');;
+            $table->integer('id_department')->unsigned();
+            $table->foreign('id_department')->references('id_department')->on('sys_department')->onDelete('restrict')->onUpdate('restrict');;
 
             $table->softDeletes();
             $table->timestamps();

@@ -55,9 +55,6 @@ class LoginController extends Controller
         $email = $request->email;
 
         if (Auth::attempt(['user_email' => $email, 'password' => $password, 'deleted_at' => null])) {
-            // Authentication was successful...
-            $request->session()->regenerate();
-            
             return redirect()->route('home');
         }
  

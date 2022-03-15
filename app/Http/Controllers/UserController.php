@@ -90,4 +90,11 @@ class UserController extends Controller
 
         return view('users.delete');
     }
+
+    public function hasPermission(Request $request){
+        $route = $request->input('route');
+        $method = $request->input('method');
+        
+        return User::hasPermission($route, $method);
+    }
 }

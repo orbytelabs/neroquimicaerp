@@ -8,12 +8,16 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Routes;
+use App\Models\UsersAcess;
 
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
     public $table = 'sys_users';
+
+    protected $primaryKey = 'id_user';
 
     /**
      * The attributes that are mass assignable.
@@ -67,4 +71,14 @@ class User extends Authenticatable
         'id_status' => 'integer',
         'id_department' => 'integer',
     ];
+
+    public static function hasPermission($route, $method){
+        $route = preg_replace("/[0-9]+/", "{id}", $route);        
+        $Route = Routes::select('id_route')->where('route', $route)->where('route_method', $method)->get()->first();
+        
+        if($Route)
+            return UsersAcces::where('id_user', Auth::user()->id)->where('id_route', $Route->id)->exists();
+        else
+            return false;
+    }
 }
