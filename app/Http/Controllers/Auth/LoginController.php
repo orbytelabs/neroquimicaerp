@@ -36,10 +36,16 @@ class LoginController extends Controller
      */
     // public function __construct()
     // {
-    //     $this->middleware('guest')->except('logout');
+        
     // }
 
     public function login(){
+
+        if (Auth::check())
+        {
+            return redirect()->route('home');
+        }
+        
         return view('login');
     }
 

@@ -20,7 +20,7 @@ Auth::routes(["verify" => true]);
 //     return redirect(route("home"));
 // });
 
-Route::get('/', ["as" => 'index', "uses" => 'DashboardController@index']);
+Route::get('/', ["as" => 'index', "uses" => 'Auth\LoginController@login']);
 Route::get('/login', ["as" => 'login', "uses" => 'Auth\LoginController@login']);
 Route::post('/login', ["as" => 'authenticate', "uses" => 'Auth\LoginController@authenticate']);
 
