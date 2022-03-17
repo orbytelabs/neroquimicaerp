@@ -14,15 +14,16 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_purchase_budget_products', function (Blueprint $table) {
-            $table->id('id_purchase_budget_products');
-            $table->integer('id_purchase_budget');
-            $table->integer('id_product');
+            $table->increments('id_purchase_budget_products');
+            $table->integer('id_purchase_budget')->unsigned();
+            $table->integer('id_product')->unsigned();
             $table->decimal('budget_product_price');
             $table->decimal('budget_product_qty');
 
             $table->foreign('id_purchase_budget')->references('id_purchase_budget')->on('sys_purchase_budgets');
             $table->foreign('id_product')->references('id_product')->on('sys_products');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -14,22 +14,23 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_products', function (Blueprint $table) {
-            $table->id('id_product');
+            $table->increments('id_product');
             $table->char('product_name', 45);
             $table->char('product_sku', 45);
             $table->integer('product_ncm');
             $table->integer('product_cest');
-            $table->integer('id_product_type');
-            $table->integer('id_product_category');
-            $table->char('product_description', 256);
+            $table->integer('id_product_type')->unsigned();
+            $table->integer('id_product_category')->unsigned();
+            $table->char('product_description', 255);
             $table->char('product_unit', 2);
             $table->integer('product_patrimony');
             $table->integer('product_active');
 
-            $table->foreign('id_product_type')->references('id_product_type')->on('sys_product_type')->onDelete('restrict')->onUpdate('restrict');
+            $table->foreign('id_product_type')->references('id_product_type')->on('sys_product_types')->onDelete('restrict')->onUpdate('restrict');
             $table->foreign('id_product_category')->references('id_product_category')->on('sys_product_categorys')->onDelete('restrict')->onUpdate('restrict');
             
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

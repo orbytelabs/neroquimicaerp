@@ -26,11 +26,10 @@ return new class extends Migration
             $table->char('shipping_address_state', 2);
             $table->char('shipping_address_coutry', 45);
             $table->integer('shipping_active');
-            $table->datetime('created_at');
-            $table->integer('creted_by');
+            $table->integer('created_by')->unsigned();
 
 
-            $table->foreign('create_by')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
+            $table->foreign('created_by')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
             
             $table->timestamps();
             $table->softDeletes();

@@ -14,16 +14,13 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_departments', function (Blueprint $table) {
-            $table->id('id_department');
-            $table->var('department_name', 45);
+            $table->increments('id_department');
+            $table->char('department_name', 45);
             $table->integer('department_active');
-            $table->integer('id_cost_center');
-            $table->integer('created_by');
-            $table->datetime('created_at');
-
-            $table->foreign('created_by')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
-            $table->foreign('id_cost_center')->references('id_cost_center')->on('sys_cost_center')->onDelete('restrict')->onUpdate('restrict');
+            $table->integer('id_cost_center')->unsigned();
+            
             $table->timestamps();
+            $table->foreign('id_cost_center')->references('id_cost_center')->on('sys_cost_center')->onDelete('restrict')->onUpdate('restrict');
         });
     }
 

@@ -14,13 +14,16 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_stock_user_accesses', function (Blueprint $table) {
-            $table->id('id_stock_user_access');
-            $table->integer('id_stock');
-            $table->integer('id_user');
+            $table->increments('id_stock_user_access');
+            $table->integer('id_stock')->unsigned();
+            $table->integer('id_user')->unsigned();
             $table->integer('stock_user_access_permission');
+
             $table->foreign('id_stock')->references('id_stock')->on('sys_stock');
-            $table->foreign('id_user')->references('id_user')->on('sys_user');
+            $table->foreign('id_user')->references('id_user')->on('sys_users');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

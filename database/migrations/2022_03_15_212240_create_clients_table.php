@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_clients', function (Blueprint $table) {
-            $table->id('id_client');
+            $table->increments('id_client');
             $table->char('client_name', 45);
             $table->char('client_corporate_name', 45);
             $table->integer('client_ie');
@@ -26,12 +26,11 @@ return new class extends Migration
             $table->char('cliente_address_coutry', 45);
             $table->char('cliente_address_state', 2);
             $table->integer('client_active');
-            $table->datetime('created_at');
-            $table->integer('created_by');
-            $table->datetime('deleted_at');
+            $table->integer('created_by')->unsigned();
 
             $table->foreign('created_by')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

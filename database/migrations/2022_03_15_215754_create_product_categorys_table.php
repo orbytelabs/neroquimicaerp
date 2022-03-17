@@ -14,15 +14,15 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_product_categorys', function (Blueprint $table) {
-            $table->id('id_product_category');
+            $table->increments('id_product_category');
             $table->char('product_category_name', 45);
             $table->integer('product_category_active');
-            $table->datetime('created_at');
-            $table->integer('created_by');
+            $table->integer('created_by')->unsigned();
 
             $table->foreign('created_by')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

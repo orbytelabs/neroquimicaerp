@@ -14,12 +14,12 @@ return new class extends Migration
     public function up()
     {
         Schema::create('purchase_orders', function (Blueprint $table) {
-            $table->id('id_purchase_order');
+            $table->increments('id_purchase_order');
             $table->datetime('created_at');
-            $table->integer('id_purchase_request');
-            $table->integer('id_provider');
-            $table->integer('id_purchase_budget');
-            $table->integer('id_status');
+            $table->integer('id_purchase_request')->unsigned();
+            $table->integer('id_provider')->unsigned();
+            $table->integer('id_purchase_budget')->unsigned();
+            $table->integer('id_status')->unsigned();
 
             $table->foreign('id_purchase_request')->references('id_purchase_request')->on('sys_purchase_requests');
             $table->foreign('id_provider')->references('id_provider')->on('sys_providers');
@@ -28,6 +28,7 @@ return new class extends Migration
             
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

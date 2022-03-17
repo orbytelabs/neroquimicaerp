@@ -14,13 +14,14 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_notification_types_users', function (Blueprint $table) {
-            $table->id('id_notification_types_user');
-            $table->integer('id_user');
+            $table->increments('id_notification_types_user');
+            $table->integer('id_user')->unsigned();
             $table->integer('notification_type');
 
             $table->foreign('id_user')->references('id_user')->on('sys_users');
             
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

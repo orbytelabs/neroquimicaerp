@@ -14,13 +14,13 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_logs', function (Blueprint $table) {
-            $table->id('id_log');
-            $table->integer('id_user');
-            $table->datetime('created_at');
-            $table->char('log_data', 256);
+            $table->increments('id_log');
+            $table->integer('id_user')->unsigned();
+            $table->char('log_data', 255);
 
             $table->foreign('id_user')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

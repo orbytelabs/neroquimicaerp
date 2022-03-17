@@ -14,13 +14,15 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_shipping_rates', function (Blueprint $table) {
-            $table->id('id_shipping_rate');
+            $table->increments('id_shipping_rate');
             $table->integer('shipping_rate_time');
             $table->integer('shipping_rate_attendance');
 
+            $table->integer('id_shipping')->unsigned();
             $table->foreign('id_shipping')->references('id_shipping')->on('sys_shippings')->onDelete('restrict')->onUpdate('restrict');
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

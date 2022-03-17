@@ -14,19 +14,19 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_shipping_contacts', function (Blueprint $table) {
-            $table->id('id_shipping_contact');
+            $table->increments('id_shipping_contact');
             $table->char('shipping_contact_name', 45);
             $table->char('shipping_contact_email', 45);
             $table->integer('shipping_contact_phone')->nullable();
             $table->integer('shipping_contact_main');
             $table->char('shipping_contact_description', 45);
-            $table->integer('created_by');
-            $table->datetime('created_at');
-            $table->integer('id_shipping');
+            $table->integer('created_by')->unsigned();
+            $table->integer('id_shipping')->unsigned();
 
             $table->foreign('id_shipping')->references('id_shipping')->on('sys_shippings')->onDelete('restrict')->onUpdate('restrict');
             $table->foreign('created_by')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

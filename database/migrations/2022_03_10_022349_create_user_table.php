@@ -20,7 +20,7 @@ return new class extends Migration
             $table->integer('user_cpf');
             $table->string('user_email');
             $table->string('username');
-            $table->string('user_password');
+            $table->string('password');
             $table->integer('user_attempts');
             $table->string('user_img')->nullable();
             $table->string('user_verify_token')->nullable();
@@ -33,10 +33,20 @@ return new class extends Migration
             $table->foreign('id_status')->references('id_status')->on('sys_status')->onDelete('restrict')->onUpdate('restrict');
 
             $table->integer('id_department')->unsigned();
-            $table->foreign('id_department')->references('id_department')->on('sys_department')->onDelete('restrict')->onUpdate('restrict');;
+            $table->foreign('id_department')->references('id_department')->on('sys_departments')->onDelete('restrict')->onUpdate('restrict');;
 
             $table->softDeletes();
             $table->timestamps();
+        });
+
+        Schema::table('sys_departments', function (Blueprint $table) {
+            $table->integer('created_by')->unsigned()->nullable();
+            $table->foreign('created_by')->references('id_user')->on('sys_users');
+        });
+
+        Schema::table('sys_cost_center', function (Blueprint $table) {
+            $table->integer('created_by')->unsigned()->nullable();
+            $table->foreign('created_by')->references('id_user')->on('sys_users');
         });
     }
 

@@ -14,14 +14,14 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_stock', function (Blueprint $table) {
-            $table->id('id_stock');
+            $table->increments('id_stock');
             $table->char('stock_name', 45);
-            $table->integer('id_departament');
+            $table->integer('id_department')->unsigned();
             $table->integer('stock_active');
-            $table->datetime('delete_at');
 
-            $table->foreign('id_departament')->references('id_departament')->on('sys_departament')->onDelete('restrict')->onUpdate('restrict');
+            $table->foreign('id_department')->references('id_department')->on('sys_departments')->onDelete('restrict')->onUpdate('restrict');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

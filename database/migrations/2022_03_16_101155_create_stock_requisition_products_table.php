@@ -14,14 +14,15 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_stock_requisition_products', function (Blueprint $table) {
-            $table->id('id_stock_requisition_product');
+            $table->increments('id_stock_requisition_product');
             $table->intenger('id_product');
             $table->decimal('stock_requisition_product_qty');
-            $table->intenger('id_stock_requisition');
+            $table->intenger('id_stock_requisition')->unsigned();
 
-
+            $table->foreign('id_product')->references('id_product')->on('sys_products')->onDelete('cascade')->onUpdate('cascade');
             $table->foreign('id_stock_requisition')->references('id_stock_requisition')->on('sys_stock_requisitions')->onDelete('cascade')->onUpdate('cascade');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

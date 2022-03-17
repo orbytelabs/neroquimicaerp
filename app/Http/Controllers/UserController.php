@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Model\User;
+use App\Http\Requests\StoreUser;
+use App\Http\Requests\UpdateUser;
 
 class UserController extends Controller
 {
@@ -94,7 +96,7 @@ class UserController extends Controller
     public function hasPermission(Request $request){
         $route = $request->input('route');
         $method = $request->input('method');
-        
+
         return User::hasPermission($route, $method);
     }
 }

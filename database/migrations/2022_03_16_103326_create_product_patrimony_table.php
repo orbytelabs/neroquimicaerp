@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_product_patrimony', function (Blueprint $table) {
-            $table->id('id_product_patrimony');
+            $table->increments('id_product_patrimony');
             $table->char('product_patrimony_tag', 45);
             $table->datetime('product_patrimony_date');
             $table->char('product_patrimony_model',45);
@@ -22,12 +22,13 @@ return new class extends Migration
             $table->char('product_patrimony_serial',45);
             $table->char('product_patrimony_specs',45);
             $table->char('product_patrimony_acessories',45);
-            $table->integer('id_product_batch');
-            $table->integer('id_department');
+            $table->integer('id_product_batch')->unsigned();
+            $table->integer('id_department')->unsigned();
 
-            $table->foreign('id_department')->references('id_department')-on('sys_departament');
+            $table->foreign('id_department')->references('id_department')-on('sys_departaments');
             $table->foreign('id_product_batch')->references('id_product_batch')->on('sys_product_bacthes');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -14,18 +14,18 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_stock_requisitions', function (Blueprint $table) {
-            $table->id('id_stock_requisition');
-            $table->integer('stock_requisition_origin');
-            $table->integer('stock_requisition_requester');
-            $table->integer('stock_requisition_destiny');
-            $table->char('stock_requisition_obs', 256)->nullable();
-            $table->datetime('created_at');
+            $table->increments('id_stock_requisition');
+            $table->integer('stock_requisition_origin')->unsigned();
+            $table->integer('stock_requisition_requester')->unsigned();
+            $table->integer('stock_requisition_destiny')->unsigned();
+            $table->char('stock_requisition_obs', 255)->nullable();
 
             $table->foreign('stock_requisition_origin')->references('id_stock')->on('sys_stock');
             $table->foreign('stock_requisition_destiny')->references('id_stock')->on('sys_stock');
-            $table->foreign('stock_requisition_requester')->references('id_user')->on('sys_user');
+            $table->foreign('stock_requisition_requester')->references('id_user')->on('sys_users');
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -26,11 +26,10 @@ return new class extends Migration
             $table->char('provider_address_state', 2);
             $table->char('provider_address_coutry', 45);
             $table->integer('provider_active');
-            $table->datetime('created_at');
-            $table->integer('creted_by');
+            $table->integer('created_by')->unsigned();
 
 
-            $table->foreign('create_by')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
+            $table->foreign('created_by')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
             
             $table->timestamps();
             $table->softDeletes();
