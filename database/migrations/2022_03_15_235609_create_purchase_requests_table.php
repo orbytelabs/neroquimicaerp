@@ -15,7 +15,6 @@ return new class extends Migration
     {
         Schema::create('sys_purchase_requests', function (Blueprint $table) {
             $table->increments('id_purchase_requests');
-            $table->datetime('created_at');
             $table->datetime('purchase_request_maxdate');
             $table->integer('id_stock')->unsigned();
             $table->integer('purchase_request_buyer')->unsigned();
