@@ -40,21 +40,21 @@ class LoginController extends Controller
     // }
 
     public function login(){
-        return view('auth.login');
+        return view('login');
     }
 
     public function authenticate(Request $request)
     {
         // dd($request->password);
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'username' => ['required'],
             'password' => ['required'],
         ]);
         // dd("teste");
         $password = $request->password;
-        $email = $request->email;
+        $username = $request->username;
 
-        if (Auth::attempt(['user_email' => $email, 'password' => $password, 'deleted_at' => null])) {
+        if (Auth::attempt(['username' => $username, 'password' => $password, 'deleted_at' => null])) {
             return redirect()->route('home');
         }
  
