@@ -25,8 +25,8 @@ return new class extends Migration
             $table->integer('id_product_batch')->unsigned();
             $table->integer('id_department')->unsigned();
 
-            $table->foreign('id_department')->references('id_department')-on('sys_departaments');
-            $table->foreign('id_product_batch')->references('id_product_batch')->on('sys_product_bacthes');
+            $table->foreign('id_department')->references('id_department')->on('sys_departments');
+            $table->foreign('id_product_batch')->references('id_product_batch')->on('sys_product_batches');
             $table->timestamps();
             $table->softDeletes();
         });

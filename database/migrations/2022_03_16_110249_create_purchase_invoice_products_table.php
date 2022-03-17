@@ -26,7 +26,7 @@ return new class extends Migration
             $table->decimal('purchase_invoice_product_percenticms');
             $table->decimal('purchase_invoice_product_discount');
 
-            $table->foreign('id_purchase_invoice')->references('id_purchase_invoice')->on('sys_purchase_invoice');
+            $table->foreign('id_purchase_invoice')->references('id_purchase_invoice')->on('purchase_invoices');
             $table->foreign('id_product')->references('id_product')->on('sys_products');
             $table->foreign('id_product_batch')->references('id_product_batch')->on('sys_product_batches');
 

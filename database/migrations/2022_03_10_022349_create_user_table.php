@@ -29,10 +29,10 @@ return new class extends Migration
             $table->integer('created_by')->unsigned()->nullable();
             $table->foreign('created_by')->references('id_user')->on('sys_users');
             
-            $table->integer('id_status')->unsigned();
+            $table->integer('id_status')->unsigned()->nullable();;
             $table->foreign('id_status')->references('id_status')->on('sys_status')->onDelete('restrict')->onUpdate('restrict');
 
-            $table->integer('id_department')->unsigned();
+            $table->integer('id_department')->unsigned()->nullable();;
             $table->foreign('id_department')->references('id_department')->on('sys_departments')->onDelete('restrict')->onUpdate('restrict');;
 
             $table->softDeletes();

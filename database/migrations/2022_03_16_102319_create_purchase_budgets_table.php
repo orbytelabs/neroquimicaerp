@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('sys_purchase_budgets', function (Blueprint $table) {
             $table->increments('id_purchase_budget');
-            $table->integer('id_purchase_request')->unsigned();
+            $table->integer('id_purchase_requests')->unsigned();
             $table->integer('id_provider')->unsigned();
             $table->integer('purchase_budget_deliverytime');
             $table->datetime('purchase_buget_maxdate');
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->integer('purchase_buget_paymentmethod');
             
             $table->foreign('id_provider')->references('id_provider')->on('sys_providers');
-            $table->foreign('id_purchase_request')->references('id_purchase_request')->on('sys_purchase_requests');
+            $table->foreign('id_purchase_requests')->references('id_purchase_requests')->on('sys_purchase_requests');
             $table->timestamps();
             $table->softDeletes();
         });

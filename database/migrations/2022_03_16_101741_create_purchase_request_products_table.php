@@ -17,10 +17,10 @@ return new class extends Migration
             $table->increments('purchase_request_products');
             $table->decimal('purchase_request_product_qty');
             $table->integer('id_product')->unsigned();
-            $table->integer('id_purchase_request')->unsigned();
+            $table->integer('id_purchase_requests')->unsigned();
 
-            $table->foreign('id_product')->references('id_product')->on('sys_product');
-            $table->foreign('id_purchase_request')->references('id_purchase_request')->on('sys_purchase_requests');
+            $table->foreign('id_product')->references('id_product')->on('sys_products');
+            $table->foreign('id_purchase_requests')->references('id_purchase_requests')->on('sys_purchase_requests');
             $table->timestamps();
             $table->softDeletes();
         });
