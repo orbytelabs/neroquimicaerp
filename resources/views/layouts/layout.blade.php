@@ -63,7 +63,7 @@
                                 <!-- Dark Logo icon -->
                                 <img src="/images/logo-icon.png" alt="homepage" class="dark-logo" />
                                 <!-- Light Logo icon -->
-                                <img src="/images/logo-light-icon.png" alt="homepage" class="light-logo" style="max-width: 60%; margin-left: 25px;" />
+                                <img src="/images/logo-light-icon.png" alt="homepage" class="light-logo" style="max-width: 60%; margin-left: 40px;" />
                             </b>
                             <!--End Logo icon -->
                             <!-- Logo text -->
@@ -310,8 +310,8 @@
                                     <div class="d-flex no-block align-items-center p-3 bg-info text-white mb-2">
                                         <div class=""><img src="/images/users/1.jpg" alt="user" class="rounded-circle" width="60" /></div>
                                         <div class="ms-2">
-                                            <h4 class="mb-0 text-white">Steave Jobs</h4>
-                                            <p class="mb-0">varun@gmail.com</p>
+                                            <h4 class="mb-0 text-white">{{Auth::user()->user_f_name . Auth::user()->user_s_name}}</h4>
+                                            <p class="mb-0">{{Auth::user()->user_email}}</p>
                                         </div>
                                     </div>
                                     <a class="dropdown-item" href="#"><i data-feather="user" class="feather-sm text-info me-1 ms-1"></i> My Profile</a>
@@ -343,36 +343,36 @@
                         <!-- User profile image -->
                         <!-- User profile text-->
                         <div class="profile-text">
-                            <a href="#" class=" w-100 text-white d-block position-relative" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">Nome e sobrenome do cara</a>
+                            <a href="#" class=" w-100 text-white d-block position-relative" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">{{ Auth::user()->user_f_name . ' ' . Auth::user()->user_s_name}}</a>
                         </div>
                     </div>
                     <!-- End User profile text-->
                     <!-- Sidebar navigation-->
                     <nav class="sidebar-nav">
                         <ul id="sidebarnav">
+                            <li class="sidebar-item @if (Route::has('home')) selected @endif">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="app-calendar.html" aria-expanded="false">
+                                    <i class="mdi mdi-home"></i>
+                                    <span class="hide-menu">Home</span>
+                                </a>
+                            </li>
                             <li class="nav-small-cap">
                                 <i class="mdi mdi-dots-horizontal"></i>
                                 <span class="hide-menu">Pessoal</span>
                             </li>
                             <li class="sidebar-item">
                                 <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
-                                    <i class="mdi mdi-gauge"></i>
+                                    <i class="mdi mdi-star"></i>
                                     <span class="hide-menu">Acessos Rápidos </span>
                                 </a>
                                 <ul aria-expanded="false" class="collapse first-level">
                                     <li class="sidebar-item">
                                         <a href="index.html" class="sidebar-link">
                                             <i class="mdi mdi-adjust"></i>
-                                            <span class="hide-menu"> Dashboard 1 </span>
+                                            <span class="hide-menu"> Dashboard </span>
                                         </a>
                                     </li>
                                 </ul>
-                            </li>
-                            <li class="sidebar-item">
-                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="app-calendar.html" aria-expanded="false">
-                                    <i class="mdi mdi-calendar"></i>
-                                    <span class="hide-menu">Calendar</span>
-                                </a>
                             </li>
                             <li class="nav-small-cap">
                                 <i class="mdi mdi-dots-horizontal"></i>
@@ -384,6 +384,19 @@
                                     <span class="hide-menu">Calendar</span>
                                 </a>
                             </li>
+
+                            <li class="nav-small-cap">
+                                <i class="mdi mdi-dots-horizontal"></i>
+                                <span class="hide-menu">Gerência</span>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="app-calendar.html" aria-expanded="false">
+                                    <i class="mdi mdi-account"></i>
+                                    <span class="hide-menu">Usuários</span>
+                                </a>
+                            </li>
+                            
                         </ul>
                     </nav>
                     <!-- End Sidebar navigation -->
@@ -394,7 +407,7 @@
                     <!-- item-->
                     <a href="" class="link" data-bs-toggle="tooltip" data-bs-placement="top" title="Settings"><i class="ti-settings"></i></a>
                     <!-- item-->
-                    <a href="" class="link" data-bs-toggle="tooltip" data-bs-placement="top" title="Email"><i class="mdi mdi-gmail"></i></a>
+                    <a href="https://mail.google.com/mail" target="_blank" class="link" data-bs-toggle="tooltip" data-bs-placement="top" title="Email"><i class="mdi mdi-gmail"></i></a>
                     <!-- item-->
                     <a href="" class="link" data-bs-toggle="tooltip" data-bs-placement="top" title="Logout"><i class="mdi mdi-power"></i></a>
                 </div>

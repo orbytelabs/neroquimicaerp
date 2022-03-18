@@ -57,7 +57,7 @@
             </div>
             <div class="col-lg-8 col-xl-9 d-flex align-items-center justify-content-center">
                 <div class="row justify-content-center w-100 mt-4 mt-lg-0">
-                    <div class="col-lg-6 col-xl-3 col-md-7">
+                    <div class="col-lg-6 col-xl-5 col-md-7">
                         <div class="card" id="loginform">
                             <div class="card-body">
                                 <h2>Seja bem vindo</h2>
