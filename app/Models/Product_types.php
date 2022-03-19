@@ -4,8 +4,43 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product_types extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
+
+    public $table = 'sys_product_types';
+
+   
+              /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+       
+
+        'product_type_name',
+        'product_type_active',
+        'product_type_coposition',
+        'created_at',
+        'created_by',
+       
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+       
+    
+        'product_type_name' => 'char',
+        'product_type_active' => 'integer',
+        'product_type_coposition' => 'integer',
+        'created_at' => 'datetime',
+        'created_by' => 'integer',
+    ];
 }

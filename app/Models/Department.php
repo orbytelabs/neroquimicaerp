@@ -4,8 +4,37 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Department extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
+
+    public $table = 'sys_department';
+
+    
+    protected $fillable = [
+
+        'department_name',
+        'department_active' ,
+        'id_cost_center',
+        'created_by',
+        'created_at',
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        
+        'department_name'  => 'char',
+        'department_active' => 'integer',
+        'id_cost_center' => 'integer',
+        'created_by' => 'integer',
+        'created_at' => 'datetime',
+    ];
+
+
 }

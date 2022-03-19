@@ -4,8 +4,54 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Clients extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
+
+
+    protected $fillable = [
+
+        'client_name',
+        'client_corporate_name',
+        'client_ie',
+        'client_cep',
+        'client_address_street',
+        'client_addreess_number',
+        'client_adderess_district',
+        'client_address_city',
+        'client_address_state',
+        'client_address_coutry',
+        'client_active' ,
+        'created_at',
+        'created_by',
+        'deleted_at',
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+
+        'client_name' => 'char',
+        'client_corporate_name' => 'char',
+        'client_ie' => 'integer',
+        'client_cep' => 'integer',
+        'client_address_street' => 'char',
+        'client_addreess_number' => 'integer',
+        'client_adderess_district' => 'char',
+        'client_address_city' => 'char',
+        'client_address_state'  => 'char',
+        'client_address_coutry' => 'char',
+        'client_active' =>  'integer',
+        'created_at' => 'datetime',
+        'created_by' => 'integer',
+        'deleted_at' => 'datetime',
+    ];
+
+
+ 
 }
