@@ -43,12 +43,12 @@ class Company extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'company_name' => 'char',
+        'company_name' => 'string',
         'company_phone' => 'integer',
         'company_address' => 'char',
         'company_smtp_port' => 'integer',
         'company_smtp_host' => 'char',
-        'company_email' => 'char',
+        'company_email' => 'string',
         'company_email_password' => 'char',
         'company_cnpj' => 'integer',
         'company_ie' => 'integer',

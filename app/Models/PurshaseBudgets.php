@@ -36,7 +36,7 @@ class PurshaseBudgets extends Model
             'purshase_budget_maxdate' => 'datetime',
             'purshase_budget_deliverytime'  => 'integer',
             'purshase_budget_shippingprice' => 'decimal',
-            'purshase_budget_paymentterm'  => 'char',
+            'purshase_budget_paymentterm'  => 'string',
             'purshase_budget_paymentmethod' => 'integer',
 
 ];

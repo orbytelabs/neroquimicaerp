@@ -33,7 +33,7 @@ class Product_categorys extends Model
      */
     protected $casts = [
        
-        'product_category_name' => 'char',
+        'product_category_name' => 'string',
         'product_category_active' => 'integer',
         'created_at' => 'char',
         'created_by' => 'integer',

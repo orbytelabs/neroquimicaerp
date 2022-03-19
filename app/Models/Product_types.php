@@ -37,7 +37,7 @@ class Product_types extends Model
     protected $casts = [
        
     
-        'product_type_name' => 'char',
+        'product_type_name' => 'string',
         'product_type_active' => 'integer',
         'product_type_coposition' => 'integer',
         'created_at' => 'datetime',

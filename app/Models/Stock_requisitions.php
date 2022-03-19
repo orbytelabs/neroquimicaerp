@@ -38,7 +38,7 @@ class Stock_requisitions extends Model
             'stock_requisition_origin' => 'integer',
             'stock_requisition_destiny'  => 'integer',
             'stock_requisition_requester'  => 'integer',
-            'stock_requisition_obs' => 'char',
+            'stock_requisition_obs' => 'string',
             'created_at' => 'datetime',
 ];
 }

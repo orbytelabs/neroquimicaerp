@@ -40,8 +40,8 @@ class Shippings extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'shipping_name'            => 'char' ,
-        'shipping_corporate_name'  => 'char' ,
+        'shipping_name'            => 'string' ,
+        'shipping_corporate_name'  => 'string' ,
         'shipping_ie'               => 'integer',
         'shipping_cep'              => 'integer',
         'shipping_address_street'  => 'char',

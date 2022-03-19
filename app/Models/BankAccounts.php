@@ -35,8 +35,8 @@ class BankAccounts extends Model
     protected $casts = [
         'bank_account_number' => 'integer',
         'bank_account_agency' => 'integer',
-        'bank_account_desc' => 'char',
-        'bank_account_name' => 'char',
+        'bank_account_desc' => 'string',
+        'bank_account_name' => 'string',
         'bank_account_transfertax' => 'decimal',
         'bank_account_withdrawtax' => 'decimal',
         'bank_account_maintenance' => 'decimal',

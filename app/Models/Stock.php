@@ -33,7 +33,7 @@ protected $fillable = [
 */
 protected $casts = [
  
-    'stock_name' => 'char',
+    'stock_name' => 'string',
     'id_department' => 'integer',
     'stock_active' => 'integer',
     'deleted_at' => 'datetime',

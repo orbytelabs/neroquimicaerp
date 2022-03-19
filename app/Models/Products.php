@@ -40,13 +40,13 @@ protected $fillable = [
 protected $casts = [
  
 
-    'product_name'        => 'char',
-    'product_sku'         => 'char',
+    'product_name'        => 'string',
+    'product_sku'         => 'string',
     'product_ncm'         => 'integer', 
     'product_cest'        => 'integer', 
     'id_product_type'     => 'integer', 
     'id_product_category' => 'integer', 
-    'product_description' => 'char',
+    'product_description' => 'string',
     'product_unit'        => 'char',
     'product_patrimony'   => 'integer', 
     'product_active'      => 'integer', 

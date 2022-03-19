@@ -35,11 +35,11 @@ class Shipping_contacts extends Model
         */
         protected $casts = [
         
-            'shipping_contact_name' => 'char',
-            'shipping_contact_email' => 'char',
+            'shipping_contact_name' => 'string',
+            'shipping_contact_email' => 'string',
             'shipping_contact_phone'  => 'integer',
             'shipping_contact_main'    => 'integer',
-            'shipping_contact_description' => 'char',
+            'shipping_contact_description' => 'string',
             'id_shipping'   => 'integer',
             'created_at'  => 'datetime',
             'created_by'  => 'integer',

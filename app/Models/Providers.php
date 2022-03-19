@@ -39,13 +39,13 @@ class Providers extends Model
    */
   protected $casts = [
       
-   'provider_name'             => 'char',
-   'provider_corporate_name'   => 'char',
+   'provider_name'             => 'string',
+   'provider_corporate_name'   => 'string',
    'provader_ie'                => 'integer',
    'provider_cep'               => 'integer',
-   'provider_address_street'   => 'char',
+   'provider_address_street'   => 'string',
    'provider_addreess_number'   => 'integer',
-   'provider_adderess_district'=> 'char',
+   'provider_adderess_district'=> 'string',
    'provider_address_city'     => 'char',
    'provider_address_state'    => 'char',
    'provider_address_coutry'   => 'char',

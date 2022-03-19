@@ -36,8 +36,8 @@ protected $fillable = [
 */
 protected $casts = [
     
-    'notification_title' => 'char',
-    'notification_body' => 'char',
+    'notification_title' => 'string',
+    'notification_body' => 'string',
     'notification_url' => 'char',
     'notification_read' => 'integer',
     'notification_type' => 'integer',

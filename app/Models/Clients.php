@@ -36,16 +36,16 @@ class Clients extends Model
      */
     protected $casts = [
 
-        'client_name' => 'char',
-        'client_corporate_name' => 'char',
+        'client_name' => 'string',
+        'client_corporate_name' => 'string',
         'client_ie' => 'integer',
         'client_cep' => 'integer',
-        'client_address_street' => 'char',
+        'client_address_street' => 'string',
         'client_addreess_number' => 'integer',
-        'client_adderess_district' => 'char',
-        'client_address_city' => 'char',
-        'client_address_state'  => 'char',
-        'client_address_coutry' => 'char',
+        'client_adderess_district' => 'string',
+        'client_address_city' => 'string',
+        'client_address_state'  => 'string',
+        'client_address_coutry' => 'string',
         'client_active' =>  'integer',
         'created_at' => 'datetime',
         'created_by' => 'integer',

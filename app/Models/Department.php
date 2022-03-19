@@ -29,7 +29,7 @@ class Department extends Model
      */
     protected $casts = [
         
-        'department_name'  => 'char',
+        'department_name'  => 'string',
         'department_active' => 'integer',
         'id_cost_center' => 'integer',
         'created_by' => 'integer',

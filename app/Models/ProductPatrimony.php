@@ -36,7 +36,7 @@ class ProductPatrimony extends Model
         */
         protected $casts = [
         
-        'product_patrimony_tag'      => 'char',
+        'product_patrimony_tag'      => 'string',
         'product_patrimony_date'     => 'datetime', 
         'product_patrimony_model'    => 'char',
         'product_patrimony_serial'   => 'char',

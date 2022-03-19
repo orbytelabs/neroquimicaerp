@@ -57,11 +57,11 @@ class User extends Authenticatable
      * @var array<string, string>
      */
     protected $casts = [
-        'user_f_name' => 'char',
-        'user_s_name' => 'char',
+        'user_f_name' => 'string',
+        'user_s_name' => 'string',
         'user_cpf' => 'integer',
-        'user_email' => 'char',
-        'username' => 'char',
+        'user_email' => 'string',
+        'username' => 'string',
         'user_password' => 'string',
         'user_attempts' => 'integer',
         'user_img' => 'char',
