@@ -46,7 +46,7 @@ class LoginController extends Controller
             return redirect()->route('home');
         }
         
-        return view('login');
+        return view('auth/login');
     }
 
     public function authenticate(Request $request)
