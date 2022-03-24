@@ -27,7 +27,7 @@ class SetupSeeder extends Seeder
                 "user_s_name"              => "roor",
                 'user_cpf'          => '123456789',
                 "user_email"             => "super@admin.com",
-                'username'              => 'super_admin',
+                'username'              => 'root',
                 "password"          => bcrypt("123456"),
                 'user_attempts'         => 1,
                 'user_api_token'        => '1234123',

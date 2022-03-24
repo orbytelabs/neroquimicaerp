@@ -23,6 +23,9 @@ Auth::routes(["verify" => true]);
 Route::get('/', ["as" => 'index', "uses" => 'Auth\LoginController@login']);
 Route::get('/login', ["as" => 'login', "uses" => 'Auth\LoginController@login']);
 Route::post('/login', ["as" => 'authenticate', "uses" => 'Auth\LoginController@authenticate']);
+Route::post('/forgot_password/{token}', ["as" => 'forgotPassword', "uses" => 'Auth\ForgotPasswordController@forgotPassword']);
+Route::get('/alterar_senha', ["as" => 'resetPassword', "uses" => 'Auth\ResetPasswordController@resetPassword']);
+Route::post('/change_password', ["as" => 'changePassword', "uses" => 'Auth\ResetPasswordController@changePassword']);
 
 Route::group(["middleware" => "auth"], function () {
     Route::get("/home", ["as" => "home", "uses" => "HomeController@index"]);

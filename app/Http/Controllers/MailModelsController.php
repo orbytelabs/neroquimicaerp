@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\MailModels;
+use App\Models\User;
+use App\Models\Company;
 use App\Http\Requests\StoreMailModel;
 use App\Http\Requests\UpdateMailModel;
 
@@ -64,6 +66,46 @@ class MailModelsController extends Controller
         
 
         return view("mail_model.create");
+    }
+
+    public function sendEmail($user_id, $type){
+        $mailModel = MailModel::where('mail_model_type', $type);
+        $mail = $this->connectToSMTP();
+
+        $User = User::find($user_id);
+        $sendTo = $User->user_email;
+    
+        $message = $mailModel->mail_model_body;
+        $subject = $mailModel->mail_model_subject;
+
+        $mail->Subject = $subject;
+        $mail->Body = $message;
+        $mail->addAddress($sendTo, $User->user_f_name);
+
+        try{
+            $mail->send();
+        } catch(Exception $e){
+            dd($mail->ErrorInfo);
+        }        
+    }
+
+    private function connectToSMTP(){
+        $Company = Company::find(1);
+
+        $mail = new PHPMailer();
+        $mail->isSMTP();
+        $mail->Host = $Company->company_smtp_host;
+        $mail->SMTPAuth = true;
+        $mail->SMTPSecure = 'tls';
+        $mail->Username = $Company->company_email;
+        $mail->Password = $Company->company_email_password;
+        $mail->Port = $Company->company_smtp_port;
+
+        $mail->setFrom($Company->company_email);
+        $mail->addReplyTo($Company->company_email);
+        $mail->isHTML(true);
+
+        return $mail;
     }
 
     public function show($model_id){

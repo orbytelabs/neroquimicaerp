@@ -16,7 +16,8 @@ class UserController extends Controller
 
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de usuarios (possivelmente um datatable)
-        return view("users.idex"); // retornar para a index de users
+        $users = User::all();
+        return view("users.idex", compact($users)); // retornar para a index de users
     }
 
     public function create(){
