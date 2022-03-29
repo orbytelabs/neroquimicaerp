@@ -29,8 +29,9 @@
             <!-- Preloader - style you can find in spinners.css -->
             <!-- -------------------------------------------------------------- -->
         </div>
-        
+        <div class="container-fluid">
         @yield('content')
+        </div>
         @stack('scripts')
     </body>
 
