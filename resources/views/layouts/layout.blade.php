@@ -351,7 +351,7 @@
                     <nav class="sidebar-nav">
                         <ul id="sidebarnav">
                             <li class="sidebar-item @if (Route::has('home')) selected @endif">
-                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="app-calendar.html" aria-expanded="false">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="/home" aria-expanded="false">
                                     <i class="mdi mdi-home"></i>
                                     <span class="hide-menu">Home</span>
                                 </a>
