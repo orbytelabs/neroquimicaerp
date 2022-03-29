@@ -10,4 +10,6 @@ class UsersAccess extends Model
 {
     use HasFactory, SoftDeletes;
 
+
+    public $table = 'sys_users_access';
 }
