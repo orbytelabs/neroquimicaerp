@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-class Purchase_requests extends Model
+class PurchaseRequests extends Model
 {
     use HasFactory, SoftDeletes;
 

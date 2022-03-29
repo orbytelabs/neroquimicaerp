@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 
-class Notification_types_users extends Model
+class NotificationTypesUsers extends Model
 {
 
 

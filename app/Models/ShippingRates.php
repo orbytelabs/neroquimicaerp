@@ -6,27 +6,21 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Product_types extends Model
+class ShippingRates extends Model
 {
     use HasFactory, SoftDeletes;
 
-    public $table = 'sys_product_types';
+    
+    public $table = 'sys_shipping_rates';
 
-   
-              /**
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
     protected $fillable = [
-       
-
-        'product_type_name',
-        'product_type_active',
-        'product_type_coposition',
-        'created_at',
-        'created_by',
-       
+        'shipping_rate_time',
+        'shipping_rate_attendance'
     ];
 
     /**
@@ -34,13 +28,11 @@ class Product_types extends Model
      *
      * @var array<string, string>
      */
+
     protected $casts = [
-       
-    
-        'product_type_name' => 'string',
-        'product_type_active' => 'integer',
-        'product_type_coposition' => 'integer',
-        'created_at' => 'datetime',
-        'created_by' => 'integer',
+
+        'shipping_rate_time' => 'integer',
+        'shipping_rate_attendance' => 'integer',
+        
     ];
 }

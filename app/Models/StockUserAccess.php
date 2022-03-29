@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Stock_user_access extends Model
+class StockUserAccess extends Model
 {
     use HasFactory, SoftDeletes;
 

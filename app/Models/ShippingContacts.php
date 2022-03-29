@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Shipping_contacts extends Model
+class ShippingContacts extends Model
 {
     use HasFactory, SoftDeletes;
 

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 
-class Provider_contacts extends Model
+class ProviderContacts extends Model
 {
     use HasFactory, SoftDeletes;
 
