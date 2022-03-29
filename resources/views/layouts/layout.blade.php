@@ -391,7 +391,7 @@
                             </li>
 
                             <li class="sidebar-item">
-                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="app-calendar.html" aria-expanded="false">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="/users" aria-expanded="false">
                                     <i class="mdi mdi-account"></i>
                                     <span class="hide-menu">Usuários</span>
                                 </a>
