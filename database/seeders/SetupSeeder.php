@@ -38,6 +38,24 @@ class SetupSeeder extends Seeder
         ];
         DB::table("sys_users")->insert($users);
 
+        $route = [[
+            'route' => 'all',
+            'route_method' => 'all',
+            "created_at"        => $currentTimestamp,
+            "updated_at"        => $currentTimestamp,
+        ]];
+
+        DB::table('sys_routes')->insert($route);
+
+        $user_permission = [[
+            'id_user' => 1,
+            'id_route' => 1,
+            "created_at"        => $currentTimestamp,
+            "updated_at"        => $currentTimestamp,
+        ]];
+
+        DB::table('sys_users_access')->insert($user_permission);
+
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         Schema::enableForeignKeyConstraints();

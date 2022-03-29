@@ -14,12 +14,12 @@ return new class extends Migration
     public function up()
     {
         Schema::create('notifications', function (Blueprint $table) {
-            $table->id('id_notification');
+            $table->increments('id_notification');
 
-            $table->integer('id_user');
-            $table->varchar('notification_title', 45);
-            $table->varchar('notification_body', 45);
-            $table->varchar('notification_url', 1024);
+            $table->integer('id_user')->unsigned();
+            $table->string('notification_title', 45);
+            $table->string('notification_body', 45);
+            $table->string('notification_url', 1024);
             $table->integer('notification_read');
             $table->integer('notification_type');
             $table->datetime('created_by');
