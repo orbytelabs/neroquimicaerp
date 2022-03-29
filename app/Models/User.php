@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Routes;
-use App\Models\UsersAcess;
+use App\Models\UsersAccess;
 
 class User extends Authenticatable
 {
@@ -77,7 +77,7 @@ class User extends Authenticatable
         $Route = Routes::select('id_route')->where('route', $route)->where('route_method', $method)->get()->first();
         
         if($Route)
-            return UsersAcces::where('id_user', Auth::user()->id)->where('id_route', $Route->id)->exists();
+            return UsersAccess::where('id_user', Auth::user()->id)->where('id_route', $Route->id)->exists();
         else
             return false;
     }
