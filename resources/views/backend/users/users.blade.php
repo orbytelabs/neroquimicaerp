@@ -42,7 +42,7 @@
                                                     </div>
                                                 </td>
                                                 <td>
-                                                    <img src="./assets/images/users/1.jpg" alt="user" class="rounded-circle" width="30" /> <span class="fw-normal">{{$user.user_f_name}} {{$user.user_s_name}}</span>
+                                                    <img src="./assets/images/users/1.jpg" alt="user" class="rounded-circle" width="30" /> <span class="fw-normal">{{$user->user_f_name}} {{$user->user_s_name}}</span>
                                                 </td>
                                                 <td>genelia@gmail.com</td>
                                                 <td>12345878954</td>

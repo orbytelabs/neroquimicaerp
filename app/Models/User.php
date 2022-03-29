@@ -75,7 +75,7 @@ class User extends Authenticatable
 
     public static function hasPermission($route, $method){
         $route = preg_replace("/[0-9]+/", "{id}", $route);        
-        
+
         $Route = Routes::select('id_route')->where(function($query) use ($route){
             $query->where('route', $route)->orWhere('route', 'all');
         })
@@ -84,7 +84,7 @@ class User extends Authenticatable
         })->get()->first();
         
         if($Route)
-            return UsersAccess::where('id_user', Auth::user()->id)->where('id_route', $Route->id)->exists();
+            return UsersAccess::where('id_user', Auth::user()->id_user)->where('id_route', $Route->id_route)->exists();
         else
             return false;
     }
