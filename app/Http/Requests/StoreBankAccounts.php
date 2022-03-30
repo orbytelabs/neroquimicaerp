@@ -24,7 +24,25 @@ class StoreBankAccounts extends FormRequest
     public function rules()
     {
         return [
-            //
+            'bank_account_number' => 'required',
+            'bank_account_agency' => 'required',
+            'bank_account_desc' => 'required',
+            'bank_account_name' => 'required',
+            'bank_account_transfertax' => 'required',
+            'bank_account_withdrawtax' => 'required',
+            'bank_account_maintence' => 'required',
+        ];
+    }
+
+    public function messages(){
+        return [
+            'bank_account_number.required' => 'Campo obrigatorio.',
+            'bank_account_agency.required' => 'Campo obrigatorio.',
+            'bank_account_desc.required' => 'Campo obrigatorio.',
+            'bank_account_name.required' => 'Campo obrigatorio.',
+            'bank_account_transfertax.required' => 'Campo obrigatorio.',
+            'bank_account_withdrawtax.required' => 'Campo obrigatorio.',
+            'bank_account_maintence.required' => 'Campo obrigatorio.',
         ];
     }
 }
