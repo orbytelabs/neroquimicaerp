@@ -36,7 +36,7 @@ class UserController extends Controller
         try{
             $user = User::create($input);
             // chamar a função para enviar o email de confirmação de cadastro
-            MailModelsController::sendEmail($user->id, 1);
+            // MailModelsController::sendEmail($user->id, 1);
             Flash::success('Usuario criado com sucesso.');
         }
         catch(Exception $e){

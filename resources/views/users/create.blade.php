@@ -7,13 +7,14 @@
                 <h4 class="card-title mb-0">Criar novo usuário</h4>
               </div>
               <div class="card-body">
-                <form class="mt-4" novalidate>
+                <form class="mt-4" novalidate action="{{route('users.store')}}" method="post" id="form-create-users">
+                  @csrf
                   <div class="mb-3 form-group">
                     <label>Nome <span class="text-danger">*</span></label>
                     <div class="controls">
                       <input
                         type="text"
-                        name="text"
+                        name="user_f_name"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -71,12 +72,11 @@
                         data-validation-match-match="password"
                         class="form-control"
                         required
-                        required
                         data-validation-required-message="Esse campo é obrigatório"
                       />
                     </div>
                   </div>
-                  <div class="mb-3 form-group">
+                  <!-- <div class="mb-3 form-group">
                     <label
                       >Anexar imagem<span class="text-danger">*</span></label
                     >
@@ -85,8 +85,6 @@
                         type="file"
                         name="file"
                         class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
                       />
                     </div>
                   </div>
@@ -95,7 +93,7 @@
                     <div class="controls">
                       <select id="selectcountry" name="country[]" class="form-control" multiple></select>
                     </div>
-                  </div>
+                  </div> -->
                   <div class="text-xs-right">
                     <button
                       type="submit"
@@ -161,5 +159,29 @@
         "use strict";
         $("input,select,textarea").not("[type=submit]").jqBootstrapValidation();
       })(window, document, jQuery);
+
+      // $("#form-create-users").onsubmit(function(event){
+      //   event.preventDefault();
+
+      //   var ele = document.getElementById("form-create-users");
+      //   var chk_status = ele.checkValidity();
+      //   ele.reportValidity();
+
+      //   $.ajax({
+      //     url : {{route('users.store')}},
+      //     type : 'post',
+      //     data : $("#form-create-users").serialize(),
+      //     beforeSend : function(){
+      //       // chamar loading.
+      //     }
+      //   })
+      //   .done(function(msg){
+      //     // chamar função de acerto.
+      //   })
+      //   .fail(function(jqXHR, textStatus, msg){
+      //     // alert(msg);
+      //     // chamar função de erro
+      //   });
+      // })
     </script>
 @endpush

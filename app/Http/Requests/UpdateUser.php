@@ -11,6 +11,12 @@ class UpdateUser extends FormRequest
      *
      * @return bool
      */
+
+    public function authorize()
+    {
+        return true;
+    }
+
     public function rules()
     {
         return [
