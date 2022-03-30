@@ -10,7 +10,7 @@ class BankAccounts extends Model
 {
     use HasFactory, SoftDeletes;
 
-    public $table = 'sys_mail_models';
+    public $table = 'sys_bank_accounts';
 
     /**
      * The attributes that are mass assignable.

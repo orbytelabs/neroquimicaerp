@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Http\Requests\StoreUser;
 use App\Http\Requests\UpdateUser;
+use App\Http\Controllers\MailModelsController;
 
 class UserController extends Controller
 {
@@ -35,6 +36,7 @@ class UserController extends Controller
         try{
             $user = User::create($input);
             // chamar a função para enviar o email de confirmação de cadastro
+            MailModelsController::sendEmail($user->id, 1);
             Flash::success('Usuario criado com sucesso.');
         }
         catch(Exception $e){
