@@ -41,4 +41,15 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{user_id}/edit",                              ["as" => "users.edit",    "uses" => "UserController@edit", 'middleware'    =>  ['hasPermission']]);        
         Route::get('/hasPermission',                               ["as" => "users.hasPermission", "uses" => "UserController@hasPermission", 'middleware' => ['hasPermission']]);
     });
+
+    // Bank Accounts
+    Route::group(["prefix" => "bank_accounts"], function () {
+        Route::get("/",                                            ["as" => "bank_accounts.index",   "uses" => "BankAccountsController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                      ["as" => "bank_accounts.create",  "uses" => "BankAccountsController@create", 'middleware'  =>  ['hasPermission']]);
+        Route::post("/",                                           ["as" => "bank_accounts.store",   "uses" => "BankAccountsController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{user_id}",                                   ["as" => "bank_accounts.show",    "uses" => "BankAccountsController@show", 'middleware'    =>  ['hasPermission']]);
+        Route::match(["put", "patch"], "/{user_id}",               ["as" => "bank_accounts.update",  "uses" => "BankAccountsController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::delete("/{user_id}",                                ["as" => "bank_accounts.destroy", "uses" => "BankAccountsController@destroy", 'middleware' =>  ['hasPermission']]);
+        Route::get("/{user_id}/edit",                              ["as" => "bank_accounts.edit",    "uses" => "BankAccountsController@edit", 'middleware'    =>  ['hasPermission']]);        
+    });
 });

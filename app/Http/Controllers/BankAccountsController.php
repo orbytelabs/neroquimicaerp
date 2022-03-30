@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\BankAccounts;
+use App\Requests\StoreBankAccounts;
+use App\Requests\UpdateBankAccounts;
 
 class BankAccountsController extends Controller
 {
@@ -59,7 +61,6 @@ class BankAccountsController extends Controller
             Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("banks_accounts.create", $input));
         }
-        
 
         return view("banks_accounts.create");
     }
