@@ -9,12 +9,22 @@
 //    File export                              //
 //=============================================//
 $('#file_export').DataTable({
-    dom: 'Bfrtip',
-    buttons: [
-        'copy', 'csv', 'excel', 'pdf', 'print'
-    ]
+    "language": {
+        "lengthMenu": "Exibindo _MENU_ registros por página",
+        "zeroRecords": "Nenhum registro",
+        "info": "Exibindo a página _PAGE_ de _PAGES_",
+        "infoEmpty": "Nenhum registro",
+        "infoFiltered": "(Exibindo _MAX_ resultados)",
+        "sSearch":       	"Pesquisar",
+        "oPaginate": {
+            "sFirst":    	"Primeira",
+            "sPrevious": 	"<",
+            "sNext":     	">",
+            "sLast":     	"Ultima"
+        },
+    }
 });
-$('.buttons-copy, .buttons-csv, .buttons-print, .buttons-pdf, .buttons-excel').addClass('btn btn-primary mr-1');
+// $('.buttons-copy, .buttons-csv, .buttons-print, .buttons-pdf, .buttons-excel').addClass('btn btn-primary mr-1');
 
 //==================================================//
 //  Show / hide columns dynamically                 //

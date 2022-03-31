@@ -1,5 +1,8 @@
 @extends('layouts.layout')
-
+@push('css')
+<link href="/css/select2.css" rel="stylesheet" />
+<link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
+@endpush
 @section('content')
 <div class="col-12">
             <div class="card">
@@ -102,12 +105,17 @@
                       />
                     </div>
                   </div>
-                  <!-- <div class="mb-3 form-group">
-                    <label
+                  <div class="mb-3 form-group">
+                  <label
                       >Anexar imagem<span class="text-danger">*</span></label
                     >
                     <div class="controls">
+                      <div class="col-md-3">
+                        <img id="imginput" src="/images/users/1.jpg" class="img-thumbnail" alt="imagem usuário">
+                      </div>
                       <input
+                        id="teste"
+                        onchange="img()"
                         type="file"
                         name="file"
                         class="form-control"
@@ -119,7 +127,7 @@
                     <div class="controls">
                       <select id="selectcountry" name="country[]" class="form-control" multiple></select>
                     </div>
-                  </div> -->
+                  </div>
                   <div class="text-xs-right">
                     <button
                       type="submit"
@@ -175,8 +183,6 @@
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
     <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
     <!-- select2 -->
-    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> -->
-    <!-- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script> -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
     <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
@@ -185,6 +191,11 @@
         "use strict";
         $("input,select,textarea").not("[type=submit]").jqBootstrapValidation();
       })(window, document, jQuery);
+
+      function img(){
+        $("#teste").attr("src", $("#imginput").val())
+      }
+      
 
       // $("#form-create-users").onsubmit(function(event){
       //   event.preventDefault();

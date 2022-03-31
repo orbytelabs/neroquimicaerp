@@ -10,7 +10,7 @@
           <div class="ms-auto">
             <div class="btn-group">
               <a href="{{route('users.create')}}">
-                <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4" href=""> Criar novo usuário </button>
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Criar novo usuário </button>
               </a>
             </div>
           </div>

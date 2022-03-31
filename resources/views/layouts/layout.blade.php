@@ -17,6 +17,7 @@
         <link rel="stylesheet" href="js/libs/apexcharts/dist/apexcharts.css" />
         <!-- Custom CSS -->
         <link href="/css/style.css" rel="stylesheet" />
+        @stack('css')
     </head>
     <body>
         <!-- ============================================================== -->
