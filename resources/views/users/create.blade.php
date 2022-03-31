@@ -9,12 +9,38 @@
               <div class="card-body">
                 <form class="mt-4" novalidate action="{{route('users.store')}}" method="post" id="form-create-users">
                   @csrf
+                  <div class="mb-3 form-group row">
+                    <div class="col-md-6">
+                      <label>Primeiro Nome <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                        type="text"
+                        name="user_f_name"
+                        class="form-control"
+                        required
+                        data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label>Sobrenome <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                        type="text"
+                        name="user_s_name"
+                        class="form-control"
+                        required
+                        data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                  </div>
                   <div class="mb-3 form-group">
-                    <label>Nome <span class="text-danger">*</span></label>
+                    <label>Username <span class="text-danger">*</span></label>
                     <div class="controls">
                       <input
                         type="text"
-                        name="user_f_name"
+                        name="username"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -26,7 +52,7 @@
                     <div class="controls">
                       <input
                         type="text"
-                        name="text"
+                        name="user_cpf"
                         class="form-control cpf-inputmask"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -34,11 +60,11 @@
                     </div>
                   </div>
                   <div class="mb-3 form-group">
-                    <label>Email<span class="text-danger">*</span></label>
+                    <label>Email <span class="text-danger">*</span></label>
                     <div class="controls">
                       <input
                         type="text"
-                        name="email"
+                        name="user_email"
                         id="email-mask"
                         class="form-control email-inputmask"
                         im-insert="true"
@@ -52,7 +78,7 @@
                     <div class="controls">
                       <input
                         type="password"
-                        name="password"
+                        name="user_password"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
