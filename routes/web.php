@@ -52,4 +52,15 @@ Route::group(["middleware" => "auth"], function () {
         Route::delete("/{user_id}",                                ["as" => "bank_accounts.destroy", "uses" => "BankAccountsController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{user_id}/edit",                              ["as" => "bank_accounts.edit",    "uses" => "BankAccountsController@edit", 'middleware'    =>  ['hasPermission']]);        
     });
+
+        // Cost Center
+        Route::group(["prefix" => "cost_center"], function () {
+            Route::get("/",                                            ["as" => "cost_center.index",   "uses" => "CostCenterController@index", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/create",                                      ["as" => "cost_center.create",  "uses" => "CostCenterController@create", 'middleware'  =>  ['hasPermission']]);
+            Route::post("/",                                           ["as" => "cost_center.store",   "uses" => "CostCenterController@store", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/{user_id}",                                   ["as" => "cost_center.show",    "uses" => "CostCenterController@show", 'middleware'    =>  ['hasPermission']]);
+            Route::match(["put", "patch"], "/{user_id}",               ["as" => "cost_center.update",  "uses" => "CostCenterController@update", 'middleware'  =>  ['hasPermission']]);
+            Route::delete("/{user_id}",                                ["as" => "cost_center.destroy", "uses" => "CostCenterController@destroy", 'middleware' =>  ['hasPermission']]);
+            Route::get("/{user_id}/edit",                              ["as" => "cost_center.edit",    "uses" => "CostCenterController@edit", 'middleware'    =>  ['hasPermission']]);        
+        });
 });
