@@ -2,7 +2,7 @@ $(function() {
 
     // Success Type
     $('#ts-success').on('click', function() {
-        toastr.success('Have fun storming the castle!', 'Miracle Max Says');
+        toastr.success('Informações salvas com sucesso', 'Salvo');
     });
 
     // Success Type
@@ -17,7 +17,7 @@ $(function() {
 
     // Success Type
     $('#ts-error').on('click', function() {
-        toastr.error('I do not think that word means what you think it means.', 'Inconceivable!');
+        toastr.error('Ocorreu um erro ao salvar as informações', 'Error!');
     });
 
     // Position Top Left

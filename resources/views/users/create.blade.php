@@ -7,13 +7,40 @@
                 <h4 class="card-title mb-0">Criar novo usuário</h4>
               </div>
               <div class="card-body">
-                <form class="mt-4" novalidate>
+                <form class="mt-4" novalidate action="{{route('users.store')}}" method="post" id="form-create-users">
+                  @csrf
+                  <div class="mb-3 form-group row">
+                    <div class="col-md-6">
+                      <label>Primeiro Nome <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                        type="text"
+                        name="user_f_name"
+                        class="form-control"
+                        required
+                        data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <label>Sobrenome <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                        type="text"
+                        name="user_s_name"
+                        class="form-control"
+                        required
+                        data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                  </div>
                   <div class="mb-3 form-group">
-                    <label>Nome <span class="text-danger">*</span></label>
+                    <label>Username <span class="text-danger">*</span></label>
                     <div class="controls">
                       <input
                         type="text"
-                        name="text"
+                        name="username"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -25,7 +52,7 @@
                     <div class="controls">
                       <input
                         type="text"
-                        name="text"
+                        name="user_cpf"
                         class="form-control cpf-inputmask"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -33,12 +60,14 @@
                     </div>
                   </div>
                   <div class="mb-3 form-group">
-                    <label>Email<span class="text-danger">*</span></label>
+                    <label>Email <span class="text-danger">*</span></label>
                     <div class="controls">
                       <input
-                        type="email"
-                        name="email"
-                        class="form-control"
+                        type="text"
+                        name="user_email"
+                        id="email-mask"
+                        class="form-control email-inputmask"
+                        im-insert="true"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
                       />
@@ -49,7 +78,7 @@
                     <div class="controls">
                       <input
                         type="password"
-                        name="password"
+                        name="user_password"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -69,12 +98,11 @@
                         data-validation-match-match="password"
                         class="form-control"
                         required
-                        required
                         data-validation-required-message="Esse campo é obrigatório"
                       />
                     </div>
                   </div>
-                  <div class="mb-3 form-group">
+                  <!-- <div class="mb-3 form-group">
                     <label
                       >Anexar imagem<span class="text-danger">*</span></label
                     >
@@ -83,17 +111,15 @@
                         type="file"
                         name="file"
                         class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
                       />
                     </div>
                   </div>
                   <div class="mb-3 form-group">
                     <label>Permissões <span class="text-danger">*</span></label>
                     <div class="controls">
-                      <select id="selectcountry" name="country[]" class="form-control" multiple style="width: 100%"></select>
+                      <select id="selectcountry" name="country[]" class="form-control" multiple></select>
                     </div>
-                  </div>
+                  </div> -->
                   <div class="text-xs-right">
                     <button
                       type="submit"
@@ -116,24 +142,72 @@
           </div>
 @endsection           
 @push('scripts')
+
+    <!-- All Jquery -->
+    <!-- -------------------------------------------------------------- -->
     <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
+    <!-- Bootstrap tether Core JavaScript -->
     <script src="{{url('/js/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
+    <!-- apps -->
     <script src="{{url('/js/app.min.js')}}"></script>
     <script src="{{url('/js/app.init.js')}}"></script>
     <script src="{{url('/js/app-style-switcher.js')}}"></script>
+    <!-- slimscrollbar scrollbar JavaScript -->
     <script src="{{url('/js/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js')}}"></script>
     <script src="{{url('/js/extra-libs/sparkline/sparkline.js')}}"></script>
+    <!--Wave Effects -->
     <script src="{{url('/js/waves.js')}}"></script>
+    <!--Menu sidebar -->
     <script src="{{url('/js/sidebarmenu.js')}}"></script>
+    <!--Custom JavaScript -->
     <script src="{{url('/js/feather.min.js')}}"></script>
     <script src="{{url('/js/custom.min.js')}}"></script>
-    <script src="{{url('/js/extra-libs/datatables.net/js/jquery.dataTables.min.js')}}"></script>
-    <script src="https://cdn.datatables.net/buttons/1.5.1/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.flash.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/pdfmake.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/vfs_fonts.js"></script>
-    <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.html5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.print.min.js"></script>
-    <script src="{{url('/js/pages/datatable/datatable-advanced.init.js')}}"></script>
+    <script src="{{url('/js/extra-libs/jqbootstrapvalidation/validation.js')}}"></script>
+    <!-- Toast mensages -->
+    <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
+    <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
+    <!-- mask cpf -->
+    <script src="{{url('/js/libs/inputmask/dist/min/jquery.inputmask.bundle.min.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.date.extensions.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/jquery.inputmask.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
+    <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
+    <!-- select2 -->
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> -->
+    <!-- <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
+    <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
+
+    <script>
+      !(function (window, document, $) {
+        "use strict";
+        $("input,select,textarea").not("[type=submit]").jqBootstrapValidation();
+      })(window, document, jQuery);
+
+      // $("#form-create-users").onsubmit(function(event){
+      //   event.preventDefault();
+
+      //   var ele = document.getElementById("form-create-users");
+      //   var chk_status = ele.checkValidity();
+      //   ele.reportValidity();
+
+      //   $.ajax({
+      //     url : {{route('users.store')}},
+      //     type : 'post',
+      //     data : $("#form-create-users").serialize(),
+      //     beforeSend : function(){
+      //       // chamar loading.
+      //     }
+      //   })
+      //   .done(function(msg){
+      //     // chamar função de acerto.
+      //   })
+      //   .fail(function(jqXHR, textStatus, msg){
+      //     // alert(msg);
+      //     // chamar função de erro
+      //   });
+      // })
+    </script>
 @endpush
