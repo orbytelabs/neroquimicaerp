@@ -397,6 +397,12 @@
                                     <span class="hide-menu">Usuários</span>
                                 </a>
                             </li>
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="/bank_accounts" aria-expanded="false">
+                                    <i class="mdi mdi-account"></i>
+                                    <span class="hide-menu">Contas</span>
+                                </a>
+                            </li>
                             
                         </ul>
                     </nav>

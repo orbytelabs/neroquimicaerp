@@ -98,7 +98,7 @@
                       <input
                         type="password"
                         name="password2"
-                        data-validation-match-match="password"
+                        data-validation-match-match="user_password"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -114,8 +114,8 @@
                         <img id="imginput" src="/images/users/1.jpg" class="img-thumbnail" alt="imagem usuário">
                       </div>
                       <input
-                        id="teste"
-                        onchange="img()"
+                        id="inputimg"
+                        onchange="img();"
                         type="file"
                         name="file"
                         class="form-control"
@@ -138,8 +138,8 @@
                     </button>
                     <button
                       type="button"
-                      id="ts-error"
                       class="btn btn-danger rounded-pill px-4"
+                      onclick="infomsg();"
                     >
                       Cancelar
                     </button>
@@ -174,6 +174,7 @@
     <!-- Toast mensages -->
     <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
     <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
+    <script src="{{url('/js/notification-toast.js')}}"></script>
     <!-- mask cpf -->
     <script src="{{url('/js/libs/inputmask/dist/min/jquery.inputmask.bundle.min.js')}}"></script>
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
@@ -193,7 +194,9 @@
       })(window, document, jQuery);
 
       function img(){
-        $("#teste").attr("src", $("#imginput").val())
+        const imgpath = $("#inputimg").val()
+        console.log(imgpath);
+        $("#imginput").attr("src", imgpath)
       }
       
 
