@@ -10,19 +10,19 @@ class Clients extends Model
 {
     use HasFactory, SoftDeletes;
 
+    public $table = 'sys_clients';
 
     protected $fillable = [
-
         'client_name',
         'client_corporate_name',
         'client_ie',
         'client_cep',
         'client_address_street',
-        'client_addreess_number',
-        'client_adderess_district',
+        'client_address_number',
+        'client_address_district',
         'client_address_city',
         'client_address_state',
-        'client_address_coutry',
+        'client_address_country',
         'client_active' ,
         'created_at',
         'created_by',
@@ -41,11 +41,11 @@ class Clients extends Model
         'client_ie' => 'integer',
         'client_cep' => 'integer',
         'client_address_street' => 'string',
-        'client_addreess_number' => 'integer',
-        'client_adderess_district' => 'string',
+        'client_address_number' => 'integer',
+        'client_address_district' => 'string',
         'client_address_city' => 'string',
         'client_address_state'  => 'string',
-        'client_address_coutry' => 'string',
+        'client_address_country' => 'string',
         'client_active' =>  'integer',
         'created_at' => 'datetime',
         'created_by' => 'integer',

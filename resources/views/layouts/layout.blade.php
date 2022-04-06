@@ -392,15 +392,21 @@
                             </li>
 
                             <li class="sidebar-item">
-                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="/users" aria-expanded="false">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('users.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-account"></i>
                                     <span class="hide-menu">Usuários</span>
                                 </a>
                             </li>
                             <li class="sidebar-item">
-                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="/bank_accounts" aria-expanded="false">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('bank_accounts.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-account"></i>
                                     <span class="hide-menu">Contas</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('clients.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-account"></i>
+                                    <span class="hide-menu">Clientes</span>
                                 </a>
                             </li>
                             

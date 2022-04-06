@@ -7,6 +7,10 @@ use App\Models\User;
 use App\Http\Requests\StoreUser;
 use App\Http\Requests\UpdateUser;
 use App\Http\Controllers\MailModelsController;
+use App\Flash; // rewrite this line
+use App\Http\Controllers\Controller;
+
+use Auth;
 
 class UserController extends Controller
 {
@@ -17,8 +21,14 @@ class UserController extends Controller
 
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de usuarios (possivelmente um datatable)
+        
+        return view("users.users"); // retornar para a index de users
+    }
+
+    public function list(){
         $users = User::all();
-        return view("users.users", compact('users')); // retornar para a index de users
+
+        return $users;
     }
 
     public function create(){

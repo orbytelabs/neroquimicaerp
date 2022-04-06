@@ -12,8 +12,12 @@ class CostCenterController extends Controller
 
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de centro de custo (possivelmente um datatable)
-        $accounts = costCenter::all();
-        return view("costCenter.index", compact('accounts')); // retornar para a index de users
+        return view("costCenter.index"); // retornar para a index de users
+    }
+
+    public function list(){
+        $cost = costCenter::all();
+        return $cost;
     }
 
     public function create(){
@@ -26,7 +30,7 @@ class CostCenterController extends Controller
         $input = $request->all();
         
         try{
-            $costCenter = costCenter::create($input);
+            $costCenter = CostCenter::create($input);
             Flash::success('Centro de custo criada com sucesso.');
         }
         catch(Exception $e){
@@ -47,7 +51,7 @@ class CostCenterController extends Controller
 
         $input = $request->all();
 
-        $costCenter = costCenter::find($cost_center_id);
+        $costCenter = CostCenter::find($cost_center_id);
 
         try{
             $costCenter = $costCenter::update($input);
@@ -60,19 +64,19 @@ class CostCenterController extends Controller
 
         return view("cost_center.create");
     }
-    public function show($cost_center_id){
 
-        $cost = costCenter::find($cost_center_id);
+    public function show($cost_center_id){
+        $cost = CostCenter::find($cost_center_id);
 
         return view("cost_center.show", compact('cost'));
 
     }
 
     public function destroy($cost_center_id){
-        $costCenter = costCenter::find($cost_center_id);
+        $costCenter = CostCenter::find($cost_center_id);
 
         try{
-            $bankAccounts->delete();
+            $costCenter->delete();
             Flash::success('Centro de custo deletado com sucesso.');
         }
         catch(Exception $e){

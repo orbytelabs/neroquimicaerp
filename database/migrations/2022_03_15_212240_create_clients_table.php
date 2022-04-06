@@ -22,9 +22,9 @@ return new class extends Migration
             $table->char('client_address_street', 45);
             $table->integer('client_address_number');
             $table->char('client_address_district', 45);
-            $table->char('cliente_address_city', 45);
-            $table->char('cliente_address_coutry', 45);
-            $table->char('cliente_address_state', 2);
+            $table->char('client_address_city', 45);
+            $table->char('client_address_country', 45);
+            $table->char('client_address_state', 2);
             $table->integer('client_active');
             $table->integer('created_by')->unsigned();
 

@@ -24,7 +24,6 @@ class StoreCostCenter extends FormRequest
     public function rules()
     {
         return [
-            
             'cost_center_name' => 'required',
             'cost_center_active' => 'required',
         ];
@@ -35,7 +34,6 @@ class StoreCostCenter extends FormRequest
         return [
             'cost_center_name' => 'Campo Obrigatório',
             'cost_center_active' => 'Campo Obrigatório',
-
         ];
     }
 }

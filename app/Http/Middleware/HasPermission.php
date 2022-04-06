@@ -18,7 +18,7 @@ class HasPermission
      */
     public function handle(Request $request, Closure $next)
     {
-        $route = $request->path();
+        $route = $request->route()->getName();
         $method = $request->method();
 
         $hasPermission = User::hasPermission($route, $method);
