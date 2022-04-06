@@ -73,7 +73,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::post("/",                                           ["as" => "Stock.store", "uses" => "StockController@store", 'middleware' => ['hasPermission']]);
         Route::get("/{id_stock}",                                  ["as" => "Stock.show", "uses" => "StockController@show", 'middleware' => ['hasPermission']]);
         Route::match(["put", "patch"], "/{id_stock}",              ["as" => "Stock.update", "uses" => "StockController@updade", 'middleware' => ['hasPermission']]);
-        Route::detele("/{id_stock}",                               ["as" => "Stock.delete", "uses" => "StockController@delete", 'middleware' => ['hasPermission']]);
+        Route::delete("/{id_stock}",                               ["as" => "Stock.delete", "uses" => "StockController@delete", 'middleware' => ['hasPermission']]);
         Route::get("/{id_stock}/edit",                             ["as" => "Stock.edit", "uses" => "StockController@edit", 'middleware' => ['hasPermission']]);
         
     });
