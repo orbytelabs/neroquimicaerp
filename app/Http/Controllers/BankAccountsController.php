@@ -17,7 +17,7 @@ class BankAccountsController extends Controller
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de contas bancarias (possivelmente um datatable)
         $accounts = BankAccounts::all();
-        return view("banks-accounts.index", compact('accounts')); // retornar para a index de users
+        return view("banks-accounts.index", compact('accounts')); // retornar para a index de BanckAccounts
     }
 
     public function create(){
@@ -59,10 +59,10 @@ class BankAccountsController extends Controller
         }
         catch(Exception $e){
             Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
-            return redirect(route("banks_accounts.create", $input));
+            return redirect(route("banks_accounts.edit", $input));
         }
 
-        return view("banks_accounts.create");
+        return view("banks_accounts.edit");
     }
 
     public function show($bank_account_id){
