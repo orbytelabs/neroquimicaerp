@@ -1,6 +1,6 @@
-@extends('layouts.layout') 
+@extends('layouts.layout')
 @section('content')
-<div class="row">
+<div class="row mx-2">
   <!-- Column -->
   <div class="col-lg-12 col-xl-12 col-md-12">
     <div class="card">
@@ -24,10 +24,10 @@
                     <th></th>
                   </tr>
                 </thead>
-                <tbody> 
-                
+                <tbody>
 
-                
+
+
                 </tbody>
             </table>
         </div>
@@ -35,9 +35,9 @@
     </div>
   </div>
   <!-- Column -->
-</div> 
-@endsection 
-@push('scripts') 
+</div>
+@endsection
+@push('scripts')
     <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
     <script src="{{url('/js/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
     <script src="{{url('/js/app.min.js')}}"></script>
@@ -57,7 +57,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/vfs_fonts.js"></script>
     <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.print.min.js"></script>
-    <script src="{{url('/js/pages/datatable/datatable-advanced.init.js')}}"></script> 
+    <script src="{{url('/js/pages/datatable/datatable-advanced.init.js')}}"></script>
 
     <script>
         $(function(){

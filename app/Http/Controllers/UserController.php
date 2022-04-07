@@ -21,8 +21,8 @@ class UserController extends Controller
 
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de usuarios (possivelmente um datatable)
-        
-        return view("users.users"); // retornar para a index de users
+
+        return view("users.index"); // retornar para a index de users
     }
 
     public function list(){
@@ -42,7 +42,7 @@ class UserController extends Controller
 
         // criptografia basica do laravel
         $input['user_password'] = bycript($input['user_password']);
-        
+
         try{
             $user = User::create($input);
             // chamar a função para enviar o email de confirmação de cadastro
@@ -53,7 +53,7 @@ class UserController extends Controller
             Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("users.create", $input));
         }
-        
+
 
         return view("users.create");
     }
@@ -71,7 +71,7 @@ class UserController extends Controller
 
         // criptografia basica do laravel
         $input['user_password'] = bycript($input['user_password']);
-        
+
         try{
             $user = $user::update($input);
             Flash::success('Usuario atualizado com sucesso.');
@@ -80,7 +80,7 @@ class UserController extends Controller
             Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("users.create", $input));
         }
-        
+
 
         return view("users.create");
     }
