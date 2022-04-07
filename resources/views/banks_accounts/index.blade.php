@@ -31,7 +31,7 @@
             </div>
         </div>
           <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
-          <div class="d-flex align-items-center my-3">
+          <div class="d-flex align-items-center my-4">
             <div class="border-end pe-3" data-bs-toggle="tooltip" title="Taxa tranferência" data-bs-placement="top">
               <b>31</b>
             </div>

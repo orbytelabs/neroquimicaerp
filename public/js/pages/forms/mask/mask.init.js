@@ -5,7 +5,7 @@ $(function (e) {
         $(".international-inputmask").inputmask("+9(999)999-9999"),
         $(".xphone-inputmask").inputmask("(999) 999-9999 / x999999"),
         $(".purchase-inputmask").inputmask("aaaa 9999-****"),
-        $(".cc-inputmask").inputmask("9999 9999 9999 9999"),
+        $(".cep-inputmask").inputmask("99999-999"),
         $(".cnpj-inputmask").inputmask("99.999.999/9999-99"),
         $(".cpf-inputmask").inputmask("999.999.999-99"),
         $(".isbn-inputmask").inputmask("999-99-999-9999-9"),

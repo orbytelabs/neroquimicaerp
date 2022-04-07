@@ -4,7 +4,7 @@
 <link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
 @endpush
 @section('content')
-<div class="col-12">
+<div class="col-12 mx-2">
             <div class="card">
               <div class="border-bottom title-part-padding">
                 <h4 class="card-title mb-0">Criar novo cliente</h4>
@@ -96,7 +96,7 @@
                         />
                         </div>
                     </div>
-                  
+
                     <div class="col-md-4 form-group">
                         <label>Bairro<span class="text-danger">*</span></label>
                         <div class="controls">
@@ -142,7 +142,7 @@
                             />
                         </div>
                     </div>
-                
+
                     <div class="col-md-4 form-group">
                         <label>País<span class="text-danger">*</span></label>
                         <div class="controls">
@@ -165,8 +165,8 @@
                     </div>
                   </div>
                 </div>
-                
-<!-- 
+
+<!--
                   <div class="mb-3 form-group">
                     <label>Permissões <span class="text-danger">*</span></label>
                     <div class="controls">
@@ -187,7 +187,7 @@
               </div>
             </div>
           </div>
-@endsection           
+@endsection
 @push('scripts')
 
     <!-- All Jquery -->
@@ -214,7 +214,7 @@
     <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
     <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
     <script src="{{url('/js/notification-toast.js')}}"></script>
-    <!-- mask cpf -->
+    <!-- mask cep -->
     <script src="{{url('/js/libs/inputmask/dist/min/jquery.inputmask.bundle.min.js')}}"></script>
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js')}}"></script>
@@ -258,7 +258,7 @@
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
           errormsg();
-        });  
+        });
       }
 
     </script>

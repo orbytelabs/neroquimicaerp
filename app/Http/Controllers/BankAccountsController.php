@@ -17,7 +17,7 @@ class BankAccountsController extends Controller
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de contas bancarias (possivelmente um datatable)
         $accounts = BankAccounts::all();
-        return view("banks-accounts.index", compact('accounts')); // retornar para a index de BanckAccounts
+        return view("banks_accounts.index", compact('accounts')); // retornar para a index de BanckAccounts
     }
 
     public function create(){
@@ -28,7 +28,7 @@ class BankAccountsController extends Controller
 
     public function store(StoreBankAccount $request){
         $input = $request->all();
-        
+
         try{
             $bankAccounts = BankAccounts::create($input);
             Flash::success('Conta bancaria criada com sucesso.');
@@ -37,7 +37,7 @@ class BankAccountsController extends Controller
             Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("banks_accounts.create", $input));
         }
-        
+
 
         return view("banks_accounts.create");
     }
@@ -52,7 +52,7 @@ class BankAccountsController extends Controller
     public function update(UpdateBankAccount $request, $bank_account_id){
         $input = $request->all();
         $bankAccounts = BankAccounts::find($bank_account_id);
-        
+
         try{
             $bankAccounts = $bankAccounts::update($input);
             Flash::success('Conta bancaria atualizada com sucesso.');
