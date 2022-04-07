@@ -5,7 +5,7 @@
 @endpush
 @section('content')
 <div class="col-12">
-            <div class="card">
+            <div class="card mx-2">
               <div class="border-bottom title-part-padding">
                 <h4 class="card-title mb-0">Criar novo usuário</h4>
               </div>

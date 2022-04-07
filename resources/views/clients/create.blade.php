@@ -252,7 +252,7 @@
           // chamar função de acerto.
           successmsg("Cliente cadastrado com sucesso!!!");
           setTimeout(() => {
-            window.location.replace("{{route('clients.store')}}")
+            window.location.replace("{{route('clients.index')}}")
           }, 1500);
         })
         .fail(function(jqXHR, textStatus, msg){

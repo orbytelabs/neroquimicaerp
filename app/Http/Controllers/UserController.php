@@ -67,13 +67,12 @@ class UserController extends Controller
 
     public function update(UpdateUser $request, $user_id){
         $input = $request->all();
-        $user = User::find($user_id);
 
         // criptografia basica do laravel
-        $input['user_password'] = bycript($input['user_password']);
+        // $input['user_password'] = bycript($input['user_password']);
 
         try{
-            $user = $user::update($input);
+            User::find($user_id)->update($input);
             Flash::success('Usuario atualizado com sucesso.');
         }
         catch(Exception $e){

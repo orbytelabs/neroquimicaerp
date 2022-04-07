@@ -25,7 +25,14 @@ class ClientsController extends Controller
     public function list(){
         $clients = Clients::all();
 
-        return $clients;
+        $table = [
+            "draw" => 1,
+            "recordsTotal" => count($clients),
+            "recordsFiltered" => count($clients),
+            'data' => $clients,
+        ];
+
+        return $table;
     }
 
     public function create(){
@@ -57,19 +64,17 @@ class ClientsController extends Controller
     public function edit($client_id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
+        $Client = Clients::find($client_id);
 
-        return view("clients.edit");
+        return view("clients.edit", compact('Client'));
     }
 
     public function update(UpdateClient $request, $client_id){
         $input = $request->all();
-        $Client = Clients::find($client_id);
+        $input['client_active'] = $input['client_active'] == 'on' ? true : false;
 
-        // criptografia basica do laravel
-        $input['Client_password'] = bycript($input['Client_password']);
-        
         try{
-            $Client = $Client::update($input);
+            Clients::find($client_id)->update($input);
             Flash::success('Cliente atualizado com sucesso.');
         }
         catch(Exception $e){
@@ -78,13 +83,13 @@ class ClientsController extends Controller
         }
         
 
-        return view("clients.create");
+        return view("clients.edit");
     }
 
     public function show($client_id){
         $Client = Clients::find($client_id);
 
-        return view("clients.show", compact('Client'));
+        return $Client;
     }
 
     public function destroy($client_id){
@@ -99,6 +104,6 @@ class ClientsController extends Controller
             return view('clients.delete');
         }
 
-        return view('clients.delete');
+        return view("clients.index");
     }
 }

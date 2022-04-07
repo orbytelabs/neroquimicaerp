@@ -5,7 +5,7 @@
 @endpush
 @section('content')
 <div class="col-12">
-            <div class="card">
+            <div class="card mx-2">
               <div class="border-bottom title-part-padding">
                 <h4 class="card-title mb-0">Criar novo cliente</h4>
               </div>
@@ -21,6 +21,7 @@
                           type="text"
                           name="client_name"
                           class="form-control"
+                          value="{{$Client->client_name}}"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
@@ -33,6 +34,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_corporate_name"
+                          value="{{$Client->client_corporate_name}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -48,6 +50,7 @@
                               autocomplete="off"
                               type="text"
                               name="client_ie"
+                              value="{{$Client->client_ie}}"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -61,6 +64,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_cep"
+                          value="{{$Client->client_cep}}"
                           class="form-control cep-inputmask"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -74,6 +78,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_address_street"
+                          value="{{$Client->client_address_street}}"
                           class="form-control"
                           im-insert="true"
                           required
@@ -90,6 +95,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_address_number"
+                          value="{{$Client->client_address_number}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -104,6 +110,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_address_district"
+                          value="{{$Client->client_address_district}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -118,6 +125,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_address_city"
+                          value="{{$Client->client_address_city}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -136,6 +144,7 @@
                               style="text-transform:uppercase"
                               type="text"
                               name="client_address_state"
+                              value="{{$Client->client_address_state}}"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -150,6 +159,7 @@
                               autocomplete="off"
                               type="text"
                               name="client_address_country"
+                              value="{{$Client->client_address_country}}"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -160,7 +170,7 @@
                 <div class="row mb-3">
                   <div class="col-md-12">
                     <div class="form-check form-switch">
-                      <input class="form-check-input" checked type="checkbox" role="switch" name="client_active" id="client_active">
+                      <input class="form-check-input" {{$Client->client_active ? 'checked' : ''}}  type="checkbox" role="switch" name="client_active" id="client_active">
                       <label class="form-check-label text-info" for="client_active">Cliente ativo?</label>
                     </div>
                   </div>
@@ -239,10 +249,9 @@
       })(window, document, jQuery);
 
       function updateClient(){
-        console.log("teste");
         $.ajax({
-          url : "{{route('clients.store')}}",
-          type : 'post',
+          url : "{{route('clients.update', $Client->id_client)}}",
+          type : 'put',
           data : $("#form-update-clients").serialize(),
           beforeSend : function(){
             // chamar loading.
@@ -251,11 +260,14 @@
         .done(function(msg){
           // chamar função de acerto.
           successmsg("Cliente atualizado com sucesso!!!");
-          console.log(msg);
+          setTimeout(() => {
+            window.location.replace("{{route('clients.index')}}")
+          }, 1500);
+          
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
-          errormsg();
+          errormsg("Não foi possivel atualizar o cliente");
         });  
       }
 

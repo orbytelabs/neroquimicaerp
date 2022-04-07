@@ -1,9 +1,9 @@
 @extends('layouts.layout')
 @section('content')
-<div class="row mx-2">
+<div class="row">
   <!-- Column -->
   <div class="col-lg-12 col-xl-12 col-md-12">
-    <div class="card">
+    <div class="card mx-2">
       <div class="card-body">
         <div class="d-flex no-block align-items-center mb-4">
           <h4 class="card-title">Listagem de usuários</h4>

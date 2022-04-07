@@ -12,6 +12,8 @@ class Clients extends Model
 
     public $table = 'sys_clients';
 
+    protected $primaryKey = 'id_client';
+
     protected $fillable = [
         'client_name',
         'client_corporate_name',
