@@ -33,7 +33,7 @@ Route::group(["middleware" => "auth"], function () {
     // User
     Route::group(["prefix" => "users"], function () {
         Route::get("/",                                            ["as" => "users.index",   "uses" => "UserController@index", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/list",                                            ["as" => "users.list",   "uses" => "UserController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list",                                        ["as" => "users.list",   "uses" => "UserController@list", 'middleware'   =>  ['hasPermission']]);
         Route::get("/create",                                      ["as" => "users.create",  "uses" => "UserController@create", 'middleware'  =>  ['hasPermission']]);
         Route::post("/",                                           ["as" => "users.store",   "uses" => "UserController@store", 'middleware'   =>  ['hasPermission']]);
         Route::get("/{user_id}",                                   ["as" => "users.show",    "uses" => "UserController@show", 'middleware'    =>  ['hasPermission']]);

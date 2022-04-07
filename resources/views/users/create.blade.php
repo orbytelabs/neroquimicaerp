@@ -115,7 +115,6 @@
                       </div>
                       <input
                         id="inputimg"
-                        onchange="img();"
                         type="file"
                         name="file"
                         class="form-control"
@@ -193,11 +192,13 @@
         $("input,select,textarea").not("[type=submit]").jqBootstrapValidation();
       })(window, document, jQuery);
 
-      function img(){
-        const imgpath = $("#inputimg").val()
-        console.log(imgpath);
-        $("#imginput").attr("src", imgpath)
-      }
+      $("#inputimg").on('change', function(){
+        const reader = new FileReader();
+        reader.readAsDataURL($(this)[0].files[0]);
+        reader.addEventListener('load', (e) => {
+          $("#imginput").attr('src', e.target.result);
+        });
+      });
       
 
       // $("#form-create-users").onsubmit(function(event){
