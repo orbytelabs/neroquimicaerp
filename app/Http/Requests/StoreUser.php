@@ -30,12 +30,12 @@ class StoreUser extends FormRequest
             'user_email' => 'required',
             'username' => 'required',
             'user_password' => 'required',
-            'user_attempts' => 'required',
+            // 'user_attempts' => 'required',
             // 'user_img' => 'required',
             // 'user_verify_token' => 'required',
-            'user_api_token' => 'required',
-            'id_status' => 'required',
-            'id_department' => 'required'
+            // 'user_api_token' => 'required',
+            // 'id_status' => 'required',
+            // 'id_department' => 'required'
         ];
     }
 
@@ -46,11 +46,11 @@ class StoreUser extends FormRequest
             'user_cpf.required' => 'Campo obrigatorio.',
             'user_email.required' => 'Campo obrigatorio.',
             'username.required' => 'Campo obrigatorio.',
-            'user_password.required' => 'Campo obrigatorio.',
-            'user_attempts.required' => 'Campo obrigatorio.',
-            'user_api_token.required' => 'Campo obrigatorio.',
-            'id_status.required' => 'Campo obrigatorio.',
-            'id_department.required' => 'Campo obrigatorio.'
+            // 'user_password.required' => 'Campo obrigatorio.',
+            // 'user_attempts.required' => 'Campo obrigatorio.',
+            // 'user_api_token.required' => 'Campo obrigatorio.',
+            // 'id_status.required' => 'Campo obrigatorio.',
+            // 'id_department.required' => 'Campo obrigatorio.'
         ];
     }
 }
