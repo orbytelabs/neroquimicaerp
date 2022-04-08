@@ -26,6 +26,7 @@ class UpdateStock extends FormRequest
         return [
             'stock_name' => 'required',
             'stock_active' => 'required',
+            'id_department' => 'required',
         ];
     }
 
@@ -34,6 +35,7 @@ class UpdateStock extends FormRequest
         return [
             'stock_name' => 'Campo Obrigatório',
             'stock_active' => 'Campo Obrigatório',
+            'id_department' => 'Campo Obrigatório',
         ];
     }
 }
