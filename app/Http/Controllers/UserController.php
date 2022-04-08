@@ -41,7 +41,7 @@ class UserController extends Controller
         $input = $request->all();
 
         // criptografia basica do laravel
-        $input['user_password'] = bcrypt($input['user_password']);
+        $input['password'] = bcrypt($input['password']);
 
         try{
             $user = User::create($input);
