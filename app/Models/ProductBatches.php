@@ -38,8 +38,8 @@ class ProductBatches extends Model
     protected $casts = [
     
         'product_batch_name'  =>  'string',
-        'product_batch_price' =>  'decimal',
-        'product_batch_qty'   =>  'decimal',
+        'product_batch_price' =>  'float',
+        'product_batch_qty'   =>  'float',
         'product_bacth_validity' => 'datetime',
         'id_product'          => 'integer',
         'created_at'          => 'datetime',

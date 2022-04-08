@@ -39,13 +39,13 @@ class PurchaseInvoiceProducts extends Model
         */
         protected $casts = [
         
-            'purchase_invoice_product_qty'         => 'decimal' ,
+            'purchase_invoice_product_qty'         => 'float' ,
             'purchase_invoice_product_cfop'        => 'integer' ,
             'purchase_invoice_product_cst'         => 'integer' ,
-            'purchase_invoice_product_value'       => 'decimal' ,
-            'purchase_invoice_product_percentipi'  => 'decimal' ,
-            'purchase_invoice_product_percenticms' => 'decimal' ,
-            'purchase_invoice_product_discount'    => 'decimal' ,
+            'purchase_invoice_product_value'       => 'float' ,
+            'purchase_invoice_product_percentipi'  => 'float' ,
+            'purchase_invoice_product_percenticms' => 'float' ,
+            'purchase_invoice_product_discount'    => 'float' ,
            
         
 

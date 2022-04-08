@@ -107,7 +107,7 @@
                     rows="3"
                     autocomplete="off"
                     type="text"
-                    name="bank_account_transfertax"
+                    name="bank_account_desc"
                     class="form-control"
                     required
                     data-validation-required-message="Esse campo é obrigatório"

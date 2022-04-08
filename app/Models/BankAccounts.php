@@ -12,6 +12,8 @@ class BankAccounts extends Model
 
     public $table = 'sys_bank_accounts';
 
+    protected $primaryKey = 'id_bank_account';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -37,8 +39,8 @@ class BankAccounts extends Model
         'bank_account_agency' => 'integer',
         'bank_account_desc' => 'string',
         'bank_account_name' => 'string',
-        'bank_account_transfertax' => 'decimal',
-        'bank_account_withdrawtax' => 'decimal',
-        'bank_account_maintenance' => 'decimal',
+        'bank_account_transfertax' => 'float',
+        'bank_account_withdrawtax' => 'float',
+        'bank_account_maintenance' => 'float',
     ];
 }

@@ -31,7 +31,7 @@ class StockRequisitionProducts extends Model
         */
         protected $casts = [
         
-            'stock_requisition_product_qty' => 'decimal',
+            'stock_requisition_product_qty' => 'float',
 
         ];
 }
