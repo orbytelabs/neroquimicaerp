@@ -64,26 +64,27 @@ class ClientsController extends Controller
     public function edit($client_id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
-        $Client = Clients::find($client_id);
+        $client = Clients::find($client_id);
 
-        return view("clients.edit", compact('Client'));
+        return view("clients.edit", compact('client'));
     }
 
     public function update(UpdateClient $request, $client_id){
         $input = $request->all();
         $input['client_active'] = $input['client_active'] == 'on' ? true : false;
+        $input['client_cep'] =  str_replace("-", "", $input['client_cep']);;
+        $client = Clients::find($client_id);
 
         try{
-            Clients::find($client_id)->update($input);
-            Flash::success('Cliente atualizado com sucesso.');
+            $client->update($input);
+            // Flash::success('Cliente atualizado com sucesso.');
         }
         catch(Exception $e){
             Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("clients.create", $input));
         }
-        
 
-        return view("clients.edit");
+        return view("clients.edit", compact('client'));
     }
 
     public function show($client_id){
@@ -101,7 +102,7 @@ class ClientsController extends Controller
         }
         catch(Exception $e){
             Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
-            return view('clients.delete');
+            return view('clients.index');
         }
 
         return view("clients.index");

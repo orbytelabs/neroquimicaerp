@@ -61,18 +61,17 @@ class UserController extends Controller
     public function edit($user_id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
+        $user = User::find($user_id);
 
-        return view("users.edit");
+        return view("users.edit", compact('user'));
     }
 
     public function update(UpdateUser $request, $user_id){
         $input = $request->all();
-
-        // criptografia basica do laravel
-        // $input['user_password'] = bycript($input['user_password']);
+        $user = Users::find($user_id);
 
         try{
-            User::find($user_id)->update($input);
+            $user->update($input);
             Flash::success('Usuario atualizado com sucesso.');
         }
         catch(Exception $e){
@@ -81,7 +80,7 @@ class UserController extends Controller
         }
 
 
-        return view("users.create");
+        return view("users.edit", compact('user'));
     }
 
     public function show($user_id){
@@ -99,10 +98,10 @@ class UserController extends Controller
         }
         catch(Exception $e){
             Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
-            return view('users.delete');
+            return view('users.index');
         }
 
-        return view('users.delete');
+        return view('users.index');
     }
 
     public function hasPermission(Request $request){
