@@ -102,7 +102,7 @@
                         />
                         </div>
                     </div>
-                  
+
                     <div class="col-md-4 form-group">
                         <label>Bairro<span class="text-danger">*</span></label>
                         <div class="controls">
@@ -151,7 +151,7 @@
                             />
                         </div>
                     </div>
-                
+
                     <div class="col-md-4 form-group">
                         <label>País<span class="text-danger">*</span></label>
                         <div class="controls">
@@ -175,8 +175,8 @@
                     </div>
                   </div>
                 </div>
-                
-<!-- 
+
+<!--
                   <div class="mb-3 form-group">
                     <label>Permissões <span class="text-danger">*</span></label>
                     <div class="controls">
@@ -197,7 +197,7 @@
               </div>
             </div>
           </div>
-@endsection           
+@endsection
 @push('scripts')
 
     <!-- All Jquery -->
@@ -263,12 +263,12 @@
           setTimeout(() => {
             window.location.replace("{{route('clients.index')}}")
           }, 1500);
-          
+
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
           errormsg("Não foi possivel atualizar o cliente");
-        });  
+        });
       }
 
     </script>
