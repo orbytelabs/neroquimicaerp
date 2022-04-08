@@ -10,7 +10,7 @@
                 <h4 class="card-title mb-0">Criar novo usuário</h4>
               </div>
               <div class="card-body">
-                <form class="mt-4" novalidate action="{{route('users.store')}}" method="post" id="form-create-users">
+                <form class="mt-4" novalidate method="post" id="form-create-users">
                   @csrf
                   <div class="mb-3 form-group row">
                     <div class="col-md-6">
@@ -147,7 +147,7 @@
               </div>
             </div>
           </div>
-@endsection           
+@endsection
 @push('scripts')
 
     <!-- All Jquery -->
@@ -187,10 +187,39 @@
     <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
     <script>
-      !(function (window, document, $) {
+       !(function (window, document, $) {
         "use strict";
-        $("input,select,textarea").not("[type=submit]").jqBootstrapValidation();
+        $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
+          preventSubmit: true,
+          submitSuccess: function($form, event){
+            event.preventDefault();
+            createUsers();
+          }
+        });
       })(window, document, jQuery);
+
+      function createUsers(){
+        console.log("teste");
+        $.ajax({
+          url : "{{route('users.store')}}",
+          type : 'post',
+          data : $("#form-create-users").serialize(),
+          beforeSend : function(){
+            // chamar loading.
+          }
+        })
+        .done(function(msg){
+          // chamar função de acerto.
+          successmsg("Usuário cadastrado com sucesso!!!");
+          setTimeout(() => {
+            window.location.replace("{{route('users.index')}}")
+          }, 1500);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg();
+        });
+      }
 
       $("#inputimg").on('change', function(){
         const reader = new FileReader();
@@ -199,30 +228,7 @@
           $("#imginput").attr('src', e.target.result);
         });
       });
-      
 
-      // $("#form-create-users").onsubmit(function(event){
-      //   event.preventDefault();
 
-      //   var ele = document.getElementById("form-create-users");
-      //   var chk_status = ele.checkValidity();
-      //   ele.reportValidity();
-
-      //   $.ajax({
-      //     url : {{route('users.store')}},
-      //     type : 'post',
-      //     data : $("#form-create-users").serialize(),
-      //     beforeSend : function(){
-      //       // chamar loading.
-      //     }
-      //   })
-      //   .done(function(msg){
-      //     // chamar função de acerto.
-      //   })
-      //   .fail(function(jqXHR, textStatus, msg){
-      //     // alert(msg);
-      //     // chamar função de erro
-      //   });
-      // })
     </script>
 @endpush

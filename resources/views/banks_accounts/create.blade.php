@@ -10,7 +10,7 @@
                 <h4 class="card-title mb-0">Nova Conta bancária</h4>
               </div>
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-create-clients">
+                <form autocomplete="off" class="mt-4" novalidate id="form-create-accounts">
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-6 form-group">
@@ -19,7 +19,7 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="client_name"
+                          name="bank_account_name"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -34,7 +34,7 @@
                             <input
                               autocomplete="off"
                               type="number"
-                              name="client_ie"
+                              name="bank_account_agency"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -47,7 +47,7 @@
                         <input
                           autocomplete="off"
                           type="number"
-                          name="client_cep"
+                          name="bank_account_number"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -58,12 +58,12 @@
                   </div>
                   <div class="mb-3 row">
                     <div class="col-md-4 form-group">
-                        <label>Taxa transferencia<span class="text-danger">*</span></label>
+                        <label>Taxa de transferência<span class="text-danger">*</span></label>
                         <div class="controls">
                         <input
                           autocomplete="off"
-                          type="text"
-                          name="client_address_number"
+                          type="number"
+                          name="bank_account_transfertax"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -72,30 +72,25 @@
                     </div>
 
                     <div class="col-md-4 form-group">
-                        <label>Taxa saque<span class="text-danger">*</span></label>
+                        <label>Taxa de saque<span class="text-danger">*</span></label>
                         <div class="controls">
                         <input
                           autocomplete="off"
-                          type="text"
-                          name="client_address_district"
+                          type="number"
+                          name="bank_account_withdrawtax"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>
-
-
-                <div class="mb-3 row">
                     <div class="col-md-4 form-group">
-                        <label>Taxa manutenção<span class="text-danger">*</span></label>
+                        <label>Taxa de manutenção<span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
                               autocomplete="off"
-                              maxlength="2"
-                              style="text-transform:uppercase"
-                              type="text"
-                              name="client_address_state"
+                              type="number"
+                              name="bank_account_maintenance"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -103,6 +98,21 @@
                         </div>
                     </div>
 
+
+                <div class="mb-3 form-group">
+                   <label>Descrição<span class="text-danger">*</span></label>
+                   <div class="controls">
+                    <textarea
+                    class="form-control"
+                    rows="3"
+                    autocomplete="off"
+                    type="text"
+                    name="bank_account_transfertax"
+                    class="form-control"
+                    required
+                    data-validation-required-message="Esse campo é obrigatório"
+                    ></textarea>
+                   </div>
                 </div>
 <!--
                   <div class="mb-3 form-group">
@@ -152,17 +162,6 @@
     <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
     <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
     <script src="{{url('/js/notification-toast.js')}}"></script>
-    <!-- mask cep -->
-    <script src="{{url('/js/libs/inputmask/dist/min/jquery.inputmask.bundle.min.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.date.extensions.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/jquery.inputmask.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
-    <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
-    <!-- select2 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
-    <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
     <script>
       !(function (window, document, $) {
@@ -171,26 +170,26 @@
           preventSubmit: true,
           submitSuccess: function($form, event){
             event.preventDefault();
-            createClient();
+            createAccounts();
           }
         });
       })(window, document, jQuery);
 
-      function createClient(){
+      function createAccounts(){
         console.log("teste");
         $.ajax({
-          url : "{{route('clients.store')}}",
+          url : "{{route('bank_accounts.store')}}",
           type : 'post',
-          data : $("#form-create-clients").serialize(),
+          data : $("#form-create-accounts").serialize(),
           beforeSend : function(){
             // chamar loading.
           }
         })
         .done(function(msg){
           // chamar função de acerto.
-          successmsg("Cliente cadastrado com sucesso!!!");
+          successmsg("Conta cadastrado com sucesso!!!");
           setTimeout(() => {
-            window.location.replace("{{route('clients.index')}}")
+            window.location.replace("{{route('bank_accounts.index')}}")
           }, 1500);
         })
         .fail(function(jqXHR, textStatus, msg){
