@@ -30,7 +30,7 @@ class StoreBankAccounts extends FormRequest
             'bank_account_name' => 'required',
             'bank_account_transfertax' => 'required',
             'bank_account_withdrawtax' => 'required',
-            'bank_account_maintence' => 'required',
+            'bank_account_maintenance' => 'required',
         ];
     }
 
@@ -42,7 +42,7 @@ class StoreBankAccounts extends FormRequest
             'bank_account_name.required' => 'Campo obrigatorio.',
             'bank_account_transfertax.required' => 'Campo obrigatorio.',
             'bank_account_withdrawtax.required' => 'Campo obrigatorio.',
-            'bank_account_maintence.required' => 'Campo obrigatorio.',
+            'bank_account_maintenance.required' => 'Campo obrigatorio.',
         ];
     }
 }

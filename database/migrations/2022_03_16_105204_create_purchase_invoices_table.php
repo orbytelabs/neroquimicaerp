@@ -24,20 +24,20 @@ return new class extends Migration
             $table->char('purchase_invoice_issue');
             $table->integer('purchase_invoice_situation');
             $table->char('purchase_invoice_key', 255);
-            $table->decimal('purchase_invoice_bicms');
-            $table->decimal('purchase_invoice_icmsvalue');
-            $table->decimal('purchase_invoice_bicmsst');
-            $table->decimal('purchase_invoice_icmsstvalue');
-            $table->decimal('purchase_invoice_productsvalue');
-            $table->decimal('purchase_invoice_value');
-            $table->decimal('purchase_invoice_shippingvalue');
-            $table->decimal('purchase_invoice_insurance');
-            $table->decimal('purchase_invoice_outhersvalue');
-            $table->decimal('purchase_invoice_ipivalue');
-            $table->decimal('purchase_invoice_discount');
-            $table->decimal('purchase_invoice_piscofins');
-            $table->decimal('purchase_invoice_servicent');
-            $table->decimal('purchase_invoice_icmsstcomp');
+            $table->float('purchase_invoice_bicms', 5, 2);
+            $table->float('purchase_invoice_icmsvalue', 5, 2);
+            $table->float('purchase_invoice_bicmsst', 5, 2);
+            $table->float('purchase_invoice_icmsstvalue', 5, 2);
+            $table->float('purchase_invoice_productsvalue', 5, 2);
+            $table->float('purchase_invoice_value', 5, 2);
+            $table->float('purchase_invoice_shippingvalue', 5, 2);
+            $table->float('purchase_invoice_insurance', 5, 2);
+            $table->float('purchase_invoice_outhersvalue', 5, 2);
+            $table->float('purchase_invoice_ipivalue', 5, 2);
+            $table->float('purchase_invoice_discount', 5, 2);
+            $table->float('purchase_invoice_piscofins', 5, 2);
+            $table->float('purchase_invoice_servicent', 5, 2);
+            $table->float('purchase_invoice_icmsstcomp', 5, 2);
 
 
             $table->foreign('id_purchase_order')->references('id_purchase_order')->on('sys_purchase_orders');

@@ -19,9 +19,9 @@ return new class extends Migration
             $table->integer('bank_account_agency');
             $table->char('bank_account_desc', 45);
             $table->char('bank_account_name', 60);
-            $table->decimal('bank_account_transfertax');
-            $table->decimal('bank_account_withdrawtax');
-            $table->decimal('bank_account_maintenance');
+            $table->float('bank_account_transfertax', 5, 2);
+            $table->float('bank_account_withdrawtax', 5, 2);
+            $table->float('bank_account_maintenance', 5, 2);
 
             $table->timestamps();
             $table->softDeletes();

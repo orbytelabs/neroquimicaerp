@@ -90,6 +90,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{client_id}/edit",                              ["as" => "clients.edit",    "uses" => "ClientsController@edit", 'middleware'    =>  ['hasPermission']]);        
     });
 
+<<<<<<< HEAD
     
     // Provider
         Route:: group(["prefix" => "provider"], function (){
@@ -103,4 +104,17 @@ Route::group(["middleware" => "auth"], function () {
         
     });
 
+=======
+    // Transactions
+    Route::group(["prefix" => "transations"], function () {
+        Route::get("/{account_id}",                                            ["as" => "transations.index",   "uses" => "transationsController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list/{account_id}",                                            ["as" => "transations.list",   "uses" => "transationsController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                      ["as" => "transations.create",  "uses" => "transationsController@create", 'middleware'  =>  ['hasPermission']]);
+        Route::post("/",                                           ["as" => "transations.store",   "uses" => "transationsController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{transation_id}",                                   ["as" => "transations.show",    "uses" => "transationsController@show", 'middleware'    =>  ['hasPermission']]);
+        Route::match(["put", "patch"], "/{transation_id}",               ["as" => "transations.update",  "uses" => "transationsController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::delete("/{transation_id}",                                ["as" => "transations.destroy", "uses" => "transationsController@destroy", 'middleware' =>  ['hasPermission']]);
+        Route::get("/{transation_id}/edit",                              ["as" => "transations.edit",    "uses" => "ClientsController@edit", 'middleware'    =>  ['hasPermission']]);        
+    });
+>>>>>>> 8167234c7a4bdd225bdc732a9a086ef560c1a537
 });

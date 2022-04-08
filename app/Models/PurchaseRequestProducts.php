@@ -32,7 +32,7 @@ class PurchaseRequestProducts extends Model
         protected $casts = [
         
             'purshase_request_products' => 'integer',
-            'purshase_request_product_qty' => 'decimal',
+            'purshase_request_product_qty' => 'float',
 
 ];
 }
