@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('id_provider')->unsigned();
             $table->integer('purchase_budget_deliverytime');
             $table->datetime('purchase_buget_maxdate');
-            $table->decimal('purchase_buget_shippingprice');
+            $table->float('purchase_buget_shippingprice', 5, 2);
             $table->char('purchase_buget_paymentterm', 45);
             $table->integer('purchase_buget_paymentmethod');
             

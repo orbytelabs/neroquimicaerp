@@ -20,11 +20,11 @@ return new class extends Migration
             $table->integer('id_product_batch')->unsigned();
             $table->integer('purchase_invoice_product_cfop');
             $table->integer('purchase_invoice_product_cst');
-            $table->decimal('purchase_invoice_product_qty');
-            $table->decimal('purchase_invoice_product_value');
-            $table->decimal('purchase_invoice_product_percentipi');
-            $table->decimal('purchase_invoice_product_percenticms');
-            $table->decimal('purchase_invoice_product_discount');
+            $table->float('purchase_invoice_product_qty', 5, 2);
+            $table->float('purchase_invoice_product_value', 5, 2);
+            $table->float('purchase_invoice_product_percentipi', 5, 2);
+            $table->float('purchase_invoice_product_percenticms', 5, 2);
+            $table->float('purchase_invoice_product_discount', 5, 2);
 
             $table->foreign('id_purchase_invoice')->references('id_purchase_invoice')->on('purchase_invoices');
             $table->foreign('id_product')->references('id_product')->on('sys_products');

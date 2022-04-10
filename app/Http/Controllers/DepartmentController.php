@@ -6,5 +6,87 @@ use Illuminate\Http\Request;
 
 class DepartmentController extends Controller
 {
-    //
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    public function index()
+    {
+         // puxar os dados necessarios para retornar junta da tela de Departamento (possivelmente um datatable)
+        $department = Department::all();
+        return view("department.index", compact('department')); // retornar para a index de Departamentos
+    }
+
+    public function create()
+    {
+        // puxar os dados necessarios para retornar junta da tela de cadastro de estoque
+        // provavelmente serao dados necessarios nos selects
+
+        return view("department.create");
+    }
+
+    public function Store(StoreDepartment $request)
+    {
+        $input = $request->all();
+
+        try{
+            $department = Department::create($input);
+            Flash::success('Estoque criado com sucesso.');
+        }
+        catch(Exception $e)
+        {
+            Flash::error('Houve um erro, tente novamente.');
+            return redirect(route('department.create', $input));
+        }
+
+        return view("department.create");
+    }
+
+    public function edit($department_id){
+        // puxar os dados necessarios para retornar junta da tela de cadastro
+        // provavelmente serao dados necessarios nos selects
+
+        return view("department.edit");
+    }
+
+    public function update(UpdateDepartment $request, $department_id)
+    {
+        $input = $request->all();
+
+        $department = Department::find($department_id);
+
+        try{
+            
+            $department = Department::update($input);
+            Flash::success("Estoque editado com sucesso. ");
+        }
+        catch(Exception $e){
+
+            Flash::error("Houve um erro, tente novamente.");
+            return redirect(route("department.edit", $input));
+        }
+
+            return view("department.edit");
+    }
+
+    public function show($department_id)
+    {
+        $department = Department::find($department_id);
+
+        return view("department.show", compact("department"));
+    }
+
+    public function destroy($department_id)
+    {
+        $department = Department::find($department_id);
+
+        try{
+            $department->delete();
+            Flash::success("Estoque deletado com sucesso.");
+        }
+        catch(Exception $e){
+            Flash::error("Houve um erro, tente novamente.");
+        }
+    }
 }

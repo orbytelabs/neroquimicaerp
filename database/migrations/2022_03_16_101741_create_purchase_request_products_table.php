@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('sys_purchase_request_products', function (Blueprint $table) {
             $table->increments('purchase_request_products');
-            $table->decimal('purchase_request_product_qty');
+            $table->float('purchase_request_product_qty', 5, 2);
             $table->integer('id_product')->unsigned();
             $table->integer('id_purchase_requests')->unsigned();
 

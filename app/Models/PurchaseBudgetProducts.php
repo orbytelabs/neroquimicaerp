@@ -32,7 +32,7 @@ class PurchaseBudgetProducts extends Model
         protected $casts = [
         
         
-            'budget_product_price'  => 'decimal',
-            'budget_product_qty'   => 'decimal',
+            'budget_product_price'  => 'float',
+            'budget_product_qty'   => 'float',
 ];
 }

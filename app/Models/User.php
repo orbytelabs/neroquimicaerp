@@ -31,7 +31,7 @@ class User extends Authenticatable
         'user_cpf',
         'user_email',
         'username',
-        'user_password',
+        'password',
         'user_attempts',
         'user_img',
         'user_verify_token',
@@ -49,7 +49,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $hidden = [
-        'user_password',
+        'password',
     ];
 
     /**
@@ -63,7 +63,7 @@ class User extends Authenticatable
         'user_cpf' => 'integer',
         'user_email' => 'string',
         'username' => 'string',
-        'user_password' => 'string',
+        'password' => 'string',
         'user_attempts' => 'integer',
         'user_img' => 'string',
         'user_verify_token' => 'string',
