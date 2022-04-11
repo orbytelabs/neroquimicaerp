@@ -17,7 +17,7 @@ class BankAccountTransationsController extends Controller
     public function index($bank_account_id){
         // puxar os dados necessarios para retornar junta da tela de contas bancarias (possivelmente um datatable)
         // $accounts = BankAccountTransations::all();
-        return view("banks_accounts.index", compact('bank_account_id')); // retornar para a index de BanckAccounts
+        return view("transations.index", compact('bank_account_id')); // retornar para a index de BanckAccounts
     }
 
     public function list($bank_account_id){
@@ -29,7 +29,7 @@ class BankAccountTransationsController extends Controller
     public function create(){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
-        return view("banks_accounts.create");
+        return view("transations.create");
     }
 
     public function store(StoreBankAccountTransations $request){
@@ -39,11 +39,11 @@ class BankAccountTransationsController extends Controller
             $bankAccountTransations = BankAccountTransations::create($input);
         }
         catch(Exception $e){
-            return redirect(route("banks_accounts.create", $input));
+            return redirect(route("transations.create", $input));
         }
 
 
-        return view("banks_accounts.create");
+        return view("transations.create");
     }
 
     public function edit($transation_id){
@@ -51,7 +51,7 @@ class BankAccountTransationsController extends Controller
         // provavelmente serao dados necessarios nos selects
         $account = BankAccountTransations::find($transation_id);
 
-        return view("banks_accounts.edit", compact('account'));
+        return view("transations.edit", compact('account'));
     }
 
     public function update(UpdateBankAccountTransations $request, $transation_id){
@@ -62,10 +62,10 @@ class BankAccountTransationsController extends Controller
             $bankAccountTransations->update($input);
         }
         catch(Exception $e){
-            return redirect(route("banks_accounts.edit", $input));
+            return redirect(route("transations.edit", $input));
         }
 
-        return view("banks_accounts.edit", compact('bankAccountTransations'));
+        return view("transations.edit", compact('bankAccountTransations'));
     }
 
     public function destroy($transation_id){
@@ -75,9 +75,9 @@ class BankAccountTransationsController extends Controller
             $bankAccountTransations->delete();
         }
         catch(Exception $e){
-            return view('banks_accounts.delete');
+            return view('transations.delete');
         }
 
-        return view('banks_accounts.delete');
+        return view('transations.delete');
     }
 }
