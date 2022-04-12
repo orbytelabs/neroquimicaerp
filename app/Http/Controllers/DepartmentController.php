@@ -20,7 +20,7 @@ class DepartmentController extends Controller
 
     public function create()
     {
-        // puxar os dados necessarios para retornar junta da tela de cadastro de estoque
+        // puxar os dados necessarios para retornar junta da tela de cadastro de Departamentos
         // provavelmente serao dados necessarios nos selects
 
         return view("department.create");
