@@ -16,9 +16,9 @@
           <h4 class="card-title">Transações</h4>
           <div class="ms-auto">
             <div class="btn-group">
-              <a href="{{route('clients.create')}}">
-                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Nova transação </button>
-              </a>
+              
+                <button type="button" onclick="openModalCreateTransaction()" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" > Nova transação </button>
+              
             </div>
           </div>
         </div>
@@ -47,45 +47,59 @@
   <!-- Column -->
 </div>
 
+
 <!-- Modal transaction create -->
-<div id="modal-transaction-create" class="modal fade" tabindex="-1"
-    aria-labelledby="primary-header-modalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="col-md-6">
-            <div class="mb-3">
-              <label class="control-label">Data:</label>  
-              <input type="date" class="form-control">
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="mb-3">
-              <label class="control-label">Valor:</label>  
-              <input type="number" class="form-control">
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="mb-3">
-              <label class="control-label">Descrição:</label>  
-              <input type="text" class="form-control">
-            </div>
-          </div>
-          <div class="col-sm-4">
-            <div class="custom-control custom-radio">
-              <input type="radio" id="customRadio1" name="customRadio" class="form-check-input">
-              <label class="form-check-label" for="customRadio1">Toggle this custom radio</label>
-            </div>
-            <div class="custom-control custom-radio">
-              <input type="radio" id="customRadio2" name="customRadio" class="form-check-input">
-              <label class="form-check-label" for="customRadio2">Toggle this custom radio</label>
-            </div> 
-          </div>
-        </div>  
-        <!-- /.modal-content -->
-    </div>
-    <!-- /.modal-dialog -->
+<div id="modal-transaction-create" class="modal fade" tabindex="-1"aria-hidden="true">
+   <div class="modal-dialog">
+      <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title h4" id="exampleModalFullscreenLabel">Nova transação</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>  
+         <div class="modal-body">
+            <form class="ps-3 pe-3" action="#">
+               <div class="mb-3">
+                  <label for="username">Data</label>
+                  <input class="form-control" type="date" id="username"
+                     required="">
+               </div>
+               <div class="mb-3">
+                  <label for="emailaddress">Descrição</label>
+                  <input class="form-control" type="text" id="emailaddress"
+                     required="">
+               </div>
+               <div class="mb-3">
+                  <label for="password">Valor</label>
+                  <input class="form-control" type="number" required=""
+                     id="password">
+               </div>
+               <div class="mb-3">
+                  <div class="form-check">
+                  <div class="col-sm-4">
+                    <div class="custom-control custom-radio">
+                      <input type="radio" id="customRadio1" name="customRadio" class="form-check-input">
+                      <label class="form-check-label" for="customRadio1">Entrada</label>
+                    </div>
+                    <div class="custom-control custom-radio">
+                      <input type="radio" id="customRadio2" name="customRadio" class="form-check-input">
+                      <label class="form-check-label" for="customRadio2">Saída</label>
+                    </div> 
+                  </div>
+                  </div>
+               </div>
+               <div class="mb-3 text-center">
+                  <button class="btn btn-light-info text-info font-weight-medium" type="submit">Salvar</button>
+                  <button class="btn btn-danger text-info font-weight-medium" data-bs-dismiss="modal">Cancelar</button>
+               </div>
+            </form>
+         </div>
+      </div>
+      <!-- /.modal-content -->
+   </div>
+   <!-- /.modal-dialog -->
 </div>
 <!-- /.modal -->
+
 
 @endsection
 @push('scripts')
@@ -140,7 +154,7 @@
                     },
               },
               ajax: {
-                url: "{{route('transactions.list')}}",
+                url: "{{route('transations.list', $bank_account_id)}}",
                 dataSrc: 'data'
               },
               columns: [
@@ -163,8 +177,13 @@
           });
         }
 
-        function openModalDeleteClient(client_id){
+        function openModalCreateTransaction(){
+          console.log('teste');
           $("#modal-transaction-create").modal('show');
+        }
+
+        function openModalDeleteClient(){
+          $("#modal-transaction-").modal('show');
           $("#modal-delete-client-id_client").val(client_id);
         }
 
