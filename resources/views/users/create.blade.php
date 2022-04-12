@@ -56,7 +56,7 @@
                       <input
                         type="text"
                         name="user_cpf"
-                        class="form-control cpf-inputmask"
+                        class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
                       />
@@ -81,7 +81,7 @@
                     <div class="controls">
                       <input
                         type="password"
-                        name="user_password"
+                        name="password"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -98,7 +98,7 @@
                       <input
                         type="password"
                         name="password2"
-                        data-validation-match-match="user_password"
+                        data-validation-match-match="password"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -135,13 +135,11 @@
                     >
                       Salvar
                     </button>
-                    <button
-                      type="button"
-                      class="btn btn-danger rounded-pill px-4"
-                      onclick="infomsg();"
-                    >
-                      Cancelar
-                    </button>
+                    <a href="{{route('users.index')}}">
+                        <button type="button" class="btn btn-danger rounded-pill px-4">
+                            Cancelar
+                        </button>
+                   </a>
                   </div>
                 </form>
               </div>
@@ -220,7 +218,7 @@
           errormsg();
         });
       }
-
+    //   função para prévisualizar imagem
       $("#inputimg").on('change', function(){
         const reader = new FileReader();
         reader.readAsDataURL($(this)[0].files[0]);

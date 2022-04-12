@@ -138,7 +138,7 @@
                   { data: 'id_client' },
                   { data: 'client_name' },
                   { data: 'client_corporate_name' },
-                  { data: 'client_cep' }, 
+                  { data: 'client_cep' },
                   { data: 'client_address_state', render: function(data){
                     return data.toUpperCase();
                   }},
@@ -181,7 +181,7 @@
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
             errormsg("Não foi possivel deletar o cliente");
-          });  
+          });
         }
     </script>
 

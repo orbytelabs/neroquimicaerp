@@ -93,7 +93,6 @@ Route::group(["middleware" => "auth"], function () {
     
     // Provider
         Route:: group(["prefix" => "provider"], function (){
-        Route::get("/",                                            ["as" => "provider.index", "uses" => "ProviderController@index", 'middleware' => ['hasPermission']]);
         Route::get("/create",                                      ["as" => "provider.create", "uses" => "ProviderController@create", 'middleware' => ['hasPermission']]);
         Route::post("/",                                           ["as" => "provider.store", "uses" => "ProviderController@store", 'middleware' => ['hasPermission']]);
         Route::get("/{id_provider}",                                  ["as" => "provider.show", "uses" => "ProviderController@show", 'middleware' => ['hasPermission']]);

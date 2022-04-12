@@ -29,7 +29,7 @@ class StoreUser extends FormRequest
             'user_cpf' => 'required',
             'user_email' => 'required',
             'username' => 'required',
-            'user_password' => 'required',
+            'password' => 'required',
             // 'user_attempts' => 'required',
             // 'user_img' => 'required',
             // 'user_verify_token' => 'required',

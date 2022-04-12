@@ -44,7 +44,7 @@
               </div>
           </div>
             <a href="{{route('bank_accounts.edit', $account->id_bank_account)}}" class="btn btn-info">Editar</a>
-            <a href="{{route('transations.list', $account->id_bank_account)}}" class="btn btn-info">Transações</a>
+            <a href="{{route('transations.index', $account->id_bank_account)}}" class="btn btn-info">Transações</a>
           </div>
         </div>
       </div>

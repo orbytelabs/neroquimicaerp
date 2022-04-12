@@ -19,6 +19,7 @@
                         <input
                         type="text"
                         name="user_f_name"
+                        value="{{$user->user_f_name}}"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -31,6 +32,7 @@
                         <input
                         type="text"
                         name="user_s_name"
+                        value="{{$user->user_s_name}}"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -44,6 +46,7 @@
                       <input
                         type="text"
                         name="username"
+                        value="{{$user->username}}"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -56,6 +59,7 @@
                       <input
                         type="text"
                         name="user_cpf"
+                        value="{{$user->user_cpf}}"
                         class="form-control cpf-inputmask"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -68,6 +72,7 @@
                       <input
                         type="text"
                         name="user_email"
+                        value="{{$user->user_email}}"
                         id="email-mask"
                         class="form-control email-inputmask"
                         im-insert="true"
@@ -82,6 +87,7 @@
                       <input
                         type="password"
                         name="user_password"
+                        value="{{$user->user_password}}"
                         class="form-control"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
@@ -98,6 +104,7 @@
                       <input
                         type="password"
                         name="password2"
+                        value="{{$user->password2}}"
                         data-validation-match-match="user_password"
                         class="form-control"
                         required
@@ -111,12 +118,12 @@
                     >
                     <div class="controls">
                       <div class="col-md-3">
-                        <img id="imginput" src="/images/users/1.jpg" class="img-thumbnail" alt="imagem usuário">
+                        <img id="imginput" value="{{$user->user_img}}" src="/images/users/1.jpg" class="img-thumbnail" alt="imagem usuário">
                       </div>
                       <input
                         id="inputimg"
                         type="file"
-                        name="file"
+                        name="user_img"
                         class="form-control"
                       />
                     </div>
