@@ -399,14 +399,20 @@
                             </li>
                             <li class="sidebar-item">
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('bank_accounts.index')}}" aria-expanded="false">
-                                    <i class="mdi mdi-account"></i>
+                                    <i class="mdi mdi-bank"></i>
                                     <span class="hide-menu">Contas</span>
                                 </a>
                             </li>
                             <li class="sidebar-item">
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('clients.index')}}" aria-expanded="false">
-                                    <i class="mdi mdi-account"></i>
+                                    <i class="mdi mdi-account-circle"></i>
                                     <span class="hide-menu">Clientes</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('cost_center.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-clipboard"></i>
+                                    <span class="hide-menu">Centro de Custo</span>
                                 </a>
                             </li>
                             
