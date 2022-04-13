@@ -144,7 +144,7 @@
                   }},
                   { data: 'client_address_city' },
                   { data: null, render: function(data, idx, tp){
-                    return '<div class="action-btn" style="float: right;">'
+                    return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="clients/'+data.id_client+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'

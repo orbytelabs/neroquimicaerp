@@ -221,7 +221,7 @@
                   { data: 'cost_center_name' },
                   { data: 'cost_center_active' },
                   { data: null, render: function(data, idx, tp){
-                    return '<div class="action-btn" style="float: right;">'
+                    return '<div class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="clients/'+data.id_bank_account_transaction+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
@@ -235,7 +235,6 @@
         }
 
         function openModalCreateCostCenter(){
-          console.log('teste');
           $("#modal-costcenter-create").modal('show');
         }
 

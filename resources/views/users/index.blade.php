@@ -15,7 +15,6 @@
             </div>
           </div>
         </div>
-        <div class="table-responsive">
           <table id="list-users" class="table table-bordered nowrap display">
             <thead>
               <tr>
@@ -24,14 +23,13 @@
                 <th>Email</th>
                 <th>CPF</th>
                 <th>Data de criação</th>
-                <th>Action</th>
+                <th>Ações</th>
               </tr>
             </thead>
             <tbody>
 
             </tbody>
           </table>
-        </div>
       </div>
     </div>
   </div>
@@ -103,7 +101,7 @@
 
         function listUsers(){
           $('#list-users').DataTable( {
-            processing: true,
+              processing: true,
               serverSide: true,
               autoWidth: true,
               "language": {
@@ -133,7 +131,7 @@
                   { data: 'user_cpf' },
                   { data: 'created_at_format' },
                   { data: null, render: function(data, idx, tp){
-                    return '<div class="action-btn" style="float: right;">'
+                    return '<div class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="users/'+data.id_user+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
