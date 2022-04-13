@@ -37,6 +37,37 @@
   </div>
   <!-- Column -->
 </div>
+
+<!-- Modal delete user -->
+<div id="modal-delete-user" class="modal fade" tabindex="-1"
+    aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-delete-user-id_user">
+            <div class="modal-header modal-colored-header bg-danger text-white">
+                <h4 class="modal-title" id="danger-header-modalLabel">Deletar Usuario
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0">Cuidado</h5>
+                <p>Ao deletar um usuario, todos os dados atrelados a ele serão apagados junto.
+                </p>
+                <p>Realmente deseja seguir com essa ação?.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="deleteUser()" class="btn btn-danger font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
 @endsection
 @push('scripts')
 <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
@@ -91,7 +122,7 @@
               },
               ajax: {
                 url: "{{route('users.list')}}",
-                dataSrc: ''
+                dataSrc: 'data'
               },
               columns: [
                   { data: 'id_user' },
@@ -100,7 +131,7 @@
                   }},
                   { data: 'user_email' },
                   { data: 'user_cpf' },
-                  { data: 'created_at' },
+                  { data: 'created_at_format' },
                   { data: null, render: function(data, idx, tp){
                     return '<div class="action-btn" style="float: right;">'
                               +'<a href="users/'+data.id_user+'/edit" class="text-primary edit">'
@@ -111,15 +142,35 @@
                               +'</a>'
                             +'</div>';
                   }},
-                  // { data: 'state_date' },
-                  // { data: 'office' },
-                  // { data: 'extn' }
               ]
           });
         }
 
-        function deleteClient(client_id){
+        function openModalDeleteUser(user_id){
+          $("#modal-delete-user").modal('show');
+          $("#modal-delete-user-id_user").val(user_id);
+        }
 
+        function deleteUser(){
+          $id = $("#modal-delete-user-id_user").val();
+          $.ajax({
+            url : "/users/"+$id,
+            type : 'delete',
+            data : {'_token': "{{csrf_token()}}"},
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(msg){
+            $('#list-users').DataTable().destroy()
+            $("#modal-delete-user").modal('hide');
+            successmsg("usuario deletado com sucesso!!!");
+            listUsers();
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("Não foi possivel deletar o usuario");
+          });
         }
     </script>
 

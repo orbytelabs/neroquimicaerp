@@ -93,6 +93,7 @@ Route::group(["middleware" => "auth"], function () {
     
     // Provider
         Route:: group(["prefix" => "provider"], function (){
+        Route::get("/",                                            ["as" => "provider.index", "uses" => "ProviderController@index", 'middleware' => ['hasPermission']]);
         Route::get("/create",                                      ["as" => "provider.create", "uses" => "ProviderController@create", 'middleware' => ['hasPermission']]);
         Route::post("/",                                           ["as" => "provider.store", "uses" => "ProviderController@store", 'middleware' => ['hasPermission']]);
         Route::get("/{id_provider}",                                  ["as" => "provider.show", "uses" => "ProviderController@show", 'middleware' => ['hasPermission']]);
@@ -101,6 +102,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{id_provider}/edit",                             ["as" => "provider.edit", "uses" => "ProviderController@edit", 'middleware' => ['hasPermission']]);
         
     });
+
     // Department
         Route:: group(["prefix" => "department"], function (){
         Route::get("/",                                            ["as" => "department.index", "uses" => "DepartmentController@index", 'middleware' => ['hasPermission']]);
@@ -113,5 +115,15 @@ Route::group(["middleware" => "auth"], function () {
         
     });
 
-
+    // Transactions
+    Route::group(["prefix" => "transations"], function () {
+        Route::get("/{account_id}",                                            ["as" => "transations.index",   "uses" => "BankAccountTransationsController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list/{account_id}",                                            ["as" => "transations.list",   "uses" => "BankAccountTransationsController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                      ["as" => "transations.create",  "uses" => "BankAccountTransationsController@create", 'middleware'  =>  ['hasPermission']]);
+        Route::post("/",                                           ["as" => "transations.store",   "uses" => "BankAccountTransationsController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{transation_id}",                                   ["as" => "transations.show",    "uses" => "BankAccountTransationsController@show", 'middleware'    =>  ['hasPermission']]);
+        Route::match(["put", "patch"], "/{transation_id}",               ["as" => "transations.update",  "uses" => "BankAccountTransationsController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::delete("/{transation_id}",                                ["as" => "transations.destroy", "uses" => "BankAccountTransationsController@destroy", 'middleware' =>  ['hasPermission']]);
+        Route::get("/{transation_id}/edit",                              ["as" => "transations.edit",    "uses" => "BankAccountTransationsController@edit", 'middleware'    =>  ['hasPermission']]);        
+    });
 });

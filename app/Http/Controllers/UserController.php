@@ -26,9 +26,16 @@ class UserController extends Controller
     }
 
     public function list(){
-        $users = User::all();
+        $users = User::selectRaw('id_user, user_f_name, user_s_name, user_email, user_cpf, DATE_FORMAT(created_at, "%d/%m/%Y") as created_at_format')->get()->toArray();
+        
+        $table = [
+            "draw" => 1,
+            "recordsTotal" => count($users),
+            "recordsFiltered" => count($users),
+            'data' => $users,
+        ];
 
-        return $users;
+        return $table;
     }
 
     public function create(){
