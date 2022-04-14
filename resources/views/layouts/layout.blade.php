@@ -413,6 +413,11 @@
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('cost_center.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-clipboard"></i>
                                     <span class="hide-menu">Centro de Custo</span>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('providers.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-account"></i>
+                                    <span class="hide-menu">Fornecedores</span>
                                 </a>
                             </li>
                             

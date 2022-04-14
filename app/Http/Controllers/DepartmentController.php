@@ -18,6 +18,19 @@ class DepartmentController extends Controller
         return view("department.index", compact('department')); // retornar para a index de Departamentos
     }
 
+    public function list(){
+        $departments = Department::all();
+
+        $table = [
+            "draw" => 1,
+            "recordsTotal" => count($departments),
+            "recordsFiltered" => count($departments),
+            'data' => $departments,
+        ];
+
+        return $table;
+    }
+
     public function create()
     {
         // puxar os dados necessarios para retornar junta da tela de cadastro de Departamentos

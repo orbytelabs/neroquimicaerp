@@ -44,6 +44,7 @@ class ClientsController extends Controller
     public function store(StoreClient $request){
         $input = $request->all();
         $input['client_active'] = $input['client_active'] == 'on' ? true : false;
+        $input['client_cep'] =  str_replace("-", "", $input['client_cep']);
         $input['created_by'] = Auth::user()->id_user;
         
         try{
@@ -72,7 +73,7 @@ class ClientsController extends Controller
     public function update(UpdateClient $request, $client_id){
         $input = $request->all();
         $input['client_active'] = $input['client_active'] == 'on' ? true : false;
-        $input['client_cep'] =  str_replace("-", "", $input['client_cep']);;
+        $input['client_cep'] =  str_replace("-", "", $input['client_cep']);
         $client = Clients::find($client_id);
 
         try{

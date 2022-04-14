@@ -239,7 +239,6 @@
       })(window, document, jQuery);
 
       function createClient(){
-        console.log("teste");
         $.ajax({
           url : "{{route('clients.store')}}",
           type : 'post',

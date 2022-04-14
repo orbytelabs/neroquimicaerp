@@ -24,7 +24,7 @@ return new class extends Migration
             $table->char('provider_address_district', 45);
             $table->char('provider_address_city', 45);
             $table->char('provider_address_state', 2);
-            $table->char('provider_address_coutry', 45);
+            $table->char('provider_address_country', 45);
             $table->integer('provider_active');
             $table->integer('created_by')->unsigned();
 

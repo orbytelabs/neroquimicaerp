@@ -12,6 +12,8 @@ class Providers extends Model
     use HasFactory, SoftDeletes;
 
     public $table = 'sys_providers';
+
+    protected $primaryKey = 'id_provider';
     /**
    * The attributes that are mass assignable.
    *
@@ -21,14 +23,14 @@ class Providers extends Model
       
    'provider_name',             
    'provider_corporate_name',   
-   'provader_ie',                
+   'provider_ie',                
    'provider_cep',              
    'provider_address_street',  
-   'provider_addreess_number',  
-   'provider_adderess_district',
+   'provider_address_number',  
+   'provider_address_district',
    'provider_address_city',     
    'provider_address_state',     
-   'provider_address_coutry',   
+   'provider_address_country',   
    'provider_active',           
    'created_at',              
    'created_by'               
@@ -43,14 +45,14 @@ class Providers extends Model
       
    'provider_name'             => 'string',
    'provider_corporate_name'   => 'string',
-   'provader_ie'                => 'integer',
+   'provider_ie'                => 'integer',
    'provider_cep'               => 'integer',
    'provider_address_street'   => 'string',
-   'provider_addreess_number'   => 'integer',
-   'provider_adderess_district'=> 'string',
-   'provider_address_city'     => 'char',
-   'provider_address_state'    => 'char',
-   'provider_address_coutry'   => 'char',
+   'provider_address_number'   => 'integer',
+   'provider_address_district'=> 'string',
+   'provider_address_city'     => 'string',
+   'provider_address_state'    => 'string',
+   'provider_address_country'   => 'string',
    'provider_active'           => 'integer',
    'created_at'                => 'datetime',
    'created_by'                => 'integer',

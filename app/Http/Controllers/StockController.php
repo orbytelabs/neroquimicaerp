@@ -21,6 +21,19 @@ class StockController extends Controller
         return view("stock.index", compact('stock')); // retornar para a index de estoque
     }
 
+    public function list(){
+        $stocks = Stocks::all();
+
+        $table = [
+            "draw" => 1,
+            "recordsTotal" => count($stocks),
+            "recordsFiltered" => count($stocks),
+            'data' => $stocks,
+        ];
+
+        return $table;
+    }
+
     public function create()
     {
         // puxar os dados necessarios para retornar junta da tela de cadastro de estoque
