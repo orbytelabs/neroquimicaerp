@@ -413,11 +413,20 @@
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('cost_center.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-clipboard"></i>
                                     <span class="hide-menu">Centro de Custo</span>
+                                </a>
+                            </li>
 
                             <li class="sidebar-item">
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('providers.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-account"></i>
                                     <span class="hide-menu">Fornecedores</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('stocks.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-archive"></i>
+                                    <span class="hide-menu">Estoques</span>
                                 </a>
                             </li>
                             

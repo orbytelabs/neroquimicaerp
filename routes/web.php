@@ -69,13 +69,12 @@ Route::group(["middleware" => "auth"], function () {
     // Stock
         Route:: group(["prefix" => "stocks"], function (){
         Route::get("/",                                            ["as" => "stocks.index", "uses" => "StockController@index", 'middleware' => ['hasPermission']]);
+        Route::get("/getToSelect",                                            ["as" => "stocks.getToSelect", "uses" => "StockController@getToSelect", 'middleware' => ['hasPermission']]);
         Route::get("/list",                                            ["as" => "stocks.list",   "uses" => "StockController@list", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/create",                                      ["as" => "stocks.create", "uses" => "StockController@create", 'middleware' => ['hasPermission']]);
         Route::post("/",                                           ["as" => "stocks.store", "uses" => "StockController@store", 'middleware' => ['hasPermission']]);
         Route::get("/{id_stock}",                                  ["as" => "stocks.show", "uses" => "StockController@show", 'middleware' => ['hasPermission']]);
         Route::match(["put", "patch"], "/{id_stock}",              ["as" => "stocks.update", "uses" => "StockController@updade", 'middleware' => ['hasPermission']]);
         Route::delete("/{id_stock}",                               ["as" => "stocks.delete", "uses" => "StockController@delete", 'middleware' => ['hasPermission']]);
-        Route::get("/{id_stock}/edit",                             ["as" => "stocks.edit", "uses" => "StockController@edit", 'middleware' => ['hasPermission']]);
         
     });
 
@@ -108,6 +107,7 @@ Route::group(["middleware" => "auth"], function () {
     // Department
     Route:: group(["prefix" => "department"], function (){
         Route::get("/",                                            ["as" => "department.index", "uses" => "DepartmentController@index", 'middleware' => ['hasPermission']]);
+        Route::get("/getToSelect",                                            ["as" => "department.getToSelect", "uses" => "DepartmentController@getToSelect", 'middleware' => ['hasPermission']]);
         Route::get("/list",                                            ["as" => "department.list",   "uses" => "DepartmentController@list", 'middleware'   =>  ['hasPermission']]);
         Route::get("/create",                                      ["as" => "department.create", "uses" => "DepartmentController@create", 'middleware' => ['hasPermission']]);
         Route::post("/",                                           ["as" => "department.store", "uses" => "DepartmentController@store", 'middleware' => ['hasPermission']]);

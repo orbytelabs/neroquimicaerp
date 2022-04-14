@@ -8,13 +8,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Department extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
 
-    public $table = 'sys_department';
+    public $table = 'sys_departments';
 
     
     protected $fillable = [
-
         'department_name',
         'department_active' ,
         'id_cost_center',

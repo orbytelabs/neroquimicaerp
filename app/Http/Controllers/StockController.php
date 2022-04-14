@@ -17,12 +17,12 @@ class StockController extends Controller
     public function index()
     {
          // puxar os dados necessarios para retornar junta da tela de Estoques (possivelmente um datatable)
-        $stock = Stocks::all();
-        return view("stock.index", compact('stock')); // retornar para a index de estoque
+        $stock = Stock::all();
+        return view("stocks.index", compact('stock')); // retornar para a index de estoque
     }
 
     public function list(){
-        $stocks = Stocks::all();
+        $stocks = Stock::all();
 
         $table = [
             "draw" => 1,
@@ -34,13 +34,10 @@ class StockController extends Controller
         return $table;
     }
 
-    public function create()
-    {
-        // puxar os dados necessarios para retornar junta da tela de cadastro de estoque
-        // provavelmente serao dados necessarios nos selects
-
-        return view("stock.create");
+    public function getToSelect(){
+        
     }
+
 
     public function Store(StoreStock $request)
     {
@@ -53,17 +50,10 @@ class StockController extends Controller
         catch(Exception $e)
         {
             Flash::error('Houve um erro, tente novamente.');
-            return redirect(route('stock.create', $input));
+            return redirect(route('stocks.create', $input));
         }
 
-        return view("stock.create");
-    }
-
-    public function edit($stock_id){
-        // puxar os dados necessarios para retornar junta da tela de cadastro
-        // provavelmente serao dados necessarios nos selects
-
-        return view("stock.edit");
+        return view("stocks.create");
     }
 
     public function update(UpdateStock $request, $stock_id)
@@ -73,22 +63,22 @@ class StockController extends Controller
         $stock = Stock::find($stock_id);
 
         try{
-            $stock = Stock::update($input);
+            $stock->update($input);
             Flash::success("Estoque editado com sucesso. ");
         }
         catch(Exception $e){
             Flash::error("Houve um erro, tente novamente.");
-            return redirect(route("stock.edit", $input));
+            return redirect(route("stocks.edit", $input));
         }
 
-            return view("stock.edit");
+            return view("stocks.edit");
     }
 
     public function show($stock_id)
     {
         $stock = Stock::find($stock_id);
 
-        return view("stock.show", compact("stock"));
+        return view("stocks.show", compact("stock"));
     }
 
     public function destroy($stock_id)

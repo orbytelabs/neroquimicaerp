@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Department;
+use App\Request\StoreDepartment;
+use App\Request\UpdateDepartment;
 
 class DepartmentController extends Controller
 {
@@ -16,6 +19,20 @@ class DepartmentController extends Controller
          // puxar os dados necessarios para retornar junta da tela de Departamento (possivelmente um datatable)
         $department = Department::all();
         return view("department.index", compact('department')); // retornar para a index de Departamentos
+    }
+
+    public function getToSelect(Request $request){
+        $data = [];
+
+        if($request->has('q')){
+            $search = $request->q;
+
+            $data = Department::selectRaw('id_department as id, department_name as name')
+            ->whereRaw('department_name like "%'.$search.'%"')
+            ->get();
+        }
+
+        return response()->json($data);
     }
 
     public function list(){
