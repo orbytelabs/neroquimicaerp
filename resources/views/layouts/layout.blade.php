@@ -429,6 +429,13 @@
                                     <span class="hide-menu">Estoques</span>
                                 </a>
                             </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('department.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Setores</span>
+                                </a>
+                            </li>
                             
                         </ul>
                     </nav>

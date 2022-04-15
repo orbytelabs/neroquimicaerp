@@ -30,7 +30,7 @@
                   <tr>
                     <th>#</th>
                     <th>Nome</th>
-                    <th>Departamento</th>
+                    <th>Setor</th>
                     <th>Status</th>
                     <th></th>
                   </tr>
@@ -75,7 +75,7 @@
                             </div>
                         </div>
                         <div class="col-md-6 form-group">
-                            <label>Departamento<span class="text-danger">*</span></label>
+                            <label>Setor<span class="text-danger">*</span></label>
                             <select 
                                 id="modal-create-stock-id_department"
                                 name="id_department"
@@ -138,7 +138,7 @@
                             </div>
                         </div>
                         <div class="col-md-6 form-group">
-                            <label>Departamento<span class="text-danger">*</span></label>
+                            <label>Setor<span class="text-danger">*</span></label>
                             <div class="controls">
                                 <select 
                                     id="modal-edit-stock-id_department"

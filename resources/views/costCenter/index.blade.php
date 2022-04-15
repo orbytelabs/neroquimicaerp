@@ -62,20 +62,14 @@
                   <input class="form-control" type="text" id="cost_center_name" name="cost_center_name"
                      required="">
                </div>
-               <div class="mb-3">
-                  <div class="form-check">
-                  <div class="col-sm-4">
-                    <div class="custom-control custom-radio">
-                      <input type="radio" id="cost_center_active" name="cost_center_active" class="form-check-input">
-                      <label class="form-check-label" for="customRadio1">Ativo</label>
+               <div class="row mb-3">
+                <div class="col-md-12">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" checked type="checkbox" role="switch" name="client_active" id="client_active">
+                      <label class="form-check-label text-info" for="client_active">Centro de custo ativo?</label>
                     </div>
-                    <div class="custom-control custom-radio">
-                      <input type="radio" id="cost_center_active" name="cost_center_active" class="form-check-input">
-                      <label class="form-check-label" for="customRadio2">Inativo</label>
-                    </div> 
-                  </div>
-                  </div>
-               </div>
+                </div>
+              </div>
                <div class="mb-3 text-center">
                   <button class="btn btn-light-info text-info font-weight-medium" type="submit">Salvar</button>
                   <button class="btn btn-danger text-info font-weight-medium" data-bs-dismiss="modal">Cancelar</button>
