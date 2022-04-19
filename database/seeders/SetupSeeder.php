@@ -18,7 +18,7 @@ class SetupSeeder extends Seeder
     {
         $currentTimestamp = DB::raw("CURRENT_TIMESTAMP");
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        // DB::statement('SET FOREIGN_KEY_CHECKS=0;');
 
         // Criar usuarios
         $users = [
@@ -56,7 +56,7 @@ class SetupSeeder extends Seeder
 
         DB::table('sys_users_access')->insert($user_permission);
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        // DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
         Schema::enableForeignKeyConstraints();
     }

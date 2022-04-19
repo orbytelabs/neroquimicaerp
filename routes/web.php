@@ -129,4 +129,28 @@ Route::group(["middleware" => "auth"], function () {
         Route::delete("/{transation_id}",                                ["as" => "transations.destroy", "uses" => "BankAccountTransationsController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{transation_id}/edit",                              ["as" => "transations.edit",    "uses" => "BankAccountTransationsController@edit", 'middleware'    =>  ['hasPermission']]);        
     });
+
+    // Products
+    Route::group(["prefix" => "products"], function () {
+        Route::get("/",                                            ["as" => "products.index",   "uses" => "ProductsController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list/{product_id}",                                            ["as" => "products.list",   "uses" => "ProductsController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                      ["as" => "products.create",  "uses" => "ProductsController@create", 'middleware'  =>  ['hasPermission']]);
+        Route::post("/",                                           ["as" => "products.store",   "uses" => "ProductsController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{product_id}",                                   ["as" => "products.show",    "uses" => "ProductsController@show", 'middleware'    =>  ['hasPermission']]);
+        Route::match(["put", "patch"], "/{product_id}",               ["as" => "products.update",  "uses" => "ProductsController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::delete("/{product_id}",                                ["as" => "products.destroy", "uses" => "ProductsController@destroy", 'middleware' =>  ['hasPermission']]);
+        Route::get("/{product_id}/edit",                              ["as" => "products.edit",    "uses" => "ProductsController@edit", 'middleware'    =>  ['hasPermission']]);        
+    });
+
+    // Products
+    Route::group(["prefix" => "shippings"], function () {
+        Route::get("/",                                            ["as" => "shippings.index",   "uses" => "ShippingsController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list/{shipping_id}",                                            ["as" => "shippings.list",   "uses" => "ShippingsController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                      ["as" => "shippings.create",  "uses" => "ShippingsController@create", 'middleware'  =>  ['hasPermission']]);
+        Route::post("/",                                           ["as" => "shippings.store",   "uses" => "ShippingsController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{shipping_id}",                                   ["as" => "shippings.show",    "uses" => "ShippingsController@show", 'middleware'    =>  ['hasPermission']]);
+        Route::match(["put", "patch"], "/{shipping_id}",               ["as" => "shippings.update",  "uses" => "ShippingsController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::delete("/{shipping_id}",                                ["as" => "shippings.destroy", "uses" => "ShippingsController@destroy", 'middleware' =>  ['hasPermission']]);
+        Route::get("/{shipping_id}/edit",                              ["as" => "shippings.edit",    "uses" => "ShippingsController@edit", 'middleware'    =>  ['hasPermission']]);        
+    });
 });
