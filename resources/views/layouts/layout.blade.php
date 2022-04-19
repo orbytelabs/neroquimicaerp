@@ -436,7 +436,21 @@
                                     <span class="hide-menu">Setores</span>
                                 </a>
                             </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('products.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-engine"></i>
+                                    <span class="hide-menu">Produtos</span>
+                                </a>
+                            </li>
                             
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('shippings.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-car"></i>
+                                    <span class="hide-menu">Transportadoras</span>
+                                </a>
+                            </li>
+
                         </ul>
                     </nav>
                     <!-- End Sidebar navigation -->

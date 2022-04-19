@@ -17,7 +17,7 @@
           <div class="ms-auto">
             <div class="btn-group">
               <a href="{{route('clients.create')}}">
-                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Criar novo cliente </button>
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo cliente </button>
               </a>
             </div>
           </div>

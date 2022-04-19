@@ -142,7 +142,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{product_id}/edit",                              ["as" => "products.edit",    "uses" => "ProductsController@edit", 'middleware'    =>  ['hasPermission']]);        
     });
 
-    // Products
+    // Shippings
     Route::group(["prefix" => "shippings"], function () {
         Route::get("/",                                            ["as" => "shippings.index",   "uses" => "ShippingsController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list/{shipping_id}",                                            ["as" => "shippings.list",   "uses" => "ShippingsController@list", 'middleware'   =>  ['hasPermission']]);
