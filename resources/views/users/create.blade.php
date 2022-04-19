@@ -10,7 +10,7 @@
                 <h4 class="card-title mb-0">Criar novo usuário</h4>
               </div>
               <div class="card-body">
-                <form class="mt-4" novalidate method="post" id="form-create-users">
+                <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-create-users">
                   @csrf
                   <div class="mb-3 form-group row">
                     <div class="col-md-6">
@@ -56,7 +56,7 @@
                       <input
                         type="text"
                         name="user_cpf"
-                        class="form-control"
+                        class="form-control cpf-inputmask"
                         required
                         data-validation-required-message="Esse campo é obrigatório"
                       />
@@ -116,7 +116,7 @@
                       <input
                         id="inputimg"
                         type="file"
-                        name="file"
+                        name="user_img"
                         class="form-control"
                       />
                     </div>
@@ -130,7 +130,6 @@
                   <div class="text-xs-right">
                     <button
                       type="submit"
-                      id="ts-success"
                       class="btn btn-info rounded-pill px-4"
                     >
                       Salvar
@@ -197,14 +196,15 @@
       })(window, document, jQuery);
 
       function createUsers(){
-        console.log("teste");
+        var $form = document.getElementById("form-create-users")
+        $form = new FormData($form)
         $.ajax({
           url : "{{route('users.store')}}",
           type : 'post',
-          data : $("#form-create-users").serialize(),
-          beforeSend : function(){
-            // chamar loading.
-          }
+          data : $form,
+          contentType: false,
+          // cache: false,
+          processData: false,
         })
         .done(function(msg){
           // chamar função de acerto.

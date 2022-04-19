@@ -23,7 +23,7 @@ class StoreUser extends FormRequest
      */
     public function rules()
     {
-        return [
+        $rules = [
             'user_f_name' => 'required',
             'user_s_name' => 'required',
             'user_cpf' => 'required',
@@ -37,6 +37,14 @@ class StoreUser extends FormRequest
             // 'id_status' => 'required',
             // 'id_department' => 'required'
         ];
+
+        if(request()->input('user_img')){
+            array_push($rules, [
+                'user_img' => 'image|mimes:jpg,png,jpeg,svg|max:5124',
+            ]);
+        }
+
+        return $rules;
     }
 
     public function messages(){
@@ -46,6 +54,9 @@ class StoreUser extends FormRequest
             'user_cpf.required' => 'Campo obrigatorio.',
             'user_email.required' => 'Campo obrigatorio.',
             'username.required' => 'Campo obrigatorio.',
+            'user_img.image' => 'O arquivo precisa ser uma foto.',
+            'user_img.mimes' => 'A foto não está no formato correto.',
+            'user_img.max' => 'A foto não pode ser superior a 5mb.',
             // 'user_password.required' => 'Campo obrigatorio.',
             // 'user_attempts.required' => 'Campo obrigatorio.',
             // 'user_api_token.required' => 'Campo obrigatorio.',

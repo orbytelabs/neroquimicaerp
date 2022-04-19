@@ -7,7 +7,6 @@ use App\Models\Clients;
 use App\Http\Requests\StoreClient;
 use App\Http\Requests\UpdateClient;
 use Auth;
-use Flash;
 
 class ClientsController extends Controller
 {
@@ -51,10 +50,8 @@ class ClientsController extends Controller
             $Client = Clients::create($input);
             // chamar a função para enviar o email de confirmação de cadastro
             // MailModelsController::sendEmail($Client->id, 1);
-            Flash::success('Cliente criado com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("clients.create", $input));
         }
         
@@ -78,10 +75,8 @@ class ClientsController extends Controller
 
         try{
             $client->update($input);
-            // Flash::success('Cliente atualizado com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("clients.create", $input));
         }
 
@@ -99,10 +94,8 @@ class ClientsController extends Controller
 
         try{
             $Client->delete();
-            Flash::success('Cliente deletado com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return view('clients.index');
         }
 

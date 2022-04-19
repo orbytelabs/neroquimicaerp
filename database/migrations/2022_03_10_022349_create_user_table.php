@@ -17,14 +17,14 @@ return new class extends Migration
             $table->increments('id_user');
             $table->string('user_f_name');
             $table->string('user_s_name');
-            $table->integer('user_cpf');
+            $table->unsignedBigInteger('user_cpf')->unsigned();
             $table->string('user_email');
             $table->string('username');
             $table->string('password');
-            $table->integer('user_attempts');
+            $table->integer('user_attempts')->nullable();
             $table->string('user_img')->nullable();
             $table->string('user_verify_token')->nullable();
-            $table->string('user_api_token');
+            $table->string('user_api_token')->nullable();
             
             $table->integer('created_by')->unsigned()->nullable();
             $table->foreign('created_by')->references('id_user')->on('sys_users');

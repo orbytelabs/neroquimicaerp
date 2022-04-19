@@ -7,7 +7,6 @@ use App\Models\User;
 use App\Http\Requests\StoreUser;
 use App\Http\Requests\UpdateUser;
 use App\Http\Controllers\MailModelsController;
-use App\Flash; // rewrite this line
 use App\Http\Controllers\Controller;
 
 use Auth;
@@ -50,17 +49,24 @@ class UserController extends Controller
         // criptografia basica do laravel
         $input['password'] = bcrypt($input['password']);
 
-        try{
-            $user = User::create($input);
-            // chamar a função para enviar o email de confirmação de cadastro
-            // MailModelsController::sendEmail($user->id, 1);
-            Flash::success('Usuario criado com sucesso.');
-        }
-        catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
-            return redirect(route("users.create", $input));
+        // retirar mascara de cpf
+        $input['user_cpf'] =  str_replace('.', '', str_replace("-", "", $input['user_cpf']));
+
+        // subir imagem do usuario.
+        if($request->hasFile('user_img')) {
+            $file = $request->file('user_img') ;
+            $new_name = rand() . '.' . $file->getClientOriginalExtension();
+            $destinationPath = public_path().'/images/users' ;
+            $file->move($destinationPath, $new_name);
+            $input['user_img'] = $new_name;
         }
 
+        try{
+            $user = User::create($input);
+        }
+        catch(Exception $e){
+            return redirect(route("users.create", $input));
+        }
 
         return view("users.create");
     }
@@ -79,10 +85,8 @@ class UserController extends Controller
 
         try{
             $user->update($input);
-            Flash::success('Usuario atualizado com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("users.create", $input));
         }
 
@@ -101,10 +105,8 @@ class UserController extends Controller
 
         try{
             $user->delete();
-            Flash::success('Usuario deletado com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return view('users.index');
         }
 

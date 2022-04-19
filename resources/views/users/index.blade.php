@@ -1,4 +1,11 @@
 @extends('layouts.layout')
+@push('css')
+<link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
+<style>
+  .pull-left{float:left!important;}
+  .pull-right{float:right!important;}
+</style>
+@endpush
 @section('content')
 <div class="row">
   <!-- Column -->
@@ -104,6 +111,7 @@
               processing: true,
               serverSide: true,
               autoWidth: true,
+              "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",
                     "zeroRecords": "Nenhum registro",
@@ -135,7 +143,7 @@
                               +'<a href="users/'+data.id_user+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="deleteUsers('+data.id_user+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteUser('+data.id_user+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

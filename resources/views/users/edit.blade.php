@@ -118,7 +118,7 @@
                     >
                     <div class="controls">
                       <div class="col-md-3">
-                        <img id="imginput" value="{{$user->user_img}}" src="/images/users/1.jpg" class="img-thumbnail" alt="imagem usuário">
+                        <img id="imginput" src="/images/users/{{$user->user_img}}" class="img-thumbnail" alt="imagem usuário">
                       </div>
                       <input
                         id="inputimg"
