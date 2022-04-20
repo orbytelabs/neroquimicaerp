@@ -83,6 +83,9 @@
                                 required
                                 data-validation-required-message="Esse campo é obrigatório"
                             >
+                            <option value="1">teste</option>
+                            <option value="2">teste 2</option>
+                            <option value="3">Departamentos</option>
                             </select>
                         </div>
                     </div>
@@ -238,30 +241,24 @@
         $(function(){
             listStocks();
 
-            $("#modal-edit-stock-id_department, #modal-create-stock-id_department").select2({
-                placeholder: 'Escolha um departamento',
-                ajax: {
-                    url: '{{route("department.getToSelect")}}',
-                    type: 'get',
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function (data) {
-                        return {
-                            results: $.map(data, function(obj) {
-                                return { id: obj.id, text: obj.name };
-                            })
-                        };
-                    },
-                    cache: true
-                }
-            });
-
-            // setDepartmentSelect2();
+            // $("#modal-edit-stock-id_department, #modal-create-stock-id_department").select2({
+            //     placeholder: 'Escolha um departamento',
+            //     ajax: {
+            //         url: '{{route("department.getToSelect")}}',
+            //         type: 'get',
+            //         dataType: 'json',
+            //         delay: 250,
+            //         processResults: function (data) {
+            //             return {
+            //                 results: $.map(data, function(obj) {
+            //                     return { id: obj.id, text: obj.name };
+            //                 })
+            //             };
+            //         },
+            //         cache: true
+            //     }
+            // });
         });
-
-        function setDepartmentSelect2(){
-            
-        }
 
         function listStocks(){
           $('#list-stocks').DataTable( {

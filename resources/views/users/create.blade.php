@@ -124,7 +124,7 @@
                   <div class="mb-3 form-group">
                     <label>Permissões <span class="text-danger">*</span></label>
                     <div class="controls">
-                      <select id="selectcountry" name="country[]" class="form-control" multiple></select>
+                      <select id="select-user_routes" name="user_routes[]" class="form-control" multiple></select>
                     </div>
                   </div>
                   <div class="text-xs-right">
@@ -184,8 +184,8 @@
     <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
     <script>
-       !(function (window, document, $) {
-        "use strict";
+      !(function (window, document, $) {
+      "use strict";
         $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
           preventSubmit: true,
           submitSuccess: function($form, event){
@@ -194,6 +194,35 @@
           }
         });
       })(window, document, jQuery);
+
+      $(function(){
+        // chamar os dados para o select2 de rotas
+        $.ajax({
+          url : "{{route('users.store')}}",
+          type : 'post',
+          data : $form,
+          contentType: false,
+          // cache: false,
+          processData: false,
+        })
+        .done(function(msg){
+          // chamar função de acerto.
+          successmsg("Usuário cadastrado com sucesso!!!");
+          setTimeout(() => {
+            window.location.replace("{{route('users.index')}}")
+          }, 1500);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg();
+        });
+        
+        setUsersPermissions();
+      });
+
+      function setUsersPermissions(){
+        $("#select-user_routes").select2();
+      }
 
       function createUsers(){
         var $form = document.getElementById("form-create-users")

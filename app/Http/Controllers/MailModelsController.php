@@ -31,7 +31,7 @@ class MailModelsController extends Controller
         $input = $request->all();
         
         try{
-            $MailModel = MailModel::create($input);
+            $MailModel = MailModels::create($input);
             // chamar a função para enviar o email de confirmação de cadastro
             Flash::success('Modelo criado com sucesso.');
         }
@@ -53,10 +53,10 @@ class MailModelsController extends Controller
 
     public function update(UpdateMailModel $request, $model_id){
         $input = $request->all();
-        $MailModel = MailModel::find($model_id);
+        $MailModel = MailModels::find($model_id);
         
         try{
-            $MailModel = $MailModel::update($input);
+            $MailModel->update($input);
             Flash::success('Modelo atualizado com sucesso.');
         }
         catch(Exception $e){
@@ -69,7 +69,7 @@ class MailModelsController extends Controller
     }
 
     public function sendEmail($user_id, $type){
-        $mailModel = MailModel::where('mail_model_type', $type);
+        $mailModel = MailModels::where('mail_model_type', $type);
         $mail = $this->connectToSMTP();
 
         $User = User::find($user_id);
@@ -109,13 +109,13 @@ class MailModelsController extends Controller
     }
 
     public function show($model_id){
-        $MailModel = MailModel::find($model_id);
+        $MailModel = MailModels::find($model_id);
 
         return view("mail_model.show", compact('MailModel'));
     }
 
     public function destroy($model_id){
-        $MailModel = MailModel::find($model_id);
+        $MailModel = MailModels::find($model_id);
 
         try{
             $MailModel->delete();

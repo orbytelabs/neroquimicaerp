@@ -42,7 +42,7 @@ class User extends Authenticatable
         'updated_at',
         'id_department'
     ];
-
+    
     /**
      * The attributes that should be hidden for serialization.
      *

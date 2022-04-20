@@ -81,7 +81,22 @@ class UserController extends Controller
 
     public function update(UpdateUser $request, $user_id){
         $input = $request->all();
-        $user = Users::find($user_id);
+        $user = User::find($user_id);
+
+        // retirar mascara de cpf
+        $input['user_cpf'] =  str_replace('.', '', str_replace("-", "", $input['user_cpf']));
+
+        // subir imagem do usuario.
+        if($request->hasFile('user_img')) {
+            if($user->user_img)
+                unlink(public_path().'/images/users'.$user->user_img);
+
+            $file = $request->file('user_img') ;
+            $new_name = rand() . '.' . $file->getClientOriginalExtension();
+            $destinationPath = public_path().'/images/users' ;
+            $file->move($destinationPath, $new_name);
+            $input['user_img'] = $new_name;
+        }
 
         try{
             $user->update($input);
@@ -101,7 +116,8 @@ class UserController extends Controller
     }
 
     public function destroy($user_id){
-        $user = User::find($user_id);
+        if($user->user_img)
+            unlink(public_path().'/images/users'.$user->user_img);
 
         try{
             $user->delete();

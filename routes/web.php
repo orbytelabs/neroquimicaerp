@@ -37,7 +37,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/create",                                      ["as" => "users.create",  "uses" => "UserController@create", 'middleware'  =>  ['hasPermission']]);
         Route::post("/",                                           ["as" => "users.store",   "uses" => "UserController@store", 'middleware'   =>  ['hasPermission']]);
         Route::get("/{user_id}",                                   ["as" => "users.show",    "uses" => "UserController@show", 'middleware'    =>  ['hasPermission']]);
-        Route::match(["put", "patch"], "/{user_id}",               ["as" => "users.update",  "uses" => "UserController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::post("/{user_id}",               ["as" => "users.update",  "uses" => "UserController@update", 'middleware'  =>  ['hasPermission']]);
         Route::delete("/{user_id}",                                ["as" => "users.destroy", "uses" => "UserController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{user_id}/edit",                              ["as" => "users.edit",    "uses" => "UserController@edit", 'middleware'    =>  ['hasPermission']]);        
         Route::get('/hasPermission',                               ["as" => "users.hasPermission", "uses" => "UserController@hasPermission", 'middleware' => ['hasPermission']]);
@@ -152,5 +152,17 @@ Route::group(["middleware" => "auth"], function () {
         Route::match(["put", "patch"], "/{shipping_id}",               ["as" => "shippings.update",  "uses" => "ShippingsController@update", 'middleware'  =>  ['hasPermission']]);
         Route::delete("/{shipping_id}",                                ["as" => "shippings.destroy", "uses" => "ShippingsController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{shipping_id}/edit",                              ["as" => "shippings.edit",    "uses" => "ShippingsController@edit", 'middleware'    =>  ['hasPermission']]);        
+    });
+    
+    // Routes
+    Route::group(["prefix" => "routes"], function () {
+        Route::get("/getToSelect",                                            ["as" => "routes.getToSelect",   "uses" => "RoutesController@getToSelect", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // MailModels
+    Route::group(["prefix" => "mailModels"], function () {
+        Route::get("/",                                            ["as" => "mailModels.index",   "uses" => "MailModelsController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{mail_model_id}/edit",                                            ["as" => "mailModels.edit",   "uses" => "MailModelsController@edit", 'middleware'   =>  ['hasPermission']]);
+        Route::match(["put", "patch"], "/{mail_model_id}",                                            ["as" => "mailModels.update",   "uses" => "MailModelsController@update", 'middleware'   =>  ['hasPermission']]);
     });
 });
