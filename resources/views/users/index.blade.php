@@ -1,10 +1,6 @@
 @extends('layouts.layout')
 @push('css')
-<link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
-<style>
-  .pull-left{float:left!important;}
-  .pull-right{float:right!important;}
-</style>
+
 @endpush
 @section('content')
 <div class="row">
@@ -30,6 +26,7 @@
                 <th>Email</th>
                 <th>CPF</th>
                 <th>Data de criação</th>
+                <th>Status</th>
                 <th>Ações</th>
               </tr>
             </thead>
@@ -138,6 +135,7 @@
                   { data: 'user_email' },
                   { data: 'user_cpf' },
                   { data: 'created_at_format' },
+                  { data: 'status_description' },
                   { data: null, render: function(data, idx, tp){
                     return '<div class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="users/'+data.id_user+'/edit" class="text-primary edit">'

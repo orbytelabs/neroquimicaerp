@@ -165,4 +165,9 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{mail_model_id}/edit",                                            ["as" => "mailModels.edit",   "uses" => "MailModelsController@edit", 'middleware'   =>  ['hasPermission']]);
         Route::match(["put", "patch"], "/{mail_model_id}",                                            ["as" => "mailModels.update",   "uses" => "MailModelsController@update", 'middleware'   =>  ['hasPermission']]);
     });
+
+    // Notifications
+    Route::group(["prefix" => "notifications"], function () {
+        Route::get("/list",                                            ["as" => "notifications.list",   "uses" => "NotificationsController@list", 'middleware'   =>  ['hasPermission']]);
+    });
 });

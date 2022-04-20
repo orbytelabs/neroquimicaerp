@@ -18,7 +18,12 @@
         <!-- Custom CSS -->
         <link href="/css/style.css" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+        <link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
+
         <style>
+            .pull-left{float:left!important;}
+            .pull-right{float:right!important;}
+            
             .modal{
                 z-index: 1041 !important;
             }
@@ -34,6 +39,16 @@
 
             .select2-search.select2-search--inline .select2-search__field{
                 height: 24px !important;
+            }
+
+            .mini-sidebar .light-logo{
+                max-width: 120% !important;
+                margin-left: 0 !important;
+            }
+
+            .mini-sidebar .expand-logo .light-logo{
+                max-width: 60% !important;
+                margin-left: 20px !important;
             }
         </style>
         @stack('css')
@@ -253,65 +268,25 @@
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle waves-effect waves-dark" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <i class="mdi mdi-message"></i>
-                                    <div class="notify"><span class="heartbit"></span> <span class="point"></span></div>
+                                    <div class="notify" id="notification-alert">
+                                    <!-- <span class="heartbit"></span> 
+                                    <span class="point"></span> -->
+                                </div>
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end mailbox dropdown-menu-animate-up">
                                     <ul class="list-style-none">
                                         <li>
                                             <div class="border-bottom rounded-top py-3 px-4">
-                                                <div class="mb-0 font-weight-medium fs-4">Notifications</div>
+                                                <div class="mb-0 font-weight-medium fs-4">Notificações</div>
                                             </div>
                                         </li>
                                         <li>
-                                            <div class="message-center notifications position-relative" style="height: 230px;">
-                                                <!-- Message -->
-                                                <a href="javascript:void(0)" class="message-item d-flex align-items-center border-bottom px-3 py-2">
-                                                    <span class="btn btn-light-danger text-danger btn-circle">
-                                                        <i data-feather="link" class="feather-sm fill-white"></i>
-                                                    </span>
-                                                    <div class="w-75 d-inline-block v-middle ps-3">
-                                                        <h5 class="message-title mb-0 mt-1 fs-3 fw-bold">Luanch Admin</h5>
-                                                        <span class="fs-2 text-nowrap d-block time text-truncate fw-normal text-muted mt-1">Just see the my new admin!</span>
-                                                        <span class="fs-2 text-nowrap d-block subtext text-muted">9:30 AM</span>
-                                                    </div>
-                                                </a>
-                                                <!-- Message -->
-                                                <a href="javascript:void(0)" class="message-item d-flex align-items-center border-bottom px-3 py-2">
-                                                    <span class="btn btn-light-success text-success btn-circle">
-                                                        <i data-feather="calendar" class="feather-sm fill-white"></i>
-                                                    </span>
-                                                    <div class="w-75 d-inline-block v-middle ps-3">
-                                                        <h5 class="message-title mb-0 mt-1 fs-3 fw-bold">Event today</h5>
-                                                        <span class="fs-2 text-nowrap d-block time text-truncate fw-normal text-muted mt-1">Just a reminder that you have event</span>
-                                                        <span class="fs-2 text-nowrap d-block subtext text-muted">9:10 AM</span>
-                                                    </div>
-                                                </a>
-                                                <!-- Message -->
-                                                <a href="javascript:void(0)" class="message-item d-flex align-items-center border-bottom px-3 py-2">
-                                                    <span class="btn btn-light-info text-info btn-circle">
-                                                        <i data-feather="settings" class="feather-sm fill-white"></i>
-                                                    </span>
-                                                    <div class="w-75 d-inline-block v-middle ps-3">
-                                                        <h5 class="message-title mb-0 mt-1 fs-3 fw-bold">Settings</h5>
-                                                        <span class="fs-2 text-nowrap d-block time text-truncate fw-normal text-muted mt-1">You can customize this template as you want</span>
-                                                        <span class="fs-2 text-nowrap d-block subtext text-muted">9:08 AM</span>
-                                                    </div>
-                                                </a>
-                                                <!-- Message -->
-                                                <a href="javascript:void(0)" class="message-item d-flex align-items-center border-bottom px-3 py-2">
-                                                    <span class="btn btn-light-primary text-primary btn-circle">
-                                                        <i data-feather="users" class="feather-sm fill-white"></i>
-                                                    </span>
-                                                    <div class="w-75 d-inline-block v-middle ps-3">
-                                                        <h5 class="message-title mb-0 mt-1 fs-3 fw-bold">Pavan kumar</h5>
-                                                        <span class="fs-2 text-nowrap d-block time text-truncate fw-normal text-muted mt-1">Just see the my admin!</span>
-                                                        <span class="fs-2 text-nowrap d-block subtext text-muted">9:02 AM</span>
-                                                    </div>
-                                                </a>
+                                            <div id="notification-body" class="message-center notifications position-relative" style="height: 230px;">
+                                               
                                             </div>
                                         </li>
                                         <li>
-                                            <a class="nav-link border-top text-center text-dark pt-3" href="javascript:void(0);"> <strong>Check all notifications</strong> <i class="fa fa-angle-right"></i> </a>
+                                            <a class="nav-link border-top text-center text-dark pt-3" href="javascript:void(0);"> <strong>Ver todas notificações </strong> <i class="fa fa-angle-right"></i> </a>
                                         </li>
                                     </ul>
                                 </div>
@@ -537,5 +512,9 @@
         <div class="chat-windows"></div>
         @stack('scripts')
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <script src="{{ asset('js/general.js') }}"></script>
+        <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
+        <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
+        <script src="{{url('/js/notification-toast.js')}}"></script>
     </body>
 </html>

@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Http\Requests\StoreUser;
 use App\Http\Requests\UpdateUser;
 use App\Http\Controllers\MailModelsController;
+use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Controller;
 
 use Auth;
@@ -25,7 +26,10 @@ class UserController extends Controller
     }
 
     public function list(){
-        $users = User::selectRaw('id_user, user_f_name, user_s_name, user_email, user_cpf, DATE_FORMAT(created_at, "%d/%m/%Y") as created_at_format')->get()->toArray();
+        $users = User::selectRaw('id_user, user_f_name, user_s_name, user_email, user_cpf, DATE_FORMAT(sys_users.created_at, "%d/%m/%Y") as created_at_format')
+        ->selectRaw('status_description')
+        ->leftJoin('sys_status', 'sys_users.id_status', '=', 'sys_status.id_status')
+        ->get()->toArray();
         
         $table = [
             "draw" => 1,
@@ -52,6 +56,9 @@ class UserController extends Controller
         // retirar mascara de cpf
         $input['user_cpf'] =  str_replace('.', '', str_replace("-", "", $input['user_cpf']));
 
+        // setando o status do user
+        $input['id_status'] = 1; // status padrão para usuario recem criado.
+
         // subir imagem do usuario.
         if($request->hasFile('user_img')) {
             $file = $request->file('user_img') ;
@@ -61,9 +68,21 @@ class UserController extends Controller
             $input['user_img'] = $new_name;
         }
 
+        $notification = [
+            'notification_title' => 'Novo Usuario.',
+            'notification_body' => 'Novo usuario cadastrado no sistema: '.$input['user_f_name'].' '.$input['user_s_name'],
+            'notification_url' => '',
+            'notification_read' => 0,
+            'notification_type' => 1,
+            'id_user' => 1,
+            'created_by' => Auth::user()->id_user,
+        ];
+
         try{
             $user = User::create($input);
             $user->routes()->attach($input['user_routes']);
+
+            NotificationsController::generateNotifications($notification);
         }
         catch(Exception $e){
             return redirect(route("users.create", $input));

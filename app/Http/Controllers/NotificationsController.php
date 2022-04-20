@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Notifications;
 use App\Http\Requests\GenerateNotifications;
+use Auth;
 
 class NotificationsController extends Controller
 {
@@ -13,17 +14,15 @@ class NotificationsController extends Controller
         $this->middleware('auth');
     }
 
-    public function generateNotifications($notification_array){
+    public static function generateNotifications($notification_array){
         try{
             $notification = Notifications::create($notification_array);
-            Flash::success('Notificação criada com sucesso.');
         } catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return false;
         }
     }
 
-    public function getUserNotifications(){ // retornar as notificações pro front
-        return "notificaçoes";
+    public function list(){ // retornar as notificações pro front
+        return Notifications::where('id_user', Auth::user()->id_user)->get()->toArray();
     }
 }

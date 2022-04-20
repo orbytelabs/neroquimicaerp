@@ -17,8 +17,8 @@ return new class extends Migration
             $table->increments('id_notification');
 
             $table->integer('id_user')->unsigned();
-            $table->string('notification_title', 45);
-            $table->string('notification_body', 45);
+            $table->string('notification_title', 120);
+            $table->string('notification_body', 1024);
             $table->string('notification_url', 1024);
             $table->integer('notification_read');
             $table->integer('notification_type');
