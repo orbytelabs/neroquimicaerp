@@ -63,6 +63,7 @@ class UserController extends Controller
 
         try{
             $user = User::create($input);
+            $user->routes()->attach($input['user_routes']);
         }
         catch(Exception $e){
             return redirect(route("users.create", $input));
@@ -75,8 +76,9 @@ class UserController extends Controller
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
         $user = User::find($user_id);
+        $user_routes = User::find($user_id)->routes()->get();
 
-        return view("users.edit", compact('user'));
+        return view("users.edit", compact('user', 'user_routes'));
     }
 
     public function update(UpdateUser $request, $user_id){
@@ -100,13 +102,15 @@ class UserController extends Controller
 
         try{
             $user->update($input);
+            $user->routes()->detach();
+            $user->routes()->attach($input['user_routes']);
         }
         catch(Exception $e){
             return redirect(route("users.create", $input));
         }
 
-
-        return view("users.edit", compact('user'));
+        $user_routes = User::find($user_id)->routes()->get();
+        return view("users.edit", compact('user', 'user_routes'));
     }
 
     public function show($user_id){
@@ -120,6 +124,7 @@ class UserController extends Controller
             unlink(public_path().'/images/users'.$user->user_img);
 
         try{
+            $user->routes()->delete();
             $user->delete();
         }
         catch(Exception $e){

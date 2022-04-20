@@ -73,6 +73,11 @@ class User extends Authenticatable
         'id_department' => 'integer',
     ];
 
+    public function routes()
+    {
+        return $this->belongsToMany(Routes::class, 'sys_users_access', 'id_user', 'id_route');
+    }
+
     public static function hasPermission($route, $method){
         $route = preg_replace("/[0-9]+/", "{id}", $route);
 

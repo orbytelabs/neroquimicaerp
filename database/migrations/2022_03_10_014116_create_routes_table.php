@@ -15,8 +15,10 @@ return new class extends Migration
     {
         Schema::create('sys_routes', function (Blueprint $table) {
             $table->increments('id_route');
-            $table->char('route', 45);
-            $table->char('route_method', 45);
+            $table->string('route', 90);
+            $table->string('route_method', 45);
+            $table->string('route_group', 90);
+            $table->string('route_name', 120);
 
             $table->timestamps();
             $table->softDeletes();

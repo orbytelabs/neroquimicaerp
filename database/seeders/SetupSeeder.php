@@ -18,7 +18,25 @@ class SetupSeeder extends Seeder
     {
         $currentTimestamp = DB::raw("CURRENT_TIMESTAMP");
 
-        // DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        $status = [
+            [
+                'status_description' => 'Aguardando Confirmação',
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
+            ],
+            [
+                'status_description' => 'Ativo',
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
+            ],
+            [
+                'status_description' => 'Inativo',
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
+            ]
+        ];
+
+        DB::table("sys_status")->insert($status);
 
         // Criar usuarios
         $users = [
@@ -34,16 +52,37 @@ class SetupSeeder extends Seeder
                 "created_at"        => $currentTimestamp,
                 "updated_at"        => $currentTimestamp,
                 'created_by' => 1,
+                'id_status' => 2,
             ],
         ];
         DB::table("sys_users")->insert($users);
 
-        $route = [[
-            'route' => 'all',
-            'route_method' => 'all',
-            "created_at"        => $currentTimestamp,
-            "updated_at"        => $currentTimestamp,
-        ]];
+        $route = [
+            [
+                'route' => 'all',
+                'route_method' => 'all',
+                'route_group' => 'Todas',
+                'route_name' => 'Todas',
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
+            ],
+            [
+                'route' => 'users.create',
+                'route_method' => 'get',
+                'route_group' => 'Usuarios',
+                'route_name' => 'Tela de Criação de Usuarios',
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
+            ],
+            [
+                'route' => 'users.store',
+                'route_method' => 'post',
+                'route_group' => 'Usuarios',
+                'route_name' => 'Criação de Usuarios',
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
+            ]
+        ];
 
         DB::table('sys_routes')->insert($route);
 
@@ -55,9 +94,5 @@ class SetupSeeder extends Seeder
         ]];
 
         DB::table('sys_users_access')->insert($user_permission);
-
-        // DB::statement('SET FOREIGN_KEY_CHECKS=1;');
-
-        Schema::enableForeignKeyConstraints();
     }
 }

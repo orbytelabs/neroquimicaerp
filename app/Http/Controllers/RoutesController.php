@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Routes;
-
+use App\Models\Users;
 
 class RoutesController extends Controller
 {

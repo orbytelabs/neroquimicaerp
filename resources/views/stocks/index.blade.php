@@ -1,7 +1,6 @@
 @extends('layouts.layout')
 @push('css')
 <link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
 <style>
   .pull-left{float:left!important;}
@@ -83,9 +82,7 @@
                                 required
                                 data-validation-required-message="Esse campo é obrigatório"
                             >
-                            <option value="1">teste</option>
-                            <option value="2">teste 2</option>
-                            <option value="3">Departamentos</option>
+
                             </select>
                         </div>
                     </div>
@@ -234,30 +231,26 @@
     <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
     <script src="{{url('/js/notification-toast.js')}}"></script>
     <!-- select2 -->
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
-
     <script>
         $(function(){
             listStocks();
-
-            // $("#modal-edit-stock-id_department, #modal-create-stock-id_department").select2({
-            //     placeholder: 'Escolha um departamento',
-            //     ajax: {
-            //         url: '{{route("department.getToSelect")}}',
-            //         type: 'get',
-            //         dataType: 'json',
-            //         delay: 250,
-            //         processResults: function (data) {
-            //             return {
-            //                 results: $.map(data, function(obj) {
-            //                     return { id: obj.id, text: obj.name };
-            //                 })
-            //             };
-            //         },
-            //         cache: true
-            //     }
-            // });
+            $("#modal-edit-stock-id_department, #modal-create-stock-id_department").select2({
+                placeholder: 'Escolha um departamento',
+                ajax: {
+                    url: '{{route("department.getToSelect")}}',
+                    type: 'get',
+                    dataType: 'json',
+                    delay: 250,
+                    processResults: function (data) {
+                        return {
+                            results: $.map(data, function(obj) {
+                                return { id: obj.id, text: obj.name };
+                            })
+                        };
+                    },
+                    cache: true
+                }
+            });
         });
 
         function listStocks(){

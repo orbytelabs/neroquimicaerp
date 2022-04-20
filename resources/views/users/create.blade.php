@@ -1,6 +1,6 @@
 @extends('layouts.layout')
 @push('css')
-<link href="/css/select2.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
 @endpush
 @section('content')
@@ -180,8 +180,7 @@
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
     <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
     <!-- select2 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
-    <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
+    
 
     <script>
       !(function (window, document, $) {
@@ -197,32 +196,30 @@
 
       $(function(){
         // chamar os dados para o select2 de rotas
-        $.ajax({
-          url : "{{route('users.store')}}",
-          type : 'post',
-          data : $form,
-          contentType: false,
-          // cache: false,
-          processData: false,
-        })
-        .done(function(msg){
-          // chamar função de acerto.
-          successmsg("Usuário cadastrado com sucesso!!!");
-          setTimeout(() => {
-            window.location.replace("{{route('users.index')}}")
-          }, 1500);
-        })
-        .fail(function(jqXHR, textStatus, msg){
-          // chamar função de erro
-          errormsg();
+        $("#select-user_routes").select2({
+          placeholder: 'Escolha as permições',
+          // minimumInputLength: 1,
+          ajax: {
+            url: '{{route("routes.getToSelect")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+              return {
+                q: params.term, // search term
+                page: params.page
+              };
+            },
+            processResults: function (data) {
+              // console.log(data)
+              return {
+                results: data
+              };
+            },
+            cache: true
+          }
         });
-        
-        setUsersPermissions();
       });
-
-      function setUsersPermissions(){
-        $("#select-user_routes").select2();
-      }
 
       function createUsers(){
         var $form = document.getElementById("form-create-users")
