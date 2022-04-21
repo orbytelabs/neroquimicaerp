@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Model\CostCenter;
-use App\Request\StoreCostCenter;
-use App\Request\UpdateCostCenter;
+use App\Models\CostCenter;
+use App\Http\Requests\StoreCostCenter;
+use App\Http\Requests\UpdateCostCenter;
 
 
 class CostCenterController extends Controller
@@ -17,9 +17,29 @@ class CostCenterController extends Controller
         return view("cost_center.index"); // retornar para a index de users
     }
 
+    public function getToSelect(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = CostCenter::selectRaw('id_cost_center as id, cost_center_name as name')
+        ->whereRaw('cost_center_name like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
+    }
+
     public function list(){
         $cost = costCenter::all();
-        return $cost;
+
+        $table = [
+            "draw" => 1,
+            "recordsTotal" => count($cost),
+            "recordsFiltered" => count($cost),
+            'data' => $cost,
+        ];
+
+        return $table;
     }
 
     public function create(){
@@ -30,15 +50,16 @@ class CostCenterController extends Controller
 
     public function store(StoreCostCenter $request){
         $input = $request->all();
+        $input['cost_center_active'] = $input['cost_center_active'] == 'on' ? 1 : 0;
         
         try{
             $costCenter = CostCenter::create($input);
-            Flash::success('Centro de custo criada com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
-            return redirect(route("cost_center.create", $input));
+            return false;
         }
+
+        return view("cost_center.index");
     }
 
     
@@ -50,28 +71,25 @@ class CostCenterController extends Controller
     }
 
     public function update(UpdateCostCenter $request, $cost_center_id){
-
         $input = $request->all();
-
+        $input['cost_center_active'] = $input['cost_center_active'] == 'on' ? 1 : 0;
+        
         $costCenter = CostCenter::find($cost_center_id);
 
         try{
-            $costCenter = $costCenter::update($input);
-            Flash::success('Centro de Custo atualizado com sucesso.');
+            $costCenter->update($input);
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("cost_center.edit", $input));
         }
 
-        return view("cost_center.create");
+        return view("cost_center.index");
     }
 
     public function show($cost_center_id){
         $cost = CostCenter::find($cost_center_id);
 
-        return view("cost_center.show", compact('cost'));
-
+        return $cost;
     }
 
     public function destroy($cost_center_id){
@@ -79,14 +97,12 @@ class CostCenterController extends Controller
 
         try{
             $costCenter->delete();
-            Flash::success('Centro de custo deletado com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return view('cost_center.delete');
         }
 
-        return view('cost_center.delete');
+        return view("cost_center.index");
     }
 
 }

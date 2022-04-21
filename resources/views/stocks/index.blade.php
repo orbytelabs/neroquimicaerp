@@ -58,6 +58,7 @@
             </div>
             <div class="modal-body">
                 <form id="form-modal-create-stock">
+                    @csrf
                     <div class="mb-3 row">
                         <div class="col-md-6 form-group">
                             <label>Nome<span class="text-danger">*</span></label>
@@ -121,6 +122,7 @@
             </div>
             <div class="modal-body">
                 <form id="form-modal-edit-stock">
+                    @csrf
                     <input type="hidden" id="modal-edit-stock-id_stock">
                     <div class="mb-3 row">
                         <div class="col-md-6 form-group">
@@ -147,7 +149,6 @@
                                     required
                                     data-validation-required-message="Esse campo é obrigatório"
                                 >
-                                    <option>Departamentos</option>
                                 </select>
                             </div>
                         </div>
@@ -232,6 +233,10 @@
     <script src="{{url('/js/notification-toast.js')}}"></script>
     <!-- select2 -->
     <script>
+      !(function (window, document, $) {
+        "use strict";
+      })(window, document, jQuery);
+
         $(function(){
             listStocks();
             $("#modal-edit-stock-id_department, #modal-create-stock-id_department").select2({
@@ -300,19 +305,82 @@
 
         function openModalCreateStock(){
           $("#modal-create-stock").modal('show');
+          $("#modal-create-stock-stock_name").val("")
+          $("#modal-create-stock-id_department").val("").change();
         }
 
-        function storeStock(stock_id){
+        function storeStock(){
           // to do
+          $.ajax({
+            url : "{{route('stocks.store')}}",
+            type : 'post',
+            data : $("#form-modal-create-stock").serialize(),
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(msg){
+            // chamar função de acerto.
+            successmsg("Estoque cadastrada com sucesso!!!");
+            setTimeout(() => {
+              window.location.replace("{{route('stocks.index')}}")
+            }, 1500);
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("Erro ao tentar cadastrar a estoque");
+          });
         }
 
         function openModalEditStock(stock_id){
           $("#modal-edit-stock").modal('show');
           $("#modal-edit-stock-id_stock").val(stock_id);
+          $("#modal-edit-stock-stock_name").val("")
+          $("#modal-edit-stock-id_department").val("").change();
+          
+
+          $.ajax({
+            url : "/stocks/"+stock_id+"",
+            type : 'get',
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(data){
+            console.log(data)
+            $("#modal-edit-stock-stock_name").val(data['stock_name'])
+            option = "<option value='"+data['id_department']+"' selected>"+data['department_name']+"</option>"
+            $("#modal-edit-stock-id_department").html(option);
+            $("#modal-edit-stock-stock_active").prop('checked', (data['stock_active'] == 1 ? true : false));
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("Ocorreu um erro!!");
+          });
         }
 
-        function updateStock(stock_id){
+        function updateStock(){
           // to do
+          stock_id = $("#modal-edit-stock-id_stock").val()
+          $.ajax({
+            url : "/stocks/"+stock_id,
+            type : 'put',
+            data : $("#form-modal-edit-stock").serialize(),
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(msg){
+            // chamar função de acerto.
+            successmsg("Estoque atualizado com sucesso!!!");
+            setTimeout(() => {
+              window.location.replace("{{route('stocks.index')}}")
+            }, 1500);
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("Erro ao tentar atualizar a estoque");
+          });
         }
 
         function openModalDeleteStock(stock_id){
@@ -333,12 +401,15 @@
           .done(function(msg){
             $('#list-stocks').DataTable().destroy()
             $("#modal-delete-stock").modal('hide');
-            successmsg("fornecedor deletado com sucesso!!!");
-            liststocks();
+            successmsg("Estoque deletado com sucesso!!!");
+            
+            setTimeout(() => {
+              listStocks();  
+            }, 500);
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
-            errormsg("Não foi possivel deletar o fornecedor");
+            errormsg("Não foi possivel deletar o Estoque");
           });
         }
     </script>

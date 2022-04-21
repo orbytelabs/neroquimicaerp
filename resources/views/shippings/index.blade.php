@@ -23,7 +23,7 @@
           </div>
         </div>
         <div>
-            <table id="list-clients" class="table table-bordered nowrap display">
+            <table id="list-shippings" class="table table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -52,12 +52,12 @@
   <!-- Column -->
 </div>
 
-<!-- Modal delete client -->
-<div id="modal-delete-client" class="modal fade" tabindex="-1"
+<!-- Modal delete shipping -->
+<div id="modal-delete-shipping" class="modal fade" tabindex="-1"
     aria-labelledby="danger-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <input type="hidden" id="modal-delete-client-id_client">
+            <input type="hidden" id="modal-delete-shipping-id_shipping">
             <div class="modal-header modal-colored-header bg-danger text-white">
                 <h4 class="modal-title" id="danger-header-modalLabel">Deletar Transportadora
                 </h4>
@@ -73,7 +73,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="deleteClient()" class="btn btn-danger font-medium">SIM</button>
+                <button type="button" onclick="deleteShipping()" class="btn btn-danger font-medium">SIM</button>
             </div>
         </div>
         <!-- /.modal-content -->
@@ -111,11 +111,11 @@
 
     <script>
         $(function(){
-            listClients();
+            listShippings();
         });
 
-        function listClients(){
-          $('#list-clients').DataTable( {
+        function listShippings(){
+          $('#list-shippings').DataTable( {
               processing: true,
               serverSide: true,
               autoWidth: true,
@@ -135,7 +135,7 @@
                     },
               },
               ajax: {
-                url: "{{route('clients.list')}}",
+                url: "{{route('shippings.list')}}",
                 dataSrc: 'data'
               },
               columns: [
@@ -146,17 +146,17 @@
                   { data: 'shipping_cep' },
                   { data: 'shipping_address_street' },
                   { data: 'shipping_address_city' },
-                  { data: 'shipping_address_state' },
-                  { data: 'shipping_address_country' },
-                  { data: 'shipping_active', render: function(data){
+                  { data: 'shipping_address_state', render: function(data){
                     return data.toUpperCase();
                   }},
+                  { data: 'shipping_address_country' },
+                  { data: 'custom_active'},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="clients/'+data.id_client+'/edit" class="text-primary edit">'
+                              +'<a href="shippings/'+data.id_shipping+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_client+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteShipping('+data.id_shipping+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
@@ -165,15 +165,15 @@
           });
         }
 
-        function openModalDeleteClient(client_id){
-          $("#modal-delete-client").modal('show');
-          $("#modal-delete-client-id_client").val(client_id);
+        function openModalDeleteShipping(shipping_id){
+          $("#modal-delete-shipping").modal('show');
+          $("#modal-delete-shipping-id_shipping").val(shipping_id);
         }
 
-        function deleteClient(){
-          $id = $("#modal-delete-client-id_client").val();
+        function deleteShipping(){
+          $id = $("#modal-delete-shipping-id_shipping").val();
           $.ajax({
-            url : "/clients/"+$id,
+            url : "/shippings/"+$id,
             type : 'delete',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){
@@ -181,14 +181,14 @@
             }
           })
           .done(function(msg){
-            $('#list-clients').DataTable().destroy()
-            $("#modal-delete-client").modal('hide');
-            successmsg("Cliente deletado com sucesso!!!");
-            listClients();
+            $('#list-shippings').DataTable().destroy()
+            $("#modal-delete-shipping").modal('hide');
+            successmsg("Transportadora deletada com sucesso!!!");
+            listShippings();
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
-            errormsg("Não foi possivel deletar o cliente");
+            errormsg("Não foi possivel deletar o shippinge");
           });
         }
     </script>

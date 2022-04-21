@@ -16,15 +16,30 @@ function callNotificatios(){
 
     if(data){
         $("#notification-alert").html('<span class="heartbit"></span><span class="point"></span>');
+        $notificado = false;
 
         $.each(data, function($idx, $value){
             $date = dateFormated();
-            n_date = new Date($value['created_at'])
+            $notificar = false;
 
-            if($date == n_date)
-                $date_custom = n_date;
-            else
-                $date_custom = getDateTime($value['created_at']);
+            n_date = new Date($value['created_at']) // data que foi criada a notificação
+            dia  = n_date.getDate().toString(),
+            diaF = (dia.length == 1) ? '0'+dia : dia,
+            mes  = (n_date.getMonth()+1).toString(), //+1 pois no getMonth Janeiro começa com zero.
+            mesF = (mes.length == 1) ? '0'+mes : mes,
+            anoF = n_date.getFullYear();
+
+            if($date != diaF+"/"+mesF+"/"+anoF)
+                $date_custom = diaF+"/"+mesF+"/"+anoF;
+            else{
+                $date_custom = n_date.getHours() + ':' + n_date.getMinutes();
+                $date = new Date();
+                
+                if(n_date.getHours() < $date.getHours())
+                    $notificar = false;
+                else if(n_date.getMinutes() > (parseFloat($date.getMinutes()) - 15))
+                    $notificar = true;
+            }
             
             $html +=
             '<a href="javascript:void(0)" class="message-item d-flex align-items-center border-bottom px-3 py-2">'
@@ -38,7 +53,10 @@ function callNotificatios(){
                 +'</div>'
             +'</a>';
 
-            infomsg("Você possui uma nova notificação");
+            if($notificar == true && $notificado == false){
+                infomsg("Você possui uma nova notificação!");
+                $notificado = true;
+            }
         });
     }
 

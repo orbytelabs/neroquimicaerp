@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Request\StoreStock;
-use App\Request\UpdateStock;
+use App\Http\Requests\StoreStock;
+use App\Http\Requests\UpdateStock;
 use App\Models\Stock;
 
 class StockController extends Controller
@@ -17,12 +17,13 @@ class StockController extends Controller
     public function index()
     {
          // puxar os dados necessarios para retornar junta da tela de Estoques (possivelmente um datatable)
-        $stock = Stock::all();
-        return view("stocks.index", compact('stock')); // retornar para a index de estoque
+        return view("stocks.index"); // retornar para a index de estoque
     }
 
     public function list(){
-        $stocks = Stock::all();
+        $stocks = Stock::selectRaw("id_stock, stock_name, department_name, stock_active")
+                    ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department')
+                    ->get()->toArray();
 
         $table = [
             "draw" => 1,
@@ -39,46 +40,47 @@ class StockController extends Controller
     }
 
 
-    public function Store(StoreStock $request)
+    public function store(StoreStock $request)
     {
         $input = $request->all();
+        $input['stock_active'] = $input['stock_active'] == 'on' ? 1 : 0;
 
         try{
             $stock = Stock::create($input);
-            Flash::success('Estoque criado com sucesso.');
         }
         catch(Exception $e)
         {
-            Flash::error('Houve um erro, tente novamente.');
-            return redirect(route('stocks.create', $input));
+            return false;
         }
 
-        return view("stocks.create");
+        return view("stocks.index");
     }
 
     public function update(UpdateStock $request, $stock_id)
     {
         $input = $request->all();
+        $input['stock_active'] = $input['stock_active'] == 'on' ? 1 : 0;
 
         $stock = Stock::find($stock_id);
 
         try{
             $stock->update($input);
-            Flash::success("Estoque editado com sucesso. ");
         }
         catch(Exception $e){
-            Flash::error("Houve um erro, tente novamente.");
-            return redirect(route("stocks.edit", $input));
+            return false;
         }
 
-            return view("stocks.edit");
+            return view("stocks.index");
     }
 
     public function show($stock_id)
     {
-        $stock = Stock::find($stock_id);
+        $stock = Stock::selectRaw("id_stock, dp.id_department, stock_name, stock_active, department_name")
+                ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department')
+                ->where('id_stock', $stock_id)
+                ->get()->first();
 
-        return view("stocks.show", compact("stock"));
+        return $stock;
     }
 
     public function destroy($stock_id)
@@ -87,10 +89,8 @@ class StockController extends Controller
 
         try{
             $stock->delete();
-            Flash::success("Estoque deletado com sucesso.");
         }
         catch(Exception $e){
-            Flash::error("Houve um erro, tente novamente.");
         }
     }
 }

@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\User;
-use App\Http\Requests\StoreUser;
-use App\Http\Requests\UpdateUser;
+use App\Models\Shippings;
+use App\Http\Requests\StoreShipping;
+use App\Http\Requests\UpdateShipping;
 use App\Http\Controllers\Controller;
+use Auth;
 
 class ShippingsController extends Controller
 {
@@ -22,13 +23,16 @@ class ShippingsController extends Controller
     }
 
     public function list(){
-        $users = User::selectRaw('id_user, user_f_name, user_s_name, user_email, user_cpf, DATE_FORMAT(created_at, "%d/%m/%Y") as created_at_format')->get()->toArray();
+        $shippings = Shippings::selectRaw('id_shipping, shipping_name, shipping_corporate_name, shipping_ie')
+                    ->selectRaw('shipping_cep, shipping_address_street, shipping_address_city, shipping_address_state')
+                    ->selectRaw('shipping_address_country, if(shipping_active = 1, "Ativo", "Inativo") as custom_active')
+                    ->get()->toArray();
         
         $table = [
             "draw" => 1,
-            "recordsTotal" => count($users),
-            "recordsFiltered" => count($users),
-            'data' => $users,
+            "recordsTotal" => count($shippings),
+            "recordsFiltered" => count($shippings),
+            'data' => $shippings,
         ];
 
         return $table;
@@ -40,17 +44,14 @@ class ShippingsController extends Controller
         return view("shippings.create");
     }
 
-    public function store(Request $request){
+    public function store(StoreShipping $request){
         $input = $request->all();
-
-        // criptografia basica do laravel
-        $input['password'] = bcrypt($input['password']);
-
-        // retirar mascara de cpf
-        $input['user_cpf'] =  str_replace('.', '', str_replace("-", "", $input['user_cpf']));
+        $input['shipping_active'] = $input['shipping_active'] == 'on' ? true : false;
+        $input['shipping_cep'] =  str_replace("-", "", $input['shipping_cep']);
+        $input['created_by'] = Auth::user()->id_user;
 
         try{
-            $user = User::create($input);
+            $shippings = Shippings::create($input);
         }
         catch(Exception $e){
             return redirect(route("shippings.create", $input));
@@ -59,40 +60,42 @@ class ShippingsController extends Controller
         return view("shippings.create");
     }
 
-    public function edit($user_id){
+    public function edit($shipping_id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
-        $user = User::find($user_id);
+        $shipping = Shippings::find($shipping_id);
 
-        return view("shippings.edit", compact('user'));
+        return view("shippings.edit", compact('shipping'));
     }
 
-    public function update(Request $request, $user_id){
+    public function update(UpdateShipping $request, $shipping_id){
         $input = $request->all();
-        $user = Users::find($user_id);
+        $shipping = Shippings::find($shipping_id);
+
+        $input['shipping_active'] = $input['shipping_active'] == 'on' ? true : false;
+        $input['shipping_cep'] =  str_replace("-", "", $input['shipping_cep']);
 
         try{
-            $user->update($input);
+            $shipping->update($input);
         }
         catch(Exception $e){
             return redirect(route("shippings.create", $input));
         }
 
-
-        return view("shippings.edit", compact('user'));
+        return view("shippings.edit", compact('shipping'));
     }
 
-    public function show($user_id){
-        $user = User::find($user_id);
+    public function show($shipping_id){
+        $shippings = Shippings::find($shipping_id);
 
-        return view("shippings.show", compact('user'));
+        return view("shippings.show", compact('shippings'));
     }
 
-    public function destroy($user_id){
-        $user = User::find($user_id);
+    public function destroy($shipping_id){
+        $shippings = Shippings::find($shipping_id);
 
         try{
-            $user->delete();
+            $shippings->delete();
         }
         catch(Exception $e){
             return view('shippings.index');

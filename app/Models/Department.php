@@ -12,6 +12,7 @@ class Department extends Model
 
     public $table = 'sys_departments';
 
+    protected $primaryKey = 'id_department';
     
     protected $fillable = [
         'department_name',

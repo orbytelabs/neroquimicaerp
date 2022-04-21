@@ -18,14 +18,14 @@
           <h4 class="card-title">Listagem de Setores</h4>
           <div class="ms-auto">
             <div class="btn-group">
-              <a href="javascript:void(0)" onclick="openModalCreateStock()">
+              <a href="javascript:void(0)" onclick="openModalCreateDepartment()">
                 <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo Setor </button>
               </a>
             </div>
           </div>
         </div>
         <div>
-            <table id="list-stocks" class="table table-bordered nowrap display">
+            <table id="list-departments" class="table table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -51,14 +51,15 @@
     aria-labelledby="success-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <input type="hidden" id="modal-create-stock-id_stock">
+            <input type="hidden" id="modal-create-department-id_department">
             <div class="modal-header modal-colored-header bg-success text-white">
                 <h4 class="modal-title" id="success-header-modalLabel">Novo Setor
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="form-modal-create-stock">
+                <form id="form-modal-create-department">
+                    @csrf
                     <div class="mb-3 row">
                         <div class="col-md-6 form-group">
                             <label>Nome<span class="text-danger">*</span></label>
@@ -67,7 +68,7 @@
                                 autocomplete="off"
                                 type="text"
                                 name="department_name"
-                                id="modal-create-department_name"
+                                id="modal-create-department-department_name"
                                 class="form-control"
                                 required
                                 data-validation-required-message="Esse campo é obrigatório"
@@ -75,22 +76,23 @@
                             </div>
                         </div>
                         <div class="col-md-6 form-group">
-                            <label>Centro de Custo<span class="text-danger">*</span></label>
+                            <label>Centro de custo<span class="text-danger">*</span></label>
                             <select 
-                                id="modal-create-stock-id_department"
-                                name="id_department"
+                                id="modal-create-department-id_cost_center"
+                                name="id_cost_center"
                                 class="form-control select2"
                                 required
                                 data-validation-required-message="Esse campo é obrigatório"
                             >
+
                             </select>
                         </div>
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <div class="form-check form-switch">
-                                <input class="form-check-input" checked type="checkbox" role="switch" name="stock_active" id="modal-create-stock-stock_active">
-                                <label class="form-check-label text-info" for="modal-create-stock-stock_active">Setor ativo?</label>
+                                <input class="form-check-input" checked type="checkbox" role="switch" name="department_active" id="modal-create-department-department_active">
+                                <label class="form-check-label text-info" for="modal-create-department-department_active">Setor ativo?</label>
                             </div>
                         </div>
                     </div>
@@ -99,7 +101,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="storeStock()" class="btn btn-danger font-medium">SIM</button>
+                <button type="button" onclick="storeDepartment()" class="btn btn-danger font-medium">SIM</button>
             </div>
         </div>
         <!-- /.modal-content -->
@@ -108,20 +110,21 @@
 </div>
 <!-- /.modal -->
 
-<!-- Modal edit stock -->
-<div id="modal-edit-stock" class="modal fade" tabindex="-1"
+<!-- Modal edit department -->
+<div id="modal-edit-department" class="modal fade" tabindex="-1"
     aria-labelledby="info-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <input type="hidden" id="modal-edit-stock-id_stock">
+            <input type="hidden" id="modal-edit-department-id_department">
             <div class="modal-header modal-colored-header bg-info text-white">
                 <h4 class="modal-title" id="info-header-modalLabel">Editar Setor
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="form-modal-edit-stock">
-                    <input type="hidden" id="modal-edit-stock-id_stock">
+                <form id="form-modal-edit-department">
+                    @csrf
+                    <input type="hidden" id="modal-edit-department-id_department">
                     <div class="mb-3 row">
                         <div class="col-md-6 form-group">
                             <label>Nome<span class="text-danger">*</span></label>
@@ -129,8 +132,8 @@
                                 <input
                                 autocomplete="off"
                                 type="text"
-                                name="stock_name"
-                                id="modal-edit-stock-stock_name"
+                                name="department_name"
+                                id="modal-edit-department-department_name"
                                 class="form-control"
                                 required
                                 data-validation-required-message="Esse campo é obrigatório"
@@ -141,13 +144,12 @@
                             <label>Centro de Custo<span class="text-danger">*</span></label>
                             <div class="controls">
                                 <select 
-                                    id="modal-edit-stock-id_department"
-                                    name="id_department"
+                                    id="modal-edit-department-id_cost_center"
+                                    name="id_cost_center"
                                     class="form-control select2"
                                     required
                                     data-validation-required-message="Esse campo é obrigatório"
                                 >
-                                    <option>Departamentos</option>
                                 </select>
                             </div>
                         </div>
@@ -155,8 +157,8 @@
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <div class="form-check form-switch">
-                                <input class="form-check-input" type="checkbox" role="switch" name="stock_active" id="modal-edit-stock-stock_active">
-                                <label class="form-check-label text-info" for="modal-edit-stock-stock_active">Estoque ativo?</label>
+                                <input class="form-check-input" type="checkbox" role="switch" name="department_active" id="modal-edit-department-department_active">
+                                <label class="form-check-label text-info" for="modal-edit-department-department_active">Setor ativo?</label>
                             </div>
                         </div>
                     </div>
@@ -165,7 +167,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="updateStock()" class="btn btn-danger font-medium">SIM</button>
+                <button type="button" onclick="updateDepartment()" class="btn btn-danger font-medium">SIM</button>
             </div>
         </div>
         <!-- /.modal-content -->
@@ -174,12 +176,12 @@
 </div>
 <!-- /.modal -->
 
-<!-- Modal delete stock -->
-<div id="modal-delete-stock" class="modal fade" tabindex="-1"
+<!-- Modal delete department -->
+<div id="modal-delete-department" class="modal fade" tabindex="-1"
     aria-labelledby="danger-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <input type="hidden" id="modal-delete-stock-id_stock">
+            <input type="hidden" id="modal-delete-department-id_department">
             <div class="modal-header modal-colored-header bg-danger text-white">
                 <h4 class="modal-title" id="danger-header-modalLabel">Deletar Setor
                 </h4>
@@ -195,7 +197,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="deleteStock()" class="btn btn-danger font-medium">SIM</button>
+                <button type="button" onclick="deleteDepartment()" class="btn btn-danger font-medium">SIM</button>
             </div>
         </div>
         <!-- /.modal-content -->
@@ -236,12 +238,12 @@
 
     <script>
         $(function(){
-            listStocks();
+            listDepartments();
 
-            $("#modal-edit-stock-id_department, #modal-create-stock-id_department").select2({
-                placeholder: 'Escolha um departamento',
+            $("#modal-edit-department-id_cost_center, #modal-create-department-id_cost_center").select2({
+                placeholder: 'Escolha um Centro de custo',
                 ajax: {
-                    url: '{{route("department.getToSelect")}}',
+                    url: '{{route("cost_center.getToSelect")}}',
                     type: 'get',
                     dataType: 'json',
                     delay: 250,
@@ -255,16 +257,10 @@
                     cache: true
                 }
             });
-
-            // setDepartmentSelect2();
         });
 
-        function setDepartmentSelect2(){
-            
-        }
-
-        function listStocks(){
-          $('#list-stocks').DataTable( {
+        function listDepartments(){
+          $('#list-departments').DataTable( {
               processing: true,
               serverSide: true,
               autoWidth: true,
@@ -296,10 +292,10 @@
                   }},
                   { data: null, render: function(data, idx, tp){
                     return '<div class="action-btn" style="float: right;">'
-                              +'<a href="javascript:void(0)" onclick="openModalEditStock('+data.id_stock+')" class="text-primary edit">'
+                              +'<a href="javascript:void(0)" onclick="openModalEditDepartment('+data.id_department+')" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteStock('+data.id_stock+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteDepartment('+data.id_department+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
@@ -308,32 +304,95 @@
           });
         }
 
-        function openModalCreateStock(){
-          $("#modal-create-stock").modal('show');
+        function openModalCreateDepartment(){
+          $("#modal-create-department").modal('show');
+          $("#modal-create-department-department_name").val("")
+          $("#modal-create-department-id_cost_center").val("").change();
         }
 
-        function storeStock(stock_id){
+        function storeDepartment(){
           // to do
-        }
-
-        function openModalEditStock(stock_id){
-          $("#modal-edit-stock").modal('show');
-          $("#modal-edit-stock-id_stock").val(stock_id);
-        }
-
-        function updateStock(stock_id){
-          // to do
-        }
-
-        function openModalDeleteStock(stock_id){
-          $("#modal-delete-stock").modal('show');
-          $("#modal-delete-stock-id_stock").val(stock_id);
-        }
-
-        function deleteStock(){
-          $id = $("#modal-delete-stock-id_stock").val();
           $.ajax({
-            url : "/stocks/"+$id,
+            url : "{{route('department.store')}}",
+            type : 'post',
+            data : $("#form-modal-create-department").serialize(),
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(msg){
+            // chamar função de acerto.
+            successmsg("Setor cadastrada com sucesso!!!");
+            setTimeout(() => {
+              window.location.replace("{{route('department.index')}}")
+            }, 1500);
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("Erro ao tentar cadastrar a Setor");
+          });
+        }
+
+        function openModalEditDepartment(department_id){
+          $("#modal-edit-department").modal('show');
+          $("#modal-edit-department-id_department").val(department_id);
+          $("#modal-edit-department-department_name").val("")
+          $("#modal-edit-department-id_cost_center").val("").change();
+          
+
+          $.ajax({
+            url : "/department/"+department_id+"",
+            type : 'get',
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(data){
+            console.log(data)
+            $("#modal-edit-department-department_name").val(data['department_name'])
+            option = "<option value='"+data['id_cost_center']+"' selected>"+data['cost_center_name']+"</option>"
+            $("#modal-edit-department-id_cost_center").html(option);
+            $("#modal-edit-department-department_active").prop('checked', (data['department_active'] == 1 ? true : false));
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("Ocorreu um erro!!");
+          });
+        }
+
+        function updateDepartment(){
+          // to do
+          department_id = $("#modal-edit-department-id_department").val()
+          $.ajax({
+            url : "/department/"+department_id,
+            type : 'put',
+            data : $("#form-modal-edit-department").serialize(),
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(msg){
+            // chamar função de acerto.
+            successmsg("Setor atualizado com sucesso!!!");
+            setTimeout(() => {
+              window.location.replace("{{route('department.index')}}")
+            }, 1500);
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("Erro ao tentar atualizar a Setor");
+          });
+        }
+
+        function openModalDeleteDepartment(department_id){
+          $("#modal-delete-department").modal('show');
+          $("#modal-delete-department-id_department").val(department_id);
+        }
+
+        function deleteDepartment(){
+          $id = $("#modal-delete-department-id_department").val();
+          $.ajax({
+            url : "/department/"+$id,
             type : 'delete',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){
@@ -341,14 +400,17 @@
             }
           })
           .done(function(msg){
-            $('#list-stocks').DataTable().destroy()
-            $("#modal-delete-stock").modal('hide');
-            successmsg("fornecedor deletado com sucesso!!!");
-            liststocks();
+            $('#list-departments').DataTable().destroy()
+            $("#modal-delete-department").modal('hide');
+            successmsg("Setor deletado com sucesso!!!");
+            
+            setTimeout(() => {
+              listDepartments();  
+            }, 500);
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
-            errormsg("Não foi possivel deletar o fornecedor");
+            errormsg("Não foi possivel deletar o Setor");
           });
         }
     </script>

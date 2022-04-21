@@ -13,6 +13,8 @@ class Shippings extends Model
     
     public $table = 'sys_shippings';
 
+    protected $primaryKey = 'id_shipping';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -24,11 +26,11 @@ class Shippings extends Model
         'shipping_ie',
         'shipping_cep',
         'shipping_address_street',
-        'shipping_addreess_number',
-        'shipping_adderess_district',
+        'shipping_address_number',
+        'shipping_address_district',
         'shipping_address_city',
         'shipping_address_state',
-        'shipping_address_coutry',
+        'shipping_address_country',
         'shipping_active',
         'created_at',
         'created_by'
@@ -44,12 +46,12 @@ class Shippings extends Model
         'shipping_corporate_name'  => 'string' ,
         'shipping_ie'               => 'integer',
         'shipping_cep'              => 'integer',
-        'shipping_address_street'  => 'char',
-        'shipping_addreess_number'   => 'integer',
-        'shipping_adderess_district' => 'char',
-        'shipping_address_city'    => 'char',
-        'shipping_address_state'   => 'char' ,
-        'shipping_address_coutry'  => 'char' ,
+        'shipping_address_street'  => 'string',
+        'shipping_address_number'   => 'integer',
+        'shipping_address_district' => 'string',
+        'shipping_address_city'    => 'string',
+        'shipping_address_state'   => 'string' ,
+        'shipping_address_country'  => 'string' ,
         'shipping_active'            => 'integer',
         'created_at'                => 'datetime',
         'created_by'                 => 'integer'

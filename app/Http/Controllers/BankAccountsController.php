@@ -50,16 +50,16 @@ class BankAccountsController extends Controller
 
     public function update(UpdateBankAccounts $request, $bank_account_id){
         $input = $request->all();
-        $bankAccounts = BankAccounts::find($bank_account_id);
+        $account = BankAccounts::find($bank_account_id);
 
         try{
-            $bankAccounts->update($input);
+            $account->update($input);
         }
         catch(Exception $e){
             return redirect(route("banks_accounts.edit", $input));
         }
 
-        return view("banks_accounts.edit", compact('bankAccounts'));
+        return view("banks_accounts.edit", compact('account'));
     }
 
     public function destroy($bank_account_id){

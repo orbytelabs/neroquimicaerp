@@ -12,6 +12,8 @@ class Stock extends Model
 
     public $table = 'sys_stock';
 
+    protected $primaryKey = 'id_stock';
+
     /**
 * The attributes that are mass assignable.
 *

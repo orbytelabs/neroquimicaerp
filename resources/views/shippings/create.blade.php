@@ -10,7 +10,7 @@
                 <h4 class="card-title mb-0">Nova Transportadora</h4>
               </div>
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-create-clients">
+                <form autocomplete="off" class="mt-4" novalidate id="form-create-shippings">
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-6 form-group">
@@ -160,7 +160,7 @@
                 <div class="row mb-3">
                   <div class="col-md-12">
                     <div class="form-check form-switch">
-                      <input class="form-check-input" checked type="checkbox" role="switch" name="client_active" id="client_active">
+                      <input class="form-check-input" checked type="checkbox" role="switch" name="shipping_active" id="shipping_active">
                       <label class="form-check-label text-info" for="shipping_active">Transportadora ativa?</label>
                     </div>
                   </div>
@@ -233,25 +233,25 @@
           preventSubmit: true,
           submitSuccess: function($form, event){
             event.preventDefault();
-            createClient();
+            createShipping();
           }
         });
       })(window, document, jQuery);
 
-      function createClient(){
+      function createShipping(){
         $.ajax({
-          url : "{{route('clients.store')}}",
+          url : "{{route('shippings.store')}}",
           type : 'post',
-          data : $("#form-create-clients").serialize(),
+          data : $("#form-create-shippings").serialize(),
           beforeSend : function(){
             // chamar loading.
           }
         })
         .done(function(msg){
           // chamar função de acerto.
-          successmsg("Cliente cadastrado com sucesso!!!");
+          successmsg("Transportadora cadastrada com sucesso!!!");
           setTimeout(() => {
-            window.location.replace("{{route('clients.index')}}")
+            window.location.replace("{{route('shippings.index')}}")
           }, 1500);
         })
         .fail(function(jqXHR, textStatus, msg){

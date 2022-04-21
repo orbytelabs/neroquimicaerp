@@ -16,9 +16,6 @@
           <h4 class="card-title">Transações</h4>
           <div class="ms-auto">
             <div class="btn-group">
-              
-                <button type="button" onclick="openModalCreateTransaction()" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" > Nova transação </button>
-              
             </div>
           </div>
         </div>
@@ -31,154 +28,24 @@
                     <th>Descrição</th>
                     <th>Valor</th>
                     <th>Tipo</th>
-                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
 
 
-
                 </tbody>
             </table>
+            <a href="{{route('bank_accounts.edit', $bank_account_id)}}">
+              <button type="button" class="btn btn-secondary rounded-pill px-4">
+                Voltar
+              </button>
+            </a>
         </div>
       </div>
     </div>
   </div>
   <!-- Column -->
 </div>
-
-
-<!-- Modal transaction create -->
-<div id="modal-transaction-create" class="modal fade" tabindex="-1"aria-hidden="true">
-   <div class="modal-dialog">
-      <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title h4" id="exampleModalFullscreenLabel">Nova transação</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>  
-         <div class="modal-body">
-            <form class="ps-3 pe-3" action="#">
-               <div class="mb-3">
-                  <label for="username">Data</label>
-                  <input class="form-control" type="date" id="bank_account_transaction_date" name="bank_account_transaction_date"
-                     required="">
-               </div>
-               <div class="mb-3">
-                  <label for="emailaddress">Descrição</label>
-                  <input class="form-control" type="text" id="bank_account_transaction_description" name="bank_account_transaction_description"
-                     required="">
-               </div>
-               <div class="mb-3">
-                  <label for="password">Valor</label>
-                  <input class="form-control" type="number" required="" id="bank_account_transaction_value" name="bank_account_transaction_value"
-                     id="password">
-               </div>
-               <div class="mb-3">
-                  <div class="form-check">
-                  <div class="col-sm-4">
-                    <div class="custom-control custom-radio">
-                      <input type="radio" id="customRadio1" name="customRadio" class="form-check-input">
-                      <label class="form-check-label" for="customRadio1">Entrada</label>
-                    </div>
-                    <div class="custom-control custom-radio">
-                      <input type="radio" id="customRadio2" name="customRadio" class="form-check-input">
-                      <label class="form-check-label" for="customRadio2">Saída</label>
-                    </div> 
-                  </div>
-                  </div>
-               </div>
-               <div class="mb-3 text-center">
-                  <button class="btn btn-light-info text-info font-weight-medium" type="submit">Salvar</button>
-                  <button class="btn btn-danger text-info font-weight-medium" data-bs-dismiss="modal">Cancelar</button>
-               </div>
-            </form>
-         </div>
-      </div>
-      <!-- /.modal-content -->
-   </div>
-   <!-- /.modal-dialog -->
-</div>
-<!-- /.modal -->
-
-<!-- Modal transaction edit -->
-<div id="modal-transaction-edit" class="modal fade" tabindex="-1"aria-hidden="true">
-   <div class="modal-dialog">
-      <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title h4" id="exampleModalFullscreenLabel">Editar transação</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>  
-         <div class="modal-body">
-            <form class="ps-3 pe-3" action="#">
-               <div class="mb-3">
-                  <label for="username">Data</label>
-                  <input class="form-control" type="date" id="bank_account_transaction_date" name="bank_account_transaction_date"
-                     required="">
-               </div>
-               <div class="mb-3">
-                  <label for="emailaddress">Descrição</label>
-                  <input class="form-control" type="text" id="bank_account_transaction_description" name="bank_account_transaction_description"
-                     required="">
-               </div>
-               <div class="mb-3">
-                  <label for="password">Valor</label>
-                  <input class="form-control" type="number" required="" id="bank_account_transaction_value" name="bank_account_transaction_value"
-                     id="password">
-               </div>
-               <div class="mb-3">
-                  <div class="form-check">
-                  <div class="col-sm-4">
-                    <div class="custom-control custom-radio">
-                      <input type="radio" id="customRadio1" name="customRadio" class="form-check-input">
-                      <label class="form-check-label" for="customRadio1">Entrada</label>
-                    </div>
-                    <div class="custom-control custom-radio">
-                      <input type="radio" id="customRadio2" name="customRadio" class="form-check-input">
-                      <label class="form-check-label" for="customRadio2">Saída</label>
-                    </div> 
-                  </div>
-                  </div>
-               </div>
-               <div class="mb-3 text-center">
-                  <button class="btn btn-light-info text-info font-weight-medium" type="submit">Salvar</button>
-                  <button class="btn btn-danger text-info font-weight-medium" data-bs-dismiss="modal">Cancelar</button>
-               </div>
-            </form>
-         </div>
-      </div>
-      <!-- /.modal-content -->
-   </div>
-   <!-- /.modal-dialog -->
-</div>
-<!-- /.modal -->
-
-<!-- Modal delete transaction -->
-<div id="modal-delete-transaction" class="modal fade" tabindex="-1"
-    aria-labelledby="danger-header-modalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <input type="hidden" id="modal-delete-transaction-id-transaction">
-            <div class="modal-header modal-colored-header bg-danger text-white">
-                <h4 class="modal-title" id="danger-header-modalLabel">Deletar Transação
-                </h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <p>Realmente deseja seguir com essa ação?.
-                </p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn text-secondary btn-light-secondary"
-                    data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="deleteTransaction()" class="btn btn-danger font-medium">SIM</button>
-            </div>
-        </div>
-        <!-- /.modal-content -->
-    </div>
-    <!-- /.modal-dialog -->
-</div>
-<!-- /.modal -->
-
 
 @endsection
 @push('scripts')
@@ -209,7 +76,7 @@
 
     <script>
         $(function(){
-            listTransactions();
+          listTransactions();
         });
 
         function listTransactions(){
@@ -237,54 +104,14 @@
                 dataSrc: 'data'
               },
               columns: [
-                  { data: 'id_bank_account_transaction' },
-                  { data: 'bank_account_transaction_date' },
-                  { data: 'bank_account_transaction_description' },
-                  { data: 'bank_account_transaction_value' },
-                  { data: 'bank_account_transaction_type' },
-                  { data: null, render: function(data, idx, tp){
-                    return '<div class="action-btn" style="float: right;">'
-                              +'<a href="clients/'+data.id_bank_account_transaction+'/edit" class="text-primary edit">'
-                                +'<i class="mdi mdi-eye"></i>'
-                              +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_bank_account_transaction+')" class="text-danger delete ms-2">'
-                                +'<i class="mdi mdi-delete"></i>'
-                              +'</a>'
-                            +'</div>';
+                  { data: 'id_bank_account_transation' },
+                  { data: 'custom_date' },
+                  { data: 'bank_account_transation_description' },
+                  { data: 'bank_account_transation_value' },
+                  { data: 'bank_account_transation_type', render: function(data){
+                    return data == 1 ? "Entrada" : "Saída";
                   }},
               ]
-          });
-        }
-
-        function openModalCreateTransaction(){
-          console.log('teste');
-          $("#modal-transaction-create").modal('show');
-        }
-
-        function openModalDeleteTransaction(bank_account_id){
-          $("#modal-transaction-delete").modal('show');
-          $("#modal-delete-transaction-id-transaction").val(bank_account_id);
-        }
-
-        function deleteTransaction(){
-          $id = $("#modal-delete-transaction-id-transaction").val();
-          $.ajax({
-            url : "/transations/"+$id,
-            type : 'delete',
-            data : {'_token': "{{csrf_token()}}"},
-            beforeSend : function(){
-              // chamar loading.
-            }
-          })
-          .done(function(msg){
-            $('#list-clients').DataTable().destroy()
-            $("#modal-transaction-delete").modal('hide');
-            successmsg("Transação deletada com sucesso!!!");
-            listClients();
-          })
-          .fail(function(jqXHR, textStatus, msg){
-            // chamar função de erro
-            errormsg("Não foi possivel deletar a transação");
           });
         }
     </script>

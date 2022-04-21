@@ -21,9 +21,19 @@ class BankAccountTransationsController extends Controller
     }
 
     public function list($bank_account_id){
-        $transations = BankAccountTransations::where('id_bank_account', $bank_account_id)->get()->toArray();
+        $transations = BankAccountTransations::
+        selectRaw('id_bank_account_transation, DATE_FORMAT(bank_account_transation_date, "%d/%m/%Y") as custom_date')
+        ->selectRaw('bank_account_transation_description, bank_account_transation_value, bank_account_transation_type')
+        ->where('id_bank_account', $bank_account_id)->get()->toArray();
 
-        return $transations;
+        $table = [
+            "draw" => 1,
+            "recordsTotal" => count($transations),
+            "recordsFiltered" => count($transations),
+            'data' => $transations,
+        ];
+
+        return $table;
     }
 
     public function create(){

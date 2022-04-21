@@ -15,16 +15,16 @@ return new class extends Migration
     {
         Schema::create('sys_shippings', function (Blueprint $table) {
             $table->increments('id_shipping');
-            $table->char('shipping_name', 45);
-            $table->char('shipping_corporate_name', 45);
+            $table->string('shipping_name', 45);
+            $table->string('shipping_corporate_name', 45);
             $table->integer('shipping_ie');
             $table->integer('shipping_cep');
-            $table->char('shipping_address_street', 45);
+            $table->string('shipping_address_street', 45);
             $table->integer('shipping_address_number');
-            $table->char('shipping_address_district', 45);
-            $table->char('shipping_address_city', 45);
-            $table->char('shipping_address_state', 2);
-            $table->char('shipping_address_coutry', 45);
+            $table->string('shipping_address_district', 45);
+            $table->string('shipping_address_city', 45);
+            $table->string('shipping_address_state', 2);
+            $table->string('shipping_address_country', 45);
             $table->integer('shipping_active');
             $table->integer('created_by')->unsigned();
 

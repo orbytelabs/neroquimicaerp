@@ -7,10 +7,10 @@
 <div class="col-12">
             <div class="card mx-2">
               <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Editar cliente</h4>
+                <h4 class="card-title mb-0">Editar Transportadoras</h4>
               </div>
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-update-clients">
+                <form autocomplete="off" class="mt-4" novalidate id="form-update-shippings">
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-6 form-group">
@@ -19,9 +19,9 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="client_name"
+                          name="shipping_name"
                           class="form-control"
-                          value="{{$client->client_name}}"
+                          value="{{$shipping->shipping_name}}"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
@@ -33,8 +33,8 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="client_corporate_name"
-                          value="{{$client->client_corporate_name}}"
+                          name="shipping_corporate_name"
+                          value="{{$shipping->shipping_corporate_name}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -49,8 +49,8 @@
                             <input
                               autocomplete="off"
                               type="text"
-                              name="client_ie"
-                              value="{{$client->client_ie}}"
+                              name="shipping_ie"
+                              value="{{$shipping->shipping_ie}}"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -63,8 +63,8 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="client_cep"
-                          value="{{$client->client_cep}}"
+                          name="shipping_cep"
+                          value="{{$shipping->shipping_cep}}"
                           class="form-control cep-inputmask"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -77,8 +77,8 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="client_address_street"
-                          value="{{$client->client_address_street}}"
+                          name="shipping_address_street"
+                          value="{{$shipping->shipping_address_street}}"
                           class="form-control"
                           im-insert="true"
                           required
@@ -94,8 +94,8 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="client_address_number"
-                          value="{{$client->client_address_number}}"
+                          name="shipping_address_number"
+                          value="{{$shipping->shipping_address_number}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -109,8 +109,8 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="client_address_district"
-                          value="{{$client->client_address_district}}"
+                          name="shipping_address_district"
+                          value="{{$shipping->shipping_address_district}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -124,8 +124,8 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="client_address_city"
-                          value="{{$client->client_address_city}}"
+                          name="shipping_address_city"
+                          value="{{$shipping->shipping_address_city}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -143,8 +143,8 @@
                               maxlength="2"
                               style="text-transform:uppercase"
                               type="text"
-                              name="client_address_state"
-                              value="{{$client->client_address_state}}"
+                              name="shipping_address_state"
+                              value="{{$shipping->shipping_address_state}}"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -158,8 +158,8 @@
                             <input
                               autocomplete="off"
                               type="text"
-                              name="client_address_country"
-                              value="{{$client->client_address_country}}"
+                              name="shipping_address_country"
+                              value="{{$shipping->shipping_address_country}}"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -170,8 +170,8 @@
                 <div class="row mb-3">
                   <div class="col-md-12">
                     <div class="form-check form-switch">
-                      <input class="form-check-input" {{$client->client_active ? 'checked' : ''}}  type="checkbox" role="switch" name="client_active" id="client_active">
-                      <label class="form-check-label text-info" for="client_active">Cliente ativo?</label>
+                      <input class="form-check-input" {{$shipping->shipping_active ? 'checked' : ''}}  type="checkbox" role="switch" name="shipping_active" id="shipping_active">
+                      <label class="form-check-label text-info" for="shipping_active">Transportadora ativa?</label>
                     </div>
                   </div>
                 </div>
@@ -243,31 +243,31 @@
           preventSubmit: true,
           submitSuccess: function($form, event){
             event.preventDefault();
-            updateClient();
+            updateShipping();
           }
         });
       })(window, document, jQuery);
 
-      function updateClient(){
+      function updateShipping(){
         $.ajax({
-          url : "{{route('clients.update', $client->id_client)}}",
+          url : "{{route('shippings.update', $shipping->id_shipping)}}",
           type : 'put',
-          data : $("#form-update-clients").serialize(),
+          data : $("#form-update-shippings").serialize(),
           beforeSend : function(){
             // chamar loading.
           }
         })
         .done(function(msg){
           // chamar função de acerto.
-          successmsg("Cliente atualizado com sucesso!!!");
+          successmsg("Transportadora atualizada com sucesso!!!");
           setTimeout(() => {
-            window.location.replace("{{route('clients.index')}}")
+            window.location.replace("{{route('shippings.index')}}")
           }, 1500);
 
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
-          errormsg("Não foi possivel atualizar o cliente");
+          errormsg("Não foi possivel atualizar a Transportadora");
         });
       }
 

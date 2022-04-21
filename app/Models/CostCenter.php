@@ -11,18 +11,16 @@ class CostCenter extends Model
 
     
     public $table = 'sys_cost_center';
+    protected $primaryKey = 'id_cost_center';
       /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
     protected $fillable = [
-        
         'cost_center_name',
+        'cost_center_active',
         'created_at', 
-        'created_by',
-        'cost_center_active ',
-       
     ];
 
     /**
@@ -32,9 +30,8 @@ class CostCenter extends Model
      */
     protected $casts = [
         
-        'cost_center_name' => 'char',
+        'cost_center_name' => 'string',
         'created_at' => 'datetime', 
-        'created_by' => 'integer' ,
-        'cost_center_active' => 'intenger',
+        'cost_center_active' => 'integer',
     ];
 }

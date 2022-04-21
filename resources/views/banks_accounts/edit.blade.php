@@ -11,14 +11,14 @@
               </div>
               <div class="ms-2 mt-2">
                 <div class="btn-group">
-                 <a href="/">
-                  <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Transações </button>
+                 <a href="{{route('transations.index', $account->id_bank_account)}}">
+                  <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4"> Transações </button>
                  </a>
                  </div>
                 </div>
               
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-create-accounts">
+                <form autocomplete="off" class="mt-4" novalidate id="form-update-accounts">
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-6 form-group">
@@ -28,6 +28,7 @@
                           autocomplete="off"
                           type="text"
                           name="bank_account_name"
+                          value="{{$account->bank_account_name}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -43,6 +44,7 @@
                               autocomplete="off"
                               type="number"
                               name="bank_account_agency"
+                              value="{{$account->bank_account_agency}}"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -56,6 +58,7 @@
                           autocomplete="off"
                           type="number"
                           name="bank_account_number"
+                          value="{{$account->bank_account_number}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -72,6 +75,7 @@
                           autocomplete="off"
                           type="number"
                           name="bank_account_transfertax"
+                          value="{{$account->bank_account_transfertax}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -86,6 +90,7 @@
                           autocomplete="off"
                           type="number"
                           name="bank_account_withdrawtax"
+                          value="{{$account->bank_account_withdrawtax}}"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -99,13 +104,13 @@
                               autocomplete="off"
                               type="number"
                               name="bank_account_maintenance"
+                              value="{{$account->bank_account_maintenance}}"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
-
 
                 <div class="mb-3 form-group">
                    <label>Descrição<span class="text-danger">*</span></label>
@@ -115,11 +120,11 @@
                     rows="3"
                     autocomplete="off"
                     type="text"
-                    name="bank_account_transfertax"
+                    name="bank_account_desc"
                     class="form-control"
                     required
                     data-validation-required-message="Esse campo é obrigatório"
-                    ></textarea>
+                    >{{$account->bank_account_desc}}</textarea>
                    </div>
                 </div>
 <!--
@@ -186,16 +191,16 @@
       function updateAccounts(){
         console.log("teste");
         $.ajax({
-          url : "{{route('bank_accounts.store')}}",
-          type : 'post',
-          data : $("#form-create-accounts").serialize(),
+          url : "{{route('bank_accounts.update', $account->id_bank_account)}}",
+          type : 'put',
+          data : $("#form-update-accounts").serialize(),
           beforeSend : function(){
             // chamar loading.
           }
         })
         .done(function(msg){
           // chamar função de acerto.
-          successmsg("Conta cadastrado com sucesso!!!");
+          successmsg("Conta atualizada com sucesso!!!");
           setTimeout(() => {
             window.location.replace("{{route('bank_accounts.index')}}")
           }, 1500);

@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Department;
-use App\Request\StoreDepartment;
-use App\Request\UpdateDepartment;
+use App\Http\Requests\StoreDepartment;
+use App\Http\Requests\UpdateDepartment;
 
 class DepartmentController extends Controller
 {
@@ -17,8 +17,7 @@ class DepartmentController extends Controller
     public function index()
     {
          // puxar os dados necessarios para retornar junta da tela de Departamento (possivelmente um datatable)
-        $department = Department::all();
-        return view("department.index", compact('department')); // retornar para a index de Departamentos
+        return view("department.index"); // retornar para a index de Departamentos
     }
 
     public function getToSelect(Request $request){
@@ -34,7 +33,10 @@ class DepartmentController extends Controller
     }
 
     public function list(){
-        $departments = Department::all();
+        $departments = Department::selectRaw('id_department, department_name')
+        ->selectRaw('cost_center_name, department_active')
+        ->leftJoin('sys_cost_center as scc', 'scc.id_cost_center', '=', 'sys_departments.id_cost_center')
+        ->get()->toArray();
 
         $table = [
             "draw" => 1,
@@ -57,18 +59,17 @@ class DepartmentController extends Controller
     public function Store(StoreDepartment $request)
     {
         $input = $request->all();
+        $input['department_active'] = $input['department_active'] == 'on' ? 1 : 0;
 
         try{
             $department = Department::create($input);
-            Flash::success('Estoque criado com sucesso.');
         }
         catch(Exception $e)
         {
-            Flash::error('Houve um erro, tente novamente.');
-            return redirect(route('department.create', $input));
+            return false;
         }
 
-        return view("department.create");
+        return view("department.index");
     }
 
     public function edit($department_id){
@@ -81,28 +82,33 @@ class DepartmentController extends Controller
     public function update(UpdateDepartment $request, $department_id)
     {
         $input = $request->all();
+        $input['department_active'] = $input['department_active'] == 'on' ? 1 : 0;
 
         $department = Department::find($department_id);
 
         try{
             
-            $department = Department::update($input);
-            Flash::success("Estoque editado com sucesso. ");
+            $department->update($input);
         }
         catch(Exception $e){
 
-            Flash::error("Houve um erro, tente novamente.");
-            return redirect(route("department.edit", $input));
+            return false;
         }
 
-            return view("department.edit");
+            return view("department.index");
     }
 
     public function show($department_id)
     {
         $department = Department::find($department_id);
 
-        return view("department.show", compact("department"));
+        $departments = Department::selectRaw('id_department, department_name')
+        ->selectRaw('cost_center_name, department_active, scc.id_cost_center')
+        ->leftJoin('sys_cost_center as scc', 'scc.id_cost_center', '=', 'sys_departments.id_cost_center')
+        ->where('id_department', $department_id)
+        ->get()->first();
+
+        return $departments;
     }
 
     public function destroy($department_id)
@@ -111,10 +117,8 @@ class DepartmentController extends Controller
 
         try{
             $department->delete();
-            Flash::success("Estoque deletado com sucesso.");
         }
         catch(Exception $e){
-            Flash::error("Houve um erro, tente novamente.");
         }
     }
 }
