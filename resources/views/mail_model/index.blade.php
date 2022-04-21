@@ -1,37 +1,37 @@
 @extends('layouts.layout')
 @push('css')
-<link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
-<style>
-  .pull-left{float:left!important;}
-  .pull-right{float:right!important;}
-</style>
-<link rel="stylesheet" type="text/css" href="/js/libs/ckeditor/samples/toolbarconfigurator/lib/codemirror/neo.css">
-<link rel="stylesheet" type="text/css" href="/js/libs/ckeditor/samples/css/samples.css">
+
 @endpush
 @section('content')
-<div class="row ">
-<div class="col-12">
-   <div class="card mx-2">
-          <div class="border-bottom title-part-padding">
-              <h4 class="card-title mb-0">Modelos de Email</h4>
-          </div>
-          <div class="card-body">
-              <div class="form-floating mb-3">
-                  <input type="email" class="form-control border border-success" placeholder="Email">
-                  <label><i data-feather="mail" class="feather-sm text-success fill-white me-2"></i><span class="border-start border-success ps-3">Assunto Email</span></label>
-              </div>
-              <label>Corpo do Email</label>
-              <textarea cols="129" id="testedit" name="testedit" rows="10" data-sample="1" data-sample-short>
-                
-              </textarea>
-          </div>
+<div class="row">
+  <!-- Column -->
+  <div class="col-lg-12 col-xl-12 col-md-12">
+    <div class="card mx-2">
+      <div class="card-body">
+        <div class="d-flex no-block align-items-center mb-4">
+          <h4 class="card-title">Listagem de Modelos de Email</h4>
+        </div>
+          <table id="list-users" class="table table-bordered nowrap display">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Assunto</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+          </table>
       </div>
-   </div>
+    </div>
+  </div>
+  <!-- Column -->
 </div>
 
 @endsection
 @push('scripts')
-    <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
+<script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
     <script src="{{url('/js/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
     <script src="{{url('/js/app.min.js')}}"></script>
     <script src="{{url('/js/app.init.js')}}"></script>
@@ -42,6 +42,7 @@
     <script src="{{url('/js/sidebarmenu.js')}}"></script>
     <script src="{{url('/js/feather.min.js')}}"></script>
     <script src="{{url('/js/custom.min.js')}}"></script>
+    <!-- Datatables -->
     <script src="{{url('/js/extra-libs/datatables.net/js/jquery.dataTables.min.js')}}"></script>
     <script src="https://cdn.datatables.net/buttons/1.5.1/js/dataTables.buttons.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.flash.min.js"></script>
@@ -55,67 +56,56 @@
     <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
     <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
     <script src="{{url('/js/notification-toast.js')}}"></script>
-    <!-- ck editor -->
-    <script src="{{url('/js/libs/ckeditor/ckeditor.js')}}"></script>
-    <script src="{{url('/js/libs/ckeditor/samples/js/sample.js')}}"></script>
 
-    <script>
-        //default
-        initSample();
-
-        //inline editor
-        // We need to turn off the automatic editor creation first.
-        CKEDITOR.disableAutoInline = true;
-
-        CKEDITOR.inline('editor2', {
-            extraPlugins: 'sourcedialog',
-            removePlugins: 'sourcearea'
+<script>
+        $(function(){
+            listUsers();
         });
 
-        var editor1 = CKEDITOR.replace('editor1', {
-            extraAllowedContent: 'div',
-            height: 460
-        });
-        editor1.on('instanceReady', function () {
-            // Output self-closing tags the HTML4 way, like <br>.
-            this.dataProcessor.writer.selfClosingEnd = '>';
+        function listUsers(){
+          $('#list-users').DataTable( {
+              processing: true,
+              serverSide: true,
+              autoWidth: true,
+              columnDefs: [
+                              { width: '15%', targets: 0 },
+                              { width: '70%', targets: 1 },
+                              { width: '15%', targets: 2 },
+                          ],
+              "dom": '<"pull-right"f><"pull-left"l>tip',
+              "language": {
+                    "lengthMenu": "Exibindo _MENU_ registros por página",
+                    "zeroRecords": "Nenhum registro",
+                    "info": "Exibindo a página _PAGE_ de _PAGES_",
+                    "infoEmpty": "Nenhum registro",
+                    "infoFiltered": "(Exibindo _MAX_ resultados)",
+                    "sSearch":       	"Pesquisar",
+                    "oPaginate": {
+                        "sFirst":    	"Primeira",
+                        "sPrevious": 	"<",
+                        "sNext":     	">",
+                        "sLast":     	"Ultima"
+                    },
+              },
+              ajax: {
+                url: "",
+                dataSrc: 'data'
+              },
+              columns: [
+                  { data: 'id_mail_model' },
+                  { data: 'mail_model_subject' },
+                  { data: null, render: function(data, idx, tp){
+                    return '<div class="action-btn" style="float: right; font-size: 22px;">'
+                              +'<a href="mailModels/'+data.id_mail_model+'/edit" class="text-primary edit">'
+                                +'<i class="mdi mdi-eye"></i>'
+                              +'</a>'
+                            +'</div>';
+                  }},
+              ]
+          });
+        }
 
-            // Use line breaks for block elements, tables, and lists.
-            var dtd = CKEDITOR.dtd;
-            for (var e in CKEDITOR.tools.extend({}, dtd.$nonBodyContent, dtd.$block, dtd.$listItem, dtd.$tableContent)) {
-                this.dataProcessor.writer.setRules(e, {
-                    indent: true,
-                    breakBeforeOpen: true,
-                    breakAfterOpen: true,
-                    breakBeforeClose: true,
-                    breakAfterClose: true
-                });
-            }
-            // Start in source mode.
-            this.setMode('source');
-        });
     </script>
-    <script data-sample="1">
-        CKEDITOR.replace('testedit', {
-            height: 150
-        });
-    </script>
-    <script data-sample="2">
-        CKEDITOR.replace('testedit1', {
-            height: 400
-        });
-    </script>
-    <script data-sample="3">
-        CKEDITOR.replace('testedit2', {
-            height: 400
-        });
-    </script>
-    <script data-sample="4">
-        CKEDITOR.replace('tool-location', {
-            toolbarLocation: 'bottom',
-            // Remove some plugins that would conflict with the bottom
-            // toolbar position.
-            removePlugins: 'elementspath,resize'
-        });
-    </script>
+
+
 @endpush
