@@ -58,6 +58,20 @@
                         />
                         </div>
                     </div>
+                    <div class="col-md-4 form-group">
+                        <label>SKU <span class="text-danger">*</span></label>
+                        <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_sku"
+                          value="{{$product->product_sku}}"
+                          class="form-control"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                        </div>
+                    </div>
                     
                   </div>
                   <div class="mb-3 row">

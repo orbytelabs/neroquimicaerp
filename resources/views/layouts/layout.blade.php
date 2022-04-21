@@ -392,7 +392,7 @@
                                 </a>
                                 <ul aria-expanded="false" class="collapse first-level">
                                     <li class="sidebar-item">
-                                        <a href="index.html" class="sidebar-link">
+                                        <a href="{{route('mailModels.index')}}" class="sidebar-link">
                                             <i class="ti-settings"></i>
                                             <span class="hide-menu"> Modelos de email </span>
                                         </a>

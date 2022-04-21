@@ -41,7 +41,40 @@
             </div>
         </a>
     </div>
-    
+    <!-- 
+      <div class="col-md-4 col-xl-2 d-flex align-items-stretch">
+        <div class="card w-100">
+          <div class="card-header bg-danger d-flex align-items-center">
+            <h4 class="mb-0 text-white">{{$account->bank_account_name}}</h4>
+          </div>
+          <div class="card-body">
+          <div class="d-flex align-items-center my-3">
+              <div class="border-end pe-3">
+                <h6 class="text-muted fw-normal">Agência</h6>
+                <b>{{$account->bank_account_agency}}</b>
+              </div>
+              <div class="ms-3 border-end pe-3">
+                <h6 class="text-muted fw-normal">Conta</h6>
+                <b>{{$account->bank_account_number}}</b>
+              </div>
+          </div>
+            <p class="card-text">{{$account->bank_account_desc}}</p>
+            <div class="d-flex align-items-center my-4">
+              <div class="border-end pe-3" data-bs-toggle="tooltip" title="Taxa tranferência" data-bs-placement="top">
+                <b>{{$account->bank_account_transfertax}}</b>
+              </div>
+              <div class="ms-3 border-end pe-3" data-bs-toggle="tooltip" title="Taxa saque" data-bs-placement="top">
+                <b>{{$account->bank_account_withdrawtax}}</b>
+              </div>
+              <div class="ms-3 border-end pe-3" data-bs-toggle="tooltip" title="Taxa manutenção" data-bs-placement="top">
+                <b>{{$account->bank_account_maintenance}}</b>
+              </div>
+          </div>
+            <a href="{{route('bank_accounts.edit', $account->id_bank_account)}}" class="btn btn-info">Editar</a>
+            <a href="{{route('transations.index', $account->id_bank_account)}}" class="btn btn-info">Transações</a>
+          </div>
+        </div>
+      </div> -->
     @endforeach
   </div>
 </div>

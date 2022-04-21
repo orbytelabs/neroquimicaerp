@@ -30,6 +30,7 @@
                     <th>Nome</th>
                     <th>NCM</th>
                     <th>CEST</th>
+                    <th>SKU</th>
                     <th>Tipo</th>
                     <th>Categoria</th>
                     <th>Descrição</th>
@@ -144,6 +145,7 @@
                   { data: 'product_name' },
                   { data: 'product_ncm' },
                   { data: 'product_cest' },
+                  { data: 'product_sku' },
                   { data: 'id_product_type' },
                   { data: 'id_product_category' },
                   { data: 'product_description' },

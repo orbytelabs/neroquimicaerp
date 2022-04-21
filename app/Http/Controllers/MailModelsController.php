@@ -18,7 +18,7 @@ class MailModelsController extends Controller
 
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de usuarios (possivelmente um datatable)
-        return view("mail_model.idex"); // retornar para a index de users
+        return view("mail_model.index"); // retornar para a index de users
     }
 
     public function create(){
