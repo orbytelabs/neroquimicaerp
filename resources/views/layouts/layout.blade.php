@@ -305,7 +305,7 @@
                                     <div class="d-flex no-block align-items-center p-3 bg-info text-white mb-2">
                                         <div class=""><img src="/images/users/{{Auth::user()->user_img}}" alt="user" class="rounded-circle" width="60" /></div>
                                         <div class="ms-2">
-                                            <h4 class="mb-0 text-white">{{Auth::user()->user_f_name . Auth::user()->user_s_name}}</h4>
+                                            <h4 class="mb-0 text-white">{{Auth::user()->user_f_name}} {{Auth::user()->user_s_name}}</h4>
                                             <p class="mb-0">{{Auth::user()->user_email}}</p>
                                         </div>
                                     </div>
@@ -315,7 +315,7 @@
                                     <div class="dropdown-divider"></div>
                                     <a class="dropdown-item" href="#"><i data-feather="settings" class="feather-sm text-warning me-1 ms-1"></i> Configurações</a>
                                     <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item" href="#"><i data-feather="log-out" class="feather-sm text-danger me-1 ms-1"></i> Sair</a>
+                                    <a class="dropdown-item" href="{{Route('logout')}}"><i data-feather="log-out" class="feather-sm text-danger me-1 ms-1"></i> Sair</a>
                                     <!-- <div class="dropdown-divider"></div> -->
                                     <!-- <div class="pl-4 p-2"><a href="#" class="btn d-block w-100 btn-info rounded-pill">View Profile</a></div> -->
                                 </div>
@@ -487,7 +487,7 @@
                     <!-- item-->
                     <a href="https://mail.google.com/mail" target="_blank" class="link" data-bs-toggle="tooltip" data-bs-placement="top" title="Email"><i class="mdi mdi-gmail"></i></a>
                     <!-- item-->
-                    <a href="" class="link" data-bs-toggle="tooltip" data-bs-placement="top" title="Logout"><i class="mdi mdi-power"></i></a>
+                    <a href="{{Route('logout')}}" class="link" data-bs-toggle="tooltip" data-bs-placement="top" title="Logout"><i class="mdi mdi-power"></i></a>
                 </div>
                 <!-- End Bottom points-->
             </aside>
