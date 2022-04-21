@@ -12,6 +12,8 @@ class MailModels extends Model
 
     public $table = 'sys_mail_models';
 
+    protected $primaryKey = 'id_mail_model';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -29,7 +31,7 @@ class MailModels extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'mail_model_subject' => 'char',
+        'mail_model_subject' => 'string',
         'mail_model_body' => 'string',
         'mail_model_type' => 'integer',
     ];

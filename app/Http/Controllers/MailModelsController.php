@@ -46,10 +46,8 @@ class MailModelsController extends Controller
         try{
             $MailModel = MailModels::create($input);
             // chamar a função para enviar o email de confirmação de cadastro
-            Flash::success('Modelo criado com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return redirect(route("mail_model.create", $input));
         }
         
@@ -71,15 +69,13 @@ class MailModelsController extends Controller
         
         try{
             $MailModel->update($input);
-            Flash::success('Modelo atualizado com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
-            return redirect(route("mail_model.create", $input));
+            return false;
         }
         
 
-        return view("mail_model.create");
+        return view("mail_model.edit", compact('MailModel'));
     }
 
     public function sendEmail($user_id, $type){
@@ -133,10 +129,8 @@ class MailModelsController extends Controller
 
         try{
             $MailModel->delete();
-            Flash::success('Modelo deletado com sucesso.');
         }
         catch(Exception $e){
-            Flash::error('HOUVE ALGUM ERRO, TENTE NOVAMENTE.');
             return view('mail_model.delete');
         }
 
