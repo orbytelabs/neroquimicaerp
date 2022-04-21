@@ -2,6 +2,28 @@
 @push('css')
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
+<style>
+  .select2-results__group:hover{
+    background-color: #5897fb;
+    color: white;
+    cursor: pointer;
+  }
+
+  .select2-results__option.select2-results__option--selectable:not(:hover){
+    color: #67757c;
+    background: white;
+  }
+
+  .select2-results__group:hover+ul .select2-results__option.select2-results__option--selectable{
+    background-color: #eef5f9;
+    /* color: white; */
+  }
+
+  .select2-results__option--selected{
+    background-color: #ddd !important;
+    color: #67757c;
+  }
+</style>
 @endpush
 @section('content')
 <div class="col-12">
@@ -202,6 +224,7 @@
           placeholder: 'Escolha as permições',
           // minimumInputLength: 1,
           multiple: true,
+          closeOnSelect: false,
           ajax: {
             url: '{{route("routes.getToSelect")}}',
             type: 'get',
@@ -214,36 +237,64 @@
               };
             },
             processResults: function (data) {
-              console.log(data)
+              global_data = data;
               return {
                 results: data
               };
             },
             cache: true
           },
-          query: function(options) {
-            console.log(options);
-            var selectedIds = options.element.select2('val');
-            var selectableGroups = $.map(this.data, function(group) {
-              var areChildrenAllSelected = true;
-              $.each(group.children, function(i, child) {
-                if (selectedIds.indexOf(child.id) < 0) {
-                  areChildrenAllSelected = false;
-                  return false; // Short-circuit $.each()
+        })
+
+        options_added = []
+        $('#select-user_routes').on('select2:open', function(e) {
+          $('#select2-select-user_routes-results').on('click', function(event) {
+            event.stopPropagation();
+            var data = $(event.target).html();
+            var selectedOptionGroup = data.toString().trim();
+            var groupchildren = [];
+
+
+            for (var i = 0; i < global_data.length; i++) {
+              if (selectedOptionGroup.toString() === global_data[i].text.toString()) {
+                for (var j = 0; j < global_data[i].children.length; j++) {
+                  groupchildren.push(global_data[i].children[j].id);
+                  if(options_added.indexOf(global_data[i].children[j].id) == -1){
+                    options_added.push(global_data[i].children[j].id);
+                    var opt = document.createElement('option');
+                    opt.value = global_data[i].children[j].id;
+                    opt.innerHTML = global_data[i].children[j].text;
+                    $('#select-user_routes').append(opt)
+                  }
                 }
-              });
-              return !areChildrenAllSelected ? group : null;
-            });
-            options.callback({ results: selectableGroups });
-          },
-        }).on('select2-selecting', function(e) {
-          var $select = $(this);
-          console.log(e);
-          if (e.val == '') { // Assume only groups have an empty id
-            e.preventDefault();
-            $select.select2('data', $select.select2('data').concat(e.choice.children));
-            $select.select2('close');
-          }
+              }
+            }
+
+            var options = [];
+            options = $('#select-user_routes').val();
+
+            if (options === null || options === '') {
+              options = [];
+            }
+
+            for (var i = 0; i < groupchildren.length; i++) {
+              var count = 0;
+              for (var j = 0; j < options.length; j++) {
+                if (options[j].toString() === groupchildren[i].toString()) {
+                  count++;
+                  break;
+                }
+              }
+
+              if (count === 0) {
+                options.push(groupchildren[i].toString());
+              }
+            }
+
+            $('#select-user_routes').val(options);
+            $('#select-user_routes').trigger('change'); // Notify any JS components that the value changed
+            $('#select-user_routes').select2('close');    
+          });
         });
       });
 
