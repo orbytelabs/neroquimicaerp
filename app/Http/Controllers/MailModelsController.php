@@ -21,6 +21,19 @@ class MailModelsController extends Controller
         return view("mail_model.index"); // retornar para a index de users
     }
 
+    public function list(){
+        $mailModel = MailModels::all();
+
+        $table = [
+            "draw" => 1,
+            "recordsTotal" => count($mailModel),
+            "recordsFiltered" => count($mailModel),
+            'data' => $mailModel,
+        ];
+
+        return $table;
+    }
+
     public function create(){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
@@ -47,8 +60,9 @@ class MailModelsController extends Controller
     public function edit($model_id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
+        $MailModel = MailModels::find($model_id);
 
-        return view("mail_model.edit");
+        return view("mail_model.edit", compact('MailModel'));
     }
 
     public function update(UpdateMailModel $request, $model_id){

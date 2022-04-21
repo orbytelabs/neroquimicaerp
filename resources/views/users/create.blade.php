@@ -201,6 +201,7 @@
         $("#select-user_routes").select2({
           placeholder: 'Escolha as permições',
           // minimumInputLength: 1,
+          multiple: true,
           ajax: {
             url: '{{route("routes.getToSelect")}}',
             type: 'get',
@@ -213,12 +214,35 @@
               };
             },
             processResults: function (data) {
-              // console.log(data)
+              console.log(data)
               return {
                 results: data
               };
             },
             cache: true
+          },
+          query: function(options) {
+            console.log(options);
+            var selectedIds = options.element.select2('val');
+            var selectableGroups = $.map(this.data, function(group) {
+              var areChildrenAllSelected = true;
+              $.each(group.children, function(i, child) {
+                if (selectedIds.indexOf(child.id) < 0) {
+                  areChildrenAllSelected = false;
+                  return false; // Short-circuit $.each()
+                }
+              });
+              return !areChildrenAllSelected ? group : null;
+            });
+            options.callback({ results: selectableGroups });
+          },
+        }).on('select2-selecting', function(e) {
+          var $select = $(this);
+          console.log(e);
+          if (e.val == '') { // Assume only groups have an empty id
+            e.preventDefault();
+            $select.select2('data', $select.select2('data').concat(e.choice.children));
+            $select.select2('close');
           }
         });
       });

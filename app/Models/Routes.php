@@ -50,6 +50,7 @@ class Routes extends Model
 
         $groups = [];
         $posics = [];
+        $i = 0;
         
         foreach($routes as $index => $data){
             $pos = array_search($data['route_group'], $posics);
@@ -61,7 +62,9 @@ class Routes extends Model
                 ]);
             }
             else{
+                $i++;
                 array_push($groups,[
+                    "id" => $i,
                     "text" => $data['route_group'],
                     "children" => [
                         [
