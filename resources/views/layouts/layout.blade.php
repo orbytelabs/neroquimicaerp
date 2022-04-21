@@ -392,6 +392,21 @@
                             </li>
 
                             <li class="sidebar-item">
+                                <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                    <i class="ti-settings"></i>
+                                    <span class="hide-menu">Configurações </span>
+                                </a>
+                                <ul aria-expanded="false" class="collapse first-level">
+                                    <li class="sidebar-item">
+                                        <a href="index.html" class="sidebar-link">
+                                            <i class="ti-settings"></i>
+                                            <span class="hide-menu"> Modelos de email </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="sidebar-item">
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('users.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-account"></i>
                                     <span class="hide-menu">Usuários</span>

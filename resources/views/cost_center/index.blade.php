@@ -16,9 +16,9 @@
           <h4 class="card-title">Centro de Custo</h4>
           <div class="ms-auto">
             <div class="btn-group">
-              
-                <button type="button" onclick="openModalCreateCostCenter()" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" > Novo Centro de Custo </button>
-              
+              <a href="{{route('cost_center.create')}}">
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" > Novo Centro de Custo </button>
+              </a>
             </div>
           </div>
         </div>
@@ -44,44 +44,6 @@
   </div>
   <!-- Column -->
 </div>
-
-
-<!-- Modal cost editcenter create -->
-<div id="modal-costcenter-create" class="modal fade" tabindex="-1"aria-hidden="true">
-   <div class="modal-dialog">
-      <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title h4" id="exampleModalFullscreenLabel">Novo Centro de Custo</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>  
-         <div class="modal-body">
-            <form class="ps-3 pe-3" action="#">
-               
-               <div class="mb-3">
-                  <label for="emailaddress">Nome</label>
-                  <input class="form-control" type="text" id="cost_center_name" name="cost_center_name"
-                     required="">
-               </div>
-               <div class="row mb-3">
-                <div class="col-md-12">
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" checked type="checkbox" role="switch" name="client_active" id="client_active">
-                      <label class="form-check-label text-info" for="client_active">Centro de custo ativo?</label>
-                    </div>
-                </div>
-              </div>
-               <div class="mb-3 text-center">
-                  <button class="btn btn-light-info text-info font-weight-medium" type="submit">Salvar</button>
-                  <button class="btn btn-danger text-info font-weight-medium" data-bs-dismiss="modal">Cancelar</button>
-               </div>
-            </form>
-         </div>
-      </div>
-      <!-- /.modal-content -->
-   </div>
-   <!-- /.modal-dialog -->
-</div>
-<!-- /.modal -->
 
 <!-- Modal cost center edit -->
 <div id="modal-costcenter-edit" class="modal fade" tabindex="-1"aria-hidden="true">

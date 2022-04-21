@@ -7,7 +7,7 @@
 <div class="col-12">
             <div class="card mx-2">
               <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Criar novo usuário</h4>
+                <h4 class="card-title mb-0">Novo usuário</h4>
               </div>
               <div class="card-body">
                 <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-create-users">

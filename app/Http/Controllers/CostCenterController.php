@@ -14,7 +14,7 @@ class CostCenterController extends Controller
 
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de centro de custo (possivelmente um datatable)
-        return view("costCenter.index"); // retornar para a index de users
+        return view("cost_center.index"); // retornar para a index de users
     }
 
     public function list(){

@@ -5,10 +5,18 @@
 @endpush
 @section('content')
 <div class="col-12">
-            <div class="card mx-2">
+<div class="card mx-2">
               <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Nova Conta bancária</h4>
+                <h4 class="card-title mb-0">Conta bancária</h4>
               </div>
+              <div class="ms-2 mt-2">
+                <div class="btn-group">
+                 <a href="/">
+                  <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Transações </button>
+                 </a>
+                 </div>
+                </div>
+              
               <div class="card-body">
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-accounts">
                   @csrf
