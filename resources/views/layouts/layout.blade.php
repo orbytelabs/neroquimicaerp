@@ -299,25 +299,25 @@
                             <!-- ============================================================== -->
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle waves-effect waves-dark" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <img src="/images/users/1.jpg" alt="user" width="30" class="profile-pic rounded-circle" />
+                                    <img src="/images/users/{{Auth::user()->user_img}}" alt="user" width="30" class="profile-pic rounded-circle" />
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end user-dd animated flipInY">
                                     <div class="d-flex no-block align-items-center p-3 bg-info text-white mb-2">
-                                        <div class=""><img src="/images/users/1.jpg" alt="user" class="rounded-circle" width="60" /></div>
+                                        <div class=""><img src="/images/users/{{Auth::user()->user_img}}" alt="user" class="rounded-circle" width="60" /></div>
                                         <div class="ms-2">
                                             <h4 class="mb-0 text-white">{{Auth::user()->user_f_name . Auth::user()->user_s_name}}</h4>
                                             <p class="mb-0">{{Auth::user()->user_email}}</p>
                                         </div>
                                     </div>
-                                    <a class="dropdown-item" href="#"><i data-feather="user" class="feather-sm text-info me-1 ms-1"></i> My Profile</a>
-                                    <a class="dropdown-item" href="#"><i data-feather="credit-card" class="feather-sm text-info me-1 ms-1"></i> My Balance</a>
-                                    <a class="dropdown-item" href="#"><i data-feather="mail" class="feather-sm text-success me-1 ms-1"></i> Inbox</a>
+                                    <a class="dropdown-item" href="#"><i data-feather="user" class="feather-sm text-info me-1 ms-1"></i> Meu Perfil</a>
+                                    <!-- <a class="dropdown-item" href="#"><i data-feather="credit-card" class="feather-sm text-info me-1 ms-1"></i> </a> -->
+                                    <!-- <a class="dropdown-item" href="#"><i data-feather="mail" class="feather-sm text-success me-1 ms-1"></i> Inbox</a> -->
                                     <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item" href="#"><i data-feather="settings" class="feather-sm text-warning me-1 ms-1"></i> Account Setting</a>
+                                    <a class="dropdown-item" href="#"><i data-feather="settings" class="feather-sm text-warning me-1 ms-1"></i> Configurações</a>
                                     <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item" href="#"><i data-feather="log-out" class="feather-sm text-danger me-1 ms-1"></i> Logout</a>
-                                    <div class="dropdown-divider"></div>
-                                    <div class="pl-4 p-2"><a href="#" class="btn d-block w-100 btn-info rounded-pill">View Profile</a></div>
+                                    <a class="dropdown-item" href="#"><i data-feather="log-out" class="feather-sm text-danger me-1 ms-1"></i> Sair</a>
+                                    <!-- <div class="dropdown-divider"></div> -->
+                                    <!-- <div class="pl-4 p-2"><a href="#" class="btn d-block w-100 btn-info rounded-pill">View Profile</a></div> -->
                                 </div>
                             </li>
                         </ul>
@@ -362,7 +362,7 @@
                                 </a>
                                 <ul aria-expanded="false" class="collapse first-level">
                                     <li class="sidebar-item">
-                                        <a href="index.html" class="sidebar-link">
+                                        <a href="{{route('home')}}" class="sidebar-link">
                                             <i class="mdi mdi-adjust"></i>
                                             <span class="hide-menu"> Dashboard </span>
                                         </a>
@@ -383,6 +383,21 @@
                             <li class="nav-small-cap">
                                 <i class="mdi mdi-dots-horizontal"></i>
                                 <span class="hide-menu">Gerência</span>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                    <i class="mdi mdi-star"></i>
+                                    <span class="hide-menu">Cadastros </span>
+                                </a>
+                                <ul aria-expanded="false" class="collapse first-level">
+                                    <li class="sidebar-item">
+                                        <a href="{{route('home')}}" class="sidebar-link">
+                                            <i class="mdi mdi-adjust"></i>
+                                            <span class="hide-menu"> Dashboard </span>
+                                        </a>
+                                    </li>
+                                </ul>
                             </li>
 
                             <li class="sidebar-item">
@@ -482,12 +497,20 @@
             <!-- ============================================================== -->
             <!-- Page wrapper  -->
             <!-- ============================================================== -->
+            {{url('/');}}
             <div class="page-wrapper">
                 <div class="row page-titles">
                     <div class="col-md-5 col-12 align-self-center">
-                        <h3 class="text-themecolor mb-0">Home</h3>
+                        <h3 class="text-themecolor mb-0">{{ucfirst(explode('/', Request::url())[count(explode('/', Request::url()))-1])}}</h3>
                         <ol class="breadcrumb mb-0 p-0 bg-transparent">
-                            <li class="breadcrumb-item"><a href="javascript:void(0)">Home</a></li>
+                            <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
+                            <?php $link = ''; ?>
+                            @foreach (explode('/', Request::url()) as $index => $part)
+                                @if($index > 2)
+                                    <?php $link = $link . '/' . $part ?>
+                                    <li class="breadcrumb-item"><a href="{{$link}}">{{ucfirst($part)}}</a></li>
+                                @endif
+                            @endforeach
                         </ol>
                     </div>
                 </div>
