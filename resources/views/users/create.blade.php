@@ -21,6 +21,7 @@
                         name="user_f_name"
                         class="form-control"
                         required
+                        onkeyup="makeUserName(1)"
                         data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
@@ -33,6 +34,7 @@
                         name="user_s_name"
                         class="form-control"
                         required
+                        onkeyup="makeUserName(2)"
                         data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
@@ -252,7 +254,24 @@
           $("#imginput").attr('src', e.target.result);
         });
       });
+      
+      function makeUserName(index) {
+        fname = "";
+        sname = "";
+        data = "";
 
+
+        if(index == 2){
+          data = $("[name='user_s_name']").val();
+          data = data.split(' ');
+          sname = data[data.length-1]
+        }
+
+        
+        fname = $("[name='user_f_name']").val();
+        user = fname.toLowerCase() + '.' + sname.toLowerCase();
+        $("[name='username']").val(user);
+      }
 
     </script>
 @endpush
