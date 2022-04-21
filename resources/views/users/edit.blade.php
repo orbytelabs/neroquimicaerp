@@ -1,6 +1,5 @@
 @extends('layouts.layout')
 @push('css')
-<link href="/css/select2.css" rel="stylesheet" />
 <link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
 @endpush
 @section('content')
@@ -10,7 +9,7 @@
                 <h4 class="card-title mb-0">Criar novo usuário</h4>
               </div>
               <div class="card-body">
-                <form class="mt-4" novalidate method="post" id="form-create-users">
+                <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-update-users">
                   @csrf
                   <div class="mb-3 form-group row">
                     <div class="col-md-6">
@@ -82,43 +81,12 @@
                     </div>
                   </div>
                   <div class="mb-3 form-group">
-                    <label>Senha<span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <input
-                        type="password"
-                        name="user_password"
-                        value="{{$user->user_password}}"
-                        class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label
-                      >Confirmação de Senha<span class="text-danger"
-                        >*</span
-                      ></label
-                    >
-                    <div class="controls">
-                      <input
-                        type="password"
-                        name="password2"
-                        value="{{$user->password2}}"
-                        data-validation-match-match="user_password"
-                        class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
                   <label
                       >Anexar imagem<span class="text-danger">*</span></label
                     >
                     <div class="controls">
                       <div class="col-md-3">
-                        <img id="imginput" src="/images/users/{{$user->user_img}}" class="img-thumbnail" alt="imagem usuário">
+                        <img id="imginput" src="/images/users/{{($user->user_img ? $user->user_img : '1.jpg')}}" class="img-thumbnail" alt="imagem usuário">
                       </div>
                       <input
                         id="inputimg"
@@ -131,24 +99,25 @@
                   <div class="mb-3 form-group">
                     <label>Permissões <span class="text-danger">*</span></label>
                     <div class="controls">
-                      <select id="selectcountry" name="country[]" class="form-control" multiple></select>
+                      <select id="select-user_routes" name="user_routes[]" class="form-control" multiple>
+                        @foreach($user_routes as $route)
+                          <option selected value="{{$route->id_route}}">{{$route->route_name}}</option>
+                        @endforeach
+                      </select>
                     </div>
                   </div>
                   <div class="text-xs-right">
                     <button
                       type="submit"
-                      id="ts-success"
                       class="btn btn-info rounded-pill px-4"
                     >
                       Salvar
                     </button>
-                    <button
-                      type="button"
-                      class="btn btn-danger rounded-pill px-4"
-                      onclick="infomsg();"
-                    >
-                      Cancelar
-                    </button>
+                    <a href="{{route('users.index')}}">
+                      <button type="button" class="btn btn-danger rounded-pill px-4">
+                          Cancelar
+                      </button>
+                   </a>
                   </div>
                 </form>
               </div>
@@ -189,9 +158,6 @@
     <script src="{{url('/js/libs/inputmask/dist/inputmask/jquery.inputmask.js')}}"></script>
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
     <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
-    <!-- select2 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
-    <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
     <script>
        !(function (window, document, $) {
@@ -200,24 +166,51 @@
           preventSubmit: true,
           submitSuccess: function($form, event){
             event.preventDefault();
-            createUsers();
+            updateUsers();
           }
         });
       })(window, document, jQuery);
 
-      function createUsers(){
-        console.log("teste");
-        $.ajax({
-          url : "{{route('users.store')}}",
-          type : 'post',
-          data : $("#form-create-users").serialize(),
-          beforeSend : function(){
-            // chamar loading.
+      $(function(){
+        // chamar os dados para o select2 de rotas
+        $("#select-user_routes").select2({
+          placeholder: 'Escolha as permições',
+          ajax: {
+            url: '{{route("routes.getToSelect")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+              return {
+                q: params.term, // search term
+                page: params.page
+              };
+            },
+            processResults: function (data) {
+              return {
+                results: data
+              };
+            },
+            cache: true
           }
+        });
+      });
+
+      function updateUsers(){
+        var $form = document.getElementById("form-update-users")
+        $form = new FormData($form)
+        
+        $.ajax({
+          url : "{{route('users.update', $user->id_user)}}",
+          type : 'post',
+          data : $form,
+          contentType: false,
+          // cache: false,
+          processData: false,
         })
         .done(function(msg){
           // chamar função de acerto.
-          successmsg("Usuário cadastrado com sucesso!!!");
+          successmsg("Usuário atualizado com sucesso!!!");
           setTimeout(() => {
             window.location.replace("{{route('users.index')}}")
           }, 1500);

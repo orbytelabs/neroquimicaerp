@@ -17,6 +17,25 @@
         <link rel="stylesheet" href="js/libs/apexcharts/dist/apexcharts.css" />
         <!-- Custom CSS -->
         <link href="/css/style.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+        <style>
+            .modal{
+                z-index: 1041 !important;
+            }
+
+            .select2.select2-container.select2-container--default{
+                width: 100% !important;
+            }
+
+            .select2.select2-container.select2-container--default .select2-selection.select2-selection--single{
+                height: 36px !important;
+                padding-top: 3px !important;
+            }
+
+            .select2-search.select2-search--inline .select2-search__field{
+                height: 24px !important;
+            }
+        </style>
         @stack('css')
     </head>
     <body>
@@ -517,5 +536,6 @@
         <!-- ============================================================== -->
         <div class="chat-windows"></div>
         @stack('scripts')
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     </body>
 </html>

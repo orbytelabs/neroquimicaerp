@@ -1,6 +1,6 @@
 @extends('layouts.layout')
 @push('css')
-<link href="/css/select2.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
 @endpush
 @section('content')
@@ -124,7 +124,7 @@
                   <div class="mb-3 form-group">
                     <label>Permissões <span class="text-danger">*</span></label>
                     <div class="controls">
-                      <select id="selectcountry" name="country[]" class="form-control" multiple></select>
+                      <select id="select-user_routes" name="user_routes[]" class="form-control" multiple></select>
                     </div>
                   </div>
                   <div class="text-xs-right">
@@ -180,12 +180,11 @@
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
     <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
     <!-- select2 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
-    <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
+    
 
     <script>
-       !(function (window, document, $) {
-        "use strict";
+      !(function (window, document, $) {
+      "use strict";
         $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
           preventSubmit: true,
           submitSuccess: function($form, event){
@@ -194,6 +193,33 @@
           }
         });
       })(window, document, jQuery);
+
+      $(function(){
+        // chamar os dados para o select2 de rotas
+        $("#select-user_routes").select2({
+          placeholder: 'Escolha as permições',
+          // minimumInputLength: 1,
+          ajax: {
+            url: '{{route("routes.getToSelect")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            data: function (params) {
+              return {
+                q: params.term, // search term
+                page: params.page
+              };
+            },
+            processResults: function (data) {
+              // console.log(data)
+              return {
+                results: data
+              };
+            },
+            cache: true
+          }
+        });
+      });
 
       function createUsers(){
         var $form = document.getElementById("form-create-users")

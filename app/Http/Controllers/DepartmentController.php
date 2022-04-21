@@ -23,15 +23,13 @@ class DepartmentController extends Controller
 
     public function getToSelect(Request $request){
         $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
 
-        if($request->has('q')){
-            $search = $request->q;
-
-            $data = Department::selectRaw('id_department as id, department_name as name')
-            ->whereRaw('department_name like "%'.$search.'%"')
-            ->get();
-        }
-
+        $data = Department::selectRaw('id_department as id, department_name as name')
+        ->whereRaw('department_name like "%'.$search.'%"')
+        ->get();
+        
         return response()->json($data);
     }
 

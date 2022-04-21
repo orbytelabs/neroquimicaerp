@@ -1,7 +1,6 @@
 @extends('layouts.layout')
 @push('css')
 <link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
 <style>
   .pull-left{float:left!important;}
@@ -83,6 +82,7 @@
                                 required
                                 data-validation-required-message="Esse campo é obrigatório"
                             >
+
                             </select>
                         </div>
                     </div>
@@ -231,13 +231,9 @@
     <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
     <script src="{{url('/js/notification-toast.js')}}"></script>
     <!-- select2 -->
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
-
     <script>
         $(function(){
             listStocks();
-
             $("#modal-edit-stock-id_department, #modal-create-stock-id_department").select2({
                 placeholder: 'Escolha um departamento',
                 ajax: {
@@ -255,13 +251,7 @@
                     cache: true
                 }
             });
-
-            // setDepartmentSelect2();
         });
-
-        function setDepartmentSelect2(){
-            
-        }
 
         function listStocks(){
           $('#list-stocks').DataTable( {

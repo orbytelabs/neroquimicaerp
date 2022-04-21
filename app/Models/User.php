@@ -42,7 +42,7 @@ class User extends Authenticatable
         'updated_at',
         'id_department'
     ];
-
+    
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -72,6 +72,11 @@ class User extends Authenticatable
         'id_status' => 'integer',
         'id_department' => 'integer',
     ];
+
+    public function routes()
+    {
+        return $this->belongsToMany(Routes::class, 'sys_users_access', 'id_user', 'id_route');
+    }
 
     public static function hasPermission($route, $method){
         $route = preg_replace("/[0-9]+/", "{id}", $route);

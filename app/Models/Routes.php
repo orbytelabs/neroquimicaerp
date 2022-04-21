@@ -6,11 +6,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+
 class Routes extends Model
 {
     use HasFactory, SoftDeletes;
 
     public $table = 'sys_routes';
+
+    protected $primaryKey = 'id_route';
 
     /**
      * The attributes that are mass assignable.
@@ -20,6 +23,8 @@ class Routes extends Model
     protected $fillable = [
         'route',
         'route_method',
+        'group',
+        'route_name',
     ];
 
     /**
@@ -28,7 +33,48 @@ class Routes extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'route' => 'char',
-        'route_method' => 'char',
+        'route' => 'string',
+        'route_method' => 'string',
+        'route_group' => 'string',
+        'route_name' => 'string',
     ];
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'sys_users_access', 'id_route', 'id_user');
+    }
+
+    public static function getToSelect($search){
+        $routes = Routes::selectRaw('route, id_route, route_method, route_group, route_name')
+        ->whereRaw('route_name like "%'.$search.'%"')->get()->toArray();
+
+        $groups = [];
+        $posics = [];
+        
+        foreach($routes as $index => $data){
+            $pos = array_search($data['route_group'], $posics);
+            
+            if(is_numeric($pos)){
+                array_push($groups[$pos]['children'], [
+                    "id" => $data['id_route'],
+                    "text" => $data['route_name'],
+                ]);
+            }
+            else{
+                array_push($groups,[
+                    "text" => $data['route_group'],
+                    "children" => [
+                        [
+                            "id" => $data['id_route'],
+                            "text" => $data['route_name'],
+                        ]
+                    ]
+                ]);
+
+                array_push($posics, $data['route_group']);
+            }
+        }
+
+        return $groups;
+    }
 }
