@@ -91,7 +91,7 @@
                         <!-- ============================================================== -->
                         <!-- Logo -->
                         <!-- ============================================================== -->
-                        <a class="navbar-brand" href="index.html">
+                        <a class="navbar-brand" href="{{Route('home')}}">
                             <!-- Logo icon -->
                             <b class="logo-icon">
                                 <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
@@ -372,47 +372,11 @@
                             <li class="nav-small-cap">
                                 <i class="mdi mdi-dots-horizontal"></i>
                                 <span class="hide-menu">Apps</span>
-                            </li>
-                            <li class="sidebar-item">
-                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="app-calendar.html" aria-expanded="false">
-                                    <i class="mdi mdi-calendar"></i>
-                                    <span class="hide-menu">Calendar</span>
-                                </a>
-                            </li>
+                           
 
                             <li class="nav-small-cap">
                                 <i class="mdi mdi-dots-horizontal"></i>
                                 <span class="hide-menu">Gerência</span>
-                            </li>
-
-                            <li class="sidebar-item">
-                                <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
-                                    <i class="mdi mdi-star"></i>
-                                    <span class="hide-menu">Cadastros </span>
-                                </a>
-                                <ul aria-expanded="false" class="collapse first-level">
-                                    <li class="sidebar-item">
-                                        <a href="{{route('home')}}" class="sidebar-link">
-                                            <i class="mdi mdi-adjust"></i>
-                                            <span class="hide-menu"> Dashboard </span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </li>
-
-                            <li class="sidebar-item">
-                                <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
-                                    <i class="ti-settings"></i>
-                                    <span class="hide-menu">Configurações </span>
-                                </a>
-                                <ul aria-expanded="false" class="collapse first-level">
-                                    <li class="sidebar-item">
-                                        <a href="{{route('mailModels.edit', '1')}}" class="sidebar-link">
-                                            <i class="ti-settings"></i>
-                                            <span class="hide-menu"> Modelos de email </span>
-                                        </a>
-                                    </li>
-                                </ul>
                             </li>
 
                             <li class="sidebar-item">
@@ -475,6 +439,24 @@
                                 </a>
                             </li>
 
+                            <li class="nav-small-cap">
+                                <i class="mdi mdi-dots-horizontal"></i>
+                                <span class="hide-menu">Configurações</span>
+                            </li>
+                            
+                            <li class="sidebar-item">
+                                <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                    <i class="mdi mdi-email"></i>
+                                    <span class="hide-menu">Modelos de Email </span>
+                                </a>
+                                <ul aria-expanded="false" class="collapse first-level">
+                                    <li class="sidebar-item">
+                                        <a href="{{route('mailModels.edit', '1')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Cadastro </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
                         </ul>
                     </nav>
                     <!-- End Sidebar navigation -->
