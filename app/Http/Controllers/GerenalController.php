@@ -6,7 +6,19 @@ use Illuminate\Http\Request;
 
 class GerenalController extends Controller
 {
-    function ConsultarCnpj($cnpj) {
+
+    function getCep($cep){
+
+
+        // formatar o cep removendo caracteres nao numericos
+        $cep = preg_replace("/[^0-9]/", "", $cep);
+        $url = "http://viacep.com.br/ws/$cep/xml/";
+      
+        $resp = simplexml_load_file($url);
+        return $resp;
+      }
+      
+    function getCNPJ($cnpj) {
 
         /* 
             method responsible for getting at CNPJ in api WS.
