@@ -42,7 +42,7 @@
 
                                     <div class="form-floating mb-3">
                                         <input type="password" class="form-control form-input-bg" id="text-password" name="password" placeholder="*****" required>
-                                        <label for="text-password">Password</label>
+                                        <label for="text-password">Senha</label>
                                         <div class="invalid-feedback">
                                           Campo Obrigatório
                                         </div>
@@ -70,11 +70,12 @@
                                 
                                 <div class="mt-4 pt-4">
                                     <!-- Form -->
-                                    <form method="post" action="#">
+                                    <form id="form-forgot-password" method="post" action="#">
                                         <!-- email -->
+                                        @csrf
                                         <div class="mb-4 pb-2 content-recover">
                                             <div class="form-floating remove">
-                                                <input class="form-control form-input-bg" type="email" required="" id="recovery-email" placeholder="Email address">
+                                                <input class="form-control form-input-bg" name="email" type="email" required="" id="recovery-email" placeholder="Email address">
                                                 <label for="tb-email">Email</label>
                                             </div>
                                             <div class="spinner-border position-absolute bottom-40 end-50 text-info" id="loading" role="status">
@@ -122,22 +123,16 @@
             $('#to-login').hide();
             $.ajax({
             method: "POST",
-            url: "request_rezet_password",
-            data: {user_email: $('#recovery-email').val()}
+            url: "{{route('forgotPassword')}}",
+            data: $("#form-forgot-password").serialize(),
             })
             .done(function( msg ) {
-                if(msg.success) {
-                    $('.content-recover').html('<div class="alert alert-success" role="alert">'+msg.message+'</div>')
-                    $('#recover-btn').toggleClass('visually-hidden');
-                }else{
-                    $('.content-recover').html('<div class="alert alert-success" role="alert">'+msg.message+'</div>')
-                    $('#recover-btn').toggleClass('visually-hidden');
-                }
-                
+                $('.content-recover').html('<div class="alert alert-success" role="alert">E-mail de recuperação de senha enviado.</div>')
+                $('#recover-btn').toggleClass('visually-hidden');
             })
             .fail(function ( err ){
                 $('#recover-btn').toggleClass('visually-hidden');
-                $('.content-recover').html('<div class="alert alert-danger" role="alert">'+err.message+'</div>')
+                $('.content-recover').html('<div class="alert alert-danger" role="alert">'+(err.message ? err.message : 'Ocorreu um erro!')+'</div>')
             })
             setTimeout(function(){ 
             }, 3000);

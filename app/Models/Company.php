@@ -16,6 +16,7 @@ class Company extends Model
         "company_email_password",
     ];
 
+    protected $primaryKey = 'id_company';
     /**
      * The attributes that are mass assignable.
      *
@@ -33,7 +34,7 @@ class Company extends Model
         'company_ie',
         'company_service_charge',
         'company_pis',
-        'comapny_irpj',
+        'company_irpj',
         'company_csll',
     ];
 
@@ -45,16 +46,16 @@ class Company extends Model
     protected $casts = [
         'company_name' => 'string',
         'company_phone' => 'integer',
-        'company_address' => 'char',
+        'company_address' => 'string',
         'company_smtp_port' => 'integer',
-        'company_smtp_host' => 'char',
+        'company_smtp_host' => 'string',
         'company_email' => 'string',
-        'company_email_password' => 'char',
+        'company_email_password' => 'string',
         'company_cnpj' => 'integer',
         'company_ie' => 'integer',
         'company_service_charge' => 'integer',
         'company_pis' => 'integer',
-        'comapny_irpj' => 'integer',
+        'company_irpj' => 'integer',
         'company_csll' => 'integer',
     ];
 }

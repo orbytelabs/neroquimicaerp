@@ -103,5 +103,124 @@ class SetupSeeder extends Seeder
         ]];
 
         DB::table('sys_users_access')->insert($user_permission);
+
+        $mail_model = [[
+            'mail_model_subject' => 'Confirmação de cadastro',
+            'mail_model_body' => 'Email de confirmação de cadastro teste.',
+            'mail_model_type' => 1,
+            "created_at"        => $currentTimestamp,
+            "updated_at"        => $currentTimestamp,
+        ]];
+
+        DB::table('sys_mail_models')->insert($mail_model);
+
+        $shipping = [[
+            'shipping_name' => 'teste',
+            'shipping_corporate_name' => 'teste',
+            'shipping_ie' => 123,
+            'shipping_cep' => 31370210,
+            'shipping_address_street' => 'Rua Arnoldo Wolff Gaensly',
+            'shipping_address_number' => 514,
+            'shipping_address_district' => 'Atuba',
+            'shipping_address_city' => 'Curitiba',
+            'shipping_address_state' => 'PR',
+            'shipping_address_country' => 'Brasil',
+            'shipping_active' => 1,
+            'created_by' => 1,
+            "created_at" => $currentTimestamp,
+            "updated_at" => $currentTimestamp,
+        ]];
+
+        DB::table('sys_shippings')->insert($shipping);
+
+        $provider = [[
+            'provider_name' => 'teste',
+            'provider_corporate_name' => 'teste',
+            'provider_ie' => 123,
+            'provider_cep' => 31370210,
+            'provider_address_street' => 'Rua Arnoldo Wolff Gaensly',
+            'provider_address_number' => 514,
+            'provider_address_district' => 'Atuba',
+            'provider_address_city' => 'Curitiba',
+            'provider_address_state' => 'PR',
+            'provider_address_country' => 'Brasil',
+            'provider_active' => 1,
+            'created_by' => 1,
+            "created_at" => $currentTimestamp,
+            "updated_at" => $currentTimestamp,
+        ]];
+
+        DB::table('sys_providers')->insert($provider);
+
+        $provider_rate =[[
+            'provider_rate_product' => 1,
+            'provider_rate_delivery' => 4,
+            'provider_rate_attendance' => 5,
+            'id_provider' => 1,
+            'created_by' => 1,
+            "created_at" => $currentTimestamp,
+            "updated_at" => $currentTimestamp,
+        ]];
+
+        DB::table('provider_rates')->insert($provider_rate);
+
+        $shipping_rate = [[
+            'shipping_rate_time' => 3,
+            'shipping_rate_attendance' => 5,
+            'id_shipping' => 1,
+            'created_by' => 1,
+            "created_at" => $currentTimestamp,
+            "updated_at" => $currentTimestamp,
+        ]];
+
+        DB::table('shipping_rates')->insert($shipping_rate);
+
+        $product_category = [[
+            'product_category_name' => 'teste',
+            'product_category_active' => 1,
+            'created_by' => 1,
+            "created_at" => $currentTimestamp,
+            "updated_at" => $currentTimestamp,
+        ]];
+
+        DB::table('sys_product_categorys')->insert($product_category);
+
+        $product_type = [[
+            'product_type_name' => 'teste',
+            'product_type_active' => 1,
+            'product_type_composition' => 1,
+            'created_by' => 1,
+            "created_at" => $currentTimestamp,
+            "updated_at" => $currentTimestamp,
+        ]];
+
+        DB::table('sys_product_types')->insert($product_type);
+
+        $notification_type = [[
+            'notification_type_name' => 'Cadastrar'
+        ]];
+
+        DB::table('notification_types')->insert($notification_type);
+
+        $company = [[
+            'company_name' => 'teste',
+            'company_phone' => '1111',
+            'company_address' => 'teste',
+            'company_smtp_port' => '587', //465
+            'company_smtp_host' => 'smtp.gmail.com',
+            'company_email' => 'teste',
+            'company_email_password' => 'teste',
+            'company_cnpj' => 1,
+            'company_ie' => 1,
+            'company_service_charge' => 1,
+            'company_pis' => 1,
+            'company_irpj' => 1,
+            'company_csll' => 1,
+            'company_cofins' => 1,
+            "created_at" => $currentTimestamp,
+            "updated_at" => $currentTimestamp,
+        ]];
+
+        DB::table('sys_company')->insert($company);
     }
 }

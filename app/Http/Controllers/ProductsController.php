@@ -3,9 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\User;
-use App\Http\Requests\StoreUser;
-use App\Http\Requests\UpdateUser;
+use App\Models\Products;
 use App\Http\Controllers\Controller;
 
 class ProductsController extends Controller
@@ -17,13 +15,16 @@ class ProductsController extends Controller
     }
 
     public function list(){
-        $users = User::selectRaw('id_user, user_f_name, user_s_name, user_email, user_cpf, DATE_FORMAT(created_at, "%d/%m/%Y") as created_at_format')->get()->toArray();
+        $products = Products::selectRaw('sys_products.*, sys_product_categorys.product_category_name, sys_product_types.product_type_name')
+                    ->join('sys_product_categorys', 'sys_product_categorys.id_product_category', '=', 'sys_products.id_product_category')
+                    ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
+                    ->get()->toArray();
         
         $table = [
             "draw" => 1,
-            "recordsTotal" => count($users),
-            "recordsFiltered" => count($users),
-            'data' => $users,
+            "recordsTotal" => count($products),
+            "recordsFiltered" => count($products),
+            'data' => $products,
         ];
 
         return $table;
@@ -37,57 +38,66 @@ class ProductsController extends Controller
 
     public function store(Request $request){
         $input = $request->all();
-
-        // criptografia basica do laravel
-        $input['password'] = bcrypt($input['password']);
-
-        // retirar mascara de cpf
-        $input['user_cpf'] =  str_replace('.', '', str_replace("-", "", $input['user_cpf']));
+        $input['product_active'] = isset($input['product_active']) && $input['product_active'] == 'on' ? true : false;
 
         try{
-            $user = User::create($input);
+            $product = Products::create($input);
+            $product->stock()->attach($input['id_stock']);
         }
         catch(Exception $e){
-            return redirect(route("products.create", $input));
+            return false;
         }
 
         return view("products.create");
     }
 
-    public function edit($user_id){
+    public function edit($product_id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
-        // provavelmente serao dados necessarios nos selects
-        $user = User::find($user_id);
+        $product = Products::selectRaw('sys_products.*, sys_product_categorys.product_category_name, sys_product_types.product_type_name')
+                    ->join('sys_product_categorys', 'sys_product_categorys.id_product_category', '=', 'sys_products.id_product_category')
+                    ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
+                    ->where('id_product', $product_id)
+                    ->get()->first();
 
-        return view("products.edit", compact('user'));
+        $product_stock = Products::selectRaw('sys_stock.id_stock as id, stock_name as name')
+                        ->leftJoin('sys_product_stocks', 'sys_product_stocks.id_product', '=', 'sys_products.id_product')
+                        ->leftJoin('sys_stock', 'sys_product_stocks.id_stock', '=', 'sys_stock.id_stock')
+                        ->where('sys_products.id_product', $product_id)
+                        ->get()->toArray();
+
+        return view("products.edit", compact('product', 'product_stock'));
     }
 
-    public function update(Request $request, $user_id){
+    public function update(Request $request, $product_id){
         $input = $request->all();
-        $user = Users::find($user_id);
+        $product = Products::find($product_id);
+
+        $input['product_active'] = isset($input['product_active']) && $input['product_active'] == 'on' ? true : false;
 
         try{
-            $user->update($input);
+            $product->update($input);
+            $product->stock()->detach();
+            $product->stock()->attach($input['id_stock']);
         }
         catch(Exception $e){
             return redirect(route("products.create", $input));
         }
 
 
-        return view("products.edit", compact('user'));
+        return view("products.index");
     }
 
-    public function show($user_id){
-        $user = User::find($user_id);
+    public function show($product_id){
+        $product = Products::find($product_id);
 
-        return view("products.show", compact('user'));
+        return view("products.show", compact('product'));
     }
 
-    public function destroy($user_id){
-        $user = User::find($user_id);
+    public function destroy($product_id){
+        $product = Products::find($product_id);
 
         try{
-            $user->delete();
+            $product->delete();
         }
         catch(Exception $e){
             return view('products.index');

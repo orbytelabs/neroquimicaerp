@@ -23,7 +23,7 @@
           </div>
         </div>
         <div>
-            <table id="list-clients" class="table table-bordered nowrap display">
+            <table id="list-products" class="table table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -36,7 +36,6 @@
                     <th>Descrição</th>
                     <th>Unidade</th>
                     <th>Patrimônio</th>
-                    <th>Estoque</th>
                     <th>Status</th>
                     <th></th>
                   </tr>
@@ -54,12 +53,12 @@
   <!-- Column -->
 </div>
 
-<!-- Modal delete client -->
+<!-- Modal delete product -->
 <div id="modal-delete-product" class="modal fade" tabindex="-1"
     aria-labelledby="danger-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <input type="hidden" id="modal-delete-client-id_client">
+            <input type="hidden" id="modal-delete-product-id_product">
             <div class="modal-header modal-colored-header bg-danger text-white">
                 <h4 class="modal-title" id="danger-header-modalLabel">Deletar Produto
                 </h4>
@@ -113,11 +112,11 @@
 
     <script>
         $(function(){
-            listClients();
+            listproducts();
         });
 
-        function listClients(){
-          $('#list-clients').DataTable( {
+        function listproducts(){
+          $('#list-products').DataTable( {
               processing: true,
               serverSide: true,
               autoWidth: true,
@@ -137,7 +136,7 @@
                     },
               },
               ajax: {
-                url: "{{route('clients.list')}}",
+                url: "{{route('products.list')}}",
                 dataSrc: 'data'
               },
               columns: [
@@ -146,21 +145,20 @@
                   { data: 'product_ncm' },
                   { data: 'product_cest' },
                   { data: 'product_sku' },
-                  { data: 'id_product_type' },
-                  { data: 'id_product_category' },
+                  { data: 'product_type_name' },
+                  { data: 'product_category_name' },
                   { data: 'product_description' },
                   { data: 'product_unit' },
-                  { data: 'product_stock' },
+                  { data: 'product_patrimony' },
                   { data: 'product_active', render: function(data){
-                    return data.toUpperCase();
+                    return data == 1 ? "Ativo" : "Inativo";
                   }},
-                  { data: 'client_address_city' },
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="clients/'+data.id_client+'/edit" class="text-primary edit">'
+                              +'<a href="products/'+data.id_product+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_client+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteProduct('+data.id_product+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
@@ -169,15 +167,15 @@
           });
         }
 
-        function openModalDeleteClient(client_id){
+        function openModalDeleteProduct(product_id){
           $("#modal-delete-product").modal('show');
-          $("#modal-delete-client-id_client").val(client_id);
+          $("#modal-delete-product-id_product").val(product_id);
         }
 
         function deleteProduct(){
-          $id = $("#modal-delete-client-id_client").val();
+          $id = $("#modal-delete-product-id_product").val();
           $.ajax({
-            url : "/clients/"+$id,
+            url : "/products/"+$id,
             type : 'delete',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){
@@ -185,14 +183,17 @@
             }
           })
           .done(function(msg){
-            $('#list-clients').DataTable().destroy()
-            $("#modal-delete-client").modal('hide');
-            successmsg("Cliente deletado com sucesso!!!");
-            listClients();
+            $('#list-products').DataTable().destroy()
+            $("#modal-delete-product").modal('hide');
+            successmsg("produto deletado com sucesso!!!");
+
+            setTimeout(() => {
+              listProducts();  
+            }, 500);
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
-            errormsg("Não foi possivel deletar o cliente");
+            errormsg("Não foi possivel deletar o produto");
           });
         }
     </script>

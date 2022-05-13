@@ -7,6 +7,7 @@ use App\Models\Shippings;
 use App\Http\Requests\StoreShipping;
 use App\Http\Requests\UpdateShipping;
 use App\Http\Controllers\Controller;
+use App\Models\ShippingRates;
 use Auth;
 
 class ShippingsController extends Controller
@@ -57,15 +58,17 @@ class ShippingsController extends Controller
             return redirect(route("shippings.create", $input));
         }
 
-        return view("shippings.create");
+        return $shippings;
     }
 
     public function edit($shipping_id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
         $shipping = Shippings::find($shipping_id);
+    $shipping_rates = ShippingRates::selectRaw('avg(shipping_rate_time) as avg_shipping_rate_time, avg(shipping_rate_attendance) as avg_shipping_rate_attendance')
+        ->where('id_shipping', $shipping_id)->first();
 
-        return view("shippings.edit", compact('shipping'));
+        return view("shippings.edit", compact('shipping', 'shipping_rates'));
     }
 
     public function update(UpdateShipping $request, $shipping_id){

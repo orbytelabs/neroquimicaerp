@@ -101,57 +101,69 @@
                     </div>
                 </div>
                 
-                <div class="col-md-8 form-group mb-3">
-                        <label>Descrição<span class="text-danger">*</span></label>
-                        <div class="controls">
-                        <textarea
-                          autocomplete="off"
-                          type="text"
-                          name="product_description"
-                          class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
-                          rows="3"
-                        ></textarea>
-                        </div>
-                    </div>
+                <div class="col-md-12 form-group mb-3">
+                  <label>Descrição<span class="text-danger">*</span></label>
+                  <div class="controls">
+                    <textarea
+                      autocomplete="off"
+                      type="text"
+                      name="product_description"
+                      class="form-control"
+                      required
+                      data-validation-required-message="Esse campo é obrigatório"
+                      rows="3"
+                    ></textarea>
+                  </div>
+                </div>
 
-                        <div class="mb-3 row">
-                          <div class="col-md-3 form-group">
-                            <label>Categoria<span class="text-danger">*</span></label>
-                            <div class="controls">
-                                <select 
-                                    id="id_product_category"
-                                    name="id_product_category"
-                                    class="form-control select2"
-                                    required
-                                    data-validation-required-message="Esse campo é obrigatório"
-                                >
-                                    <option>Categorias</option>
-                                </select>
-                            </div>
-                        </div>
+                  <div class="mb-3 row">
+                    <div class="col-md-3 form-group">
+                      <label>Categoria<span class="text-danger">*</span></label>
+                      <div class="controls">
+                          <select 
+                              id="id_product_category"
+                              name="id_product_category"
+                              class="form-control select2"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório"
+                          >
+                          </select>
+                      </div>
+                  </div>
 
-                        <div class="col-md-6 form-group">
-                            <label>Tipo<span class="text-danger">*</span></label>
-                            <div class="controls">
-                                <select 
-                                    id="id_product_type"
-                                    name="id_product_type"
-                                    class="form-control select2"
-                                    required
-                                    data-validation-required-message="Esse campo é obrigatório"
-                                >
-                                    <option>Tipos</option>
-                                </select>
-                            </div>
-                        </div>
+                  <div class="col-md-4 form-group">
+                      <label>Tipo<span class="text-danger">*</span></label>
+                      <div class="controls">
+                          <select 
+                              id="id_product_type"
+                              name="id_product_type"
+                              class="form-control select2"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório">
+                          </select>
+                      </div>
+                  </div>
+
+                  <div class="col-md-5 form-group">
+                      <label>Estoque<span class="text-danger">*</span></label>
+                      <div class="controls">
+                          <select 
+                              id="id_stock"
+                              name="id_stock[]"
+                              multiple
+                              class="form-control select2"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório">
+                          </select>
+                      </div>
+                  </div>
+                  
                 </div>
                 <div class="row mb-3">
                   <div class="col-md-12">
                     <div class="form-check form-switch">
-                      <input class="form-check-input" checked type="checkbox" role="switch" name="client_active" id="client_active">
-                      <label class="form-check-label text-info" for="client_active">Produto ativo?</label>
+                      <input class="form-check-input" checked type="checkbox" role="switch" name="product_active" id="product_active">
+                      <label class="form-check-label text-info" for="product_active">Produto ativo?</label>
                     </div>
                   </div>
                 </div>
@@ -223,48 +235,66 @@
           preventSubmit: true,
           submitSuccess: function($form, event){
             event.preventDefault();
-            createClient();
+            createProducts();
           }
         });
       })(window, document, jQuery);
 
       $("#id_product_category").select2({
-                placeholder: 'Escolha uma Categoria',
-                ajax: {
-                    url: '{{route("department.getToSelect")}}',
-                    type: 'get',
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function (data) {
-                        return {
-                            results: $.map(data, function(obj) {
-                                return { id: obj.id, text: obj.name };
-                            })
-                        };
-                    },
-                    cache: true
-                }
-            });
+        placeholder: 'Escolha uma Categoria',
+        ajax: {
+          url: '{{route("product_category.getToSelect")}}',
+          type: 'get',
+          dataType: 'json',
+          delay: 250,
+          processResults: function (data) {
+            return {
+              results: $.map(data, function(obj) {
+                return { id: obj.id, text: obj.name };
+              })
+            };
+          },
+          cache: true
+        }
+      });
 
-            $("#id_product_type").select2({
-                placeholder: 'Escolha uma Categoria',
-                ajax: {
-                    url: '{{route("department.getToSelect")}}',
-                    type: 'get',
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function (data) {
-                        return {
-                            results: $.map(data, function(obj) {
-                                return { id: obj.id, text: obj.name };
-                            })
-                        };
-                    },
-                    cache: true
-                }
-            });
+      $("#id_stock").select2({
+        placeholder: 'Escolha um tipo',
+        ajax: {
+          url: '{{route("stocks.getToSelect")}}',
+          type: 'get',
+          dataType: 'json',
+          delay: 250,
+          processResults: function (data) {
+            return {
+              results: $.map(data, function(obj) {
+                return { id: obj.id, text: obj.name };
+              })
+            };
+          },
+          cache: true
+        }
+      });
 
-      function createClient(){
+      $("#id_product_type").select2({
+        placeholder: 'Escolha um tipo',
+        ajax: {
+          url: '{{route("product_type.getToSelect")}}',
+          type: 'get',
+          dataType: 'json',
+          delay: 250,
+          processResults: function (data) {
+            return {
+              results: $.map(data, function(obj) {
+                return { id: obj.id, text: obj.name };
+              })
+            };
+          },
+          cache: true
+        }
+      });
+
+      function createProducts(){
         $.ajax({
           url : "{{route('products.store')}}",
           type : 'post',

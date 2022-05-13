@@ -10,27 +10,43 @@
                 <h4 class="card-title mb-0">Novo Centro de Custo</h4>
               </div>
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-create-clients">
+                <form autocomplete="off" class="mt-4" novalidate id="form-create-cost_center">
                   @csrf
-                  <div class="mb-3">
-                  <label for="emailaddress">Nome</label>
-                  <input class="form-control" type="text" id="cost_center_name" name="cost_center_name"
-                     required="">
-               </div>
-               <div class="row mb-3">
-                <div class="col-md-12">
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" checked type="checkbox" role="switch" name="client_active" id="client_active">
-                      <label class="form-check-label text-info" for="client_active">Centro de custo ativo?</label>
+                  <div class="mb-3 row">
+                    <div class="col-md-5">
+                      <label for="emailaddress">Nome</label>
+                      <input class="form-control" type="text" id="cost_center_name" name="cost_center_name" required="">
                     </div>
-                </div>
-              </div>
+
+                    <div class="col-md-3">
+                      <label for="emailaddress">Meta de lucro</label>
+                      <input class="form-control number-mask" type="text" id="cost_center_profit_goal" name="cost_center_profit_goal" required="">
+                    </div>
+
+                    <div class="col-md-3">
+                      <label for="emailaddress">Meta de gasto</label>
+                      <input class="form-control number-mask" type="text" id="cost_center_spending_goal" name="cost_center_spending_goal" required="">
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-12">
+                      <textarea class="form-control" type="text" id="cost_center_description" name="cost_center_description"></textarea>
+                    </div>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-12">
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" checked type="checkbox" role="switch" name="cost_center_active" id="cost_center_active">
+                        <label class="form-check-label text-info" for="cost_center_active">Centro de custo ativo?</label>
+                      </div>
+                    </div>
+                  </div>
                
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
                       Salvar
                     </button>
-                    <a href="{{route('clients.index')}}">
+                    <a href="{{route('cost_center.index')}}">
                       <button type="button" class="btn btn-danger rounded-pill px-4">
                         Cancelar
                       </button>
@@ -86,25 +102,43 @@
           preventSubmit: true,
           submitSuccess: function($form, event){
             event.preventDefault();
-            createClient();
+            createCostCenter();
           }
         });
       })(window, document, jQuery);
 
-      function createClient(){
+      $(function(){
+        //$(".number-mask").inputmask("99999,99", {reverse: true});
+
+        /* $('.number-mask').inputmask('decimal', {
+            'alias': 'numeric',
+            'groupSeparator': ',',
+            //'autoGroup': true,
+            'digits': 2,
+            'radixPoint': ".",
+            'digitsOptional': false,
+            'allowMinus': false,
+            'prefix': 'R$ ',
+            'placeholder': ''
+          }
+        ); */  
+      })
+
+
+      function createCostCenter(){
         $.ajax({
-          url : "{{route('clients.store')}}",
+          url : "{{route('cost_center.store')}}",
           type : 'post',
-          data : $("#form-create-clients").serialize(),
+          data : $("#form-create-cost_center").serialize(),
           beforeSend : function(){
             // chamar loading.
           }
         })
         .done(function(msg){
           // chamar função de acerto.
-          successmsg("Cliente cadastrado com sucesso!!!");
+          successmsg("Centro de custo cadastrado com sucesso!!!");
           setTimeout(() => {
-            window.location.replace("{{route('clients.index')}}")
+            window.location.replace("{{route('cost_center.index')}}")
           }, 1500);
         })
         .fail(function(jqXHR, textStatus, msg){

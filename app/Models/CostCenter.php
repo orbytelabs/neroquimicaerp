@@ -21,6 +21,9 @@ class CostCenter extends Model
         'cost_center_name',
         'cost_center_active',
         'created_at', 
+        'cost_center_spending_goal',
+        'cost_center_profit_goal',
+        'cost_center_description',
     ];
 
     /**
@@ -33,5 +36,8 @@ class CostCenter extends Model
         'cost_center_name' => 'string',
         'created_at' => 'datetime', 
         'cost_center_active' => 'integer',
+        'cost_center_spending_goal' => 'float',
+        'cost_center_profit_goal' => 'float',
+        'cost_center_description' => 'string'
     ];
 }

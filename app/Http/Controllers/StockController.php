@@ -21,7 +21,7 @@ class StockController extends Controller
     }
 
     public function list(){
-        $stocks = Stock::selectRaw("id_stock, stock_name, department_name, stock_active")
+        $stocks = Stock::selectRaw("id_stock, stock_name, department_name, stock_description, stock_active")
                     ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department')
                     ->get()->toArray();
 
@@ -35,8 +35,15 @@ class StockController extends Controller
         return $table;
     }
 
-    public function getToSelect(){
+    public function getToSelect(Request $request){
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = Stock::selectRaw('id_stock as id, stock_name as name')
+        ->whereRaw('stock_name like "%'.$search.'%"')
+        ->get();
         
+        return response()->json($data);
     }
 
 
@@ -75,7 +82,7 @@ class StockController extends Controller
 
     public function show($stock_id)
     {
-        $stock = Stock::selectRaw("id_stock, dp.id_department, stock_name, stock_active, department_name")
+        $stock = Stock::selectRaw("id_stock, dp.id_department, stock_name, stock_description, stock_active, department_name")
                 ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department')
                 ->where('id_stock', $stock_id)
                 ->get()->first();

@@ -13,7 +13,7 @@
     <div class="col-12">
         <div class="card mx-2">
             <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Modelos de Email</h4>
+                <h4 class="card-title mb-0">Modelo de Email</h4>
             </div>
             <div class="card-body">
                 <form id="form-mail_model">
@@ -23,7 +23,8 @@
                         <label><i data-feather="mail" class="feather-sm text-success fill-white me-2"></i><span class="border-start border-success ps-3">Assunto Email</span></label>
                     </div>
                     <label>Corpo do Email</label>
-                    <textarea class="form-control" id="mail_model_body" name="mail_model_body" rows="10">{{$MailModel->mail_model_body}}</textarea>
+                    <textarea class="form-control" id="mail_model_body_ckeditor" rows="10">{{$MailModel->mail_model_body}}</textarea>
+                    <input type="hidden" name="mail_model_body" id="mail_model_body">
                     <button type="submit" class="btn btn-info rounded-pill mt-3 px-4">Salvar</button>
                 </form>
             </div>
@@ -46,6 +47,7 @@
     <script src="{{url('/js/custom.min.js')}}"></script>
     <script src="{{url('/js/extra-libs/datatables.net/js/jquery.dataTables.min.js')}}"></script>
     <script src="https://cdn.datatables.net/buttons/1.5.1/js/dataTables.buttons.min.js"></script>
+    <script src="//cdn.ckeditor.com/4.18.0/standard/ckeditor.js"></script>
     <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.flash.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/pdfmake.min.js"></script>
@@ -63,6 +65,10 @@
     <script src="{{url('/js/libs/ckeditor/samples/js/sample.js')}}"></script>
 
     <script>
+        $(function(){
+            CKEDITOR.replace( 'mail_model_body_ckeditor' );
+        })
+
         !(function (window, document, $) {
             "use strict";
             $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
@@ -75,22 +81,25 @@
         })(window, document, jQuery);
 
         function updateMailModel(){
-            $.ajax({
-            url : "{{route('mailModels.update', $MailModel->id_mail_model)}}",
-            type : 'put',
-            data : $("#form-mail_model").serialize(),
-            })
-            .done(function(msg){
-            // chamar função de acerto.
-            successmsg("Usuário atualizado com sucesso!!!");
-            // setTimeout(() => {
-            //     window.location.replace("{{route('users.index')}}")
-            // }, 1500);
-            })
-            .fail(function(jqXHR, textStatus, msg){
-            // chamar função de erro
-            errormsg();
-            });
+            var model_body = CKEDITOR.instances.mail_model_body_ckeditor.getData();
+            $("#mail_model_body").val(model_body).change();
+
+            setTimeout(() => {
+                $.ajax({
+                    url : "{{route('mailModels.update', $MailModel->id_mail_model)}}",
+                    type : 'put',
+                    data : $("#form-mail_model").serialize(),
+                })
+                .done(function(msg){
+                    // chamar função de acerto.
+                    successmsg("Modelo de email atualizado com sucesso!!!");
+                })
+                .fail(function(jqXHR, textStatus, msg){
+                    // chamar função de erro
+                    errormsg();
+                });    
+            }, 500);
+            
         }
     </script>
 @endpush

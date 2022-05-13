@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('notification_url', 1024);
             $table->integer('notification_read');
             $table->integer('notification_type');
+            $table->string('notifications_icon', 120);
             $table->integer('created_by');
 
             $table->foreign('id_user')->references('id_user')->on('sys_users');

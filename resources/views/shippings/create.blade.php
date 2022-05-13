@@ -13,7 +13,21 @@
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-shippings">
                   @csrf
                   <div class="mb-3 row">
-                    <div class="col-md-6 form-group">
+                  <div class="col-md-3 form-group">
+                      <label>CNPJ <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="shipping_cnpj"
+                          id="shipping_cnpj"
+                          class="form-control cnpj-inputmask"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-5 form-group">
                       <label>Nome <span class="text-danger">*</span></label>
                       <div class="controls">
                         <input
@@ -26,13 +40,14 @@
                         />
                       </div>
                     </div>
-                    <div class="col-md-6 form-group">
+                    <div class="col-md-4 form-group">
                       <label>Empresa <span class="text-danger">*</span></label>
                       <div class="controls">
                         <input
                           autocomplete="off"
                           type="text"
                           name="shipping_corporate_name"
+                          id="shipping_corporate_name"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -61,6 +76,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_cep"
+                          id="shipping_cep"
                           class="form-control cep-inputmask"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -74,6 +90,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_address_street"
+                          id="shipping_address_street"
                           class="form-control"
                           im-insert="true"
                           required
@@ -90,6 +107,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_address_number"
+                          id="shipping_address_number"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -104,6 +122,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_address_district"
+                          id="shipping_address_district"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -118,6 +137,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_address_city"
+                          id="shipping_address_city"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -136,6 +156,7 @@
                               style="text-transform:uppercase"
                               type="text"
                               name="shipping_address_state"
+                              id="shipping_address_state"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -238,6 +259,49 @@
         });
       })(window, document, jQuery);
 
+      $(function(){
+        $("#shipping_cnpj").on('change', function(){
+          consultCNPJ($(this).val());
+        });
+      });
+
+      $(function(){
+        $('#shipping_cep').on('change', function(){
+          if($.trim($("#shipping_cep").val()) != ""){
+            $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#shipping_cep").val(), function(){
+
+              if(resultadoCEP["resultado"]){
+                $("#shipping_address_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
+                $("#shipping_address_district").val(unescape(resultadoCEP["bairro"]));
+                $("#shipping_address_city").val(unescape(resultadoCEP["cidade"]));
+                $("#shipping_address_state").val(unescape(resultadoCEP["uf"]));
+              }
+            });				
+          }
+        });
+      });
+
+      function consultCNPJ(cnpj){
+        $.ajax({
+          url : "{{route('consultar_cnpj')}}",
+          type : 'get',
+          data : {'cnpj': cnpj},
+          beforeSend : function(){
+            // chamar loading.
+          }
+        })
+        .done(function(data){
+          // chamar função de acerto.
+          $("#shipping_corporate_name").val(data['razao_social']);
+          $("#shipping_cep").val(data['estabelecimento']['cep']).change();
+          $("#shipping_address_number").val(data['estabelecimento']['numero']);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg();
+        });
+      }
+
       function createShipping(){
         $.ajax({
           url : "{{route('shippings.store')}}",
@@ -247,11 +311,11 @@
             // chamar loading.
           }
         })
-        .done(function(msg){
+        .done(function(data){
           // chamar função de acerto.
           successmsg("Transportadora cadastrada com sucesso!!!");
           setTimeout(() => {
-            window.location.replace("{{route('shippings.index')}}")
+            window.location.replace("/shippings/"+data['id_shipping']+"/contacts/create")
           }, 1500);
         })
         .fail(function(jqXHR, textStatus, msg){

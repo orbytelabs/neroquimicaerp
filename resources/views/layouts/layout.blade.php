@@ -50,6 +50,20 @@
                 max-width: 60% !important;
                 margin-left: 20px !important;
             }
+
+            .notification-popup{
+                display: none;
+                position: fixed;
+                right: 10px;
+                top: 80px;
+                background-color: white;
+                /* padding: 10px; */
+                /* border-color: #8d2b2b; */
+                border-radius: 9px;
+                min-height: 40px;
+                min-width: 200px;
+                box-shadow: 1px 1px 7px 2px rgb(0 0 0 / 10%);
+            }
         </style>
         @stack('css')
     </head>
@@ -266,7 +280,7 @@
                             <!-- Comment -->
                             <!-- ============================================================== -->
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle waves-effect waves-dark" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <a onclick="readAllNotifications();" class="nav-link dropdown-toggle waves-effect waves-dark" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                     <i class="mdi mdi-message"></i>
                                     <div class="notify" id="notification-alert">
                                     <!-- <span class="heartbit"></span> 
@@ -299,11 +313,11 @@
                             <!-- ============================================================== -->
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle waves-effect waves-dark" href="#" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <img src="/images/users/{{Auth::user()->user_img}}" alt="user" width="30" class="profile-pic rounded-circle" />
+                                    <img src="/images/users/{{(Auth::user()->user_img ? Auth::user()->user_img : '1.jpg')}}" alt="user" width="30" class="profile-pic rounded-circle" />
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end user-dd animated flipInY">
                                     <div class="d-flex no-block align-items-center p-3 bg-info text-white mb-2">
-                                        <div class=""><img src="/images/users/{{Auth::user()->user_img}}" alt="user" class="rounded-circle" width="60" /></div>
+                                        <div class=""><img src="/images/users/{{(Auth::user()->user_img ? Auth::user()->user_img : '1.jpg')}}" alt="user" class="rounded-circle" width="60" /></div>
                                         <div class="ms-2">
                                             <h4 class="mb-0 text-white">{{Auth::user()->user_f_name}} {{Auth::user()->user_s_name}}</h4>
                                             <p class="mb-0">{{Auth::user()->user_email}}</p>
@@ -323,6 +337,9 @@
                         </ul>
                     </div>
                 </nav>
+                <div class="notification-popup" id="notification-popup">
+                    
+                </div>
             </header>
             <!-- ============================================================== -->
             <!-- End Topbar header -->

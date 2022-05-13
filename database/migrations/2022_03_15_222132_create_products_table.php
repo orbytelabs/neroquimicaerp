@@ -15,14 +15,14 @@ return new class extends Migration
     {
         Schema::create('sys_products', function (Blueprint $table) {
             $table->increments('id_product');
-            $table->char('product_name', 45);
-            $table->char('product_sku', 45);
+            $table->string('product_name', 45);
+            $table->string('product_sku', 45);
             $table->integer('product_ncm');
             $table->integer('product_cest');
             $table->integer('id_product_type')->unsigned();
             $table->integer('id_product_category')->unsigned();
-            $table->char('product_description', 255);
-            $table->char('product_unit', 2);
+            $table->string('product_description', 255);
+            $table->string('product_unit', 2);
             $table->integer('product_patrimony');
             $table->integer('product_active');
 

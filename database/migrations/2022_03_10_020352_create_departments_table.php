@@ -15,7 +15,8 @@ return new class extends Migration
     {
         Schema::create('sys_departments', function (Blueprint $table) {
             $table->increments('id_department');
-            $table->char('department_name', 45);
+            $table->string('department_name', 45);
+            $table->string('department_description', 800);
             $table->integer('department_active');
             $table->integer('id_cost_center')->unsigned();
             

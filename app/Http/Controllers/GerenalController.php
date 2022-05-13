@@ -8,24 +8,30 @@ class GerenalController extends Controller
 {
 
     function getCep($cep){
-
-
         // formatar o cep removendo caracteres nao numericos
         $cep = preg_replace("/[^0-9]/", "", $cep);
         $url = "http://viacep.com.br/ws/$cep/xml/";
-      
+        
         $resp = simplexml_load_file($url);
         return $resp;
-      }
-      
-    function getCNPJ($cnpj) {
+    }
 
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    function consultarCnpj(Request $request) {
+        $input = $request->all();
+
+        $input['cnpj'] = str_replace('/', '', str_replace('.', '', str_replace("-", "", $input['cnpj'])));
+        $cnpj = $input['cnpj'];
         /* 
             method responsible for getting at CNPJ in api WS.
 
         */
         
-        if($cnpj !== '' && !is_null($cnpj)){
+        if($cnpj != '' && !is_null($cnpj)){
 
             return $this->get("https://publica.cnpj.ws/cnpj/". $cnpj);
         }
@@ -52,20 +58,11 @@ class GerenalController extends Controller
 
         $resp = json_decode($resp,true);
         
-        if(
-            
-            $resp['status'] !== 429
-            && $resp['status'] !== 401
-            && $resp['status'] !== 403
-            && $resp['status'] !== 404
-            && $resp['status'] !== 429
-            && $resp['status'] !== 500
-        
-        ){
-            echo $resp['razao_social'];
-        }else{
-            echo'Erro ao consultar: '.$resp['detalhes'];
+        if(isset($resp['status']) && $resp['status'] == 400){
+            return false;
         }
-
+        else{
+            return $resp;
+        }
     }
 }

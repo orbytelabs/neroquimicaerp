@@ -10,6 +10,31 @@
                 <h4 class="card-title mb-0">Novo Fornecedor</h4>
               </div>
               <div class="card-body">
+                <div class="ms-2 mt-2">
+                  <div class="btn-group">
+                    <div>
+                      <p style="margin-bottom: 0px">Produto</p>
+                      <label style="width: 100%; text-align: center;"><span style="font-size: 17px; font-weight: bold; top: -2px; position: relative;">{{round($provider_rates->avg_provider_rate_product, 2)}}</span> <i style="font-size: 24px; color: #e9ba10" class="mdi mdi-star"></i></label>
+                    </div>
+                  </div>
+                  <div class="btn-group">
+                    <div>
+                      <p style="margin-bottom: 0px; margin-left: 20px;">Entrega</p>
+                      <label style="width: 100%; text-align: center;"><span style="font-size: 17px; font-weight: bold; top: -2px; position: relative;">{{round($provider_rates->avg_provider_rate_delivery, 2)}}</span> <i style="font-size: 24px; color: #e9ba10" class="mdi mdi-star"></i></label>
+                    </div>
+                  </div>
+                  <div class="btn-group">
+                    <div>
+                      <p style="margin-bottom: 0px; margin-left: 20px;">Atendimento</p>
+                      <label style="width: 100%; text-align: center;"><span style="font-size: 17px; font-weight: bold; top: -2px; position: relative;">{{round($provider_rates->avg_provider_rate_attendance, 2)}}</span> <i style="font-size: 24px; color: #e9ba10" class="mdi mdi-star"></i></label>
+                    </div>
+                  </div>
+                  <div class="btn-group ms-3">
+                  <a href="{{route('provider_rates.index', $provider->id_provider)}}">
+                    <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Avaliações </button>
+                  </a>
+                  </div>
+                </div>
                 <form autocomplete="off" class="mt-4" novalidate id="form-update-providers">
                   @csrf
                   <div class="mb-3 row">
@@ -64,6 +89,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_cep"
+                          id="provider_cep"
                           value="{{$provider->provider_cep}}"
                           class="form-control cep-inputmask"
                           required
@@ -78,6 +104,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_address_street"
+                          id="provider_address_street"
                           value="{{$provider->provider_address_street}}"
                           class="form-control"
                           im-insert="true"
@@ -110,6 +137,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_address_district"
+                          id="provider_address_district"
                           value="{{$provider->provider_address_district}}"
                           class="form-control"
                           required
@@ -125,6 +153,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_address_city"
+                          id="provider_address_city"
                           value="{{$provider->provider_address_city}}"
                           class="form-control"
                           required
@@ -144,6 +173,7 @@
                               style="text-transform:uppercase"
                               type="text"
                               name="provider_address_state"
+                              id="provider_address_state"
                               value="{{$provider->provider_address_state}}"
                               class="form-control"
                               required
@@ -240,6 +270,22 @@
           }
         });
       })(window, document, jQuery);
+
+      $(function(){
+        $('#provider_cep').on('change', function(){
+          if($.trim($("#provider_cep").val()) != ""){
+            $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#provider_cep").val(), function(){
+
+              if(resultadoCEP["resultado"]){
+                $("#provider_address_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
+                $("#provider_address_district").val(unescape(resultadoCEP["bairro"]));
+                $("#provider_address_city").val(unescape(resultadoCEP["cidade"]));
+                $("#provider_address_state").val(unescape(resultadoCEP["uf"]));
+              }
+            });				
+          }
+        });
+      });
 
       function updateProvider(){
         $.ajax({

@@ -11,7 +11,8 @@ class ShippingRates extends Model
     use HasFactory, SoftDeletes;
 
     
-    public $table = 'sys_shipping_rates';
+    public $table = 'shipping_rates';
+    protected $primaryKey = 'id_shipping_rate';
 
     /**
      * The attributes that are mass assignable.
@@ -20,7 +21,11 @@ class ShippingRates extends Model
      */
     protected $fillable = [
         'shipping_rate_time',
-        'shipping_rate_attendance'
+        'shipping_rate_attendance',
+        'id_shipping',
+        'created_at',
+        'updated_at',
+        'created_by',
     ];
 
     /**
@@ -33,6 +38,9 @@ class ShippingRates extends Model
 
         'shipping_rate_time' => 'integer',
         'shipping_rate_attendance' => 'integer',
-        
+        'id_shipping' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'created_by' => 'integer',
     ];
 }

@@ -7,7 +7,7 @@
 <div class="col-12">
             <div class="card mx-2">
               <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Criar novo cliente</h4>
+                <h4 class="card-title mb-0">Editar cliente</h4>
               </div>
               <div class="card-body">
                 <form autocomplete="off" class="mt-4" novalidate id="form-update-clients">
@@ -63,6 +63,7 @@
                         <input
                           autocomplete="off"
                           type="text"
+                          id="client_cep"
                           name="client_cep"
                           value="{{$client->client_cep}}"
                           class="form-control cep-inputmask"
@@ -78,6 +79,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_address_street"
+                          id="client_address_street"
                           value="{{$client->client_address_street}}"
                           class="form-control"
                           im-insert="true"
@@ -110,6 +112,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_address_district"
+                          id="client_address_district"
                           value="{{$client->client_address_district}}"
                           class="form-control"
                           required
@@ -125,6 +128,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_address_city"
+                          id="client_address_city"
                           value="{{$client->client_address_city}}"
                           class="form-control"
                           required
@@ -144,6 +148,7 @@
                               style="text-transform:uppercase"
                               type="text"
                               name="client_address_state"
+                              id="client_address_state"
                               value="{{$client->client_address_state}}"
                               class="form-control"
                               required
@@ -247,6 +252,20 @@
           }
         });
       })(window, document, jQuery);
+      
+      $('#client_cep').on('change', function(){
+        if($.trim($("#client_cep").val()) != ""){
+          $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#client_cep").val(), function(){
+
+            if(resultadoCEP["resultado"]){
+              $("#client_address_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
+              $("#client_address_district").val(unescape(resultadoCEP["bairro"]));
+              $("#client_address_city").val(unescape(resultadoCEP["cidade"]));
+              $("#client_address_state").val(unescape(resultadoCEP["uf"]));
+            }
+          });				
+        }
+      });
 
       function updateClient(){
         $.ajax({

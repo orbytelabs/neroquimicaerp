@@ -30,6 +30,7 @@
                   <tr>
                     <th>#</th>
                     <th>Nome</th>
+                    <th>Descrição</th>
                     <th>Centro de Custo</th>
                     <th>Status</th>
                     <th></th>
@@ -84,8 +85,19 @@
                                 required
                                 data-validation-required-message="Esse campo é obrigatório"
                             >
-
                             </select>
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>Descrição<span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <textarea
+                                name="department_description"
+                                id="modal-create-department-department_description"
+                                class="form-control"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                ></textarea>
+                            </div>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -151,6 +163,18 @@
                                     data-validation-required-message="Esse campo é obrigatório"
                                 >
                                 </select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>Descrição<span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <textarea
+                                name="department_description"
+                                id="modal-edit-department-department_description"
+                                class="form-control"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                ></textarea>
                             </div>
                         </div>
                     </div>
@@ -286,6 +310,7 @@
               columns: [
                   { data: 'id_department' },
                   { data: 'department_name' },
+                  { data: 'department_description' },
                   { data: 'cost_center_name' },
                   { data: 'department_active', render: function(data){
                     return (data == 0 ? "Inativo" : "Ativo");
@@ -307,6 +332,7 @@
         function openModalCreateDepartment(){
           $("#modal-create-department").modal('show');
           $("#modal-create-department-department_name").val("")
+          $("#modal-create-department-department_description").val("")
           $("#modal-create-department-id_cost_center").val("").change();
         }
 
@@ -337,6 +363,7 @@
           $("#modal-edit-department").modal('show');
           $("#modal-edit-department-id_department").val(department_id);
           $("#modal-edit-department-department_name").val("")
+          $("#modal-edit-department-department_description").val("")
           $("#modal-edit-department-id_cost_center").val("").change();
           
 
@@ -348,8 +375,8 @@
             }
           })
           .done(function(data){
-            console.log(data)
             $("#modal-edit-department-department_name").val(data['department_name'])
+            $("#modal-edit-department-department_description").val(data['department_description']);
             option = "<option value='"+data['id_cost_center']+"' selected>"+data['cost_center_name']+"</option>"
             $("#modal-edit-department-id_cost_center").html(option);
             $("#modal-edit-department-department_active").prop('checked', (data['department_active'] == 1 ? true : false));

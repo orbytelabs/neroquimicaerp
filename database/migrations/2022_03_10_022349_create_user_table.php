@@ -17,7 +17,7 @@ return new class extends Migration
             $table->increments('id_user');
             $table->string('user_f_name');
             $table->string('user_s_name');
-            $table->unsignedBigInteger('user_cpf')->unsigned();
+            $table->string('user_cpf', 12);
             $table->string('user_email');
             $table->string('username');
             $table->string('password');

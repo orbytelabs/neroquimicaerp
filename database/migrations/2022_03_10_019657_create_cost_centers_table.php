@@ -17,6 +17,9 @@ return new class extends Migration
             $table->increments('id_cost_center');
             $table->char('cost_center_name', 45);
             $table->integer('cost_center_active');
+            $table->float('cost_center_spending_goal', 15, 2);
+            $table->float('cost_center_profit_goal', 15, 2);
+            $table->string('cost_center_description');
 
             $table->timestamps();
             $table->softDeletes();

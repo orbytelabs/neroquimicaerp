@@ -13,7 +13,21 @@
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-providers">
                   @csrf
                   <div class="mb-3 row">
-                    <div class="col-md-6 form-group">
+                    <div class="col-md-3 form-group">
+                      <label>CNPJ <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="provider_cnpj"
+                          id="provider_cnpj"
+                          class="form-control cnpj-inputmask"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-5 form-group">
                       <label>Nome <span class="text-danger">*</span></label>
                       <div class="controls">
                         <input
@@ -26,12 +40,13 @@
                         />
                       </div>
                     </div>
-                    <div class="col-md-6 form-group">
+                    <div class="col-md-4 form-group">
                       <label>Empresa <span class="text-danger">*</span></label>
                       <div class="controls">
                         <input
                           autocomplete="off"
                           type="text"
+                          id="provider_corporate_name"
                           name="provider_corporate_name"
                           class="form-control"
                           required
@@ -61,6 +76,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_cep"
+                          id="provider_cep"
                           class="form-control cep-inputmask"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -74,6 +90,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_address_street"
+                          id="provider_address_street"
                           class="form-control"
                           im-insert="true"
                           required
@@ -90,6 +107,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_address_number"
+                          id="provider_address_number"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -104,6 +122,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_address_district"
+                          id="provider_address_district"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -118,6 +137,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_address_city"
+                          id="provider_address_city"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -136,6 +156,7 @@
                               style="text-transform:uppercase"
                               type="text"
                               name="provider_address_state"
+                              id="provider_address_state"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -162,6 +183,11 @@
                     <div class="form-check form-switch">
                       <input class="form-check-input" checked type="checkbox" role="switch" name="provider_active" id="provider_active">
                       <label class="form-check-label text-info" for="provider_active">Fornecedor ativo?</label>
+                    </div>
+
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" name="make_client" id="make_client">
+                      <label class="form-check-label text-info" for="make_client">Criar Cliente?</label>
                     </div>
                   </div>
                 </div>
@@ -231,6 +257,49 @@
         });
       })(window, document, jQuery);
 
+      $(function(){
+        $("#provider_cnpj").on('change', function(){
+          consultCNPJ($(this).val());
+        });
+
+        $('#provider_cep').on('change', function(){
+          if($.trim($("#provider_cep").val()) != ""){
+            $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#provider_cep").val(), function(){
+
+              if(resultadoCEP["resultado"]){
+                $("#provider_address_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
+                $("#provider_address_district").val(unescape(resultadoCEP["bairro"]));
+                $("#provider_address_city").val(unescape(resultadoCEP["cidade"]));
+                $("#provider_address_state").val(unescape(resultadoCEP["uf"]));
+              }
+            });				
+          }
+        });
+      });
+      
+
+      function consultCNPJ(cnpj){
+        $.ajax({
+          url : "{{route('consultar_cnpj')}}",
+          type : 'get',
+          data : {'cnpj': cnpj},
+          beforeSend : function(){
+            // chamar loading.
+          }
+        })
+        .done(function(data){
+          // chamar função de acerto.
+          $("#provider_corporate_name").val(data['razao_social']);
+          $("#provider_cep").val(data['estabelecimento']['cep']).change();
+          $("#provider_address_number").val(data['estabelecimento']['numero']);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg();
+        });
+      }
+
+
       function createProvider(){
         $.ajax({
           url : "{{route('providers.store')}}",
@@ -240,11 +309,11 @@
             // chamar loading.
           }
         })
-        .done(function(msg){
+        .done(function(data){
           // chamar função de acerto.
           successmsg("Fornecedor cadastrado com sucesso!!!");
           setTimeout(() => {
-            window.location.replace("{{route('providers.index')}}")
+            window.location.replace("/providers/"+data['id_provider']+"/contacts/create")
           }, 1500);
         })
         .fail(function(jqXHR, textStatus, msg){

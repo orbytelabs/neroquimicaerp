@@ -128,12 +128,26 @@
                 dataSrc: 'data'
               },
               columns: [
-                  { data: 'id_user' },
+                  { data: null, render: function(data){
+                    var default_image = '1.jpg';
+                    return '<img style="border-radius: 100%; height: 40px; width: 40px; margin-left: 5px;" src="/images/users/'+(data.user_img ? data.user_img : default_image)+'">';
+                  }},
                   { data: null, render: function(data){
                     return data.user_f_name+' '+data.user_s_name
                   }},
                   { data: 'user_email' },
-                  { data: 'user_cpf' },
+                  { data: null, render: function(data) {
+                    var cpf = String(data['user_cpf']);
+                    var v = cpf
+                    
+                    if(cpf.length > 11)
+                      v = cpf.substring(1);
+
+                    v = v.replace(/(\d{3})(\d)/, "$1.$2")
+                    v = v.replace(/(\d{3})(\d)/, "$1.$2")
+                    v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2")
+                    return v;
+                  }},
                   { data: 'created_at_format' },
                   { data: 'status_description' },
                   { data: null, render: function(data, idx, tp){
@@ -166,10 +180,14 @@
             }
           })
           .done(function(msg){
-            $('#list-users').DataTable().destroy()
+            $('#list-users').DataTable().destroy()  
+
+            setTimeout(() => {
+              listUsers();
+            }, 500);
+            
             $("#modal-delete-user").modal('hide');
             successmsg("usuario deletado com sucesso!!!");
-            listUsers();
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro

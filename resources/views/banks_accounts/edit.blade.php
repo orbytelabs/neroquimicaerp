@@ -14,8 +14,19 @@
                  <a href="{{route('transations.index', $account->id_bank_account)}}">
                   <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4"> Transações </button>
                  </a>
-                 </div>
                 </div>
+                <div class="btn-group">
+                 <a href="{{route('transations.index', $account->id_bank_account)}}">
+                  <button type="button" class="btn btn-light-success text-success font-weight-medium rounded-pill px-4"> Transferencia </button>
+                 </a>
+                </div>
+                <div class="btn-group">
+                 <a href="{{route('transations.index', $account->id_bank_account)}}">
+                  <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Importação de OFV </button>
+                 </a>
+                </div>
+              </div>
+              
               
               <div class="card-body">
                 <form autocomplete="off" class="mt-4" novalidate id="form-update-accounts">

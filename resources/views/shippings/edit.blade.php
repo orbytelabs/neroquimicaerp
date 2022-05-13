@@ -10,6 +10,25 @@
                 <h4 class="card-title mb-0">Editar Transportadoras</h4>
               </div>
               <div class="card-body">
+                <div class="ms-2 mt-2">
+                  <div class="btn-group">
+                    <div>
+                      <p style="margin-bottom: 0px">Tempo de entrega</p>
+                      <label style="width: 100%; text-align: center;"><span style="font-size: 17px; font-weight: bold; top: -2px; position: relative;">{{round($shipping_rates->avg_shipping_rate_time, 2)}}</span> <i style="font-size: 24px; color: #e9ba10" class="mdi mdi-star"></i></label>
+                    </div>
+                  </div>
+                  <div class="btn-group">
+                    <div>
+                      <p style="margin-bottom: 0px; margin-left: 20px;">Atendimento</p>
+                      <label style="width: 100%; text-align: center;"><span style="font-size: 17px; font-weight: bold; top: -2px; position: relative;">{{round($shipping_rates->avg_shipping_rate_attendance, 2)}}</span> <i style="font-size: 24px; color: #e9ba10" class="mdi mdi-star"></i></label>
+                    </div>
+                  </div>
+                  <div class="btn-group ms-3">
+                  <a href="{{route('shipping_rates.index', $shipping->id_shipping)}}">
+                    <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Avaliações </button>
+                  </a>
+                  </div>
+                </div>
                 <form autocomplete="off" class="mt-4" novalidate id="form-update-shippings">
                   @csrf
                   <div class="mb-3 row">
@@ -64,6 +83,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_cep"
+                          id="shipping_cep"
                           value="{{$shipping->shipping_cep}}"
                           class="form-control cep-inputmask"
                           required
@@ -78,6 +98,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_address_street"
+                          id="shipping_address_street"
                           value="{{$shipping->shipping_address_street}}"
                           class="form-control"
                           im-insert="true"
@@ -95,6 +116,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_address_number"
+                          id="shipping_address_number"
                           value="{{$shipping->shipping_address_number}}"
                           class="form-control"
                           required
@@ -110,6 +132,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_address_district"
+                          id="shipping_address_district"
                           value="{{$shipping->shipping_address_district}}"
                           class="form-control"
                           required
@@ -125,6 +148,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_address_city"
+                          id="shipping_address_city"
                           value="{{$shipping->shipping_address_city}}"
                           class="form-control"
                           required
@@ -144,6 +168,7 @@
                               style="text-transform:uppercase"
                               type="text"
                               name="shipping_address_state"
+                              id="shipping_address_state"
                               value="{{$shipping->shipping_address_state}}"
                               class="form-control"
                               required
@@ -247,6 +272,22 @@
           }
         });
       })(window, document, jQuery);
+
+      $(function(){
+        $('#shipping_cep').on('change', function(){
+          if($.trim($("#shipping_cep").val()) != ""){
+            $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#shipping_cep").val(), function(){
+
+              if(resultadoCEP["resultado"]){
+                $("#shipping_address_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
+                $("#shipping_address_district").val(unescape(resultadoCEP["bairro"]));
+                $("#shipping_address_city").val(unescape(resultadoCEP["cidade"]));
+                $("#shipping_address_state").val(unescape(resultadoCEP["uf"]));
+              }
+            });				
+          }
+        });
+      });
 
       function updateShipping(){
         $.ajax({

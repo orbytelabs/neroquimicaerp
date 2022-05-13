@@ -22,7 +22,7 @@ return new class extends Migration
             $table->char('company_smtp_host', 45);
             $table->char('company_email', 180);
             $table->char('company_email_password', 45);
-            $table->integer('company_cpj');
+            $table->integer('company_cnpj');
             $table->integer('company_ie');
             $table->integer('company_service_charge');
             $table->integer('company_pis');

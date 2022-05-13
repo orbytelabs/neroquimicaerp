@@ -9,6 +9,15 @@
     cursor: pointer;
   }
 
+  .img-thumbnail{
+    max-height: 340px !important;
+    /* max-width: 100% !important; */
+  }
+
+  .select2-container--default .select2-selection--multiple{
+    border: 1px solid #e9ecef !important;
+  }
+
   .select2-results__option.select2-results__option--selectable:not(:hover){
     color: #67757c;
     background: white;
@@ -35,121 +44,93 @@
                 <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-create-users">
                   @csrf
                   <div class="mb-3 form-group row">
-                    <div class="col-md-6">
-                      <label>Primeiro Nome <span class="text-danger">*</span></label>
-                      <div class="controls">
-                        <input
-                        type="text"
-                        name="user_f_name"
-                        class="form-control"
-                        required
-                        onkeyup="makeUserName(1)"
-                        data-validation-required-message="Esse campo é obrigatório"
-                        />
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <label>Sobrenome <span class="text-danger">*</span></label>
-                      <div class="controls">
-                        <input
-                        type="text"
-                        name="user_s_name"
-                        class="form-control"
-                        required
-                        onkeyup="makeUserName(2)"
-                        data-validation-required-message="Esse campo é obrigatório"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label>Username <span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <input
-                        type="text"
-                        name="username"
-                        class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label>CPF <span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <input
-                        type="text"
-                        name="user_cpf"
-                        class="form-control cpf-inputmask"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label>Email <span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <input
-                        type="text"
-                        name="user_email"
-                        id="email-mask"
-                        class="form-control email-inputmask"
-                        im-insert="true"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label>Senha<span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <input
-                        type="password"
-                        name="password"
-                        class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label
-                      >Confirmação de Senha<span class="text-danger"
-                        >*</span
-                      ></label
-                    >
-                    <div class="controls">
-                      <input
-                        type="password"
-                        name="password2"
-                        data-validation-match-match="password"
-                        class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                  <label
-                      >Anexar imagem<span class="text-danger">*</span></label
-                    >
-                    <div class="controls">
-                      <div class="col-md-3">
+                    <label>Anexar imagem<span class="text-danger">*</span></label>
+                      <div class="col-md-4">
                         <img id="imginput" src="/images/users/1.jpg" class="img-thumbnail" alt="imagem usuário">
+                        <input id="inputimg" type="file" name="user_img" class="form-control"/>
                       </div>
-                      <input
-                        id="inputimg"
-                        type="file"
-                        name="user_img"
-                        class="form-control"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label>Permissões <span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <select id="select-user_routes" name="user_routes[]" class="form-control" multiple></select>
-                    </div>
+                      <div class="col-md-8">
+                        <div class="row mb-3">
+                          <div class="col-md-6">
+                            <label>Nome <span class="text-danger">*</span></label>
+                            <div class="controls">
+                              <input
+                              type="text"
+                              name="user_f_name"
+                              class="form-control"
+                              required
+                              onkeyup="makeUserName(1)"
+                              data-validation-required-message="Esse campo é obrigatório"
+                              />
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <label>Sobrenome <span class="text-danger">*</span></label>
+                            <div class="controls">
+                              <input
+                              type="text"
+                              name="user_s_name"
+                              class="form-control"
+                              required
+                              onkeyup="makeUserName(2)"
+                              data-validation-required-message="Esse campo é obrigatório"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row mb-3">
+                          <div class="col-md-6">
+                            <label>Apelido <span class="text-danger">*</span></label>
+                            <div class="controls">
+                              <input
+                                type="text"
+                                name="username"
+                                class="form-control"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                              />
+                            </div>
+                          </div>
+                          <div class="col-md-6">
+                            <label>CPF <span class="text-danger">*</span></label>
+                            <div class="controls">
+                              <input
+                                type="text"
+                                name="user_cpf"
+                                class="form-control cpf-inputmask"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div class="mb-3 form-group">
+                          <label>Email <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <input
+                              type="text"
+                              name="user_email"
+                              id="email-mask"
+                              class="form-control email-inputmask"
+                              im-insert="true"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório"
+                            />
+                          </div>
+                        </div>
+                        <div class="mb-3 form-group">
+                          <label>Permissões <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <select id="select-user_routes" name="user_routes[]" class="form-control" multiple></select>
+                          </div>
+                        </div>
+                        <div class="mb-3 form-group">
+                          <label>Notificações <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <select id="select-user_notifications" name="user_notifications[]" class="form-control" multiple></select>
+                          </div>
+                        </div>
+                      </div>
                   </div>
                   <div class="text-xs-right">
                     <button
@@ -219,6 +200,24 @@
       })(window, document, jQuery);
 
       $(function(){
+        $("#select-user_notifications").select2({
+          placeholder: 'Escolha uma notificação',
+          ajax: {
+            url: '{{route("notification_type.getToSelect")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+              return {
+                results: $.map(data, function(obj) {
+                  return { id: obj.id, text: obj.name };
+                })
+              };
+            },
+            cache: true
+          }
+        });
+
         // chamar os dados para o select2 de rotas
         $("#select-user_routes").select2({
           placeholder: 'Escolha as permições',

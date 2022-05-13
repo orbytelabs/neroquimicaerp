@@ -6,8 +6,12 @@ use Illuminate\Http\Request;
 use App\Models\MailModels;
 use App\Models\User;
 use App\Models\Company;
+use App\Models\MailModelVariables;
 use App\Http\Requests\StoreMailModel;
 use App\Http\Requests\UpdateMailModel;
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 
 class MailModelsController extends Controller
 {
@@ -78,28 +82,47 @@ class MailModelsController extends Controller
         return view("mail_model.edit", compact('MailModel'));
     }
 
-    public function sendEmail($user_id, $type){
-        $mailModel = MailModels::where('mail_model_type', $type);
-        $mail = $this->connectToSMTP();
-
+    public static function sendEmail($user_id, $type){
+        $mailModel = MailModels::where('mail_model_type', $type)->first();
+        $mail = MailModelsController::connectToSMTP();
         $User = User::find($user_id);
+        
         $sendTo = $User->user_email;
     
+        //$message = $this->mount_body($mailModel->mail_model_body);
         $message = $mailModel->mail_model_body;
         $subject = $mailModel->mail_model_subject;
 
         $mail->Subject = $subject;
         $mail->Body = $message;
         $mail->addAddress($sendTo, $User->user_f_name);
+        $mail->send();
 
-        try{
-            $mail->send();
+        /* try{
         } catch(Exception $e){
             dd($mail->ErrorInfo);
-        }        
+        }  */      
     }
 
-    private function connectToSMTP(){
+    private function mount_body($mail_body){
+        // Regex (leia o final para entender!):
+        $regex = '/\<\*(.*?)\*\>/';
+
+        // Usa o REGEX:
+        preg_match_all($regex, $mail_body, $resultado);
+
+
+        foreach($resultado as $index => $data){
+            $variables = MailModelVariables::where('variable', $data[1])->first();
+
+            $texto = DB::table('users')->selectRaw($variables['column']." as texto")->where('user_id', Auth::user()->id_user)->first();
+            $novo_texto = str_replace($data[0], $texto, $mail_body);
+        }
+
+        return $novo_texto;
+    }
+
+    private static function connectToSMTP(){
         $Company = Company::find(1);
 
         $mail = new PHPMailer();
@@ -107,8 +130,10 @@ class MailModelsController extends Controller
         $mail->Host = $Company->company_smtp_host;
         $mail->SMTPAuth = true;
         $mail->SMTPSecure = 'tls';
-        $mail->Username = $Company->company_email;
-        $mail->Password = $Company->company_email_password;
+        //$mail->Username = $Company->company_email;
+        $mail->Username = 'bhhenriquefma@gmail.com';
+        //$mail->Password = $Company->company_email_password;
+        $mail->Password = 'de252577';
         $mail->Port = $Company->company_smtp_port;
 
         $mail->setFrom($Company->company_email);

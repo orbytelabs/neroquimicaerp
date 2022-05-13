@@ -10,6 +10,8 @@ use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\Routes;
+use App\Models\Notifications;
+use App\Models\NotificationTypes;
 use App\Models\UsersAccess;
 
 class User extends Authenticatable
@@ -76,6 +78,16 @@ class User extends Authenticatable
     public function routes()
     {
         return $this->belongsToMany(Routes::class, 'sys_users_access', 'id_user', 'id_route');
+    }
+
+    public function notifications()
+    {
+        return $this->belongsToMany(Notifications::class, 'notifications', 'id_user', 'notification_type');
+    }
+
+    public function notificationTypes()
+    {
+        return $this->belongsToMany(NotificationTypes::class, 'sys_notification_types_users', 'id_user', 'notification_type');
     }
 
     public static function hasPermission($route, $method){

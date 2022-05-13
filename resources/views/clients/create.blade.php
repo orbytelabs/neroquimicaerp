@@ -13,26 +13,42 @@
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-clients">
                   @csrf
                   <div class="mb-3 row">
-                    <div class="col-md-6 form-group">
+                    <div class="col-md-3 form-group">
+                      <label>CNPJ: <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="client_cnpj"
+                          id="client_cnpj"
+                          class="form-control cnpj-inputmask"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-5 form-group">
                       <label>Nome <span class="text-danger">*</span></label>
                       <div class="controls">
                         <input
                           autocomplete="off"
                           type="text"
                           name="client_name"
+                          id="client_name"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
                     </div>
-                    <div class="col-md-6 form-group">
+                    <div class="col-md-4 form-group">
                       <label>Empresa <span class="text-danger">*</span></label>
                       <div class="controls">
                         <input
                           autocomplete="off"
                           type="text"
                           name="client_corporate_name"
+                          id="client_corporate_name"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -41,26 +57,28 @@
                     </div>
                   </div>
                   <div class="mb-3 row">
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-3 form-group">
                         <label>IE <span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
                               autocomplete="off"
                               type="text"
                               name="client_ie"
+                              id="client_ie"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-3 form-group">
                         <label>CEP <span class="text-danger">*</span></label>
                         <div class="controls">
                         <input
                           autocomplete="off"
                           type="text"
                           name="client_cep"
+                          id="client_cep"
                           class="form-control cep-inputmask"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -74,6 +92,7 @@
                           autocomplete="off"
                           type="text"
                           name="client_address_street"
+                          id="client_address_street"
                           class="form-control"
                           im-insert="true"
                           required
@@ -81,29 +100,32 @@
                         />
                         </div>
                     </div>
-                  </div>
-                  <div class="mb-3 row">
-                    <div class="col-md-4 form-group">
+
+                    <div class="col-md-2 form-group">
                         <label>Numero<span class="text-danger">*</span></label>
                         <div class="controls">
                         <input
                           autocomplete="off"
                           type="text"
                           name="client_address_number"
+                          id="client_address_number"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>
+                  </div>
 
-                    <div class="col-md-4 form-group">
+                  <div class="mb-3 row">
+                    <div class="col-md-3 form-group">
                         <label>Bairro<span class="text-danger">*</span></label>
                         <div class="controls">
                         <input
                           autocomplete="off"
                           type="text"
                           name="client_address_district"
+                          id="client_address_district"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -118,16 +140,15 @@
                           autocomplete="off"
                           type="text"
                           name="client_address_city"
+                          id="client_address_city"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>
-                </div>
 
-                <div class="mb-3 row">
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-2 form-group">
                         <label>Estado<span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
@@ -136,6 +157,7 @@
                               style="text-transform:uppercase"
                               type="text"
                               name="client_address_state"
+                              id="client_address_state"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -143,13 +165,14 @@
                         </div>
                     </div>
 
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-3 form-group">
                         <label>País<span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
                               autocomplete="off"
                               type="text"
                               name="client_address_country"
+                              id="client_address_country"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -157,11 +180,17 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="row mb-3">
                   <div class="col-md-12">
                     <div class="form-check form-switch">
                       <input class="form-check-input" checked type="checkbox" role="switch" name="client_active" id="client_active">
                       <label class="form-check-label text-info" for="client_active">Cliente ativo?</label>
+                    </div>
+
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" name="make_provider" id="make_provider">
+                      <label class="form-check-label text-info" for="make_provider">Criar Fornecedor?</label>
                     </div>
                   </div>
                 </div>
@@ -238,6 +267,47 @@
         });
       })(window, document, jQuery);
 
+      $(function(){
+        $("#client_cnpj").on('change', function(){
+          consultCNPJ($(this).val());
+        });
+
+        $('#client_cep').on('change', function(){
+          if($.trim($("#client_cep").val()) != ""){
+            $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#client_cep").val(), function(){
+
+              if(resultadoCEP["resultado"]){
+                $("#client_address_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
+                $("#client_address_district").val(unescape(resultadoCEP["bairro"]));
+                $("#client_address_city").val(unescape(resultadoCEP["cidade"]));
+                $("#client_address_state").val(unescape(resultadoCEP["uf"]));
+              }
+            });				
+          }
+        });
+      });
+
+      function consultCNPJ(cnpj){
+        $.ajax({
+          url : "{{route('consultar_cnpj')}}",
+          type : 'get',
+          data : {'cnpj': cnpj},
+          beforeSend : function(){
+            // chamar loading.
+          }
+        })
+        .done(function(data){
+          // chamar função de acerto.
+          $("#client_corporate_name").val(data['razao_social']);
+          $("#client_cep").val(data['estabelecimento']['cep']).change();
+          $("#client_address_number").val(data['estabelecimento']['numero']);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg();
+        });
+      }
+
       function createClient(){
         $.ajax({
           url : "{{route('clients.store')}}",
@@ -247,11 +317,11 @@
             // chamar loading.
           }
         })
-        .done(function(msg){
+        .done(function(data){
           // chamar função de acerto.
           successmsg("Cliente cadastrado com sucesso!!!");
           setTimeout(() => {
-            window.location.replace("{{route('clients.index')}}")
+            window.location.replace("/clients/"+data['id_client']+"/contacts/create")
           }, 1500);
         })
         .fail(function(jqXHR, textStatus, msg){

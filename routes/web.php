@@ -20,15 +20,18 @@ Auth::routes(["verify" => true]);
 //     return redirect(route("home"));
 // });
 
+Route::get('/logout', ['as' => 'logout', 'uses' => 'Auth\LoginController@logout']);
 Route::get('/', ["as" => 'index', "uses" => 'Auth\LoginController@login']);
 Route::get('/login', ["as" => 'login', "uses" => 'Auth\LoginController@login']);
 Route::post('/login', ["as" => 'authenticate', "uses" => 'Auth\LoginController@authenticate']);
-Route::post('/forgot_password/{token}', ["as" => 'forgotPassword', "uses" => 'Auth\ForgotPasswordController@forgotPassword']);
-Route::get('/alterar_senha', ["as" => 'resetPassword', "uses" => 'Auth\ResetPasswordController@resetPassword']);
+Route::post('/forgot_password', ["as" => 'forgotPassword', "uses" => 'Auth\ForgotPasswordController@forgotPassword']);
+Route::get('/resetPassword/{token}', ["as" => 'resetPassword', "uses" => 'Auth\ResetPasswordController@resetPassword']);
 Route::post('/change_password', ["as" => 'changePassword', "uses" => 'Auth\ResetPasswordController@changePassword']);
+Route::get('/alterar_senha', ["as" => 'reset_password_view', "uses" => 'Auth\ResetPasswordController@resetPasswordView']);
 
 Route::group(["middleware" => "auth"], function () {
     Route::get("/home", ["as" => "home", "uses" => "HomeController@index"]);
+    Route::get('/consultar_cnpj', ["as" => "consultar_cnpj", "uses" => "GerenalController@consultarCnpj"]);
 
     // User
     Route::group(["prefix" => "users"], function () {
@@ -55,7 +58,7 @@ Route::group(["middleware" => "auth"], function () {
     });
 
     // Cost Center
-        Route::group(["prefix" => "cost_center"], function () {
+    Route::group(["prefix" => "cost_center"], function () {
         Route::get("/",                                            ["as" => "cost_center.index",   "uses" => "CostCenterController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list",                                            ["as" => "cost_center.list",   "uses" => "CostCenterController@list", 'middleware'   =>  ['hasPermission']]);
         Route::get("/getToSelect",                                            ["as" => "cost_center.getToSelect", "uses" => "CostCenterController@getToSelect", 'middleware' => ['hasPermission']]);
@@ -68,7 +71,7 @@ Route::group(["middleware" => "auth"], function () {
     });
 
     // Stock
-        Route:: group(["prefix" => "stocks"], function (){
+    Route:: group(["prefix" => "stocks"], function (){
         Route::get("/",                                            ["as" => "stocks.index", "uses" => "StockController@index", 'middleware' => ['hasPermission']]);
         Route::get("/getToSelect",                                            ["as" => "stocks.getToSelect", "uses" => "StockController@getToSelect", 'middleware' => ['hasPermission']]);
         Route::get("/list",                                            ["as" => "stocks.list",   "uses" => "StockController@list", 'middleware'   =>  ['hasPermission']]);
@@ -79,7 +82,7 @@ Route::group(["middleware" => "auth"], function () {
     });
 
     // Clients
-        Route::group(["prefix" => "clients"], function () {
+    Route::group(["prefix" => "clients"], function () {
         Route::get("/",                                            ["as" => "clients.index",   "uses" => "ClientsController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list",                                            ["as" => "clients.list",   "uses" => "ClientsController@list", 'middleware'   =>  ['hasPermission']]);
         Route::get("/create",                                      ["as" => "clients.create",  "uses" => "ClientsController@create", 'middleware'  =>  ['hasPermission']]);
@@ -88,11 +91,22 @@ Route::group(["middleware" => "auth"], function () {
         Route::match(["put", "patch"], "/{client_id}",               ["as" => "clients.update",  "uses" => "ClientsController@update", 'middleware'  =>  ['hasPermission']]);
         Route::delete("/{client_id}",                                ["as" => "clients.destroy", "uses" => "ClientsController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{client_id}/edit",                              ["as" => "clients.edit",    "uses" => "ClientsController@edit", 'middleware'    =>  ['hasPermission']]);        
+
+        Route::group(["prefix" => "{client_id}/contacts"], function () {
+            Route::get("/",                                            ["as" => "client_contacts.index",   "uses" => "ClientContactsController@index", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/list",                                            ["as" => "client_contacts.list",   "uses" => "ClientContactsController@list", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/create",                                      ["as" => "client_contacts.create",  "uses" => "ClientContactsController@create", 'middleware'  =>  ['hasPermission']]);
+            Route::post("/",                                           ["as" => "client_contacts.store",   "uses" => "ClientContactsController@store", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/{contact_id}",                                   ["as" => "client_contacts.show",    "uses" => "ClientContactsController@show", 'middleware'    =>  ['hasPermission']]);
+            Route::match(["put", "patch"], "/{contact_id}",               ["as" => "client_contacts.update",  "uses" => "ClientContactsController@update", 'middleware'  =>  ['hasPermission']]);
+            Route::delete("/{contact_id}",                                ["as" => "client_contacts.destroy", "uses" => "ClientContactsController@destroy", 'middleware' =>  ['hasPermission']]);
+            Route::get("/{contact_id}/edit",                              ["as" => "client_contacts.edit",    "uses" => "ClientContactsController@edit", 'middleware'    =>  ['hasPermission']]);        
+        });
     });
 
     
     // Provider
-        Route:: group(["prefix" => "providers"], function (){
+    Route:: group(["prefix" => "providers"], function (){
         Route::get("/",                                            ["as" => "providers.index", "uses" => "ProvidersController@index", 'middleware' => ['hasPermission']]);
         Route::get("/list",                                            ["as" => "providers.list",   "uses" => "ProvidersController@list", 'middleware'   =>  ['hasPermission']]);
         Route::get("/create",                                      ["as" => "providers.create", "uses" => "ProvidersController@create", 'middleware' => ['hasPermission']]);
@@ -101,6 +115,17 @@ Route::group(["middleware" => "auth"], function () {
         Route::match(["put", "patch"], "/{id_provider}",              ["as" => "providers.update", "uses" => "ProvidersController@update", 'middleware' => ['hasPermission']]);
         Route::delete("/{id_provider}",                               ["as" => "providers.delete", "uses" => "ProvidersController@destroy", 'middleware' => ['hasPermission']]);
         Route::get("/{id_provider}/edit",                             ["as" => "providers.edit", "uses" => "ProvidersController@edit", 'middleware' => ['hasPermission']]);
+
+        Route::group(["prefix" => "{id_provider}/contacts"], function () {
+            Route::get("/",                                            ["as" => "provider_contacts.index",   "uses" => "ProviderContactsController@index", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/list",                                            ["as" => "provider_contacts.list",   "uses" => "ProviderContactsController@list", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/create",                                      ["as" => "provider_contacts.create",  "uses" => "ProviderContactsController@create", 'middleware'  =>  ['hasPermission']]);
+            Route::post("/",                                           ["as" => "provider_contacts.store",   "uses" => "ProviderContactsController@store", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/{contact_id}",                                   ["as" => "provider_contacts.show",    "uses" => "ProviderContactsController@show", 'middleware'    =>  ['hasPermission']]);
+            Route::match(["put", "patch"], "/{contact_id}",               ["as" => "provider_contacts.update",  "uses" => "ProviderContactsController@update", 'middleware'  =>  ['hasPermission']]);
+            Route::delete("/{contact_id}",                                ["as" => "provider_contacts.destroy", "uses" => "ProviderContactsController@destroy", 'middleware' =>  ['hasPermission']]);
+            Route::get("/{contact_id}/edit",                              ["as" => "provider_contacts.edit",    "uses" => "ProviderContactsController@edit", 'middleware'    =>  ['hasPermission']]);        
+        });
         
     });
 
@@ -152,11 +177,49 @@ Route::group(["middleware" => "auth"], function () {
         Route::match(["put", "patch"], "/{shipping_id}",               ["as" => "shippings.update",  "uses" => "ShippingsController@update", 'middleware'  =>  ['hasPermission']]);
         Route::delete("/{shipping_id}",                                ["as" => "shippings.destroy", "uses" => "ShippingsController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{shipping_id}/edit",                              ["as" => "shippings.edit",    "uses" => "ShippingsController@edit", 'middleware'    =>  ['hasPermission']]);        
+
+        Route::group(["prefix" => "{shipping_id}/contacts"], function () {
+            Route::get("/",                                            ["as" => "shipping_contacts.index",   "uses" => "ShippingContactsController@index", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/list",                                            ["as" => "shipping_contacts.list",   "uses" => "ShippingContactsController@list", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/create",                                      ["as" => "shipping_contacts.create",  "uses" => "ShippingContactsController@create", 'middleware'  =>  ['hasPermission']]);
+            Route::post("/",                                           ["as" => "shipping_contacts.store",   "uses" => "ShippingContactsController@store", 'middleware'   =>  ['hasPermission']]);
+            Route::get("/{contact_id}",                                   ["as" => "shipping_contacts.show",    "uses" => "ShippingContactsController@show", 'middleware'    =>  ['hasPermission']]);
+            Route::match(["put", "patch"], "/{contact_id}",               ["as" => "shipping_contacts.update",  "uses" => "ShippingContactsController@update", 'middleware'  =>  ['hasPermission']]);
+            Route::delete("/{contact_id}",                                ["as" => "shipping_contacts.destroy", "uses" => "ShippingContactsController@destroy", 'middleware' =>  ['hasPermission']]);
+            Route::get("/{contact_id}/edit",                              ["as" => "shipping_contacts.edit",    "uses" => "ShippingContactsController@edit", 'middleware'    =>  ['hasPermission']]);        
+        });
+    });
+
+    // Shipping rates
+    Route::group(["prefix" => "shipping_rates"], function () {
+        Route::get("/index/{shipping_id}",                                            ["as" => "shipping_rates.index",   "uses" => "ShippingRatesController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list/{shipping_id}",                                            ["as" => "shipping_rates.list",   "uses" => "ShippingRatesController@list", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // Provider rates
+    Route::group(["prefix" => "provider_rates"], function () {
+        Route::get("/index/{provider_id}",                                            ["as" => "provider_rates.index",   "uses" => "ProviderRatesController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list/{provider_id}",                                            ["as" => "provider_rates.list",   "uses" => "ProviderRatesController@list", 'middleware'   =>  ['hasPermission']]);
     });
     
     // Routes
     Route::group(["prefix" => "routes"], function () {
         Route::get("/getToSelect",                                            ["as" => "routes.getToSelect",   "uses" => "RoutesController@getToSelect", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // Product Category
+    Route::group(["prefix" => "product_category"], function () {
+        Route::get("/getToSelect",                                            ["as" => "product_category.getToSelect",   "uses" => "ProductCategorysController@getToSelect", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // Product Type
+    Route::group(["prefix" => "product_type"], function () {
+        Route::get("/getToSelect",                                            ["as" => "product_type.getToSelect",   "uses" => "ProductTypesController@getToSelect", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // Notification Type
+    Route::group(["prefix" => "notification_type"], function () {
+        Route::get("/getToSelect",                                            ["as" => "notification_type.getToSelect",   "uses" => "NotificationTypeController@getToSelect", 'middleware'   =>  ['hasPermission']]);
     });
 
     // MailModels
@@ -169,5 +232,6 @@ Route::group(["middleware" => "auth"], function () {
     // Notifications
     Route::group(["prefix" => "notifications"], function () {
         Route::get("/list",                                            ["as" => "notifications.list",   "uses" => "NotificationsController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/readAll",                                            ["as" => "notifications.readAll",   "uses" => "NotificationsController@readAll", 'middleware'   =>  ['hasPermission']]);
     });
 });

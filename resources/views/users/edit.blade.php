@@ -13,6 +13,15 @@
     background: white;
   }
 
+  .img-thumbnail{
+    max-height: 340px !important;
+    /* max-width: 100% !important; */
+  }
+
+  .select2-container--default .select2-selection--multiple{
+    border: 1px solid #e9ecef !important;
+  }
+
   .select2-results__group:hover+ul .select2-results__option.select2-results__option--selectable{
     background-color: #eef5f9;
     /* color: white; */
@@ -28,111 +37,111 @@
 <div class="col-12">
             <div class="card mx-2">
               <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Criar novo usuário</h4>
+                <h4 class="card-title mb-0">Editar usuário</h4>
               </div>
               <div class="card-body">
                 <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-update-users">
                   @csrf
-                  <div class="mb-3 form-group row">
-                    <div class="col-md-6">
-                      <label>Primeiro Nome <span class="text-danger">*</span></label>
-                      <div class="controls">
-                        <input
-                        type="text"
-                        name="user_f_name"
-                        value="{{$user->user_f_name}}"
-                        class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                        />
+                  <div class="row mb-3 form-group">
+                    <label>Anexar imagem<span class="text-danger">*</span></label>
+                    <div class="col-md-4">
+                      <img id="imginput" src="/images/users/{{($user->user_img ? $user->user_img : '1.jpg')}}" class="img-thumbnail" alt="imagem usuário">
+                      <input id="inputimg" type="file" name="user_img" class="form-control"/>
+                    </div>
+                    <div class="col-md-8">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <label>Nome <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <input
+                            type="text"
+                            name="user_f_name"
+                            value="{{$user->user_f_name}}"
+                            class="form-control"
+                            required
+                            data-validation-required-message="Esse campo é obrigatório"
+                            />
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <label>Sobrenome <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <input
+                            type="text"
+                            name="user_s_name"
+                            value="{{$user->user_s_name}}"
+                            class="form-control"
+                            required
+                            data-validation-required-message="Esse campo é obrigatório"
+                            />
+                          </div>
+                        </div>
+                        <div class="col-md-6 mb-3 form-group">
+                          <label>Username <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <input
+                              type="text"
+                              name="username"
+                              value="{{$user->username}}"
+                              class="form-control"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório"
+                            />
+                          </div>
+                        </div>
+                        <div class="col-md-6 mb-3 form-group">
+                          <label>CPF <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <input
+                              type="text"
+                              name="user_cpf"
+                              value="{{(strlen($user->user_cpf) > 11 ? substr($user->user_cpf, 1) : $user->user_cpf)}}"
+                              class="form-control cpf-inputmask"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório"
+                            />
+                          </div>
+                        </div>
+                        <div class="mb-3 form-group">
+                          <label>Email <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <input
+                              type="text"
+                              name="user_email"
+                              value="{{$user->user_email}}"
+                              id="email-mask"
+                              class="form-control email-inputmask"
+                              im-insert="true"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório"
+                            />
+                          </div>
+                        </div>
+                        <div class="mb-3 form-group">
+                          <label>Permissões <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <select id="select-user_routes" name="user_routes[]" class="form-control" multiple>
+                              @foreach($user_routes as $route)
+                                <option selected value="{{$route->id_route}}">{{$route->route_name}}</option>
+                              @endforeach
+                            </select>
+                          </div>
+                        </div>
+                        <div class="mb-3 form-group">
+                          <label>Notificações <span class="text-danger">*</span></label>
+                          <div class="controls">
+                            <select id="select-user_notifications" name="user_notifications[]" class="form-control" multiple>
+                              @foreach($user_notification_types as $nofication)
+                                <option selected value="{{$nofication->id_notification_type}}">{{$nofication->notification_type_name}}</option>
+                              @endforeach
+                            </select>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                    <div class="col-md-6">
-                      <label>Sobrenome <span class="text-danger">*</span></label>
-                      <div class="controls">
-                        <input
-                        type="text"
-                        name="user_s_name"
-                        value="{{$user->user_s_name}}"
-                        class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label>Username <span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <input
-                        type="text"
-                        name="username"
-                        value="{{$user->username}}"
-                        class="form-control"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label>CPF <span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <input
-                        type="text"
-                        name="user_cpf"
-                        value="{{$user->user_cpf}}"
-                        class="form-control cpf-inputmask"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label>Email <span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <input
-                        type="text"
-                        name="user_email"
-                        value="{{$user->user_email}}"
-                        id="email-mask"
-                        class="form-control email-inputmask"
-                        im-insert="true"
-                        required
-                        data-validation-required-message="Esse campo é obrigatório"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                  <label
-                      >Anexar imagem<span class="text-danger">*</span></label
-                    >
-                    <div class="controls">
-                      <div class="col-md-3">
-                        <img id="imginput" src="/images/users/{{($user->user_img ? $user->user_img : '1.jpg')}}" class="img-thumbnail" alt="imagem usuário">
-                      </div>
-                      <input
-                        id="inputimg"
-                        type="file"
-                        name="user_img"
-                        class="form-control"
-                      />
-                    </div>
-                  </div>
-                  <div class="mb-3 form-group">
-                    <label>Permissões <span class="text-danger">*</span></label>
-                    <div class="controls">
-                      <select id="select-user_routes" name="user_routes[]" class="form-control" multiple>
-                        @foreach($user_routes as $route)
-                          <option selected value="{{$route->id_route}}">{{$route->route_name}}</option>
-                        @endforeach
-                      </select>
                     </div>
                   </div>
                   <div class="text-xs-right">
-                    <button
-                      type="submit"
-                      class="btn btn-info rounded-pill px-4"
-                    >
+                    <button type="submit" class="btn btn-info rounded-pill px-4">
                       Salvar
                     </button>
                     <a href="{{route('users.index')}}">
@@ -194,6 +203,24 @@
       })(window, document, jQuery);
 
       $(function(){
+        $("#select-user_notifications").select2({
+          placeholder: 'Escolha uma notificação',
+          ajax: {
+            url: '{{route("notification_type.getToSelect")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+              return {
+                results: $.map(data, function(obj) {
+                  return { id: obj.id, text: obj.name };
+                })
+              };
+            },
+            cache: true
+          }
+        });
+
         // chamar os dados para o select2 de rotas
         $("#select-user_routes").select2({
           placeholder: 'Escolha as permições',

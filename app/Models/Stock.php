@@ -22,6 +22,7 @@ class Stock extends Model
 protected $fillable = [
 
     'stock_name',
+    'stock_description',
     'id_department',
     'stock_active',
     'deleted_at',
@@ -36,6 +37,7 @@ protected $fillable = [
 protected $casts = [
  
     'stock_name' => 'string',
+    'stock_description' => 'string',
     'id_department' => 'integer',
     'stock_active' => 'integer',
     'deleted_at' => 'datetime',

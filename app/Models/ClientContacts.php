@@ -12,20 +12,19 @@ class ClientContacts extends Model
 
     public $table = 'sys_client_contacts';
 
+    protected $primaryKey = 'id_client_contact';
+
     protected $fillable = [
-        'company_name',
-        'company_phone',
-        'company_address',
-        'company_smtp_port',
-        'company_smtp_host',
-        'company_email',
-        'company_email_password',
-        'company_cnpj',
-        'company_ie',
-        'company_service_charge',
-        'company_pis',
-        'comapny_irpj',
-        'company_csll',
+        'client_contact_name',
+        'client_contact_email',
+        'client_contact_phone',
+        'client_contact_main',
+        'client_contact_description',
+        'created_by',
+        'created_at',
+        'updated_at',
+        'deleted_at',
+        'id_client'
     ];
 
     /**
@@ -34,18 +33,15 @@ class ClientContacts extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'company_name' => 'string',
-        'company_phone' => 'integer',
-        'company_address' => 'char',
-        'company_smtp_port' => 'integer',
-        'company_smtp_host' => 'char',
-        'company_email' => 'string',
-        'company_email_password' => 'string',
-        'company_cnpj' => 'integer',
-        'company_ie' => 'integer',
-        'company_service_charge' => 'integer',
-        'company_pis' => 'integer',
-        'comapny_irpj' => 'integer',
-        'company_csll' => 'integer',
+        'client_contact_name' => 'string',
+        'client_contact_email' => 'string',
+        'client_contact_phone' => 'string',
+        'client_contact_main' => 'integer',
+        'client_contact_description' => 'string',
+        'created_by' => 'string',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'deleted_at' => 'datetime',
+        'id_client' => 'integer',
     ];
 }

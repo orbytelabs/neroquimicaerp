@@ -29,6 +29,7 @@
                   <tr>
                     <th>#</th>
                     <th>Nome</th>
+                    <th>Descrição</th>
                     <th>Setor</th>
                     <th>Status</th>
                     <th></th>
@@ -85,6 +86,20 @@
                             >
 
                             </select>
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>Descrição<span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <textarea
+                                autocomplete="off"
+                                type="text"
+                                name="stock_description"
+                                id="modal-create-stock-stock_description"
+                                class="form-control"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                ></textarea>
+                            </div>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -150,6 +165,20 @@
                                     data-validation-required-message="Esse campo é obrigatório"
                                 >
                                 </select>
+                            </div>
+                        </div>
+                        <div class="col-md-12 form-group">
+                            <label>Descrição<span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <textarea
+                                autocomplete="off"
+                                type="text"
+                                name="stock_description"
+                                id="modal-edit-stock-stock_description"
+                                class="form-control"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                ></textarea>
                             </div>
                         </div>
                     </div>
@@ -285,6 +314,7 @@
               columns: [
                   { data: 'id_stock' },
                   { data: 'stock_name' },
+                  { data: 'stock_description' },
                   { data: 'department_name' },
                   { data: 'stock_active', render: function(data){
                     return (data == 0 ? "Inativo" : "Ativo");
@@ -306,6 +336,7 @@
         function openModalCreateStock(){
           $("#modal-create-stock").modal('show');
           $("#modal-create-stock-stock_name").val("")
+          $("#modal-create-stock-stock_description").val("")
           $("#modal-create-stock-id_department").val("").change();
         }
 
@@ -336,6 +367,7 @@
           $("#modal-edit-stock").modal('show');
           $("#modal-edit-stock-id_stock").val(stock_id);
           $("#modal-edit-stock-stock_name").val("")
+          $("#modal-edit-stock-stock_description").val("")
           $("#modal-edit-stock-id_department").val("").change();
           
 
@@ -349,6 +381,7 @@
           .done(function(data){
             console.log(data)
             $("#modal-edit-stock-stock_name").val(data['stock_name'])
+            $("#modal-edit-stock-stock_description").val(data['stock_description'])
             option = "<option value='"+data['id_department']+"' selected>"+data['department_name']+"</option>"
             $("#modal-edit-stock-id_department").html(option);
             $("#modal-edit-stock-stock_active").prop('checked', (data['stock_active'] == 1 ? true : false));

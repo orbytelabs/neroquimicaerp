@@ -69,9 +69,9 @@ class BankAccountsController extends Controller
             $bankAccounts->delete();
         }
         catch(Exception $e){
-            return view('banks_accounts.delete');
+            //return view('banks_accounts.delete');
         }
 
-        return view('banks_accounts.delete');
+        //return view('banks_accounts.delete');
     }
 }

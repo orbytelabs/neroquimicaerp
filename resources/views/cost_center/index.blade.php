@@ -29,6 +29,9 @@
                     <th>#</th>
                     <th>Nome</th>
                     <th>Status</th>
+                    <th>Meta de lucro</th>
+                    <th>Meta de gasto</th>
+                    <th>Descrição</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -175,13 +178,18 @@
               columns: [
                   { data: 'id_cost_center' },
                   { data: 'cost_center_name' },
-                  { data: 'cost_center_active' },
+                  { data: 'cost_center_active', render(data){
+                    return data == 1 ? "Ativo" : "Inativo";
+                  }},
+                  { data: 'cost_center_spending_goal' },
+                  { data: 'cost_center_profit_goal' },
+                  { data: 'cost_center_description' },
                   { data: null, render: function(data, idx, tp){
                     return '<div class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="clients/'+data.id_bank_account_transaction+'/edit" class="text-primary edit">'
+                              +'<a href="cost_center/'+data.id_cost_center+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_bank_account_transaction+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_cost_center+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
@@ -202,7 +210,7 @@
         function deleteCostCenter(){
           $id = $("#modal-delete-transaction-id-transaction").val();
           $.ajax({
-            url : "/transations/"+$id,
+            url : "/cost_center/"+$id,
             type : 'delete',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){

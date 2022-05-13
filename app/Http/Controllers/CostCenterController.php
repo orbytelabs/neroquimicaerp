@@ -50,7 +50,7 @@ class CostCenterController extends Controller
 
     public function store(StoreCostCenter $request){
         $input = $request->all();
-        $input['cost_center_active'] = $input['cost_center_active'] == 'on' ? 1 : 0;
+        $input['cost_center_active'] = isset($input['cost_center_active']) && $input['cost_center_active'] == 'on' ? 1 : 0;
         
         try{
             $costCenter = CostCenter::create($input);
@@ -67,12 +67,14 @@ class CostCenterController extends Controller
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
 
-        return view("cost_center.edit");
+        $cost_center = CostCenter::find($cost_center_id);
+
+        return view("cost_center.edit", compact('cost_center'));
     }
 
     public function update(UpdateCostCenter $request, $cost_center_id){
         $input = $request->all();
-        $input['cost_center_active'] = $input['cost_center_active'] == 'on' ? 1 : 0;
+        $input['cost_center_active'] = isset($input['cost_center_active']) && $input['cost_center_active'] == 'on' ? 1 : 0;
         
         $costCenter = CostCenter::find($cost_center_id);
 

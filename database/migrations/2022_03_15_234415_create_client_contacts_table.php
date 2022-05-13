@@ -15,11 +15,11 @@ return new class extends Migration
     {
         Schema::create('sys_client_contacts', function (Blueprint $table) {
             $table->increments('id_client_contact');
-            $table->char('client_contact_name', 45);
-            $table->char('client_contact_email', 45);
-            $table->integer('client_contact_phone')->nullable();
+            $table->string('client_contact_name', 45);
+            $table->string('client_contact_email', 45);
+            $table->string('client_contact_phone', 16)->nullable();
             $table->integer('client_contact_main');
-            $table->char('client_contact_description', 45);
+            $table->string('client_contact_description', 45);
             $table->integer('created_by')->unsigned();
             $table->integer('id_client')->unsigned();
 

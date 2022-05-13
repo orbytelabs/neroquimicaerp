@@ -17,6 +17,7 @@ class Department extends Model
     protected $fillable = [
         'department_name',
         'department_active' ,
+        'department_description',
         'id_cost_center',
         'created_by',
         'created_at',
@@ -30,6 +31,7 @@ class Department extends Model
     protected $casts = [
         
         'department_name'  => 'string',
+        'department_description'  => 'string',
         'department_active' => 'integer',
         'id_cost_center' => 'integer',
         'created_by' => 'integer',

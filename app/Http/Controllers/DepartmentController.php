@@ -33,7 +33,7 @@ class DepartmentController extends Controller
     }
 
     public function list(){
-        $departments = Department::selectRaw('id_department, department_name')
+        $departments = Department::selectRaw('id_department, department_name, department_description')
         ->selectRaw('cost_center_name, department_active')
         ->leftJoin('sys_cost_center as scc', 'scc.id_cost_center', '=', 'sys_departments.id_cost_center')
         ->get()->toArray();
@@ -102,7 +102,7 @@ class DepartmentController extends Controller
     {
         $department = Department::find($department_id);
 
-        $departments = Department::selectRaw('id_department, department_name')
+        $departments = Department::selectRaw('id_department, department_name, department_description')
         ->selectRaw('cost_center_name, department_active, scc.id_cost_center')
         ->leftJoin('sys_cost_center as scc', 'scc.id_cost_center', '=', 'sys_departments.id_cost_center')
         ->where('id_department', $department_id)

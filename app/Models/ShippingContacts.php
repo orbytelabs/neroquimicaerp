@@ -10,39 +10,38 @@ class ShippingContacts extends Model
 {
     use HasFactory, SoftDeletes;
 
-        public $table = 'sys_shipping_contacts';
-        /**
-        * The attributes that are mass assignable.
-        *
-        * @var array<int, string>
-        */
-        protected $fillable = [
+    public $table = 'sys_shipping_contacts';
+    
+    protected $primaryKey = 'id_shipping_contact';
+    /**
+    * The attributes that are mass assignable.
+    *
+    * @var array<int, string>
+    */
+    protected $fillable = [
+        'shipping_contact_name' ,
+        'shipping_contact_email' ,
+        'shipping_contact_phone',
+        'shipping_contact_main',
+        'shipping_contact_description',
+        'id_shipping',
+        'created_at',
+        'created_by'
+    ];
 
-            'shipping_contact_name' ,
-            'shipping_contact_email' ,
-            'shipping_contact_phone',
-            'shipping_contact_main',
-            'shipping_contact_description',
-            'created_at',
-            'created_by'
-        
-        ];
-
-        /**
-        * The attributes that should be cast.
-        *
-        * @var array<string, string>
-        */
-        protected $casts = [
-        
-            'shipping_contact_name' => 'string',
-            'shipping_contact_email' => 'string',
-            'shipping_contact_phone'  => 'integer',
-            'shipping_contact_main'    => 'integer',
-            'shipping_contact_description' => 'string',
-            'id_shipping'   => 'integer',
-            'created_at'  => 'datetime',
-            'created_by'  => 'integer',
-
-];
+    /**
+    * The attributes that should be cast.
+    *
+    * @var array<string, string>
+    */
+    protected $casts = [
+        'shipping_contact_name' => 'string',
+        'shipping_contact_email' => 'string',
+        'shipping_contact_phone'  => 'string',
+        'shipping_contact_main'    => 'integer',
+        'shipping_contact_description' => 'string',
+        'id_shipping'   => 'integer',
+        'created_at'  => 'datetime',
+        'created_by'  => 'integer',
+    ];
 }

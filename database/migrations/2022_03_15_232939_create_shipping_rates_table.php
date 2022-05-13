@@ -13,10 +13,13 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('sys_shipping_rates', function (Blueprint $table) {
+        Schema::create('shipping_rates', function (Blueprint $table) {
             $table->increments('id_shipping_rate');
             $table->integer('shipping_rate_time');
             $table->integer('shipping_rate_attendance');
+            
+            $table->integer('created_by')->unsigned()->nullable();
+            $table->foreign('created_by')->references('id_user')->on('sys_users');
 
             $table->integer('id_shipping')->unsigned();
             $table->foreign('id_shipping')->references('id_shipping')->on('sys_shippings')->onDelete('restrict')->onUpdate('restrict');
@@ -33,6 +36,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('sys_shipping_rates');
+        Schema::dropIfExists('shipping_rates');
     }
 };

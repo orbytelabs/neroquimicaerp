@@ -23,6 +23,17 @@ class NotificationsController extends Controller
     }
 
     public function list(){ // retornar as notificações pro front
-        return Notifications::where('id_user', Auth::user()->id_user)->get()->toArray();
+        return Notifications::where('id_user', Auth::user()->id_user)->where('notification_read', 0)->get()->toArray();
+    }
+
+    public function readAll(){
+        try
+        {
+            Notifications::where('id_user', Auth::user()->id_user)->update(['notification_read' => 1]);
+        } catch(Exception $e){
+            return $e;
+        }
+
+        return true;
     }
 }

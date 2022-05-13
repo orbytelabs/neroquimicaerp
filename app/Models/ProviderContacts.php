@@ -11,41 +11,34 @@ class ProviderContacts extends Model
 {
     use HasFactory, SoftDeletes;
 
-        public $table = 'sys_provider_contacts';
+    public $table = 'sys_provider_contacts';
 
-                /**
-                * The attributes that are mass assignable.
-                *
-                * @var array<int, string>
-                */
-                protected $fillable = [
+    protected $primaryKey = 'id_provider_contact';
 
-                    'provider_contact_name',
-                    'provider_contact_email',
-                    'provider_contact_phone',
-                    'provider_contact_main',
-                    'provider_contact_description',
-                    'id_provider',
-                    'created_at',
-                    'created_by',
-                
-                ];
+    protected $fillable = [
+        'provider_contact_name',
+        'provider_contact_email',
+        'provider_contact_phone',
+        'provider_contact_main',
+        'provider_contact_description',
+        'id_provider',
+        'created_at',
+        'created_by',
+    ];
 
-                /**
-                * The attributes that should be cast.
-                *
-                * @var array<string, string>
-                */
-                protected $casts = [
-                
-                    'provider_contact_name' => 'string',
-                    'provider_contact_email' => 'string',
-                    'provider_contact_phone'  => 'integer',
-                    'provider_contact_main' => 'integer',
-                    'provider_contact_description' => 'string',
-                    'id_provider' => 'integer',
-                    'created_at' => 'datetime',
-                    'created_by' => 'integer',
-
-        ];
+    /**
+    * The attributes that should be cast.
+    *
+    * @var array<string, string>
+    */
+    protected $casts = [
+        'provider_contact_name' => 'string',
+        'provider_contact_email' => 'string',
+        'provider_contact_phone'  => 'string',
+        'provider_contact_main' => 'integer',
+        'provider_contact_description' => 'string',
+        'id_provider' => 'integer',
+        'created_at' => 'datetime',
+        'created_by' => 'integer',
+    ];
 }

@@ -5,11 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Stock;
+
 class Products extends Model
 {
     use HasFactory, SoftDeletes;
      
     public $table = 'sys_products';
+    protected $primaryKey = 'id_product';
 
     /**
 * The attributes that are mass assignable.
@@ -42,11 +45,16 @@ class Products extends Model
         'id_product_type'     => 'integer', 
         'id_product_category' => 'integer', 
         'product_description' => 'string',
-        'product_unit'        => 'char',
+        'product_unit'        => 'string',
         'product_patrimony'   => 'integer', 
         'product_active'      => 'integer', 
 
     ];
+
+    public function stock()
+    {
+        return $this->belongsToMany(Stock::class, 'sys_product_stocks', 'id_product', 'id_stock');
+    }
 
 
    
