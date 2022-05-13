@@ -298,16 +298,24 @@
         })
         .done(function(data){
           // chamar função de acerto.
-          $("#client_corporate_name").val(data['razao_social']);
-          $("#client_cep").val(data['estabelecimento']['cep']).change();
-          $("#client_address_number").val(data['estabelecimento']['numero']);
-          $("#client_name").val(data['estabelecimento']['nome_fantasia']);
-          $("#client_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
-          $("#client_address_country").val('Brasil');
+          if(typeof data['razao_social'] !== "undefined" && data['razao_social'] ){
+            $("#client_corporate_name").val(data['razao_social']);
+            $("#client_cep").val(data['estabelecimento']['cep']).change();
+            $("#client_address_number").val(data['estabelecimento']['numero']);
+            $("#client_name").val(data['estabelecimento']['nome_fantasia']);
+            $("#client_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
+            $("#client_address_country").val('Brasil');
+          }else{
+            errormsg(data['detalhes']);
+            $("#client_cnpj").val('');
+            $("#client_cnpj").focus();
+          }
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
           errormsg();
+          $("#provider_cnpj").val('');
+          $("#provider_cnpj").focus();
         });
       }
 

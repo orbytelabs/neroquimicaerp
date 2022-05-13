@@ -28,6 +28,11 @@
                     <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Avaliações </button>
                   </a>
                   </div>
+                  <div class="btn-group ms-3">
+                  <a href="{{route('shipping_contacts.index', $shipping->id_shipping)}}">
+                    <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Contatos </button>
+                  </a>
+                  </div>
                 </div>
                 <form autocomplete="off" class="mt-4" novalidate id="form-update-shippings">
                   @csrf

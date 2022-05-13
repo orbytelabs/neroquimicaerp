@@ -34,6 +34,11 @@
                     <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Avaliações </button>
                   </a>
                   </div>
+                  <div class="btn-group ms-3">
+                  <a href="{{route('provider_contacts.index', $provider->id_provider)}}">
+                    <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Contatos </button>
+                  </a>
+                  </div>
                 </div>
                 <form autocomplete="off" class="mt-4" novalidate id="form-update-providers">
                   @csrf

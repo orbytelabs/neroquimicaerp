@@ -295,16 +295,22 @@
         })
         .done(function(data){
           // chamar função de acerto.
-          $("#shipping_corporate_name").val(data['razao_social']);
-          $("#shipping_cep").val(data['estabelecimento']['cep']).change();
-          $("#shipping_address_number").val(data['estabelecimento']['numero']);
-          $("#shipping_name").val(data['estabelecimento']['nome_fantasia']);
-          $("#shipping_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
-          $("#shipping_address_country").val('Brasil');
+          if(typeof data['razao_social'] !== "undefined" && data['razao_social'] ){
+            $("#shipping_corporate_name").val(data['razao_social']);
+            $("#shipping_cep").val(data['estabelecimento']['cep']).change();
+            $("#shipping_address_number").val(data['estabelecimento']['numero']);
+            $("#shipping_name").val(data['estabelecimento']['nome_fantasia']);
+            $("#shipping_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
+            $("#shipping_address_country").val('Brasil');
+          }else{
+            errormsg(data['detalhes'])
+            $("#shipping_cnpj").val('');
+            $("#shipping_cnpj").focus();
+          }
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
-          errormsg();
+          errormsg(msg);
         });
       }
 

@@ -148,7 +148,7 @@
                     return (data == 0 ? "Inativo" : "Ativo");
                   }},
                   { data: null, render: function(data, idx, tp){
-                    return '<div class="action-btn" style="float: right;">'
+                    return '<div class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="providers/'+data.id_provider+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'

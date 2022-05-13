@@ -58,11 +58,11 @@ class GerenalController extends Controller
 
         $resp = json_decode($resp,true);
         
-        if(isset($resp['status']) && $resp['status'] == 400){
-            return false;
-        }
-        else{
+        // if(isset($resp['status']) && $resp['status'] == 400){
+            // return false;
+        // }
+        // else{
             return $resp;
-        }
+        // }
     }
 }

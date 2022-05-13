@@ -292,12 +292,19 @@
         })
         .done(function(data){
           // chamar função de acerto.
-          $("#provider_corporate_name").val(data['razao_social']);
-          $("#provider_cep").val(data['estabelecimento']['cep']).change();
-          $("#provider_address_number").val(data['estabelecimento']['numero']);
-          $("#provider_name").val(data['estabelecimento']['nome_fantasia']);
-          $("#provider_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
-          $("#provider_address_country").val('Brasil');
+          if(typeof data['razao_social'] !== "undefined" && data['razao_social'] ){
+            $("#provider_corporate_name").val(data['razao_social']);
+            $("#provider_cep").val(data['estabelecimento']['cep']).change();
+            $("#provider_address_number").val(data['estabelecimento']['numero']);
+            $("#provider_name").val(data['estabelecimento']['nome_fantasia']);
+            $("#provider_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
+            $("#provider_address_country").val('Brasil');
+          }else{
+            errormsg(data['detalhes']);
+            $("#provider_cnpj").val('');
+            $("#provider_cnpj").focus();
+          }
+          
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
