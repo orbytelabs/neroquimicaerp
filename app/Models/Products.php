@@ -28,7 +28,6 @@ class Products extends Model
         'id_product_category',
         'product_description',
         'product_unit',
-        'product_patrimony',
         'product_active',
     ];
 
@@ -46,7 +45,6 @@ class Products extends Model
         'id_product_category' => 'integer', 
         'product_description' => 'string',
         'product_unit'        => 'string',
-        'product_patrimony'   => 'integer', 
         'product_active'      => 'integer', 
 
     ];

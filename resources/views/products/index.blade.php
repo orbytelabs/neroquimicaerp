@@ -35,7 +35,6 @@
                     <th>Categoria</th>
                     <th>Descrição</th>
                     <th>Unidade</th>
-                    <th>Patrimônio</th>
                     <th>Status</th>
                     <th></th>
                   </tr>
@@ -149,7 +148,6 @@
                   { data: 'product_category_name' },
                   { data: 'product_description' },
                   { data: 'product_unit' },
-                  { data: 'product_patrimony' },
                   { data: 'product_active', render: function(data){
                     return data == 1 ? "Ativo" : "Inativo";
                   }},

@@ -71,19 +71,7 @@
                     
                   </div>
                   <div class="mb-3 row">
-                    <div class="col-md-4 form-group">
-                        <label>Patrimônio<span class="text-danger">*</span></label>
-                        <div class="controls">
-                        <input
-                          autocomplete="off"
-                          type="text"
-                          name="product_patrimony"
-                          class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
-                        />
-                        </div>
-                    </div>
+                    
 
 
                     <div class="col-md-4 form-group">

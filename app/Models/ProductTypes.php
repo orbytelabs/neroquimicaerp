@@ -24,6 +24,7 @@ class ProductTypes extends Model
         'product_type_name',
         'product_type_active',
         'product_type_composition',
+        'product_patrimony',
         'created_at',
         'created_by',
        
@@ -40,6 +41,7 @@ class ProductTypes extends Model
         'product_type_name' => 'string',
         'product_type_active' => 'integer',
         'product_type_composition' => 'integer',
+        'product_patrimony'   => 'integer', 
         'created_at' => 'datetime',
         'created_by' => 'integer',
     ];

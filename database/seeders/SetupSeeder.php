@@ -189,6 +189,7 @@ class SetupSeeder extends Seeder
             'product_type_name' => 'teste',
             'product_type_active' => 1,
             'product_type_composition' => 1,
+            'product_patrimony' => 1,
             'created_by' => 1,
             "created_at" => $currentTimestamp,
             "updated_at" => $currentTimestamp,

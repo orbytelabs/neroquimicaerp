@@ -23,7 +23,6 @@ return new class extends Migration
             $table->integer('id_product_category')->unsigned();
             $table->string('product_description', 255);
             $table->string('product_unit', 2);
-            $table->integer('product_patrimony');
             $table->integer('product_active');
 
             $table->foreign('id_product_type')->references('id_product_type')->on('sys_product_types')->onDelete('restrict')->onUpdate('restrict');

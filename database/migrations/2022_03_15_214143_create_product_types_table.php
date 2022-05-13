@@ -18,6 +18,7 @@ return new class extends Migration
             $table->char('product_type_name', 45);
             $table->integer('product_type_active');
             $table->integer('product_type_composition');
+            $table->integer('product_patrimony');
             $table->integer('created_by')->unsigned();
 
             $table->foreign('created_by')->references('id_user')->on('sys_users')->onDelete('restrict')->onUpdate('restrict');
