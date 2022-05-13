@@ -17,7 +17,7 @@ return new class extends Migration
             $table->increments('id_provider');
             $table->char('provider_name', 45);
             $table->char('provider_corporate_name', 45);
-            $table->integer('provider_ie');
+            $table->char('provider_ie', 30);
             $table->integer('provider_cep');
             $table->char('provider_address_street', 45);
             $table->integer('provider_address_number');

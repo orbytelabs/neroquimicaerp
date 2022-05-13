@@ -34,6 +34,7 @@
                           autocomplete="off"
                           type="text"
                           name="provider_name"
+                          id="provider_name"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -63,6 +64,7 @@
                               autocomplete="off"
                               type="text"
                               name="provider_ie"
+                              id="provider_ie"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -171,6 +173,7 @@
                               autocomplete="off"
                               type="text"
                               name="provider_address_country"
+                              id="provider_address_country"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -292,6 +295,9 @@
           $("#provider_corporate_name").val(data['razao_social']);
           $("#provider_cep").val(data['estabelecimento']['cep']).change();
           $("#provider_address_number").val(data['estabelecimento']['numero']);
+          $("#provider_name").val(data['estabelecimento']['nome_fantasia']);
+          $("#provider_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
+          $("#provider_address_country").val('Brasil');
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro

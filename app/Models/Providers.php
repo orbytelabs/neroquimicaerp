@@ -45,7 +45,7 @@ class Providers extends Model
       
    'provider_name'             => 'string',
    'provider_corporate_name'   => 'string',
-   'provider_ie'                => 'integer',
+   'provider_ie'                => 'string',
    'provider_cep'               => 'integer',
    'provider_address_street'   => 'string',
    'provider_address_number'   => 'integer',

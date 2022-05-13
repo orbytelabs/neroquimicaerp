@@ -44,7 +44,7 @@ class Shippings extends Model
     protected $casts = [
         'shipping_name'            => 'string' ,
         'shipping_corporate_name'  => 'string' ,
-        'shipping_ie'               => 'integer',
+        'shipping_ie'               => 'string',
         'shipping_cep'              => 'integer',
         'shipping_address_street'  => 'string',
         'shipping_address_number'   => 'integer',

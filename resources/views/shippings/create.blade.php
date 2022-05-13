@@ -34,6 +34,7 @@
                           autocomplete="off"
                           type="text"
                           name="shipping_name"
+                          id="shipping_name"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -63,6 +64,7 @@
                               autocomplete="off"
                               type="text"
                               name="shipping_ie"
+                              id="shipping_ie"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -171,6 +173,7 @@
                               autocomplete="off"
                               type="text"
                               name="shipping_address_country"
+                              id="shipping_address_country"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
@@ -295,6 +298,9 @@
           $("#shipping_corporate_name").val(data['razao_social']);
           $("#shipping_cep").val(data['estabelecimento']['cep']).change();
           $("#shipping_address_number").val(data['estabelecimento']['numero']);
+          $("#shipping_name").val(data['estabelecimento']['nome_fantasia']);
+          $("#shipping_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
+          $("#shipping_address_country").val('Brasil');
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro

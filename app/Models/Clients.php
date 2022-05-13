@@ -40,7 +40,7 @@ class Clients extends Model
 
         'client_name' => 'string',
         'client_corporate_name' => 'string',
-        'client_ie' => 'integer',
+        'client_ie' => 'string',
         'client_cep' => 'integer',
         'client_address_street' => 'string',
         'client_address_number' => 'integer',
