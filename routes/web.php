@@ -40,7 +40,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/create",                                      ["as" => "users.create",  "uses" => "UserController@create", 'middleware'  =>  ['hasPermission']]);
         Route::post("/",                                           ["as" => "users.store",   "uses" => "UserController@store", 'middleware'   =>  ['hasPermission']]);
         Route::get("/{user_id}",                                   ["as" => "users.show",    "uses" => "UserController@show", 'middleware'    =>  ['hasPermission']]);
-        Route::post("/{user_id}",               ["as" => "users.update",  "uses" => "UserController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::post("/{user_id}",                                  ["as" => "users.update",  "uses" => "UserController@update", 'middleware'  =>  ['hasPermission']]);
         Route::delete("/{user_id}",                                ["as" => "users.destroy", "uses" => "UserController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{user_id}/edit",                              ["as" => "users.edit",    "uses" => "UserController@edit", 'middleware'    =>  ['hasPermission']]);        
         Route::get('/hasPermission',                               ["as" => "users.hasPermission", "uses" => "UserController@hasPermission", 'middleware' => ['hasPermission']]);
@@ -73,8 +73,8 @@ Route::group(["middleware" => "auth"], function () {
     // Stock
     Route:: group(["prefix" => "stocks"], function (){
         Route::get("/",                                            ["as" => "stocks.index", "uses" => "StockController@index", 'middleware' => ['hasPermission']]);
-        Route::get("/getToSelect",                                            ["as" => "stocks.getToSelect", "uses" => "StockController@getToSelect", 'middleware' => ['hasPermission']]);
-        Route::get("/list",                                            ["as" => "stocks.list",   "uses" => "StockController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/getToSelect",                                 ["as" => "stocks.getToSelect", "uses" => "StockController@getToSelect", 'middleware' => ['hasPermission']]);
+        Route::get("/list",                                        ["as" => "stocks.list",   "uses" => "StockController@list", 'middleware'   =>  ['hasPermission']]);
         Route::post("/",                                           ["as" => "stocks.store", "uses" => "StockController@store", 'middleware' => ['hasPermission']]);
         Route::get("/{id_stock}",                                  ["as" => "stocks.show", "uses" => "StockController@show", 'middleware' => ['hasPermission']]);
         Route::match(["put", "patch"], "/{id_stock}",              ["as" => "stocks.update", "uses" => "StockController@update", 'middleware' => ['hasPermission']]);
@@ -215,6 +215,13 @@ Route::group(["middleware" => "auth"], function () {
     // Product Type
     Route::group(["prefix" => "product_type"], function () {
         Route::get("/getToSelect",                                            ["as" => "product_type.getToSelect",   "uses" => "ProductTypesController@getToSelect", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/",                                                       ["as" => "product_type.index", "uses" => "ProductTypesController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                                 ["as" => "product_type.create",  "uses" => "ProductTypesController@create" , 'middleware'  =>  ['hasPermission']]);
+        Route::post("/",                                                      ["as" => "product_type.store",   "uses" => "ProductTypesController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id_product_type}",                                      ["as" => "product_type.show",    "uses" => "ProductTypesController@show", 'middleware'    =>  ['hasPermission']]);
+        Route::delete("/{id_product_type}",                                   ["as" => "product_type.delete", "uses" => "ProductTypesController@destroy", 'middleware'   =>  ['hasPermission']]);
+        Route::match(["put", "patch"], "/{id_product_type}",                  ["as" => "product_type.update", "uses" => "ProductTypesController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::get("/{id_product_type}/edit",                                 ["as" => "product_type.edit", "uses" => "ProductTypesController@edit", 'middleware' => ['hasPermission']]);
     });
 
     // Notification Type
