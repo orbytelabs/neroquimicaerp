@@ -1,7 +1,6 @@
 @extends('layouts.layout')
 @push('css')
-<link href="/css/select2.css" rel="stylesheet" />
-<link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
+
 @endpush
 @section('content')
 <div class="col-12 mx-2">
@@ -189,42 +188,41 @@
           </div>
 @endsection
 @push('scripts')
-
-    <!-- All Jquery -->
-    <!-- -------------------------------------------------------------- -->
-    <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
-    <!-- Bootstrap tether Core JavaScript -->
-    <script src="{{url('/js/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
-    <!-- apps -->
-    <script src="{{url('/js/app.min.js')}}"></script>
-    <script src="{{url('/js/app.init.js')}}"></script>
-    <script src="{{url('/js/app-style-switcher.js')}}"></script>
-    <!-- slimscrollbar scrollbar JavaScript -->
-    <script src="{{url('/js/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js')}}"></script>
-    <script src="{{url('/js/extra-libs/sparkline/sparkline.js')}}"></script>
-    <!--Wave Effects -->
-    <script src="{{url('/js/waves.js')}}"></script>
-    <!--Menu sidebar -->
-    <script src="{{url('/js/sidebarmenu.js')}}"></script>
-    <!--Custom JavaScript -->
-    <script src="{{url('/js/feather.min.js')}}"></script>
-    <script src="{{url('/js/custom.min.js')}}"></script>
-    <script src="{{url('/js/extra-libs/jqbootstrapvalidation/validation.js')}}"></script>
-    <!-- Toast mensages -->
-    <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
-    <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
-    <script src="{{url('/js/notification-toast.js')}}"></script>
-    <!-- mask cep -->
-    <script src="{{url('/js/libs/inputmask/dist/min/jquery.inputmask.bundle.min.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.date.extensions.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/jquery.inputmask.js')}}"></script>
-    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
-    <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
-    <!-- select2 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
-    <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
+<script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
+<script src="{{url('/js/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
+<script src="{{url('/js/app.min.js')}}"></script>
+<script src="{{url('/js/app.init.js')}}"></script>
+<script src="{{url('/js/app-style-switcher.js')}}"></script>
+<script src="{{url('/js/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js')}}"></script>
+<script src="{{url('/js/extra-libs/sparkline/sparkline.js')}}"></script>
+<script src="{{url('/js/waves.js')}}"></script>
+<script src="{{url('/js/sidebarmenu.js')}}"></script>
+<script src="{{url('/js/feather.min.js')}}"></script>
+<script src="{{url('/js/custom.min.js')}}"></script>
+<script src="{{url('/js/extra-libs/jqbootstrapvalidation/validation.js')}}"></script>
+<!-- Datatables -->
+<script src="{{url('/js/extra-libs/datatables.net/js/jquery.dataTables.min.js')}}"></script>
+<script src="https://cdn.datatables.net/buttons/1.5.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.flash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.print.min.js"></script>
+<script src="{{url('/js/pages/datatable/datatable-advanced.init.js')}}"></script>
+<!-- Toast mensages -->
+<script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
+<script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
+<script src="{{url('/js/notification-toast.js')}}"></script>
+<!-- mask cpf -->
+<script src="{{url('/js/libs/inputmask/dist/min/jquery.inputmask.bundle.min.js')}}"></script>
+<script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
+<script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js')}}"></script>
+<script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.date.extensions.js')}}"></script>
+<script src="{{url('/js/libs/inputmask/dist/inputmask/jquery.inputmask.js')}}"></script>
+<script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
+<script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <script>
       !(function (window, document, $) {

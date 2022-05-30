@@ -15,16 +15,20 @@ return new class extends Migration
     {
         Schema::create('sys_purchase_budgets', function (Blueprint $table) {
             $table->increments('id_purchase_budget');
-            $table->integer('id_purchase_requests')->unsigned();
+            $table->integer('id_purchase_request')->unsigned();
             $table->integer('id_provider')->unsigned();
             $table->integer('purchase_budget_deliverytime');
-            $table->datetime('purchase_buget_maxdate');
-            $table->float('purchase_buget_shippingprice', 5, 2);
-            $table->char('purchase_buget_paymentterm', 45);
-            $table->integer('purchase_buget_paymentmethod');
+            $table->datetime('purchase_budget_maxdate');
+            $table->float('purchase_budget_shippingprice', 7, 2);
+            $table->char('purchase_budget_paymentterm', 45);
+            $table->integer('purchase_budget_paymentmethod');
+            $table->integer('purchase_budget_paymentagency');
+            $table->string('purchase_budget_paymentaccount');
+            $table->integer('purchase_budget_approvedby');
+            $table->integer('purchase_budget_approved');
             
             $table->foreign('id_provider')->references('id_provider')->on('sys_providers');
-            $table->foreign('id_purchase_requests')->references('id_purchase_requests')->on('sys_purchase_requests');
+            $table->foreign('id_purchase_request')->references('id_purchase_request')->on('sys_purchase_requests');
             $table->timestamps();
             $table->softDeletes();
         });

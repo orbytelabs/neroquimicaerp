@@ -30,10 +30,10 @@ return new class extends Migration
             $table->foreign('created_by')->references('id_user')->on('sys_users');
             
             $table->integer('id_status')->unsigned()->nullable();;
-            $table->foreign('id_status')->references('id_status')->on('sys_status')->onDelete('restrict')->onUpdate('restrict');
+            $table->foreign('id_status')->references('id_status')->on('sys_status');
 
             $table->integer('id_department')->unsigned()->nullable();;
-            $table->foreign('id_department')->references('id_department')->on('sys_departments')->onDelete('restrict')->onUpdate('restrict');;
+            $table->foreign('id_department')->references('id_department')->on('sys_departments');;
 
             $table->softDeletes();
             $table->timestamps();

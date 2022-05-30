@@ -45,13 +45,13 @@ class Company extends Model
      */
     protected $casts = [
         'company_name' => 'string',
-        'company_phone' => 'integer',
+        'company_phone' => 'string',
         'company_address' => 'string',
         'company_smtp_port' => 'integer',
         'company_smtp_host' => 'string',
         'company_email' => 'string',
         'company_email_password' => 'string',
-        'company_cnpj' => 'integer',
+        'company_cnpj' => 'string',
         'company_ie' => 'integer',
         'company_service_charge' => 'integer',
         'company_pis' => 'integer',

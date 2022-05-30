@@ -300,7 +300,7 @@
                                             </div>
                                         </li>
                                         <li>
-                                            <a class="nav-link border-top text-center text-dark pt-3" href="javascript:void(0);"> <strong>Ver todas notificações </strong> <i class="fa fa-angle-right"></i> </a>
+                                            <a class="nav-link border-top text-center text-dark pt-3" href="{{route('notifications.index')}}"> <strong>Ver todas notificações </strong> <i class="fa fa-angle-right"></i> </a>
                                         </li>
                                     </ul>
                                 </div>
@@ -323,7 +323,7 @@
                                             <p class="mb-0">{{Auth::user()->user_email}}</p>
                                         </div>
                                     </div>
-                                    <a class="dropdown-item" href="#"><i data-feather="user" class="feather-sm text-info me-1 ms-1"></i> Meu Perfil</a>
+                                    <a class="dropdown-item" href="{{route('user_profile.index')}}"><i data-feather="user" class="feather-sm text-info me-1 ms-1"></i> Meu Perfil</a>
                                     <!-- <a class="dropdown-item" href="#"><i data-feather="credit-card" class="feather-sm text-info me-1 ms-1"></i> </a> -->
                                     <!-- <a class="dropdown-item" href="#"><i data-feather="mail" class="feather-sm text-success me-1 ms-1"></i> Inbox</a> -->
                                     <div class="dropdown-divider"></div>
@@ -443,16 +443,76 @@
                             </li>
 
                             <li class="sidebar-item">
-                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('products.index')}}" aria-expanded="false">
+                                <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
                                     <i class="mdi mdi-engine"></i>
-                                    <span class="hide-menu">Produtos</span>
+                                    <span class="hide-menu">Produtos </span>
+                                </a>
+                                <ul aria-expanded="false" class="collapse first-level">
+                                    <li class="sidebar-item">
+                                        <a href="{{route('products.index')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Cadastrar </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
+                                        <a href="{{route('purchase_request.index')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Solicitação de Compra </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
+                                        <a href="{{route('purchase_request.indexToApprove')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Aprovar Solicitação de Compra </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
+                                        <a href="{{route('purchase_budget.index')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Orçamento de Compra </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
+                                        <a href="{{route('purchase_budget.indexApprove')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Aprovar Orçamento </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <!-- 
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_request.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-ballot"></i>
+                                    <span class="hide-menu">Solicitação de Compra</span>
                                 </a>
                             </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_request.indexToApprove')}}" aria-expanded="false">
+                                    <i class="mdi mdi-ballot"></i>
+                                    <span class="hide-menu">Aprovar Solicitação de Compra</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_request.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-ballot"></i>
+                                    <span class="hide-menu">Orçamento de Compra</span>
+                                </a>
+                            </li> -->
                             
                             <li class="sidebar-item">
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('shippings.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-car"></i>
                                     <span class="hide-menu">Transportadoras</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_reason.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-ballot"></i>
+                                    <span class="hide-menu">Motivos de Compra</span>
                                 </a>
                             </li>
 
@@ -473,6 +533,13 @@
                                         </a>
                                     </li>
                                 </ul>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('system_config.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-cogs"></i>
+                                    <span class="hide-menu">Sistema</span>
+                                </a>
                             </li>
                         </ul>
                     </nav>

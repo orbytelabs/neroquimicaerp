@@ -1,0 +1,142 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\PurchaseRequest;
+use App\Models\PurchaseRequestProducts;
+use App\Models\PurchaseBudgets;
+use App\Models\User;
+use App\Models\Providers;
+use Auth;
+use App\Http\Controllers\Controller;
+
+class PurchaseBudgetsController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+    
+    public function index(){
+        // puxar os dados necessarios para retornar junta da tela de usuarios (possivelmente um datatable)
+
+        return view("purchase_budget.index"); // retornar para a index de users
+    }
+
+    public function indexApprove(){
+        return view("approve_purchase_budget.index"); // retornar para a index de users
+    }
+
+    public function createApprovementBudget($id){
+        $purchaseBudget = PurchaseBudgets::selectRaw('sys_purchase_budgets.*, DATE_FORMAT(sys_purchase_budgets.purchase_budget_maxdate, "%d/%m/%Y") as max_date, provider_name')
+                            ->leftJoin('sys_providers', 'sys_purchase_budgets.id_provider', '=', 'sys_providers.id_provider')
+                            ->where('sys_purchase_budgets.id_purchase_request', $id)
+                            ->get()->toArray();
+
+        $budgets = [];
+
+        foreach($purchaseBudget as $index => $data){
+            $budgets[$index] = $data;
+            $budgets[$index]['products'] = PurchaseBudgets::selectRaw('CONCAT(product_sku, " - ", product_name) as custom_product, budget_product_price, budget_product_qty')
+                                ->leftJoin('sys_purchase_budget_products', 'sys_purchase_budgets.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
+                                ->leftJoin('sys_products', 'sys_purchase_budget_products.id_product', '=', 'sys_products.id_product')
+                                ->where('sys_purchase_budgets.id_purchase_request', $id)
+                                ->get()->toArray();
+        }
+
+        $purchase_request = PurchaseRequest::selectRaw('purchase_request_justify_provider')->where('id_purchase_request', $id)->first();
+        
+        return view("approve_purchase_budget.approve", compact('budgets', 'purchase_request'));
+    }
+
+    public function approveBudget(){
+
+    }
+
+    public function listToApproveBudget(Request $request){
+        $purchaseRequest = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
+        ->join('sys_stock', 'sys_purchase_requests.id_stock', '=', 'sys_stock.id_stock')
+        ->join('sys_purchase_reasons as spr', 'sys_purchase_requests.id_purchase_reason', '=', 'spr.id_purchase_reason')
+        ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')
+        ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
+        ->join('sys_purchase_budgets as pb', 'sys_purchase_requests.id_purchase_request', '=', 'pb.id_purchase_request')
+        ->where('purchase_request_approved', 1)->get()->toArray();
+
+        $table = [
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($purchaseRequest),
+            "recordsFiltered" => count($purchaseRequest),
+            'data' => $purchaseRequest,
+        ];
+
+        return $table;
+    }
+
+    public function listToBudget(Request $request){
+        $purchaseRequest = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
+                            ->join('sys_stock', 'sys_purchase_requests.id_stock', '=', 'sys_stock.id_stock')
+                            ->join('sys_purchase_reasons as spr', 'sys_purchase_requests.id_purchase_reason', '=', 'spr.id_purchase_reason')
+                            ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')
+                            ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
+                            ->where('purchase_request_status', 1)
+                            //->whereRaw('sys_purchase_requests.id_purchase_request != pb.id_purchase_request')
+                            ->where('purchase_request_approved', 1)
+                            ->where('purchase_request_buyer', Auth::user()->id_user)->get()->toArray();
+        
+        $table = [
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($purchaseRequest),
+            "recordsFiltered" => count($purchaseRequest),
+            'data' => $purchaseRequest,
+        ];
+
+        return $table;
+    }
+
+    public function create($purchase_request_id){
+        $providers = Providers::selectRaw('id_provider, provider_name')->get();
+
+        return view('purchase_budget.create', compact('providers', 'purchase_request_id'));
+    }
+
+    public function store(Request $request, $purchase_request_id){
+        $input = $request->all();
+
+        try{
+            $purchase_request = PurchaseRequest::find($purchase_request_id);
+            $purchase_request->update([
+                'purchase_request_status' => 2,
+                'purchase_request_justify_provider' => $input['justify'],
+            ]);
+            
+            foreach($input['id_provider'] as $index => $data){
+                $date = str_replace('/', '-', $input['purchase_budget_maxdate'][$index]);
+                $custom_date = date('Y-m-d H:i:s', strtotime($date));
+                
+                $purchaseBudget = PurchaseBudgets::create([
+                    'id_provider' => $data,
+                    'id_purchase_request' => $purchase_request_id,
+                    'purchase_budget_deliverytime' => $input['purchase_budget_deliverytime'][$index],
+                    'purchase_budget_maxdate' => $custom_date,
+                    'purchase_budget_shippingprice' => $input['purchase_budget_shippingprice'][$index],
+                    'purchase_budget_paymentterm' => $input['purchase_budget_paymentterm'][$index],
+                    'purchase_budget_paymentmethod' => $input['purchase_budget_paymentmethod'][$index],
+                ]);
+
+                foreach($input['id_product'][$index] as $i => $val){
+                    $purchaseBudget->purchaseBudgetProducts()
+                    ->attach($val, [
+                        'budget_product_qty' => $input['quantity'][$index][$i],
+                        'budget_product_price' => $input['price'][$index][$i],
+                    ]);    
+                }
+            }
+        }
+        catch(Exception $e){
+            return false;
+        }
+
+        return view("purchase_request.index");
+    }
+}

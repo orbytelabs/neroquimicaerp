@@ -12,6 +12,7 @@ class PurchaseBudgetProducts extends Model
 
 
         public $table = 'sys_purchase_budget_products';
+        protected $primaryKey = 'id_purchase_budget_products';
         /**
         * The attributes that are mass assignable.
         *

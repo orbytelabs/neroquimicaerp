@@ -21,7 +21,7 @@ return new class extends Migration
             $table->datetime('product_batch_validity');
             $table->integer('id_product')->unsigned();
 
-            $table->foreign('id_product')->references('id_product')->on('sys_products')->onDelete('restrict')->onUpdate('restrict');
+            $table->foreign('id_product')->references('id_product')->on('sys_products');
             $table->timestamps();
             $table->softDeletes();
         });

@@ -105,4 +105,28 @@ class ProductsController extends Controller
 
         return view('products.index');
     }
+
+    public function getByPurchaseRequest(Request $request, $purchase_request_id){
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, product_name as name')
+        ->leftJoin('sys_purchase_request_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
+        ->where('sys_purchase_request_products.id_purchase_request', $purchase_request_id)
+        ->whereRaw('product_name like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
+
+    public function getByStockPermission(Request $request, $stock_id){
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, product_name as name')
+        ->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
+        ->where('sys_product_stocks.id_stock', $stock_id)
+        ->whereRaw('product_name like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
 }

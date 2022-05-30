@@ -74,12 +74,15 @@ class UserController extends Controller
         try{
             $user = User::create($input);
             $user->routes()->attach($input['user_routes']);
-            $user->notificationTypes()->attach($input['user_notifications']);
+
+            if($input['user_notifications']){
+                $user->notificationTypes()->attach($input['user_notifications']);
+            }
 
             $notification = [
                 'notification_title' => 'Novo Usuario.',
                 'notification_body' => $input['user_f_name'].' '.$input['user_s_name'].' foi cadastrado.',
-                'notification_url' => 'users/'.$user->id.'/edit',
+                'notification_url' => 'users/'.$user->id_user.'/edit',
                 'notifications_icon' => 'mdi mdi-account-plus',
                 'notification_read' => 0,
                 'notification_type' => 1,
@@ -133,7 +136,10 @@ class UserController extends Controller
             $user->routes()->detach();
             $user->routes()->attach($input['user_routes']);
             $user->notificationTypes()->detach();
-            $user->notificationTypes()->attach($input['user_notifications']);
+
+            if($input['user_notifications']){
+                $user->notificationTypes()->attach($input['user_notifications']);
+            }
         }
         catch(Exception $e){
             return redirect(route("users.create", $input));
@@ -172,5 +178,72 @@ class UserController extends Controller
         $method = $request->input('method');
 
         return User::hasPermission($route, $method);
+    }
+
+    // user profile
+
+    public function userProfileIndex(){
+        $user = User::find(Auth::user()->id_user);
+        return view('user_profile.index', compact('user'));
+    }
+
+    public function userProfileEdit(){
+        $user = User::find(Auth::user()->id_user);
+        return view('user_profile.edit', compact('user'));
+    }
+
+    public function userProfileUpdate(Request $request){
+        $user = User::find(Auth::user()->id_user);
+        $input = $request->all();
+
+        // retirar mascara de cpf
+        $input['user_cpf'] = str_replace('.', '', str_replace("-", "", $input['user_cpf']));
+        if($input['user_cpf'][0] == '0')
+            $input['user_cpf'] = '1'.$input['user_cpf'];
+
+        // subir imagem do usuario.
+        if($request->hasFile('user_img')) {
+            if($user->user_img)
+                unlink(public_path().'/images/users/'.$user->user_img);
+
+            $file = $request->file('user_img') ;
+            $new_name = rand() . '.' . $file->getClientOriginalExtension();
+            $destinationPath = public_path().'/images/users' ;
+            $file->move($destinationPath, $new_name);
+            $input['user_img'] = $new_name;
+        }
+
+        try{
+            $user->update($input);
+        }
+        catch(Exception $e){
+            return redirect(route("users.create", $input));
+        }
+
+        return view("user_profile.edit", compact('user'));
+    }
+
+    public function userProfileChangePassword(){
+        return view('user_profile.change_password');
+    }
+
+    public function userProfileUpdatePassword(Request $request){
+        $user = User::find(Auth::user()->id_user);
+        $input = $request->all();
+
+        if($input['password'] === $input['co_password']){
+            $input['password'] = bcrypt($input['password']);
+            
+            try{
+                $user->update($input);
+            }
+            catch(Exception $e){
+                return redirect(route("users.create", $input));
+            }
+
+            return view("user_profile.change_password");
+        }
+
+        return false;
     }
 }
