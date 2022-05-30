@@ -20,8 +20,9 @@ return new class extends Migration
             $table->integer('purchase_budget_deliverytime');
             $table->datetime('purchase_budget_maxdate');
             $table->float('purchase_budget_shippingprice', 7, 2);
-            $table->char('purchase_budget_paymentterm', 45);
+            $table->string('purchase_budget_paymentterm');
             $table->integer('purchase_budget_paymentmethod');
+            $table->string('purchase_budget_paymentbank');
             $table->integer('purchase_budget_paymentagency');
             $table->string('purchase_budget_paymentaccount');
             $table->integer('purchase_budget_approvedby');
