@@ -31,9 +31,7 @@ class PurchaseBudgetProducts extends Model
         * @var array<string, string>
         */
         protected $casts = [
-        
-        
             'budget_product_price'  => 'float',
             'budget_product_qty'   => 'float',
-];
+        ];
 }

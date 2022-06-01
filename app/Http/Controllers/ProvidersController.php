@@ -109,7 +109,10 @@ class ProvidersController extends Controller
             return redirect(route("provider.edit", $input));
         }
 
-            return view("providers.edit", compact('provider'));
+        $provider_rates = ProviderRates::selectRaw('avg(provider_rate_product) as avg_provider_rate_product, avg(provider_rate_delivery) as avg_provider_rate_delivery, avg(provider_rate_attendance) as avg_provider_rate_attendance')
+        ->where('id_provider', $provider_id)->first();
+        
+        return view("providers.edit", compact('provider', 'provider_rates'));
     }
 
     public function show($provider_id)

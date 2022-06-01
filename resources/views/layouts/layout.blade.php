@@ -480,6 +480,13 @@
                                 </ul>
                             </li>
 
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_order.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Ordem de compra</span>
+                                </a>
+                            </li>
+
                             <!-- 
                             <li class="sidebar-item">
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_request.index')}}" aria-expanded="false">

@@ -17,16 +17,16 @@ return new class extends Migration
             $table->increments('id_purchase_budget');
             $table->integer('id_purchase_request')->unsigned();
             $table->integer('id_provider')->unsigned();
-            $table->integer('purchase_budget_deliverytime');
+            $table->integer('purchase_budget_deliverytime')->unsigned();
             $table->datetime('purchase_budget_maxdate');
             $table->float('purchase_budget_shippingprice', 7, 2);
             $table->string('purchase_budget_paymentterm');
             $table->integer('purchase_budget_paymentmethod');
             $table->string('purchase_budget_paymentbank');
-            $table->integer('purchase_budget_paymentagency');
+            $table->integer('purchase_budget_paymentagency')->unsigned();
             $table->string('purchase_budget_paymentaccount');
-            $table->integer('purchase_budget_approvedby');
-            $table->integer('purchase_budget_approved');
+            $table->integer('purchase_budget_approvedby')->nullable();
+            $table->integer('purchase_budget_approved')->nullable();
             
             $table->foreign('id_provider')->references('id_provider')->on('sys_providers');
             $table->foreign('id_purchase_request')->references('id_purchase_request')->on('sys_purchase_requests');

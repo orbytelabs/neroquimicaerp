@@ -27,8 +27,12 @@ class PurchaseBudgets extends Model
         'purchase_budget_deliverytime' ,
         'purchase_budget_shippingprice',
         'purchase_budget_paymentterm' ,
-        'purchase_budget_paymentmethod'
-    
+        'purchase_budget_paymentmethod',
+        'purchase_budget_paymentbank',
+        'purchase_budget_paymentagency',
+        'purchase_budget_paymentaccount',
+        'purchase_budget_approvedby',
+        'purchase_budget_approved'
     ];
 
     /**
@@ -44,6 +48,11 @@ class PurchaseBudgets extends Model
         'purchase_budget_shippingprice' => 'float',
         'purchase_budget_paymentterm'  => 'string',
         'purchase_budget_paymentmethod' => 'integer',
+        'purchase_budget_paymentbank' => 'string',
+        'purchase_budget_paymentagency' => 'integer',
+        'purchase_budget_paymentaccount' => 'string',
+        'purchase_budget_approvedby' => 'integer',
+        'purchase_budget_approved' => 'integer',
     ];
 
     public function purchaseBudgetProducts(){

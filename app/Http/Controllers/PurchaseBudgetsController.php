@@ -8,6 +8,7 @@ use App\Models\PurchaseRequestProducts;
 use App\Models\PurchaseBudgets;
 use App\Models\User;
 use App\Models\Providers;
+use App\Models\PurchaseOrder;
 use Auth;
 use App\Http\Controllers\Controller;
 
@@ -28,10 +29,16 @@ class PurchaseBudgetsController extends Controller
         return view("approve_purchase_budget.index"); // retornar para a index de users
     }
 
-    public function createApprovementBudget($id){
+    public function createApprovementBudget($purchase_request_id){
         $purchaseBudget = PurchaseBudgets::selectRaw('sys_purchase_budgets.*, DATE_FORMAT(sys_purchase_budgets.purchase_budget_maxdate, "%d/%m/%Y") as max_date, provider_name')
+                            ->selectRaw('sum(budget_product_price * budget_product_qty) as budget_product_total')
+                            ->selectRaw('avg(provider_rate_product) as avg_provider_rate_product, avg(provider_rate_delivery) as avg_provider_rate_delivery, avg(provider_rate_attendance) as avg_provider_rate_attendance')
                             ->leftJoin('sys_providers', 'sys_purchase_budgets.id_provider', '=', 'sys_providers.id_provider')
-                            ->where('sys_purchase_budgets.id_purchase_request', $id)
+                            ->leftJoin('sys_purchase_budget_products', 'sys_purchase_budgets.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
+                            ->leftJoin('provider_rates', 'sys_providers.id_provider', '=', 'provider_rates.id_provider')
+                            ->where('sys_purchase_budgets.id_purchase_request', $purchase_request_id)
+                            ->groupBy('sys_purchase_budgets.id_purchase_budget')
+                            ->orderBy('budget_product_total', 'asc')
                             ->get()->toArray();
 
         $budgets = [];
@@ -41,17 +48,44 @@ class PurchaseBudgetsController extends Controller
             $budgets[$index]['products'] = PurchaseBudgets::selectRaw('CONCAT(product_sku, " - ", product_name) as custom_product, budget_product_price, budget_product_qty')
                                 ->leftJoin('sys_purchase_budget_products', 'sys_purchase_budgets.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
                                 ->leftJoin('sys_products', 'sys_purchase_budget_products.id_product', '=', 'sys_products.id_product')
-                                ->where('sys_purchase_budgets.id_purchase_request', $id)
+                                ->where('sys_purchase_budgets.id_purchase_request', $purchase_request_id)
+                                ->where('sys_purchase_budgets.id_purchase_budget', $data['id_purchase_budget'])
                                 ->get()->toArray();
         }
 
-        $purchase_request = PurchaseRequest::selectRaw('purchase_request_justify_provider')->where('id_purchase_request', $id)->first();
+        $purchase_request = PurchaseRequest::selectRaw('purchase_request_justify_provider')->where('id_purchase_request', $purchase_request_id)->first();
         
-        return view("approve_purchase_budget.approve", compact('budgets', 'purchase_request'));
+        return view("approve_purchase_budget.approve", compact('budgets', 'purchase_request', 'purchase_request_id'));
     }
 
-    public function approveBudget(){
+    public function approveBudget(Request $request){
+        try{
+            PurchaseBudgets::where('id_purchase_request', $request->input('purchase_request_id'))->update([
+                'purchase_budget_approved' => 0,
+                'purchase_budget_approvedby' => Auth::user()->id_user,
+            ]);
 
+            $purchaseRequest = PurchaseRequest::find($request->input('purchase_request_id'));
+            $purchaseRequest->purchase_request_status = 3;
+            $purchaseRequest->save();
+
+            PurchaseOrder::create([
+                'id_status' => 4,
+                'purchase_order_justify' => $request->input('justify'),
+                'id_purchase_request' => $request->input('purchase_request_id'),
+                'id_purchase_budget' => $request->input('id'),
+            ]);
+    
+            if($request->input('is_approved') == 1){
+                $purchaseBudget = PurchaseBudgets::find($request->input('id'));
+                $purchaseBudget->purchase_budget_approved = 1;
+                $purchaseBudget->save();
+            }
+        } catch(Exception $e){
+            return false;
+        }
+        
+        return view("approve_purchase_budget.index");
     }
 
     public function listToApproveBudget(Request $request){
@@ -61,6 +95,7 @@ class PurchaseBudgetsController extends Controller
         ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')
         ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
         ->join('sys_purchase_budgets as pb', 'sys_purchase_requests.id_purchase_request', '=', 'pb.id_purchase_request')
+        ->where('purchase_request_status', 2)
         ->where('purchase_request_approved', 1)->get()->toArray();
 
         $table = [
@@ -107,7 +142,7 @@ class PurchaseBudgetsController extends Controller
             $purchase_request = PurchaseRequest::find($purchase_request_id);
             $purchase_request->update([
                 'purchase_request_status' => 2,
-                'purchase_request_justify_provider' => $input['justify'],
+                'purchase_request_justify_provider' => ($input['justify'] != '' && $input['justify'] != null ? $input['justify'] : null),
             ]);
             
             foreach($input['id_provider'] as $index => $data){
@@ -122,6 +157,9 @@ class PurchaseBudgetsController extends Controller
                     'purchase_budget_shippingprice' => $input['purchase_budget_shippingprice'][$index],
                     'purchase_budget_paymentterm' => $input['purchase_budget_paymentterm'][$index],
                     'purchase_budget_paymentmethod' => $input['purchase_budget_paymentmethod'][$index],
+                    'purchase_budget_paymentbank' => $input['purchase_budget_paymentbank'][$index],
+                    'purchase_budget_paymentagency' => $input['purchase_budget_paymentagency'][$index],
+                    'purchase_budget_paymentaccount' => $input['purchase_budget_paymentaccount'][$index],
                 ]);
 
                 foreach($input['id_product'][$index] as $i => $val){

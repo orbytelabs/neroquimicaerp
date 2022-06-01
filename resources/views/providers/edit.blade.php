@@ -7,7 +7,7 @@
 <div class="col-12 mx-2">
             <div class="card">
               <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Novo Fornecedor</h4>
+                <h4 class="card-title mb-0">Editar Fornecedor</h4>
               </div>
               <div class="card-body">
                 <div class="ms-2 mt-2">

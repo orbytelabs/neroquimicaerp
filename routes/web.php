@@ -301,6 +301,17 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{purchase_request}/create",                                            ["as" => "purchase_budget.create",   "uses" => "PurchaseBudgetsController@create", 'middleware'   =>  ['hasPermission']]);
         Route::post("/{purchase_request}/store",                                            ["as" => "purchase_budget.store",   "uses" => "PurchaseBudgetsController@store", 'middleware'   =>  ['hasPermission']]);
         Route::get("/{id_purchase_budget}/createApprovementBudget",                                            ["as" => "purchase_budget.createApprovementBudget",   "uses" => "PurchaseBudgetsController@createApprovementBudget", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/{id_purchase_budget}/approveBudget",                                            ["as" => "purchase_budget.approveBudget",   "uses" => "PurchaseBudgetsController@approveBudget", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/approveBudget",                                            ["as" => "purchase_budget.approveBudget",   "uses" => "PurchaseBudgetsController@approveBudget", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // Ordem de compra
+    Route::group(["prefix" => "purchase_order"], function () {
+        Route::get("/",                                            ["as" => "purchase_order.index",   "uses" => "PurchaseOrderController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list",                                            ["as" => "purchase_order.list",   "uses" => "PurchaseOrderController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id_order}/launch_nf",                                            ["as" => "purchase_order.launch_nf",   "uses" => "PurchaseOrderController@launchNF", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id_order}/conciliate",                                            ["as" => "purchase_order.conciliate",   "uses" => "PurchaseOrderController@conciliate", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/{id_order}/savePaymentOrder",                                            ["as" => "purchase_order.savePaymentOrder",   "uses" => "PurchaseOrderController@savePaymentOrder", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/{id_order}/generateNF",                                            ["as" => "purchase_order.generateNF",   "uses" => "PurchaseOrderController@generateNF", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id_order}/barcode",                                            ["as" => "purchase_order.barcode",   "uses" => "PurchaseOrderController@barcode", 'middleware'   =>  ['hasPermission']]);
     });
 });
