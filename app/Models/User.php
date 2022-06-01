@@ -13,6 +13,7 @@ use App\Models\Routes;
 use App\Models\Notifications;
 use App\Models\NotificationTypes;
 use App\Models\UsersAccess;
+use App\Models\StockUserAccess;
 
 class User extends Authenticatable
 {
@@ -88,6 +89,10 @@ class User extends Authenticatable
     public function notificationTypes()
     {
         return $this->belongsToMany(NotificationTypes::class, 'sys_notification_types_users', 'id_user', 'notification_type');
+    }
+
+    public function stockAccess(){
+        return $this->belongsToMany(StockUserAccess::class, 'sys_stock_user_accesses', 'id_user', 'id_stock');
     }
 
     public static function hasPermission($route, $method){

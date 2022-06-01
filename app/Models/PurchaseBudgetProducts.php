@@ -12,6 +12,7 @@ class PurchaseBudgetProducts extends Model
 
 
         public $table = 'sys_purchase_budget_products';
+        protected $primaryKey = 'id_purchase_budget_products';
         /**
         * The attributes that are mass assignable.
         *
@@ -30,9 +31,7 @@ class PurchaseBudgetProducts extends Model
         * @var array<string, string>
         */
         protected $casts = [
-        
-        
             'budget_product_price'  => 'float',
             'budget_product_qty'   => 'float',
-];
+        ];
 }

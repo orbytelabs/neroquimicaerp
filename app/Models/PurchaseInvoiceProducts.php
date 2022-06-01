@@ -12,24 +12,28 @@ class PurchaseInvoiceProducts extends Model
 
 
         public $table = 'sys_purchase_invoice_products';
+
+        protected $primaryKey = 'id_purchase_invoice_product';
         /**
         * The attributes that are mass assignable.
         *
         * @var array<int, string>
         */
         protected $fillable = [
-
-
-            'purchase_invoice_product_qty',
+            'id_purchase_invoice',
+            'id_product',
+            'purchase_invoice_product_cod',
+            'purchase_invoice_product_desc',
+            'purchase_invoice_product_ncmsh',
+            'purchase_invoice_product_cson',
             'purchase_invoice_product_cfop',
-            'purchase_invoice_product_cst' ,
-            'purchase_invoice_product_value' ,
-            'purchase_invoice_product_percentipi' ,
-            'purchase_invoice_product_percenticms',
-            'purchase_invoice_product_discount' ,
-           
-
-        
+            'purchase_invoice_product_un',
+            'purchase_invoice_product_qty',
+            'purchase_invoice_product_val_un',
+            'purchase_invoice_product_val_total',
+            'purchase_invoice_product_scims',
+            'purchase_invoice_product_val_icms',
+            'purchase_invoice_product_alo_icms',
         ];
 
         /**
@@ -38,16 +42,19 @@ class PurchaseInvoiceProducts extends Model
         * @var array<string, string>
         */
         protected $casts = [
-        
-            'purchase_invoice_product_qty'         => 'float' ,
-            'purchase_invoice_product_cfop'        => 'integer' ,
-            'purchase_invoice_product_cst'         => 'integer' ,
-            'purchase_invoice_product_value'       => 'float' ,
-            'purchase_invoice_product_percentipi'  => 'float' ,
-            'purchase_invoice_product_percenticms' => 'float' ,
-            'purchase_invoice_product_discount'    => 'float' ,
-           
-        
-
-];
+            'id_purchase_invoice' => 'integer',
+            'id_product' => 'integer',
+            'purchase_invoice_product_cod' => 'string',
+            'purchase_invoice_product_desc' => 'string',
+            'purchase_invoice_product_ncmsh' => 'string',
+            'purchase_invoice_product_cson' => 'string',
+            'purchase_invoice_product_cfop' => 'string',
+            'purchase_invoice_product_un' => 'string',
+            'purchase_invoice_product_qty' => 'string',
+            'purchase_invoice_product_val_un' => 'string',
+            'purchase_invoice_product_val_total' => 'string',
+            'purchase_invoice_product_scims' => 'string',
+            'purchase_invoice_product_val_icms' => 'string',
+            'purchase_invoice_product_alo_icms' => 'string',
+        ];
 }

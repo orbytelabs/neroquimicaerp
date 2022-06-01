@@ -12,6 +12,9 @@
           <h4 class="card-title">Listagem de usuários</h4>
           <div class="ms-auto">
             <div class="btn-group">
+              <a href="{{route('stock_user.index')}}" class="mx-2">
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Liberar Estoque </button>
+              </a>
               <a href="{{route('users.create')}}">
                 <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo usuário </button>
               </a>

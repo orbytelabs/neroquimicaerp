@@ -10,7 +10,9 @@ class StockUserAccess extends Model
 {
     use HasFactory, SoftDeletes;
 
-        public $table = 'sys_stock_user_access';
+        public $table = 'sys_stock_user_accesses';
+
+        protected $primaryKey = 'id_stock_user_access';
 
         /**
         * The attributes that are mass assignable.
@@ -18,9 +20,7 @@ class StockUserAccess extends Model
         * @var array<int, string>
         */
         protected $fillable = [
-
             'stock_user_access_permission'
-        
         ];
 
         /**
@@ -29,8 +29,6 @@ class StockUserAccess extends Model
         * @var array<string, string>
         */
         protected $casts = [
-        
-        
             'stock_user_access_permission' => 'integer',
-];
+        ];
 }

@@ -76,9 +76,9 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/getToSelect",                                 ["as" => "stocks.getToSelect", "uses" => "StockController@getToSelect", 'middleware' => ['hasPermission']]);
         Route::get("/list",                                        ["as" => "stocks.list",   "uses" => "StockController@list", 'middleware'   =>  ['hasPermission']]);
         Route::post("/",                                           ["as" => "stocks.store", "uses" => "StockController@store", 'middleware' => ['hasPermission']]);
-        Route::get("/{id_stock}",                                  ["as" => "stocks.show", "uses" => "StockController@show", 'middleware' => ['hasPermission']]);
         Route::match(["put", "patch"], "/{id_stock}",              ["as" => "stocks.update", "uses" => "StockController@update", 'middleware' => ['hasPermission']]);
         Route::delete("/{id_stock}",                               ["as" => "stocks.delete", "uses" => "StockController@destroy", 'middleware' => ['hasPermission']]);
+        Route::get("/getByUserPermissionToPurchaseRequest",                              ["as" => "stocks.getByUserPermissionToPurchaseRequest",    "uses" => "StockController@getByUserPermissionToPurchaseRequest", 'middleware'    =>  ['hasPermission']]);        
     });
 
     // Clients
@@ -165,6 +165,8 @@ Route::group(["middleware" => "auth"], function () {
         Route::match(["put", "patch"], "/{product_id}",               ["as" => "products.update",  "uses" => "ProductsController@update", 'middleware'  =>  ['hasPermission']]);
         Route::delete("/{product_id}",                                ["as" => "products.destroy", "uses" => "ProductsController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{product_id}/edit",                              ["as" => "products.edit",    "uses" => "ProductsController@edit", 'middleware'    =>  ['hasPermission']]);        
+        Route::get("/getByStockPermission/{stock_id}",                              ["as" => "products.getByStockPermission",    "uses" => "ProductsController@getByStockPermission", 'middleware'    =>  ['hasPermission']]);
+        Route::get("/getByPurchaseRequest/{purchase_request_id}",                              ["as" => "products.getByPurchaseRequest",    "uses" => "ProductsController@getByPurchaseRequest", 'middleware'    =>  ['hasPermission']]);
     });
 
     // Shippings
@@ -247,5 +249,76 @@ Route::group(["middleware" => "auth"], function () {
     Route::group(["prefix" => "notifications"], function () {
         Route::get("/list",                                            ["as" => "notifications.list",   "uses" => "NotificationsController@list", 'middleware'   =>  ['hasPermission']]);
         Route::get("/readAll",                                            ["as" => "notifications.readAll",   "uses" => "NotificationsController@readAll", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/", ["as" => "notifications.index", "uses" => "NotificationsController@index", 'middleware'   =>  ['hasPermission']]);
+    });    
+
+    // Configurações do sistema
+    Route::group(["prefix" => "system_config"], function () {
+        Route::get("/",                                            ["as" => "system_config.index",   "uses" => "CompanyController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/{id}",                                            ["as" => "system_config.update",   "uses" => "CompanyController@update", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // Configurações do sistema
+    Route::group(["prefix" => "user_profile"], function () {
+        Route::get("/",                                            ["as" => "user_profile.index",   "uses" => "UserController@userProfileIndex"]);
+        Route::post("/",                                            ["as" => "user_profile.update",   "uses" => "UserController@userProfileUpdate"]);
+        Route::get("/edit",                                            ["as" => "user_profile.edit",   "uses" => "UserController@userProfileEdit"]);
+        Route::get("/change_password",                                            ["as" => "user_profile.change_password",   "uses" => "UserController@userProfileChangePassword"]);
+        Route::post("/update_password",                                            ["as" => "user_profile.update_password",   "uses" => "UserController@userProfileUpdatePassword"]);
+    });
+
+    // Liberação de estoque por usuario
+    Route::group(["prefix" => "stock_user"], function () {
+        Route::get("/",                                            ["as" => "stock_user.index",   "uses" => "StockUserAccessController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id}/get_stock",                                            ["as" => "stock_user.get_stock",   "uses" => "StockUserAccessController@getStock", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/",                                            ["as" => "stock_user.update",   "uses" => "StockUserAccessController@update", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // Motivo de compra
+    Route::group(["prefix" => "purchase_reason"], function () {
+        Route::get("/",                                            ["as" => "purchase_reason.index",   "uses" => "PurchaseReasonController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list",                                            ["as" => "purchase_reason.list",   "uses" => "PurchaseReasonController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                      ["as" => "purchase_reason.create",  "uses" => "PurchaseReasonController@create", 'middleware'  =>  ['hasPermission']]);
+        Route::post("/",                                           ["as" => "purchase_reason.store",   "uses" => "PurchaseReasonController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::match(["put", "patch"], "/{product_id}",               ["as" => "purchase_reason.update",  "uses" => "PurchaseReasonController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::delete("/{product_id}",                                ["as" => "purchase_reason.destroy", "uses" => "PurchaseReasonController@destroy", 'middleware' =>  ['hasPermission']]);
+        Route::get("/{product_id}/edit",                              ["as" => "purchase_reason.edit",    "uses" => "PurchaseReasonController@edit", 'middleware'    =>  ['hasPermission']]);        
+        Route::get("/getToSelect",                                            ["as" => "purchase_reason.getToSelect", "uses" => "PurchaseReasonController@getToSelect", 'middleware' => ['hasPermission']]);
+    });
+
+    // Solicitação de compra
+    Route::group(["prefix" => "purchase_request"], function () {
+        Route::get("/",                                            ["as" => "purchase_request.index",   "uses" => "PurchaseRequestController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/approve",                                            ["as" => "purchase_request.indexToApprove",   "uses" => "PurchaseRequestController@indexToApprove", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list",                                            ["as" => "purchase_request.list",   "uses" => "PurchaseRequestController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/listToApprove",                                            ["as" => "purchase_request.listToApprove",   "uses" => "PurchaseRequestController@listToApprove", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                      ["as" => "purchase_request.create",  "uses" => "PurchaseRequestController@create", 'middleware'  =>  ['hasPermission']]);
+        Route::post("/",                                           ["as" => "purchase_request.store",   "uses" => "PurchaseRequestController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::delete("/{product_id}",                                ["as" => "purchase_request.destroy", "uses" => "PurchaseRequestController@destroy", 'middleware' =>  ['hasPermission']]);
+        Route::get("/{id}/getData",                                            ["as" => "purchase_request.getData",   "uses" => "PurchaseRequestController@getData", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/{id}/approvePurchaseRequest",                                            ["as" => "purchase_request.approvePurchaseRequest",   "uses" => "PurchaseRequestController@approvePurchaseRequest", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // Orçamento da solicitação de compra
+    Route::group(["prefix" => "purchase_budget"], function () {
+        Route::get("/",                                            ["as" => "purchase_budget.index",   "uses" => "PurchaseBudgetsController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/indexApprove",                                            ["as" => "purchase_budget.indexApprove",   "uses" => "PurchaseBudgetsController@indexApprove", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/listToApproveBudget",                                            ["as" => "purchase_budget.listToApproveBudget",   "uses" => "PurchaseBudgetsController@listToApproveBudget", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/listToBudget",                                            ["as" => "purchase_budget.listToBudget",   "uses" => "PurchaseBudgetsController@listToBudget", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{purchase_request}/create",                                            ["as" => "purchase_budget.create",   "uses" => "PurchaseBudgetsController@create", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/{purchase_request}/store",                                            ["as" => "purchase_budget.store",   "uses" => "PurchaseBudgetsController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id_purchase_budget}/createApprovementBudget",                                            ["as" => "purchase_budget.createApprovementBudget",   "uses" => "PurchaseBudgetsController@createApprovementBudget", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/approveBudget",                                            ["as" => "purchase_budget.approveBudget",   "uses" => "PurchaseBudgetsController@approveBudget", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    // Ordem de compra
+    Route::group(["prefix" => "purchase_order"], function () {
+        Route::get("/",                                            ["as" => "purchase_order.index",   "uses" => "PurchaseOrderController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list",                                            ["as" => "purchase_order.list",   "uses" => "PurchaseOrderController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id_order}/launch_nf",                                            ["as" => "purchase_order.launch_nf",   "uses" => "PurchaseOrderController@launchNF", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id_order}/conciliate",                                            ["as" => "purchase_order.conciliate",   "uses" => "PurchaseOrderController@conciliate", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/{id_order}/savePaymentOrder",                                            ["as" => "purchase_order.savePaymentOrder",   "uses" => "PurchaseOrderController@savePaymentOrder", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/{id_order}/generateNF",                                            ["as" => "purchase_order.generateNF",   "uses" => "PurchaseOrderController@generateNF", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id_order}/barcode",                                            ["as" => "purchase_order.barcode",   "uses" => "PurchaseOrderController@barcode", 'middleware'   =>  ['hasPermission']]);
     });
 });

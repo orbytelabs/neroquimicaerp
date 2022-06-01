@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\StoreStock;
 use App\Http\Requests\UpdateStock;
 use App\Models\Stock;
+use Auth;
 
 class StockController extends Controller
 {
@@ -99,5 +100,14 @@ class StockController extends Controller
         }
         catch(Exception $e){
         }
+    }
+
+    public function getByUserPermissionToPurchaseRequest(Request $request){
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Stock::getByUserPermissionToPurchaseRequest(Auth::user()->id_user, $search);
+
+        return response()->json($data);
     }
 }

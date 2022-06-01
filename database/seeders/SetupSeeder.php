@@ -33,6 +33,16 @@ class SetupSeeder extends Seeder
                 'status_description' => 'Inativo',
                 "created_at"        => $currentTimestamp,
                 "updated_at"        => $currentTimestamp,
+            ],
+            [
+                'status_description' => 'Aguardando dados de pagamento',
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
+            ],
+            [
+                'status_description' => 'NF Gerada',
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
             ]
         ];
 

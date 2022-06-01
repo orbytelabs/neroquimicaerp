@@ -54,6 +54,11 @@ class Products extends Model
         return $this->belongsToMany(Stock::class, 'sys_product_stocks', 'id_product', 'id_stock');
     }
 
+    public function purchaseProducts(){
+        return $this->belongsToMany(PurchaseRequestProducts::class, 'sys_purchase_request_products', 'id_product', 'id_purchase_request');
+    }
 
-   
+    public function purchaseBudgetProducts(){
+        return $this->belongsToMany(PurchaseBudgetProducts::class, 'sys_purchase_budget_products', 'id_product', 'id_purchase_budget');
+    }
 }

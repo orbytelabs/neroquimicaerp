@@ -14,13 +14,13 @@ return new class extends Migration
     public function up()
     {
         Schema::create('sys_purchase_request_products', function (Blueprint $table) {
-            $table->increments('purchase_request_products');
+            $table->increments('id_purchase_request_product');
             $table->float('purchase_request_product_qty', 5, 2);
             $table->integer('id_product')->unsigned();
-            $table->integer('id_purchase_requests')->unsigned();
+            $table->integer('id_purchase_request')->unsigned();
 
             $table->foreign('id_product')->references('id_product')->on('sys_products');
-            $table->foreign('id_purchase_requests')->references('id_purchase_requests')->on('sys_purchase_requests');
+            $table->foreign('id_purchase_request')->references('id_purchase_request')->on('sys_purchase_requests');
             $table->timestamps();
             $table->softDeletes();
         });

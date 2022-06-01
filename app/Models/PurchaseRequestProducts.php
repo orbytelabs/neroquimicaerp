@@ -11,28 +11,28 @@ class PurchaseRequestProducts extends Model
     use HasFactory, SoftDeletes;
 
 
+    public $table = 'sys_purchase_request_products';
+
+    protected $primaryKey = 'id_purchase_request_product';
 
     /**
-        * The attributes that are mass assignable.
-        *
-        * @var array<int, string>
-        */
-        protected $fillable = [
+    * The attributes that are mass assignable.
+    *
+    * @var array<int, string>
+    */
+    protected $fillable = [
+        'id_purchase_request',
+        'purchase_request_product_qty',
+        'id_product'
+    ];
 
-            'purshase_request_products',
-            'purshase_request_product_qty',
-        
-        ];
-
-        /**
-        * The attributes that should be cast.
-        *
-        * @var array<string, string>
-        */
-        protected $casts = [
-        
-            'purshase_request_products' => 'integer',
-            'purshase_request_product_qty' => 'float',
-
-];
+    /**
+    * The attributes that should be cast.
+    *
+    * @var array<string, string>
+    */
+    protected $casts = [
+        'purshase_request_products' => 'integer',
+        'purshase_request_product_qty' => 'float',
+    ];
 }

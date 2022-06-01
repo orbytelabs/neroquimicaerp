@@ -14,6 +14,17 @@ class NotificationsController extends Controller
         $this->middleware('auth');
     }
 
+    public function index(){
+        $notifications = Notifications::selectRaw('
+                        case
+                            when DATE_FORMAT(created_at, "%d/%m/%Y") = DATE_FORMAT(now(), "%d/%m/%Y") then DATE_FORMAT(created_at, "%H:%i:%s")
+                            else DATE_FORMAT(created_at, "%d/%m/%Y %H:%i:%s")
+                        end as created_at_custom,
+                        notifications.*'
+                        )->where('id_user', Auth::user()->id_user)->get()->toArray();
+        return view('notifications.index', compact('notifications'));
+    }
+
     public static function generateNotifications($notification_array){
         try{
             $notification = Notifications::create($notification_array);

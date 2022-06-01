@@ -57,7 +57,7 @@ function callNotificatios(){
                 $html +=
                 '<a href="'+$value['notification_url']+'" class="message-item d-flex align-items-center border-bottom px-3 py-2">'
                     +'<span class="btn btn-light-success text-success btn-circle">'
-                        +'<i data-feather="link" class="'+$value['notifications_icon']+' fill-white"></i>'
+                        +'<i class="'+$value['notifications_icon']+' fill-white"></i>'
                     +'</span>'
                     +'<div class="w-75 d-inline-block v-middle ps-3">'
                         +'<h5 class="message-title mb-0 mt-1 fs-3 fw-bold">'+$value['notification_title']+'</h5>'
@@ -70,7 +70,7 @@ function callNotificatios(){
                     var notificacao = 
                     '<a href="'+$value['notification_url']+'" class="message-item d-flex align-items-center border-bottom px-3 py-2">'
                         +'<span class="btn btn-light-success text-success btn-circle">'
-                            +'<i data-feather="link" class="'+$value['notifications_icon']+' fill-white"></i>'
+                            +'<i class="'+$value['notifications_icon']+' fill-white"></i>'
                         +'</span>'
                         +'<div class="w-75 d-inline-block v-middle ps-3">'
                             +'<h5 class="message-title mb-0 mt-1 fs-3 fw-bold">'+$value['notification_title']+'</h5>'
