@@ -129,7 +129,9 @@
               columns: [
                   { data: 'id_product_category' },
                   { data: 'product_category_name' },
-                  { data: 'product_category_active'},
+                  { data: 'product_category_active', render: function(data){
+                    return (data == 1 ? 'Ativo' : 'Inativo');
+                  }},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="product_category/'+data.id_product_category+'/edit" class="text-primary edit">'
@@ -164,7 +166,7 @@
             $("#modal-delete-product_category").modal('hide');
             successmsg("Categoria do produto deletado com sucesso!!!");
             setTimeout(() => {
-              listProductTypes();
+              listProductCategory();
             }, 500);
            
           })

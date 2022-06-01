@@ -20,7 +20,7 @@
                                                 autocomplete="off"
                                                 type="text"
                                                 name="product_category_name"
-                                                value="{{$productCategory->product_category_name}}"
+                                                value="{{$product_categorys->product_category_name}}"
                                                 class="form-control"
                                                 required
                                                 data-validation-required-message="Esse campo é obrigatório"
@@ -32,7 +32,7 @@
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <div class="form-check form-switch">
-                                <input class="form-check-input" checked type="checkbox" role="switch" name="product_category_active" id="product_category_active">
+                                <input class="form-check-input" {{$product_categorys->product_category_active ? 'checked' : ''}} type="checkbox" role="switch" name="product_category_active" id="product_category_active">
                                 <label class="form-check-label text-info" for="product_category_active">Categoria ativo?</label>
                             </div>
                         </div>
@@ -89,3 +89,44 @@
     <!-- select2 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
     <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
+    <script>
+
+      !(function (window, document, $) {
+        "use strict";
+        $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
+          preventSubmit: true,
+          submitSuccess: function($form, event){
+            event.preventDefault();
+            updateCategoryProducts();
+          }
+        });
+
+      })(window, document, jQuery);
+
+      function updateCategoryProducts(){
+        $.ajax({
+          url : "{{route('product_category.update', $product_categorys->id_product_category)}}",
+          type : 'put',
+          data : $("#form-edit-product-category").serialize(),
+          beforeSend : function(){
+            // chamar loading.
+            
+          }
+        })
+        .done(function(msg){
+          // chamar função de acerto.
+          successmsg("Categoria de produto atualizado com sucesso!!!");
+          setTimeout(() => {
+            window.location.replace("{{route('product_category.index')}}")
+          }, 1500);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg();
+        
+        });
+      }
+
+    </script>
+
+@endpush

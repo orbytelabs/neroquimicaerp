@@ -7,6 +7,7 @@ use App\Models\ProductCategorys;
 use App\Http\Requests\ProductCategoryRequest;
 use App\Http\Requests\UpdateProductCategory;
 use App\Models\Users;
+use Auth;
 
 class ProductCategorysController extends Controller
 {
@@ -41,8 +42,10 @@ class ProductCategorysController extends Controller
 
     public function store(ProductCategoryRequest $request)
     {
-        
         $input = $request->all();
+
+        $input['product_category_active'] = isset($input['product_category_active']) && $input['product_category_active'] == 'on' ? true : false;
+        $input['created_by'] = Auth::user()->id_user;
 
         try{
             $productCategory = ProductCategorys::create($input);
@@ -57,10 +60,9 @@ class ProductCategorysController extends Controller
     }
 
     public function edit($productCategory_id){
-
         $product_categorys = ProductCategorys::find($productCategory_id);
 
-        return view("product_category.edit", compact("productCategorys"));
+        return view("product_category.edit", compact("product_categorys"));
     }
 
     public function list()
@@ -83,7 +85,9 @@ class ProductCategorysController extends Controller
     {
         $input = $request->all();
 
-        $productCategory = ProductTypes::find($productCategory_id);
+        $input['product_category_active'] = isset($input['product_category_active']) && $input['product_category_active'] == 'on' ? true : false;
+
+        $productCategory = ProductCategorys::find($productCategory_id);
 
         try{
             $productCategory->update($input);

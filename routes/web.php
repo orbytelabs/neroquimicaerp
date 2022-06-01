@@ -218,7 +218,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::post("/store",                                                 ["as" => "product_category.store",   "uses" => "ProductCategorysController@store", 'middleware' =>    ['hasPermission']]);
         Route::delete("/{id_product_category}",                               ["as" => "product_category.delete",   "uses" => "ProductCategorysController@destroy", 'middleware' => ['hasPermission']]);
         Route::match(["put", "patch"], "/{id_product_category}",              ["as" => "product_category.update",    "uses" => "ProductCategorysController@update", 'middleware' => ['hasPermission']]);
-        Route::get("/{id_product_category}/edit",                             ["as" => "product_category.edit",      "uses" => "ProductCategorysController@update", 'middleware' => ['hasPermission']]);
+        Route::get("/{id_product_category}/edit",                             ["as" => "product_category.edit",      "uses" => "ProductCategorysController@edit", 'middleware' => ['hasPermission']]);
     });
 
     // Product Type

@@ -13,8 +13,8 @@
             <form autocomplete="off" class="mt-4" novalidate id="form-create-product-type">
                   @csrf
                 <div class="mb-3 row">
-                        <div class="col-md-2 form-group">
-                            <label>Novo tipo de produto <span class="text-danger">*</span></label>
+                        <div class="col-md-6 form-group">
+                            <label>Nome tipo de produto <span class="text-danger">*</span></label>
                                     <div class="controls">
                                         <input
                                             autocomplete="off"

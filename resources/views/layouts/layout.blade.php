@@ -455,6 +455,18 @@
                                     </li>
 
                                     <li class="sidebar-item">
+                                        <a href="{{route('product_category.index')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Categoria </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
+                                        <a href="{{route('product_type.index')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Tipo </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
                                         <a href="{{route('purchase_request.index')}}" class="sidebar-link">
                                             <span class="hide-menu"> Solicitação de Compra </span>
                                         </a>
