@@ -23,10 +23,12 @@ class ProductTypesRequest extends FormRequest
      */
     public function rules()
     {
+        
         return [
             'product_type_name' => 'required',
-            'product_type_active' => 'required',
-            'product_type_composition' => 'required',
+            'product_type_active' => '',
+            'product_type_composition' => '',
+            'product_patrimony' => '',
         ];
     }
 
@@ -36,6 +38,8 @@ class ProductTypesRequest extends FormRequest
             'product_type_name' => 'Campo Obrigatório',
             'product_type_active' => 'Campo Obrigatório',
             'product_type_composition' => 'Campo Obrigatório',    
+            'product_patrimony' => 'Campo Obrigatório',
+
         ];
     }
 }

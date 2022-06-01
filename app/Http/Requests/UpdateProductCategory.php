@@ -25,7 +25,7 @@ class UpdateProductCategory extends FormRequest
     {
         return [
             'product_category_name' => 'required',
-            'product_category_active' => 'required',
+            'product_category_active' => '',
         ];
     }
 

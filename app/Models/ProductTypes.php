@@ -12,6 +12,7 @@ class ProductTypes extends Model
 
     public $table = 'sys_product_types';
 
+    protected $primaryKey = 'id_product_type';
    
               /**
      * The attributes that are mass assignable.
@@ -27,6 +28,7 @@ class ProductTypes extends Model
         'product_patrimony',
         'created_at',
         'created_by',
+        'deleted_at',
        
     ];
 
@@ -36,7 +38,7 @@ class ProductTypes extends Model
      * @var array<string, string>
      */
     protected $casts = [
-       
+    
     
         'product_type_name' => 'string',
         'product_type_active' => 'integer',
@@ -44,5 +46,6 @@ class ProductTypes extends Model
         'product_patrimony'   => 'integer', 
         'created_at' => 'datetime',
         'created_by' => 'integer',
+        'deleted_at' => 'datetime',
     ];
 }

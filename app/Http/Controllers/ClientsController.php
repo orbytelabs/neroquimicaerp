@@ -23,6 +23,7 @@ class ClientsController extends Controller
     }
 
     public function list(){
+        
         $clients = Clients::all();
 
         $table = [

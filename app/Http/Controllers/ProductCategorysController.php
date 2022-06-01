@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\ProductCategorys;
+use App\Http\Requests\ProductCategoryRequest;
+use App\Http\Requests\UpdateProductCategory;
 use App\Models\Users;
 
 class ProductCategorysController extends Controller
@@ -16,7 +18,14 @@ class ProductCategorysController extends Controller
     public function index()
     {
          // puxar os dados necessarios para retornar junta da tela de Produtos Categoria 
-        return view("product_category.create"); // retornar para a index de  Produtos Categoria
+        return view("product_category.index"); // retornar para a index de  Produtos Categoria
+    }
+
+    public function create()
+    
+    {
+        
+        return view("product_category.create");
     }
 
     public function getToSelect(Request $request){
@@ -29,9 +38,12 @@ class ProductCategorysController extends Controller
         
         return response()->json($data);
     }
-    public function store(ProductCategoryRequest $requestt)
+
+    public function store(ProductCategoryRequest $request)
     {
+        
         $input = $request->all();
+
         try{
             $productCategory = ProductCategorys::create($input);
         }
@@ -41,6 +53,30 @@ class ProductCategorysController extends Controller
         }
 
         return view("product_category.index");
+        
+    }
+
+    public function edit($productCategory_id){
+
+        $product_categorys = ProductCategorys::find($productCategory_id);
+
+        return view("product_category.edit", compact("productCategorys"));
+    }
+
+    public function list()
+    
+    {
+        $productCategory = ProductCategorys::all();
+
+        $table = [
+
+            "draw" => 1,
+            "recordsTotal"=> count($productCategory),
+            "recordsFiltered" => count($productCategory),
+            "data" => $productCategory,
+        ];
+
+        return $table;
     }
 
     public function update(UpdateProductCategory $request, $productCategory_id)
@@ -59,14 +95,6 @@ class ProductCategorysController extends Controller
             return view("product_category.index");
     }
 
- 
-    public function show($productCategory_id){
-
-        $productCategory = ProductCategorys::find($productCategory_id);
-
-        return view("product_category.show", compact('productCategory'));
-    }
-
     public function destroy($productCategory_id)
     {
         $productCategory = ProductCategorys::find($productCategory_id);
@@ -75,6 +103,25 @@ class ProductCategorysController extends Controller
             $productCategory->delete();
         }
         catch(Exception $e){
+            return view('product_category.index');
+        }
+
+        return view('product_category.index');
+    }
+
+    private function getStatus($status=1)
+    {
+
+        $estados = array(
+            
+            0 => 'INATIVO',
+            1 => 'ATIVO'
+        );
+    
+        if(isset($estados[$status])){
+            return $estados[$status];
+        }else{
+            return '<em>indefinido</em>';
         }
     }
 }

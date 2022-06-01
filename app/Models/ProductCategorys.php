@@ -12,6 +12,8 @@ class ProductCategorys extends Model
 
     public $table = 'sys_product_categorys';
 
+    protected $primaryKey = 'id_product_category';  
+
           /**
      * The attributes that are mass assignable.
      *
@@ -23,6 +25,7 @@ class ProductCategorys extends Model
     'product_category_active',
     'created_at',
     'created_by',
+    'deleted_at',
         
     ];
 
@@ -35,8 +38,9 @@ class ProductCategorys extends Model
        
         'product_category_name' => 'string',
         'product_category_active' => 'integer',
-        'created_at' => 'char',
+        'created_at' => 'datetime',
         'created_by' => 'integer',
+        'deleted_at' => 'datetime',
     ];
 
 

@@ -5,21 +5,23 @@
 @endpush
 @section('content')
 <div class="col-12 mx-2">
-  <div class="card">
+    <div class="card">
+
               <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Categoria de produto</h4>
+                <h4 class="card-title mb-0">Criar nova categoria de produto</h4>
               </div>
-    <div class="card-body">
+
+        <div class="card-body">
             <form autocomplete="off" class="mt-4" novalidate id="form-create-product-category">
                   @csrf
                     <div class="mb-3 row">
-                            <div class="col-md-6 form-group">
+                            <div class="col-md-4 form-group">
                                 <label>Nome categoria de produto <span class="text-danger">*</span></label>
                                         <div class="controls">
                                             <input
                                                 autocomplete="off"
                                                 type="text"
-                                                name="product_type_name"
+                                                name="product_category_name"
                                                 class="form-control"
                                                 required
                                                 data-validation-required-message="Esse campo é obrigatório"
@@ -27,11 +29,12 @@
                                         </div>
                             </div>
                     </div>
+                    
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <div class="form-check form-switch">
                                 <input class="form-check-input" checked type="checkbox" role="switch" name="product_category_active" id="product_category_active">
-                                <label class="form-check-label text-info" for="product_type_active">Produto ativo?</label>
+                                <label class="form-check-label text-info" for="product_category_active">Categoria ativo?</label>
                             </div>
                         </div>
                     </div>
@@ -39,7 +42,7 @@
                         <button type="submit" class="btn btn-info rounded-pill px-4">
                         Salvar
                         </button>
-                    <a href="{{route('product_type.index')}}">
+                    <a href="{{route('product_category.index')}}">
                       <button type="button" class="btn btn-danger rounded-pill px-4">
                         Cancelar
                       </button>
@@ -109,6 +112,7 @@
           data : $("#form-create-product-category").serialize(),
           beforeSend : function(){
             // chamar loading.
+            
           }
         })
         .done(function(msg){
@@ -121,6 +125,7 @@
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
           errormsg();
+        
         });
       }
 
