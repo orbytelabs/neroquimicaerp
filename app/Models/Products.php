@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Stock;
+
+class Products extends Model
+{
+    use HasFactory, SoftDeletes;
+     
+    public $table = 'sys_products';
+    protected $primaryKey = 'id_product';
+
+    /**
+* The attributes that are mass assignable.
+*
+* @var array<int, string>
+*/
+    protected $fillable = [
+        'product_name',
+        'product_sku',
+        'product_ncm',
+        'product_cest',
+        'id_product_type',
+        'id_product_category',
+        'product_description',
+        'product_unit',
+        'product_active',
+    ];
+
+/**
+* The attributes that should be cast.
+*
+* @var array<string, string>
+*/
+    protected $casts = [
+        'product_name'        => 'string',
+        'product_sku'         => 'string',
+        'product_ncm'         => 'integer', 
+        'product_cest'        => 'integer', 
+        'id_product_type'     => 'integer', 
+        'id_product_category' => 'integer', 
+        'product_description' => 'string',
+        'product_unit'        => 'string',
+        'product_active'      => 'integer', 
+
+    ];
+
+    public function stock()
+    {
+        return $this->belongsToMany(Stock::class, 'sys_product_stocks', 'id_product', 'id_stock');
+    }
+
+    public function purchaseProducts(){
+        return $this->belongsToMany(PurchaseRequestProducts::class, 'sys_purchase_request_products', 'id_product', 'id_purchase_request');
+    }
+
+    public function purchaseBudgetProducts(){
+        return $this->belongsToMany(PurchaseBudgetProducts::class, 'sys_purchase_budget_products', 'id_product', 'id_purchase_budget');
+    }
+}

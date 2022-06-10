@@ -1,0 +1,125 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Clients;
+use App\Models\Providers;
+use App\Http\Requests\StoreClient;
+use App\Http\Requests\UpdateClient;
+use Auth;
+
+class ClientsController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    public function index(){
+        // puxar os dados necessarios para retornar junta da tela de Clientes (possivelmente um datatable)
+        
+        return view("clients.index"); // retornar para a index de clients
+    }
+
+    public function list(){
+        
+        $clients = Clients::all();
+
+        $table = [
+            "draw" => 1,
+            "recordsTotal" => count($clients),
+            "recordsFiltered" => count($clients),
+            'data' => $clients,
+        ];
+
+        return $table;
+    }
+
+    public function create(){
+        // puxar os dados necessarios para retornar junta da tela de cadastro
+        // provavelmente serao dados necessarios nos selects
+        return view("clients.create");
+    }
+
+    public function store(StoreClient $request){
+        $input = $request->all();
+        $input['client_active'] = isset($input['client_active']) && $input['client_active'] == 'on' ? true : false;
+        $input['client_cep'] =  str_replace("-", "", $input['client_cep']);
+        $input['created_by'] = Auth::user()->id_user;
+
+        if(isset($input['make_provider']) && $input['make_provider'] == 'on'){
+            $provider = [
+                'provider_name' => isset($input['client_name']) ? $input['client_name'] : null,
+                'provider_corporate_name' => isset($input['client_corporate_name']) ? $input['client_corporate_name'] : null,
+                'provider_ie' => isset($input['client_ie']) ? $input['client_ie'] : null,
+                'provider_cep' => isset($input['client_cep']) ? $input['client_cep'] : null,
+                'provider_address_street' => isset($input['client_address_street']) ? $input['client_address_street'] : null,
+                'provider_address_number' => isset($input['client_address_number']) ? $input['client_address_number'] : null,
+                'provider_address_district' => isset($input['client_address_district']) ? $input['client_address_district'] : null,
+                'provider_address_city' => isset($input['client_address_city']) ? $input['client_address_city'] : null,
+                'provider_address_state' => isset($input['client_address_state']) ? $input['client_address_state'] : null,
+                'provider_address_country' => isset($input['client_address_country']) ? $input['client_address_country'] : null,
+                'provider_active' => isset($input['client_active']) ? $input['client_active'] : null,
+                'created_by' => isset($input['created_by']) ? $input['created_by'] : null,
+            ];
+
+            Providers::create($provider);
+        }
+        
+        try{
+            $Client = Clients::create($input);
+            // chamar a função para enviar o email de confirmação de cadastro
+            // MailModelsController::sendEmail($Client->id, 1);
+        }
+        catch(Exception $e){
+            return redirect(route("clients.create", $input));
+        }
+        
+
+        return $Client;
+    }
+
+    public function edit($client_id){
+        // puxar os dados necessarios para retornar junta da tela de cadastro
+        // provavelmente serao dados necessarios nos selects
+        $client = Clients::find($client_id);
+
+        return view("clients.edit", compact('client'));
+    }
+
+    public function update(UpdateClient $request, $client_id){
+        $input = $request->all();
+        $input['client_active'] = $input['client_active'] == 'on' ? true : false;
+        $input['client_cep'] =  str_replace("-", "", $input['client_cep']);
+        $client = Clients::find($client_id);
+
+        try{
+            $client->update($input);
+        }
+        catch(Exception $e){
+            return redirect(route("clients.create", $input));
+        }
+
+        return view("clients.edit", compact('client'));
+    }
+
+    public function show($client_id){
+        $Client = Clients::find($client_id);
+
+        return $Client;
+    }
+
+    public function destroy($client_id){
+        $Client = Clients::find($client_id);
+
+        try{
+            $Client->delete();
+        }
+        catch(Exception $e){
+            return view('clients.index');
+        }
+
+        return view("clients.index");
+    }
+}

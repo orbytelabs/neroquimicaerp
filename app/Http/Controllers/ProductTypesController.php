@@ -1,0 +1,172 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Http\Requests\ProductTypesRequest;
+use App\Http\Requests\UpdateProductTypes;
+use App\Models\Users;
+use App\Models\ProductTypes;
+use Auth;
+
+class ProductTypesController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
+    public function index()
+    {
+         // puxar os dados necessarios para retornar junta da tela de Produtos (possivelmente um datatable)
+        return view("product_type.index"); // retornar para a index de Produtos
+    }
+    public function getToSelect(Request $request)
+    {
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = ProductTypes::selectRaw('id_product_type as id, product_type_name as name')
+        ->whereRaw('product_type_name like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
+    }
+
+    public function create()
+    {
+        // puxar os dados necessarios para retornar junta da tela de cadastro do tipo de produto
+        // provavelmente serao dados necessarios nos selects
+        return view("product_type.create");
+    }
+
+
+    public function store(ProductTypesRequest $request)
+    {
+       $input = $request->all();
+
+
+       $input['product_type_active'] = isset($input['product_type_active']) && $input['product_type_active'] == 'on' ? true : false;
+       $input['product_type_composition'] = isset($input['product_type_composition']) && $input['product_type_composition'] == 'on' ? true : false;
+       $input['product_patrimony'] = isset($input['product_patrimony']) && $input['product_patrimony'] == 'on' ? true : false;
+       $input['created_by'] = Auth::user()->id_user;
+       
+        try{
+            $productTypes = ProductTypes::create($input);
+        }
+        catch(Exception $e)
+        {
+            return false;
+        }
+
+        return view("product_type.index");
+    }
+
+    public function list()
+    {
+        
+        
+        $productTypes = ProductTypes::all()->toArray();
+
+        for($i=0; $i < count($productTypes);$i++){
+            $productTypes[$i]['product_patrimony']= $this->getStatusShow($productTypes[$i]['product_patrimony']);
+            $productTypes[$i]['product_type_composition']= $this->getStatusShow($productTypes[$i]['product_type_composition']);
+            $productTypes[$i]['product_type_active']= $this->getStatus($productTypes[$i]['product_type_active']);
+        }
+
+        $table = [
+            "draw" => 1,
+            "recordsTotal"=> count($productTypes),
+            "recordsFiltered" => count($productTypes),
+            "data" => $productTypes,
+        ];
+
+
+        return $table;
+    }
+    public function update(UpdateProductTypes $request, $productTypes_id)
+    {
+
+        
+        $input = $request->all();
+        
+        $input['product_type_active'] = isset($input['product_type_active']) && $input['product_type_active'] == 'on' ? true: false ;
+        $input['product_type_composition'] =  isset($input['product_type_composition']) && $input['product_type_composition'] == 'on' ? true : false;
+        $input['product_patrimony'] = isset($input['product_patrimony']) && $input['product_patrimony'] == 'on' ? true : false ;
+
+        $productTypes = ProductTypes::find($productTypes_id);
+       
+        try{
+            $productTypes->update($input);
+        }
+        catch(Exception $e){
+            return false;
+        }
+
+            return view("product_type.index");
+        
+    }
+
+
+ 
+    public function show($productTypes_id)
+    {
+        $productTypes = ProductTypes::find($productTypes_id);
+
+        return view("product_type.show", compact('productTypes'));
+    }
+
+    public function edit($productTypes_id)
+    {
+        // puxar os dados necessarios para retornar junta da tela de cadastro
+        // provavelmente serao dados necessarios nos selects
+        $productTypes = ProductTypes::find($productTypes_id);
+
+        return view("product_type.edit", compact('productTypes'));
+    }
+
+    public function destroy($id_product_type)
+    {
+        
+        $productType = ProductTypes::find($id_product_type);
+        try{
+            $productType->delete();
+        }
+        catch(Exception $e){
+            return view('product_type.index');
+        }
+
+        return view('product_type.index');
+
+    }
+
+
+
+    private function getStatusShow($status=1){
+        $estados=array(
+            0 => 'NÃO',
+            1 => 'SIM'
+        );
+    
+        if(isset($estados[$status])){
+            return $estados[$status];
+        }else{
+            return '<em>indefinido</em>';
+        }
+    }
+
+    
+    private function getStatus($status=1){
+        $estados=array(
+            0 => 'INATIVO',
+            1 => 'ATIVO'
+        );
+    
+        if(isset($estados[$status])){
+            return $estados[$status];
+        }else{
+            return '<em>indefinido</em>';
+        }
+    }
+}
+

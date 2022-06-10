@@ -1,0 +1,132 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Products;
+use App\Http\Controllers\Controller;
+
+class ProductsController extends Controller
+{
+    public function index(){
+        // puxar os dados necessarios para retornar junta da tela de usuarios (possivelmente um datatable)
+
+        return view("products.index"); // retornar para a index de users
+    }
+
+    public function list(){
+        $products = Products::selectRaw('sys_products.*, sys_product_categorys.product_category_name, sys_product_types.product_type_name')
+                    ->join('sys_product_categorys', 'sys_product_categorys.id_product_category', '=', 'sys_products.id_product_category')
+                    ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
+                    ->get()->toArray();
+        
+        $table = [
+            "draw" => 1,
+            "recordsTotal" => count($products),
+            "recordsFiltered" => count($products),
+            'data' => $products,
+        ];
+
+        return $table;
+    }
+
+    public function create(){
+        // puxar os dados necessarios para retornar junta da tela de cadastro
+        // provavelmente serao dados necessarios nos selects
+        return view("products.create");
+    }
+
+    public function store(Request $request){
+        $input = $request->all();
+        $input['product_active'] = isset($input['product_active']) && $input['product_active'] == 'on' ? true : false;
+
+        try{
+            $product = Products::create($input);
+            $product->stock()->attach($input['id_stock']);
+        }
+        catch(Exception $e){
+            return false;
+        }
+
+        return view("products.create");
+    }
+
+    public function edit($product_id){
+        // puxar os dados necessarios para retornar junta da tela de cadastro
+        $product = Products::selectRaw('sys_products.*, sys_product_categorys.product_category_name, sys_product_types.product_type_name')
+                    ->join('sys_product_categorys', 'sys_product_categorys.id_product_category', '=', 'sys_products.id_product_category')
+                    ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
+                    ->where('id_product', $product_id)
+                    ->get()->first();
+
+        $product_stock = Products::selectRaw('sys_stock.id_stock as id, stock_name as name')
+                        ->leftJoin('sys_product_stocks', 'sys_product_stocks.id_product', '=', 'sys_products.id_product')
+                        ->leftJoin('sys_stock', 'sys_product_stocks.id_stock', '=', 'sys_stock.id_stock')
+                        ->where('sys_products.id_product', $product_id)
+                        ->get()->toArray();
+
+        return view("products.edit", compact('product', 'product_stock'));
+    }
+
+    public function update(Request $request, $product_id){
+        $input = $request->all();
+        $product = Products::find($product_id);
+
+        $input['product_active'] = isset($input['product_active']) && $input['product_active'] == 'on' ? true : false;
+
+        try{
+            $product->update($input);
+            $product->stock()->detach();
+            $product->stock()->attach($input['id_stock']);
+        }
+        catch(Exception $e){
+            return redirect(route("products.create", $input));
+        }
+
+
+        return view("products.index");
+    }
+
+    public function show($product_id){
+        $product = Products::find($product_id);
+
+        return view("products.show", compact('product'));
+    }
+
+    public function destroy($product_id){
+        $product = Products::find($product_id);
+
+        try{
+            $product->delete();
+        }
+        catch(Exception $e){
+            return view('products.index');
+        }
+
+        return view('products.index');
+    }
+
+    public function getByPurchaseRequest(Request $request, $purchase_request_id){
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, product_name as name')
+        ->leftJoin('sys_purchase_request_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
+        ->where('sys_purchase_request_products.id_purchase_request', $purchase_request_id)
+        ->whereRaw('product_name like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
+
+    public function getByStockPermission(Request $request, $stock_id){
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, product_name as name')
+        ->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
+        ->where('sys_product_stocks.id_stock', $stock_id)
+        ->whereRaw('product_name like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
+}
