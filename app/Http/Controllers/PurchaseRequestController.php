@@ -27,14 +27,15 @@ class PurchaseRequestController extends Controller
     }
 
     public function list(Request $request){
-        $purchaseRequest = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
+        $purchaseRequest = PurchaseRequest::selectRaw('sys_purchase_requests.*, spo.id_purchase_order, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
                             ->join('sys_stock_user_accesses as ssua', 'sys_purchase_requests.id_stock', '=', 'ssua.id_stock')
                             ->join('sys_stock', 'sys_purchase_requests.id_stock', '=', 'sys_stock.id_stock')
                             ->join('sys_purchase_reasons as spr', 'sys_purchase_requests.id_purchase_reason', '=', 'spr.id_purchase_reason')
                             ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')
                             ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
+                            ->leftJoin('sys_purchase_orders as spo', 'spo.id_purchase_request', '=', 'sys_purchase_requests.id_purchase_request')
                             ->where('ssua.id_user', Auth::user()->id_user)
-                            ->whereNull('purchase_request_approved')
+                            ->where('purchase_request_status', '!=', 5)
                             ->whereIn('ssua.stock_user_access_permission', [1,3])->get()->toArray();
         
         $table = [
@@ -106,6 +107,7 @@ class PurchaseRequestController extends Controller
 
         $date = str_replace('/', '-', $input['purchase_request_maxdate']);
         $input['purchase_request_maxdate'] = date('Y-m-d H:i:s', strtotime($date));
+        $input['purchase_request_status'] = 0;
 
         try{
             $purchaseRequest = PurchaseRequest::create($input);
@@ -115,6 +117,7 @@ class PurchaseRequestController extends Controller
             }
         }
         catch(Exception $e){
+            DB::rollback();
             return false;
         }
 

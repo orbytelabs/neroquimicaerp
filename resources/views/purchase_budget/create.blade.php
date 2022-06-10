@@ -212,7 +212,7 @@
                             +'<div class="mb-3 form-group">'
                                 +'<label>Tempo de entrega <span class="text-danger">*</span></label>'
                                 +'<div class="controls">'
-                                    +'<input class="form-control" name="purchase_budget_deliverytime[]">'
+                                    +'<input class="form-control" type="number" name="purchase_budget_deliverytime[]">'
                                 +'</div>'
                             +'</div>'
                         +'</div>'
@@ -220,7 +220,7 @@
                             +'<div class="mb-3 form-group">'
                                 +'<label>Data limite <span class="text-danger">*</span></label>'
                                 +'<div class="controls">'
-                                    +'<input type="date" class="form-control" name="purchase_budget_maxdate[]">'
+                                    +'<input type="date" class="form-control" id="purchase_budget_maxdate-'+count_provider+'" name="purchase_budget_maxdate[]">'
                                 +'</div>'
                             +'</div>'
                         +'</div>'
@@ -246,7 +246,7 @@
                             +'<div class="mb-3 form-group">'
                                 +'<label>Metodo de pag. <span class="text-danger">*</span></label>'
                                 +'<div class="controls">'
-                                    +'<select id="purchase_budget_paymentmethod-'+count_provider+'" name="purchase_budget_paymentmethod[]" class="form-control">'
+                                    +'<select data-id="'+count_provider+'" id="purchase_budget_paymentmethod-'+count_provider+'" name="purchase_budget_paymentmethod[]" class="form-control">'
                                         +'<option selected>Selecionar</option>'
                                         +'<option value="1">Cartão</option>'
                                         +'<option value="2">Boleto</option>'
@@ -258,30 +258,31 @@
                                 +'</div>'
                             +'</div>'
                         +'</div>'
-
-                        +'<div class="col-md-3">'
-                            +'<div class="mb-3 form-group">'
-                                +'<label>Banco <span class="text-danger">*</span></label>'
-                                +'<div class="controls">'
-                                    +'<input class="form-control" name="purchase_budget_paymentbank[]">'
+                        +'<div class="col-md-10 row" style="display:none;" id="div-bank-'+count_provider+'">'
+                            +'<div class="col-md-4">'
+                                +'<div class="mb-3 form-group">'
+                                    +'<label>Banco <span class="text-danger">*</span></label>'
+                                    +'<div class="controls">'
+                                        +'<input class="form-control" name="purchase_budget_paymentbank[]">'
+                                    +'</div>'
                                 +'</div>'
                             +'</div>'
-                        +'</div>'
 
-                        +'<div class="col-md-3">'
-                            +'<div class="mb-3 form-group">'
-                                +'<label>Agência <span class="text-danger">*</span></label>'
-                                +'<div class="controls">'
-                                    +'<input class="form-control" name="purchase_budget_paymentagency[]">'
+                            +'<div class="col-md-4">'
+                                +'<div class="mb-3 form-group">'
+                                    +'<label>Agência <span class="text-danger">*</span></label>'
+                                    +'<div class="controls">'
+                                        +'<input class="form-control" type="number" name="purchase_budget_paymentagency[]">'
+                                    +'</div>'
                                 +'</div>'
                             +'</div>'
-                        +'</div>'
 
-                        +'<div class="col-md-3">'
-                            +'<div class="mb-3 form-group">'
-                                +'<label>Conta <span class="text-danger">*</span></label>'
-                                +'<div class="controls">'
-                                    +'<input class="form-control" name="purchase_budget_paymentaccount[]">'
+                            +'<div class="col-md-4">'
+                                +'<div class="mb-3 form-group">'
+                                    +'<label>Conta <span class="text-danger">*</span></label>'
+                                    +'<div class="controls">'
+                                        +'<input class="form-control" type="number" name="purchase_budget_paymentaccount[]">'
+                                    +'</div>'
                                 +'</div>'
                             +'</div>'
                         +'</div>'
@@ -334,6 +335,7 @@
 
         $("#div-new-provider").append(html);
         $("#purchase_budget_paymentmethod-"+count_provider).select2();
+
         $("#id_product-"+count_provider+"-"+count_product[count_provider]).select2({
             placeholder: 'Escolha um produto',
             ajax: {
@@ -349,6 +351,29 @@
                 };
             },
             cache: true
+            }
+        });
+
+        $("#purchase_budget_paymentmethod-"+count_provider).on('change', function(){
+            var method = $(this).val();
+            var $id = $(this).data('id');
+            
+            if(method == 1 || method == 5){
+                $("#div-bank-"+$id).show(300)
+            }
+            else{
+                $("#div-bank-"+$id).hide(300)
+            }
+        })
+
+        $('#purchase_budget_maxdate-'+count_provider).on('change', function(){
+            var agora = new Date();
+            var escolhida = new Date(this.value);
+
+            if (escolhida < agora){
+                this.value = [agora.getFullYear(),
+                agora.getMonth() + 1,
+                agora.getDate()].map(v => v < 10 ? '0' + v : v).join('-');
             }
         });
 

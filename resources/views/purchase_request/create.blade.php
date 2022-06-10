@@ -18,7 +18,7 @@
                 <div class="controls">
                     <input
                         autocomplete="off"
-                        type="text"
+                        type="date"
                         id="purchase_request_maxdate"
                         name="purchase_request_maxdate"
                         class="form-control "
@@ -175,7 +175,18 @@
                 $("#new-product-button").show();
             })
 
-            $("#purchase_request_maxdate").inputmask("99/99/9999");  //static mask
+            // $("#purchase_request_maxdate").inputmask("99/99/9999");  //static mask
+
+            $('#purchase_request_maxdate').on('change', function(){
+                var agora = new Date();
+                var escolhida = new Date(this.value);
+                
+                if (escolhida < agora){
+                    this.value = [agora.getFullYear(),
+                    agora.getMonth() + 1,
+                    agora.getDate()].map(v => v < 10 ? '0' + v : v).join('-');
+                }
+            });
 
             $("#select-id_stock").select2({
                 placeholder: 'Escolha o estoque',

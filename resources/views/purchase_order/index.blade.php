@@ -109,17 +109,32 @@
                 columns: [
                     { data: 'id_purchase_order' },
                     { data: 'purchase_budget_deliverytime', render: function(data){
-                        return data+" Dias.";
+                      return data+" Dias.";
                     }},
                     { data: 'purchase_budget_shippingprice', render: function(data){
-                        return data.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                      return data.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
                     }},
                     { data: 'budget_product_total', render: function(data){
-                        return data.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                      return data.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
                     }},
-                    { data: 'purchase_budget_paymentbank' },
+                    { data: 'purchase_budget_paymentbank', render: function(data){
+                      return data != null ? data : '-'
+                    }},
                     { data: 'purchase_budget_paymentterm'},
-                    { data: 'purchase_budget_paymentmethod'},
+                    { data: 'purchase_budget_paymentmethod', render: function(data){
+                      if(data == 1)
+                        return 'Cartão'
+                      else if(data == 2)
+                        return 'Boleto'
+                      else if(data == 3)
+                        return 'Dinheiro'
+                      else if(data == 4)
+                        return 'PIX'
+                      else if(data == 5)
+                        return 'TED'
+                      else if(data == 6)
+                        return 'Cheque'
+                    }},
                     { data: 'provider_name'},
                     //{ data: 'buyer_name'},
                     { data: 'custom_maxdate'},

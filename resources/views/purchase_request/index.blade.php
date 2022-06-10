@@ -28,10 +28,12 @@
                   <tr>
                     <th>#</th>
                     <th>Estoque</th>
+                    <th>Ordem de compra</th>
                     <th>Motivo da compra</th>
                     <th>Criado por</th>
                     <th>Comprador</th>
                     <th>Data Limite</th>
+                    <th>Status</th>
                     <th></th>
                   </tr>
                 </thead>
@@ -136,10 +138,23 @@
               columns: [
                   { data: 'id_purchase_request' },
                   { data: 'stock_name' },
+                  { data: 'id_purchase_order'},
                   { data: 'purchase_reason_name'},
                   { data: 'u_name' },
                   { data: 'buyer_name'},
                   { data: 'custom_max_data'},
+                  { data: 'purchase_request_status', render: function(data){
+                    if(data == 0)
+                      return 'Aprovar Solicitação';
+                    else if(data == 1)
+                      return 'Aguardando Orçamento';
+                    else if(data == 2)
+                      return 'Aprovar Orçamento';
+                    else if(data == 3)
+                      return 'Aguardando Ordem de Compra';
+                    else if(data == 4)
+                      return 'Lançamento de NF';
+                  }},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="javascript:void(0)" onclick="openModalDelete('+data.id_purchase_request+')" class="text-danger delete ms-2">'

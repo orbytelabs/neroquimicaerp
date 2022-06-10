@@ -72,17 +72,25 @@
                             <option {{$order->purchase_budget_paymentmethod == 6 ? 'selected' : ''}} value="6">Cheque</option>
                         </select>
                     </div>
-                    <div class="col-md-2">
-                        <label>Banco</label>
-                        <input type="text" class="form-control" value="{{$order->purchase_budget_paymentbank}}" disabled>
-                    </div>
-                    <div class="col-md-2">
-                        <label>Agência</label>
-                        <input type="text" class="form-control" value="{{$order->purchase_budget_paymentagency}}" disabled>
-                    </div>
-                    <div class="col-md-2">
-                        <label>Conta</label>
-                        <input type="text" class="form-control" value="{{$order->purchase_budget_paymentaccount}}" disabled>
+
+                    @if($order['purchase_budget_paymentmethod'] == 1 || $order['purchase_budget_paymentmethod'] == 5)
+                    <div id="div-bank" class="col-md-6 row">
+                    @else
+                    <div style="display: none;" id="div-bank" class="col-md-6 row">
+                    @endif
+
+                        <div class="col-md-4">
+                            <label>Banco</label>
+                            <input type="text" name="purchase_budget_paymentbank" class="form-control" value="{{$order->purchase_budget_paymentbank}}">
+                        </div>
+                        <div class="col-md-4">
+                            <label>Agência</label>
+                            <input type="text" name="purchase_budget_paymentagency" class="form-control" value="{{$order->purchase_budget_paymentagency}}">
+                        </div>
+                        <div class="col-md-4">
+                            <label>Conta</label>
+                            <input type="text" name="purchase_budget_paymentaccount" class="form-control" value="{{$order->purchase_budget_paymentaccount}}">
+                        </div>
                     </div>
                     <div class="col-md-2">
                         <label>Desconto</label>
@@ -153,7 +161,7 @@
                                         <label>Valor</label>
                                         <input type="number" name="value[{{$index}}]" class="payment-value form-control" value="{{$payment['value']}}">
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <label>Vencimento</label>
                                         <input type="text" name="date[{{$index}}]" class="form-control date-mask" value="{{$payment['date']}}">
                                     </div>
@@ -337,6 +345,12 @@
                 $count_payments = 0;
 
                 $("#div-payments").html('');
+
+                if($(this).val() == 1 || $(this).val() == 5)
+                    $("#div-bank").show();
+                else
+                    $("#div-bank").hide();
+                
                 
                 $.each(terms_array, function(index, value){
                     addNewPayment();

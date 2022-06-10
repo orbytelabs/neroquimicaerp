@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\PurchaseOrder;
 use App\Models\ProviderContacts;
 use App\Models\PurchaseBudgets;
+use App\Models\PurchaseRequest;
 use App\Models\PurchaseBudgetProducts;
 use App\Models\Company;
 use App\Models\Providers;
@@ -101,8 +102,13 @@ class PurchaseOrderController extends Controller
 
         $PurchaseOrder = PurchaseOrder::find($id);
         $PurchaseBudget = PurchaseBudgets::find($PurchaseOrder->id_purchase_budget);
+        $PurchaseRequest = PurchaseRequest::find($PurchaseOrder->id_purchase_request);
 
         try{
+            $PurchaseRequest->update([
+                'purchase_request_status' => 4,
+            ]);
+            
             $PurchaseOrder->update([
                 //'id_status' => 5,
                 'purchase_order_discount' => $input['purchase_order_discount'],
@@ -111,6 +117,9 @@ class PurchaseOrderController extends Controller
             $PurchaseBudget->update([
                 'purchase_budget_paymentterm' => $input['purchase_budget_paymentterm'],
                 'purchase_budget_paymentmethod' => $input['purchase_budget_paymentmethod'],
+                'purchase_budget_paymentbank' => isset($input['purchase_budget_paymentbank']) ? $input['purchase_budget_paymentbank'] : null,
+                'purchase_budget_paymentagency' => isset($input['purchase_budget_paymentagency']) ? $input['purchase_budget_paymentagency'] : null,
+                'purchase_budget_paymentaccount' => isset($input['purchase_budget_paymentaccount']) ? $input['purchase_budget_paymentaccount'] : null,
             ]);
 
             foreach($input['number'] as $index => $data){
@@ -132,7 +141,7 @@ class PurchaseOrderController extends Controller
                 );
             }
         } catch(Exception $e){
-
+            DB::rollback();
         }
     }
 
@@ -219,10 +228,15 @@ class PurchaseOrderController extends Controller
         $input = $request->all();
 
         $PurchaseOrder = PurchaseOrder::find($id);
+        $PurchaseRequest = PurchaseRequest::find($PurchaseOrder->id_purchase_request);
 
         try{
             $PurchaseOrder->update([
                 'id_status' => 5,
+            ]);
+
+            $PurchaseRequest->update([
+                'purchase_request_status' => 5,
             ]);
             
             $invoice = PurchaseInvoice::create([
@@ -295,7 +309,7 @@ class PurchaseOrderController extends Controller
                 ]);
             }
         } catch(Exception $e){
-
+            DB::rollback();
         }
     }
 }

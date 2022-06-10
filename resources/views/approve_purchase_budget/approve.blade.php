@@ -110,26 +110,28 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-1 col-lg-1">
-                                    <div class="mb-3 form-group">
-                                        <label>Banco</label>
-                                        <p>{{$budget['purchase_budget_paymentbank']}}</p>
+                                @if($budget['purchase_budget_paymentmethod'] == 1 || $budget['purchase_budget_paymentmethod'] == 5)
+                                    <div class="col-md-1 col-lg-1">
+                                        <div class="mb-3 form-group">
+                                            <label>Banco</label>
+                                            <p>{{$budget['purchase_budget_paymentbank']}}</p>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div class="col-md-2 col-lg-1">
-                                    <div class="mb-3 form-group">
-                                        <label>Agência</label>
-                                        <p>{{$budget['purchase_budget_paymentagency']}}</p>
+                                    <div class="col-md-2 col-lg-1">
+                                        <div class="mb-3 form-group">
+                                            <label>Agência</label>
+                                            <p>{{$budget['purchase_budget_paymentagency']}}</p>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div class="col-md-2 col-lg-1">
-                                    <div class="mb-3 form-group">
-                                        <label>Conta</label>
-                                        <p>{{$budget['purchase_budget_paymentaccount']}}</p>
+                                    <div class="col-md-2 col-lg-1">
+                                        <div class="mb-3 form-group">
+                                            <label>Conta</label>
+                                            <p>{{$budget['purchase_budget_paymentaccount']}}</p>
+                                        </div>
                                     </div>
-                                </div>
+                                @endif
 
                                 <div class="col-md-2 col-lg-1">
                                     <div class="mb-3 form-group">

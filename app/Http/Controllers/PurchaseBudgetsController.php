@@ -172,6 +172,7 @@ class PurchaseBudgetsController extends Controller
             }
         }
         catch(Exception $e){
+            DB::rollback();
             return false;
         }
 

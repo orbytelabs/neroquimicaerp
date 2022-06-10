@@ -372,7 +372,7 @@
           
 
           $.ajax({
-            url : "/stocks/"+stock_id+"",
+            url : "/stocks/"+stock_id+"/show",
             type : 'get',
             beforeSend : function(){
               // chamar loading.

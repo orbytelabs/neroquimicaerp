@@ -10,7 +10,7 @@ use App\Http\Requests\UpdateUser;
 use App\Http\Controllers\MailModelsController;
 use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Controller;
-
+use App\Models\NotificationTypesUsers;
 use Auth;
 
 class UserController extends Controller
@@ -79,6 +79,8 @@ class UserController extends Controller
                 $user->notificationTypes()->attach($input['user_notifications']);
             }
 
+            $users = NotificationTypesUsers::select('id_user')->where('notification_type', 1)->get()->toArray();
+
             $notification = [
                 'notification_title' => 'Novo Usuario.',
                 'notification_body' => $input['user_f_name'].' '.$input['user_s_name'].' foi cadastrado.',
@@ -86,11 +88,10 @@ class UserController extends Controller
                 'notifications_icon' => 'mdi mdi-account-plus',
                 'notification_read' => 0,
                 'notification_type' => 1,
-                'id_user' => 1,
                 'created_by' => Auth::user()->id_user,
             ];
             
-            NotificationsController::generateNotifications($notification);
+            NotificationsController::generateNotifications($notification, $users);
             MailModelsController::sendEmail($user->id_user, 1);
         }
         catch(Exception $e){

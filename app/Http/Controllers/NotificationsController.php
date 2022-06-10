@@ -25,9 +25,12 @@ class NotificationsController extends Controller
         return view('notifications.index', compact('notifications'));
     }
 
-    public static function generateNotifications($notification_array){
+    public static function generateNotifications($notification_array, $users){
         try{
-            $notification = Notifications::create($notification_array);
+            foreach($users as $index => $data){
+                $notification_array['id_user'] = $data['id_user'];
+                $notification = Notifications::create($notification_array);
+            }
         } catch(Exception $e){
             return false;
         }
