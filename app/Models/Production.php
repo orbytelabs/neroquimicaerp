@@ -34,7 +34,7 @@ class Production extends Model
     protected $casts = [
         'created_by' => 'integer',
         'production_description' => 'string',
-        'production_number' => 'float',
+        'production_number' => 'string',
         'production_maxdate' => 'datetime',
         'id_stock' => 'integer', 
     ];

@@ -302,6 +302,14 @@
                     <div class="row mb-2">
                         <input type="hidden" value="{{$product['id_product']}}" name="id_product[]" class="form-control">
                         <div class="col">
+                            <label style="font-size: 13px;" class="control-label">Lote</label>
+                            <input type="text" value="" name="product_batch_name[]" class="form-control">
+                        </div>
+                        <div class="col">
+                            <label style="font-size: 13px;" class="control-label">Validade</label>
+                            <input type="text" value="" name="product_bacth_validity[]" class="form-control">
+                        </div>
+                        <div class="col">
                             <label style="font-size: 13px;" class="control-label">Cod.</label>
                             <input type="text" value="{{$product['product_sku']}}" name="purchase_invoice_product_cod[]" class="form-control">
                         </div>
@@ -415,7 +423,7 @@
 
         function generateNF(){
             $.ajax({
-                url : "{{route('purchase_order.generateNF', $PurchaseOrder->id_purchase_order)}}",
+                url : "{{route('purchase_invoice.generateNF', $PurchaseOrder->id_purchase_order)}}",
                 type : 'post',
                 data : $("#form-generate_nf").serialize(),
                 beforeSend : function(){

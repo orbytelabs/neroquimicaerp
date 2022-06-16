@@ -322,14 +322,18 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{id_order}/launch_nf",                                            ["as" => "purchase_order.launch_nf",   "uses" => "PurchaseOrderController@launchNF", 'middleware'   =>  ['hasPermission']]);
         Route::get("/{id_order}/conciliate",                                            ["as" => "purchase_order.conciliate",   "uses" => "PurchaseOrderController@conciliate", 'middleware'   =>  ['hasPermission']]);
         Route::post("/{id_order}/savePaymentOrder",                                            ["as" => "purchase_order.savePaymentOrder",   "uses" => "PurchaseOrderController@savePaymentOrder", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/{id_order}/generateNF",                                            ["as" => "purchase_order.generateNF",   "uses" => "PurchaseOrderController@generateNF", 'middleware'   =>  ['hasPermission']]);
         Route::get("/{id_order}/barcode",                                            ["as" => "purchase_order.barcode",   "uses" => "PurchaseOrderController@barcode", 'middleware'   =>  ['hasPermission']]);
+    });
+        
+    Route::group(["prefix" => "purchase_invoice"], function () {
+        Route::post("/{id_order}/generateNF",                                            ["as" => "purchase_invoice.generateNF",   "uses" => "PurchaseInvoiceController@generateNF", 'middleware'   =>  ['hasPermission']]);
     });
 
     Route::group(["prefix" => "production"], function () {
         Route::get("/",                                            ["as" => "production.index",   "uses" => "ProductionController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list",                                            ["as" => "production.list",   "uses" => "ProductionController@list"]);
         Route::get("/create",                                            ["as" => "production.create",   "uses" => "ProductionController@create", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/viewProduction/{id}",                                            ["as" => "production.viewProduction",   "uses" => "ProductionController@viewProduction", 'middleware'   =>  ['hasPermission']]);
         Route::post("/store",                                            ["as" => "production.store",   "uses" => "ProductionController@store", 'middleware'   =>  ['hasPermission']]);
     });
 

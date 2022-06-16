@@ -23,9 +23,10 @@ return new class extends Migration
             $table->char('product_patrimony_specs',45);
             $table->char('product_patrimony_acessories',45);
             $table->integer('id_product_batch')->unsigned();
-            $table->integer('id_department')->unsigned();
 
-            $table->foreign('id_department')->references('id_department')->on('sys_departments');
+            $table->integer('id_stock')->unsigned();
+            $table->foreign('id_stock')->references('id_stock')->on('sys_stock');
+
             $table->foreign('id_product_batch')->references('id_product_batch')->on('sys_product_batches');
             $table->timestamps();
             $table->softDeletes();

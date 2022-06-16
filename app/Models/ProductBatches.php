@@ -19,15 +19,15 @@ class ProductBatches extends Model
     * @var array<int, string>
     */
     protected $fillable = [
-
         'product_batch_name',
         'product_batch_price',
         'product_batch_qty',
         'product_bacth_validity',
         'id_product',
+        'id_stock',
+        'product_batch_act_qty',
         'created_at',
         'deleted_at',
-    
     ];
 
     /**
@@ -36,12 +36,13 @@ class ProductBatches extends Model
     * @var array<string, string>
     */
     protected $casts = [
-    
         'product_batch_name'  =>  'string',
         'product_batch_price' =>  'float',
         'product_batch_qty'   =>  'float',
+        'product_batch_act_qty' => 'float',
         'product_bacth_validity' => 'datetime',
         'id_product'          => 'integer',
+        'id_stock' => 'integer',
         'created_at'          => 'datetime',
         'deleted_at'          => 'datetime',
     ];

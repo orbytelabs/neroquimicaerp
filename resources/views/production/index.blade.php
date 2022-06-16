@@ -127,12 +127,12 @@
                 { data: 'production_description'},
                 { data: null, render: function(data, idx, tp){
                 return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                            +'<a href="clients/'+data.id_production+'/edit" class="text-primary edit">'
+                            +'<a href="production/viewProduction/'+data.id_production+'" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                             +'</a>'
-                            +'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_production+')" class="text-danger delete ms-2">'
+                            /*+'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_production+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
-                            +'</a>'
+                            +'</a>'*/
                         +'</div>';
                 }},
             ]

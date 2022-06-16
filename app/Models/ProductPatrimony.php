@@ -27,6 +27,8 @@ class ProductPatrimony extends Model
             'product_patrimony_brand',
             'product_patrimony_specs',
             'product_patrimony_acessories',
+            'id_stock',
+            'id_product_batch',
         ];
 
         /**
@@ -35,14 +37,16 @@ class ProductPatrimony extends Model
         * @var array<string, string>
         */
         protected $casts = [
-        
-        'product_patrimony_tag'      => 'string',
-        'product_patrimony_date'     => 'datetime', 
-        'product_patrimony_model'    => 'char',
-        'product_patrimony_serial'   => 'char',
-        'product_patrimony_brand'    => 'char',
-        'product_patrimony_specs'    => 'char',
-        'product_patrimony_acessories'  => 'char',
+            
+            'product_patrimony_tag'      => 'string',
+            'product_patrimony_date'     => 'datetime', 
+            'product_patrimony_model'    => 'char',
+            'product_patrimony_serial'   => 'char',
+            'product_patrimony_brand'    => 'char',
+            'product_patrimony_specs'    => 'char',
+            'product_patrimony_acessories'  => 'char',
+            'id_stock' => 'integer',
+            'id_product_batch' => 'integer',
         ];
 
 }
