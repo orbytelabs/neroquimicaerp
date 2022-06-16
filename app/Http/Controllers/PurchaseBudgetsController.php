@@ -11,6 +11,7 @@ use App\Models\Providers;
 use App\Models\PurchaseOrder;
 use Auth;
 use App\Http\Controllers\Controller;
+use DB;
 
 class PurchaseBudgetsController extends Controller
 {

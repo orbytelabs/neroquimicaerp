@@ -27,7 +27,7 @@ class ClientsController extends Controller
         $clients = Clients::all();
 
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($clients),
             "recordsFiltered" => count($clients),
             'data' => $clients,

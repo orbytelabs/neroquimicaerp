@@ -29,7 +29,7 @@ class ProvidersController extends Controller
         $providers = Providers::all();
 
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($providers),
             "recordsFiltered" => count($providers),
             'data' => $providers,

@@ -29,7 +29,7 @@ class MailModelsController extends Controller
         $mailModel = MailModels::all();
 
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($mailModel),
             "recordsFiltered" => count($mailModel),
             'data' => $mailModel,

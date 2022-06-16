@@ -27,7 +27,7 @@ class ProviderRatesController extends Controller
                     ->get()->toArray();
         
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($providers),
             "recordsFiltered" => count($providers),
             'data' => $providers,

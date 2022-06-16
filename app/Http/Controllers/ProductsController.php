@@ -14,14 +14,14 @@ class ProductsController extends Controller
         return view("products.index"); // retornar para a index de users
     }
 
-    public function list(){
+    public function list(Request $request){
         $products = Products::selectRaw('sys_products.*, sys_product_categorys.product_category_name, sys_product_types.product_type_name')
                     ->join('sys_product_categorys', 'sys_product_categorys.id_product_category', '=', 'sys_products.id_product_category')
                     ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
                     ->get()->toArray();
         
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($products),
             "recordsFiltered" => count($products),
             'data' => $products,
@@ -90,7 +90,7 @@ class ProductsController extends Controller
     public function show($product_id){
         $product = Products::find($product_id);
 
-        return view("products.show", compact('product'));
+        return $product;
     }
 
     public function destroy($product_id){
@@ -106,26 +106,64 @@ class ProductsController extends Controller
         return view('products.index');
     }
 
-    public function getByPurchaseRequest(Request $request, $purchase_request_id){
+    public function getProducts(Request $request){ // pegar produtos que estejam na solicitação de compra
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.id_product as id, product_name as name')
-        ->leftJoin('sys_purchase_request_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
-        ->where('sys_purchase_request_products.id_purchase_request', $purchase_request_id)
-        ->whereRaw('product_name like "%'.$search.'%"')->get()->toArray();
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);
     }
 
-    public function getByStockPermission(Request $request, $stock_id){
+    public function getByPurchaseRequest(Request $request, $purchase_request_id){ // pegar produtos que estejam na solicitação de compra
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.id_product as id, product_name as name')
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        ->leftJoin('sys_purchase_request_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
+        ->where('sys_purchase_request_products.id_purchase_request', $purchase_request_id)
+        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
+
+    public function getByStockPermission(Request $request, $stock_id){ // pegar produtos que possuem permissao no estoque
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
         ->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
+        ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_stocks.id_stock', $stock_id)
-        ->whereRaw('product_name like "%'.$search.'%"')->get()->toArray();
+        ->where('sys_product_types.product_type_composition', 0)
+        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
+
+    public function getProductsToProduction(Request $request){ // pegar produtos que possuam composição
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        ->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
+        ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
+        ->where('sys_product_types.product_type_composition', 1)
+        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
+
+    public function getPackingProducts(Request $request){ // pegar apenas produtos que possuem embalagem
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        //->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
+        ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
+        ->where('sys_product_types.product_type_packing', 1)
+        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);
     }

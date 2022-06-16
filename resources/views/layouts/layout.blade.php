@@ -455,6 +455,12 @@
                                     </li>
 
                                     <li class="sidebar-item">
+                                        <a href="{{route('product_composition.create')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Composição </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
                                         <a href="{{route('product_category.index')}}" class="sidebar-link">
                                             <span class="hide-menu"> Categoria </span>
                                         </a>
@@ -532,6 +538,21 @@
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_reason.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-ballot"></i>
                                     <span class="hide-menu">Motivos de Compra</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('production.create')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Solicitar Produção</span>
+                                </a>
+                            </li>
+
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('production.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Produções</span>
                                 </a>
                             </li>
 

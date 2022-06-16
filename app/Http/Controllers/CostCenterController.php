@@ -33,7 +33,7 @@ class CostCenterController extends Controller
         $cost = costCenter::all();
 
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($cost),
             "recordsFiltered" => count($cost),
             'data' => $cost,

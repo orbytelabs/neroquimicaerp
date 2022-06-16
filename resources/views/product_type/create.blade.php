@@ -27,18 +27,26 @@
                                     </div>
                         </div>
                 </div>
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" name="product_type_packing"  id="product_type_packing">
+                            <label class="form-check-label text-info" for="product_type_packing">É uma embalagem?</label>
+                        </div>
+                      </div>
+                    </div>
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <div class="form-check form-switch">
                                 <input class="form-check-input" checked type="checkbox" role="switch" name="product_type_composition"  id="product_type_composition">
-                                <label class="form-check-label text-info" for="product_type_composition">Produto possui Composição?</label>
+                                <label class="form-check-label text-info" for="product_type_composition">Produto possui composição?</label>
                             </div>
                         </div>
                     </div>
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <div class="form-check form-switch">
-                                <input class="form-check-input" checked type="checkbox" role="switch" name="product_patrimony"  id="product_patrimony">
+                                <input class="form-check-input" type="checkbox" role="switch" name="product_patrimony"  id="product_patrimony">
                                 <label class="form-check-label text-info" for="product_patrimony">Produto tem patrimônio?</label>
                             </div>
                         </div>
@@ -117,6 +125,29 @@
         });
 
       })(window, document, jQuery);
+
+      $(function(){
+        $("#product_type_packing").on('change', function(){
+          if(this.checked){
+            $("#product_type_composition").prop('checked', false)
+            $("#product_patrimony").prop('checked', false)
+          }
+        });
+
+        $("#product_type_composition").on('change', function(){
+          if(this.checked){
+            $("#product_type_packing").prop('checked', false)
+            $("#product_patrimony").prop('checked', false)
+          }
+        })
+
+        $("#product_patrimony").on('change', function(){
+          if(this.checked){
+            $("#product_type_packing").prop('checked', false)
+            $("#product_type_composition").prop('checked', false)
+          }
+        })
+      });
 
       function createTypeProducts(){
         $.ajax({

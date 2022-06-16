@@ -8,6 +8,7 @@ use App\Models\PurchaseRequestProducts;
 use App\Models\User;
 use Auth;
 use App\Http\Controllers\Controller;
+use DB;
 
 class PurchaseRequestController extends Controller
 {

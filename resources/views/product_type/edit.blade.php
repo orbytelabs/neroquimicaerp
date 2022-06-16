@@ -29,43 +29,51 @@
                 </div>
                     
             </div>
-                            <div class="row mb-3">
-                                <div class="col-md-12">
-                                    <div class="form-check form-switch">
-                                        <input class="form-check-input" {{$productTypes->product_type_composition ? 'checked' : ''}} type="checkbox" role="switch" name="product_type_composition" id="product_type_composition">
-                                        <label class="form-check-label text-info" for="product_type_composition">Produto possui composição?</label>
-                                    </div>
-                                </div>
-                            </div>
+              <div class="row mb-3">
+                <div class="col-md-12">
+                  <div class="form-check form-switch">
+                      <input class="form-check-input" {{$productTypes->product_type_packing ? 'checked' : ''}} type="checkbox" role="switch" name="product_type_packing"  id="product_type_packing">
+                      <label class="form-check-label text-info" for="product_type_packing">É uma embalagem?</label>
+                  </div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                  <div class="col-md-12">
+                      <div class="form-check form-switch">
+                          <input class="form-check-input" {{$productTypes->product_type_composition ? 'checked' : ''}} type="checkbox" role="switch" name="product_type_composition" id="product_type_composition">
+                          <label class="form-check-label text-info" for="product_type_composition">Produto possui composição?</label>
+                      </div>
+                  </div>
+              </div>
 
-                            <div class="row mb-3">
-                                <div class="col-md-12">
-                                    <div class="form-check form-switch">
-                                        <input class="form-check-input" {{$productTypes->product_patrimony ? 'checked' : ''}} type="checkbox" role="switch" name="product_patrimony" id="product_patrimony">
-                                        <label class="form-check-label text-info" for="product_patrimony">Produto possui patromônio?</label>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-12">
-                                    <div class="form-check form-switch">
-                                        <input class="form-check-input" {{$productTypes->product_type_active ? 'checked' : ''}} type="checkbox" role="switch" name="product_type_active" id="product_type_active">
-                                        <label class="form-check-label text-info" for="product_type_active">Produto ativo?</label>
-                                    </div>
-                                </div>
-                            </div>
+              <div class="row mb-3">
+                  <div class="col-md-12">
+                      <div class="form-check form-switch">
+                          <input class="form-check-input" {{$productTypes->product_patrimony ? 'checked' : ''}} type="checkbox" role="switch" name="product_patrimony" id="product_patrimony">
+                          <label class="form-check-label text-info" for="product_patrimony">Produto possui patromônio?</label>
+                      </div>
+                  </div>
+              </div>
+              <div class="row mb-3">
+                  <div class="col-md-12">
+                      <div class="form-check form-switch">
+                          <input class="form-check-input" {{$productTypes->product_type_active ? 'checked' : ''}} type="checkbox" role="switch" name="product_type_active" id="product_type_active">
+                          <label class="form-check-label text-info" for="product_type_active">Produto ativo?</label>
+                      </div>
+                  </div>
+              </div>
 
 
 
-                            <div class="text-xs-right">
-                                <button type="submit" class="btn btn-info rounded-pill px-4">
-                                    Salvar
-                                </button>
-                            <a href="{{route('product_type.index')}}">
-                                    <button type="button" class="btn btn-danger rounded-pill px-4">
-                                        Cancelar
-                                    </button>
-                            </a>
+              <div class="text-xs-right">
+                  <button type="submit" class="btn btn-info rounded-pill px-4">
+                      Salvar
+                  </button>
+              <a href="{{route('product_type.index')}}">
+                      <button type="button" class="btn btn-danger rounded-pill px-4">
+                          Cancelar
+                      </button>
+              </a>
                   </div>
                 </form>
               </div>
@@ -121,6 +129,21 @@
           }
         });
       })(window, document, jQuery);
+
+      $(function(){
+        $("#product_type_packing").on('change', function(){
+          if(this.checked){
+            $("#product_type_composition").prop('checked', false)
+            $("#product_patrimony").prop('checked', false)
+          }
+        });
+
+        $("#product_type_composition, #product_patrimony").on('change', function(){
+          if(this.checked){
+            $("#product_type_packing").prop('checked', false)
+          }
+        })
+      });
 
       function updateTypeProducts(){
         $.ajax({

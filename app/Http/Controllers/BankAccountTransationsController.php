@@ -27,7 +27,7 @@ class BankAccountTransationsController extends Controller
         ->where('id_bank_account', $bank_account_id)->get()->toArray();
 
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($transations),
             "recordsFiltered" => count($transations),
             'data' => $transations,

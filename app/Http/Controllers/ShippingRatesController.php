@@ -27,7 +27,7 @@ class ShippingRatesController extends Controller
                     ->get()->toArray();
         
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($shippings),
             "recordsFiltered" => count($shippings),
             'data' => $shippings,

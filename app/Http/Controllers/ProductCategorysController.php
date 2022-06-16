@@ -72,7 +72,7 @@ class ProductCategorysController extends Controller
 
         $table = [
 
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal"=> count($productCategory),
             "recordsFiltered" => count($productCategory),
             "data" => $productCategory,

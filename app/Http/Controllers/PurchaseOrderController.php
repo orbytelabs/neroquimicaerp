@@ -15,6 +15,7 @@ use App\Models\PurchaseInvoice;
 use App\Models\PurchaseInvoiceProducts;
 use App\Models\PurchaseOrderPayments;
 use Auth;
+use DB;
 
 class PurchaseOrderController extends Controller
 {

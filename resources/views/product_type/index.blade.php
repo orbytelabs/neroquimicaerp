@@ -30,6 +30,7 @@
                     <th>Nome do tipo de produto</th>
                     <th>Composição</th>
                     <th>Patrimônio</th>
+                    <th>Embalagem</th>
                     <th>Ativo</th>
                     <th></th>
                   </tr>
@@ -133,6 +134,7 @@
                   { data: 'product_type_name' },
                   { data: 'product_type_composition'},
                   { data: 'product_patrimony'},
+                  { data: 'product_type_packing'},
                   { data: 'product_type_active'},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'

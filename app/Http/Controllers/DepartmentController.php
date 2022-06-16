@@ -39,7 +39,7 @@ class DepartmentController extends Controller
         ->get()->toArray();
 
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($departments),
             "recordsFiltered" => count($departments),
             'data' => $departments,

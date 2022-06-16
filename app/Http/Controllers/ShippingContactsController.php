@@ -22,7 +22,7 @@ class ShippingContactsController extends Controller
         $contacts = ShippingContacts::selectRaw('sys_shipping_contacts.*, DATE_FORMAT(sys_shipping_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_shipping', $shipping_id)->get()->toArray();
 
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($contacts),
             "recordsFiltered" => count($contacts),
             'data' => $contacts,

@@ -27,7 +27,7 @@ class StockController extends Controller
                     ->get()->toArray();
 
         $table = [
-            "draw" => 1,
+            "draw" => $request->input('draw'),
             "recordsTotal" => count($stocks),
             "recordsFiltered" => count($stocks),
             'data' => $stocks,
