@@ -19,7 +19,7 @@ class ClientContactsController extends Controller
         return view("client_contacts.index", compact('client_id')); // retornar para a index de contacts
     }
 
-    public function list($client_id){
+    public function list(Request $request, $client_id){
         $contacts = ClientContacts::selectRaw('sys_client_contacts.*, DATE_FORMAT(sys_client_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_client', $client_id)->get()->toArray();
 
         $table = [

@@ -23,7 +23,7 @@ class ShippingsController extends Controller
         return view("shippings.index"); // retornar para a index de users
     }
 
-    public function list(){
+    public function list(Request $request){
         $shippings = Shippings::selectRaw('id_shipping, shipping_name, shipping_corporate_name, shipping_ie')
                     ->selectRaw('shipping_cep, shipping_address_street, shipping_address_city, shipping_address_state')
                     ->selectRaw('shipping_address_country, if(shipping_active = 1, "Ativo", "Inativo") as custom_active')

@@ -18,7 +18,7 @@ class ShippingContactsController extends Controller
         return view("shipping_contacts.index", compact('shipping_id')); // retornar para a index de contacts
     }
 
-    public function list($shipping_id){
+    public function list(Request $request, $shipping_id){
         $contacts = ShippingContacts::selectRaw('sys_shipping_contacts.*, DATE_FORMAT(sys_shipping_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_shipping', $shipping_id)->get()->toArray();
 
         $table = [

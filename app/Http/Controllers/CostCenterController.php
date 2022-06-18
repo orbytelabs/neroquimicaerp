@@ -29,7 +29,7 @@ class CostCenterController extends Controller
         return response()->json($data);
     }
 
-    public function list(){
+    public function list(Request $request){
         $cost = costCenter::all();
 
         $table = [

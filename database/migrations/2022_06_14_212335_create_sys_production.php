@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('production_description')->nullable();
             $table->string('production_number');
             $table->datetime('production_maxdate');
+            $table->integer('production_status')->nullable();
             $table->integer('id_stock')->unsigned();
 
             $table->foreign('created_by')->references('id_user')->on('sys_users');
@@ -33,10 +34,13 @@ return new class extends Migration
             $table->integer('id_product')->unsigned();
             $table->integer('id_packing')->unsigned();
             $table->integer('id_production')->unsigned();
+            $table->integer('production_product_status')->nullable();
             $table->string('production_product_batch');
             $table->float('production_product_qty', 12, 6);
             $table->string('production_product_description')->nullable();
-
+            $table->integer('id_product_batch')->unsigned()->nullable();
+            
+            $table->foreign('id_product_batch')->references('id_product_batch')->on('sys_product_batches');
             $table->foreign('id_production')->references('id_production')->on('sys_productions');
             $table->foreign('id_product')->references('id_product')->on('sys_products');
             $table->foreign('id_packing')->references('id_product')->on('sys_products');

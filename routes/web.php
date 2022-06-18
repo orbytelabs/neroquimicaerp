@@ -335,11 +335,18 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/create",                                            ["as" => "production.create",   "uses" => "ProductionController@create", 'middleware'   =>  ['hasPermission']]);
         Route::get("/viewProduction/{id}",                                            ["as" => "production.viewProduction",   "uses" => "ProductionController@viewProduction", 'middleware'   =>  ['hasPermission']]);
         Route::post("/store",                                            ["as" => "production.store",   "uses" => "ProductionController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/getProductComposition/{id}",                                            ["as" => "production.getProductComposition",   "uses" => "ProductionController@getProductComposition"]);
+        Route::post("/startProduction/{id}",                                            ["as" => "production.startProduction",   "uses" => "ProductionController@startProduction", 'middleware'   =>  ['hasPermission']]);
+        Route::delete("/cancelProduction/{id}",                                            ["as" => "production.cancelProduction",   "uses" => "ProductionController@cancelProduction", 'middleware'   =>  ['hasPermission']]);
     });
 
     Route::group(["prefix" => "product_composition"], function () {
         Route::get("/create",                                            ["as" => "product_composition.create",   "uses" => "ProductCompositionController@create", 'middleware'   =>  ['hasPermission']]);
         Route::post("/store",                                            ["as" => "product_composition.store",   "uses" => "ProductCompositionController@store", 'middleware'   =>  ['hasPermission']]);
         Route::get("/getComposition/{product_id}",                                            ["as" => "product_composition.getComposition",   "uses" => "ProductCompositionController@getComposition"]);
+    });
+
+    Route::group(["prefix" => "product_batches"], function () {
+        Route::get("/getProductBatches/{id_product}",                                            ["as" => "product_batches.getProductBatches",   "uses" => "ProductBatchesController@getProductBatches"]);
     });
 });

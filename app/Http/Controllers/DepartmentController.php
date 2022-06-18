@@ -32,7 +32,7 @@ class DepartmentController extends Controller
         return response()->json($data);
     }
 
-    public function list(){
+    public function list(Request $request){
         $departments = Department::selectRaw('id_department, department_name, department_description')
         ->selectRaw('cost_center_name, department_active')
         ->leftJoin('sys_cost_center as scc', 'scc.id_cost_center', '=', 'sys_departments.id_cost_center')

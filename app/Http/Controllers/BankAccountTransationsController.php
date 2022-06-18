@@ -20,7 +20,7 @@ class BankAccountTransationsController extends Controller
         return view("transations.index", compact('bank_account_id')); // retornar para a index de BanckAccounts
     }
 
-    public function list($bank_account_id){
+    public function list(Request $request, $bank_account_id){
         $transations = BankAccountTransations::
         selectRaw('id_bank_account_transation, DATE_FORMAT(bank_account_transation_date, "%d/%m/%Y") as custom_date')
         ->selectRaw('bank_account_transation_description, bank_account_transation_value, bank_account_transation_type')

@@ -63,7 +63,7 @@ class ProductTypesController extends Controller
         return view("product_type.index");
     }
 
-    public function list()
+    public function list(Request $request)
     {
         
         

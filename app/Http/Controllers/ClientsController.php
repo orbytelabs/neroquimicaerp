@@ -22,7 +22,7 @@ class ClientsController extends Controller
         return view("clients.index"); // retornar para a index de clients
     }
 
-    public function list(){
+    public function list(Request $request){
         
         $clients = Clients::all();
 

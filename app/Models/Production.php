@@ -23,6 +23,7 @@ class Production extends Model
         'production_description',
         'production_number',
         'production_maxdate',
+        'production_status',
         'id_stock',
     ];
 
@@ -33,6 +34,7 @@ class Production extends Model
     */
     protected $casts = [
         'created_by' => 'integer',
+        'production_status' => 'integer',
         'production_description' => 'string',
         'production_number' => 'string',
         'production_maxdate' => 'datetime',

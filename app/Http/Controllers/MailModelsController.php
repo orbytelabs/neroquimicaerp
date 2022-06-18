@@ -25,7 +25,7 @@ class MailModelsController extends Controller
         return view("mail_model.index"); // retornar para a index de users
     }
 
-    public function list(){
+    public function list(Request $request){
         $mailModel = MailModels::all();
 
         $table = [

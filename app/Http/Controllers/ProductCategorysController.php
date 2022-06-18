@@ -65,7 +65,7 @@ class ProductCategorysController extends Controller
         return view("product_category.edit", compact("product_categorys"));
     }
 
-    public function list()
+    public function list(Request $request)
     
     {
         $productCategory = ProductCategorys::all();

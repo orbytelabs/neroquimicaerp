@@ -21,7 +21,7 @@ class StockController extends Controller
         return view("stocks.index"); // retornar para a index de estoque
     }
 
-    public function list(){
+    public function list(Request $request){
         $stocks = Stock::selectRaw("id_stock, stock_name, department_name, stock_description, stock_active")
                     ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department')
                     ->get()->toArray();

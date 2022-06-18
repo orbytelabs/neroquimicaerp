@@ -26,6 +26,7 @@
                             <th>Estoque</th>
                             <th>Data Limite</th>
                             <th>Descrição</th>
+                            <th>Status</th>
                             <th>
                             </th>
                         </tr>
@@ -125,15 +126,37 @@
                 { data: 'stock_name' },
                 { data: 'custom_date' },
                 { data: 'production_description'},
+                { data: null, render: function(data){
+                    var max_date = new Date(data.production_maxdate);
+                    max_date.setDate(max_date.getDate() + 1);
+                    var atrasado = '';
+
+                    if(max_date < new Date())
+                        atrasado = ' (Atrasado)';
+                    
+                    if(data.production_status == 1)
+                        return 'Em aberto'+atrasado;
+                    else if(data.production_status == 2)
+                        return 'Em produção'+atrasado;
+                    else if(data.production_status == 3)
+                        return 'Finalizada'+atrasado;
+                    else
+                        return 'Cancelada';
+
+                }},
                 { data: null, render: function(data, idx, tp){
-                return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                            +'<a href="production/viewProduction/'+data.id_production+'" class="text-primary edit">'
-                                +'<i class="mdi mdi-eye"></i>'
-                            +'</a>'
-                            /*+'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_production+')" class="text-danger delete ms-2">'
-                                +'<i class="mdi mdi-delete"></i>'
-                            +'</a>'*/
-                        +'</div>';
+                    if(data.production_status != 4){
+                        return '<div  class="action-btn" style="float: right; font-size: 22px;">'
+                                +'<a href="production/viewProduction/'+data.id_production+'" class="text-primary edit">'
+                                    +'<i class="mdi mdi-eye"></i>'
+                                +'</a>'
+                                /*+'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_production+')" class="text-danger delete ms-2">'
+                                    +'<i class="mdi mdi-delete"></i>'
+                                +'</a>'*/
+                            +'</div>';
+                    }
+                    
+                    return '';
                 }},
             ]
         });

@@ -24,6 +24,7 @@ class ProductionProducts extends Model
         'production_product_batch',
         'production_product_qty',
         'production_product_description',
+        'production_product_status',
     ];
 
     /**
@@ -34,6 +35,7 @@ class ProductionProducts extends Model
     protected $casts = [
         'id_product' => 'integer',
         'id_packing' => 'integer',
+        'production_product_status' => 'integer',
         'production_product_batch' => 'string',
         'production_product_qty' => 'float',
         'production_product_description' => 'string', 

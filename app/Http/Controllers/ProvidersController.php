@@ -25,7 +25,7 @@ class ProvidersController extends Controller
         return view("providers.index", compact('provider')); // retornar para a index de estoque
     }
 
-    public function list(){
+    public function list(Request $request){
         $providers = Providers::all();
 
         $table = [

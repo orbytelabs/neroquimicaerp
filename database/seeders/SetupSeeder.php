@@ -233,5 +233,33 @@ class SetupSeeder extends Seeder
         ]];
 
         DB::table('sys_company')->insert($company);
+
+        $cost_center = [[
+            'cost_center_name' => 'Produção',
+            'cost_center_active' => 1, 
+            'cost_center_spending_goal' => 0,
+            'cost_center_profit_goal' => 0,
+            'cost_center_description' => 'Centro de custo de produção',
+        ]];
+
+        DB::table('sys_cost_center')->insert($cost_center);
+
+        $department = [[
+            'department_name' => 'Produção',
+            'department_active' => 1,
+            'department_description' => 'Produção',
+            'id_cost_center' => 1,
+        ]];
+
+        DB::table('sys_departments')->insert($department);
+
+        $stock = [[
+            'stock_name' => 'Produção',
+            'stock_description' => 'Estoque de produção',
+            'id_department' => 1,
+            'stock_active' => 1,
+        ]];
+
+        DB::table('sys_stocks')->insert($stock);
     }
 }
