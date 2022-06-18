@@ -195,15 +195,29 @@ class SetupSeeder extends Seeder
 
         DB::table('sys_product_categorys')->insert($product_category);
 
-        $product_type = [[
-            'product_type_name' => 'teste',
-            'product_type_active' => 1,
-            'product_type_composition' => 1,
-            'product_patrimony' => 1,
-            'created_by' => 1,
-            "created_at" => $currentTimestamp,
-            "updated_at" => $currentTimestamp,
-        ]];
+        $product_type = [
+            [
+                'product_type_name' => 'Composição',
+                'product_type_active' => 1,
+                'product_type_composition' => 1,
+                'product_patrimony' => 0,
+                'product_type_packing' => 0,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ],
+            [
+                'product_type_name' => 'Embalagem',
+                'product_type_active' => 1,
+                'product_type_composition' => 0,
+                'product_patrimony' => 0,
+                'product_type_packing' => 1,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ]
+        ];
+        
 
         DB::table('sys_product_types')->insert($product_type);
 
@@ -260,6 +274,6 @@ class SetupSeeder extends Seeder
             'stock_active' => 1,
         ]];
 
-        DB::table('sys_stocks')->insert($stock);
+        DB::table('sys_stock')->insert($stock);
     }
 }
