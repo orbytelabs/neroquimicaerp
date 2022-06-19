@@ -126,7 +126,7 @@
     $(function(){
         count_products = 0;
 
-        $("#solicitation_number").val("PRD-"+generateCode(8))
+        $("#solicitation_number").val("NQPRD-"+generateCode(8))
 
         $('#solicitation_maxdate').on('change', function(){
             var agora = new Date();
@@ -204,7 +204,7 @@
                         +'</select>'
                     +'</td>'
                     +'<td class="col-md-2">'
-                        +'<input id="product_batch-'+count_products+'" name="product_batch[]" type="text" class="form-control" value="PDT-'+generateCode()+'">'
+                        +'<input id="product_batch-'+count_products+'" name="product_batch[]" type="text" class="form-control" value="NQPL-'+generateCode()+'">'
                     +'</td>'
                     +'<td class="col-md-1">'
                         +'<input id="product_qtd-'+count_products+'" name="product_qtd[]" type="text" class="form-control" value="">'
