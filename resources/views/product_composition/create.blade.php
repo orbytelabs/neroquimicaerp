@@ -253,7 +253,7 @@
         $("#select-id_composition-"+count).select2({
             placeholder: 'Escolha um produto',
             ajax: {
-                url: '/products/getProducts/',
+                url: '/products/getFeedstock/',
                 type: 'get',
                 dataType: 'json',
                 delay: 250,
