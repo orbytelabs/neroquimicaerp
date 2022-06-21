@@ -197,6 +197,7 @@
             
             successmsg("Solicitação aprovada!");
             setTimeout(() => {
+               window.location.replace("{{route('stock_request.indexrequest')}}")
             }, 500);
            
           })
@@ -204,6 +205,7 @@
             // chamar função de erro
             errormsg("Não foi possivel aprovar a solicitação");
             setTimeout(() => {
+               window.location.replace("{{route('stock_request.indexrequest')}}")
             }, 500);
           });
         
