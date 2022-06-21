@@ -11,6 +11,8 @@ class StockRequisitionProducts extends Model
     use HasFactory, SoftDeletes;
     
         public $table = 'sys_stock_requisition_products';
+        
+        protected $primaryKey = 'id_stock_requisition_product';
 
 
         /**
@@ -20,8 +22,10 @@ class StockRequisitionProducts extends Model
         */
         protected $fillable = [
 
-            'stock_requisition_product_qty'
-        
+            'stock_requisition_product_qty',
+            'id_product',
+            'id_stock_requisition'
+
         ];
 
         /**
@@ -32,6 +36,7 @@ class StockRequisitionProducts extends Model
         protected $casts = [
         
             'stock_requisition_product_qty' => 'float',
+            'id_product' => 'integer',
 
         ];
 }

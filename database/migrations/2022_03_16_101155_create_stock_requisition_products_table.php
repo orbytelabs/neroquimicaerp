@@ -18,9 +18,11 @@ return new class extends Migration
             $table->integer('id_product')->unsigned();
             $table->float('stock_requisition_product_qty', 5, 2);
             $table->integer('id_stock_requisition')->unsigned();
+            
 
             $table->foreign('id_product')->references('id_product')->on('sys_products')->onDelete('restrict')->onUpdate('restrict');
             $table->foreign('id_stock_requisition')->references('id_stock_requisition')->on('sys_stock_requisitions')->onDelete('restrict')->onUpdate('restrict');
+            $table->foreign('id_product_batch')->references('id_product_batch')->on('sys_product_batches')->onDelete('restrict')->onUpdate('restrict');
             $table->timestamps();
             $table->softDeletes();
         });

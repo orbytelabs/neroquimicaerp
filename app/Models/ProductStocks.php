@@ -10,7 +10,7 @@ class ProductStocks extends Model
 {
     use HasFactory, SoftDeletes;
 
-    public $table = 'sys_products_stocks';
+    public $table = 'sys_product_stocks';
 
             /**
         * The attributes that are mass assignable.

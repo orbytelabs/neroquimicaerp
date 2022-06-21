@@ -12,6 +12,9 @@ class StockRequisitions extends Model
 
         public $table = 'sys_stock_requisitions';
 
+
+        protected $primaryKey = 'id_stock_requisition';
+
         /**
         * The attributes that are mass assignable.
         *

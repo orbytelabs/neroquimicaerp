@@ -350,3 +350,25 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/getProductBatches/{id_product}",                                            ["as" => "product_batches.getProductBatches",   "uses" => "ProductBatchesController@getProductBatches"]);
     });
 });
+
+  // Solicitação de Estoque
+
+  Route::group(["prefix" => "stock_request"], function(){
+    Route::get("/",                                             ["as" => "stock_request.create", "uses" => "StockRequisitionProductsController@create", "middleware" => ["hasPermission"]]);
+    Route::get("/stock_product/{id}/getStockProduct",           ["as" => "stock_request.getStockProduct", "uses" => "StockRequisitionProductsController@getStockProduct", "middleware" => ["hasPermission"]]);
+    Route::get("/stock_product/{id}/getBatch",                  ["as" => "stock_request.getBatch", "uses" => "StockRequisitionProductsController@getBatch", "middleware" => ["hasPermission"]]);
+    Route::post("/",                                            ["as" => "stock_request.store", "uses" => "StockRequisitionProductsController@store", "middleware" => ["hasPermission"]]);    
+    Route::get("/indexrequest",                                 ["as" => "stock_request.indexrequest", "uses" => "StockRequisitionProductsController@indexRequest", "middleware" => ["hasPermission"]]);
+    Route::get("/list",                                         ["as" => "stock_request.list",   "uses" => "StockRequisitionProductsController@ListRequest", 'middleware'   =>  ['hasPermission']]);
+    Route::delete("/{id}",                                      ["as" => "stock_request.delete", "uses" => "StockRequisitionProductsController@destroy", 'middleware' => ['hasPermission']]);
+    Route::get("/{id}/approve",                                 ["as" => "stock_request.approve",    "uses" => "StockRequisitionsController@approveRequest", "middleware" => ['hasPermission']]);
+    Route::post("/approve",                                     ["as" => "stock_request.approvestore",    "uses" => "StockRequisitionsController@ApproveStore", "middleware" => ['hasPermission']]);
+
+});
+
+// Criar Patrimonio
+
+Route::group(["prefix" => "patrimony"], function (){
+    Route::get("/create",                                             ["as" => "patrimony.create", "uses" => "ProductPatrimonyController@create", "middleware" => ["hasPermission"]]);
+
+});

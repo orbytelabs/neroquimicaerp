@@ -183,9 +183,9 @@
             $("#select-user_id").select2();
             $("#select-id_purchase_reason").on('change', function(){
                
-                    count = 0
-                    $("#div-new-products").show()
-                    $("#new-product-button").show();
+                count = 0
+                $("#div-new-products").show()
+                $("#new-product-button").show();
              
             })
 
