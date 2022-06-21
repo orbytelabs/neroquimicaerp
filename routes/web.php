@@ -171,6 +171,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/getPackingProducts",                              ["as" => "products.getPackingProducts",    "uses" => "ProductsController@getPackingProducts"]);
         Route::get("/getProductsToProduction",                              ["as" => "products.getProductsToProduction",    "uses" => "ProductsController@getProductsToProduction"]);
         Route::get("/getProducts",                              ["as" => "products.getProducts",    "uses" => "ProductsController@getProducts"]);
+        Route::get("/getFeedstock",                              ["as" => "products.getFeedstock",    "uses" => "ProductsController@getFeedstock"]);
     });
 
     // Shippings
@@ -348,6 +349,16 @@ Route::group(["middleware" => "auth"], function () {
 
     Route::group(["prefix" => "product_batches"], function () {
         Route::get("/getProductBatches/{id_product}",                                            ["as" => "product_batches.getProductBatches",   "uses" => "ProductBatchesController@getProductBatches"]);
+    });
+
+    Route::group(["prefix" => "tippings"], function () {
+        Route::get("/",                                            ["as" => "tippings.index",   "uses" => "ProductBatchesController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/listTipping",                                            ["as" => "tippings.listTipping",   "uses" => "ProductBatchesController@listTipping", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id}/edit",                                            ["as" => "tippings.edit",   "uses" => "ProductBatchesController@edit", 'middleware'   =>  ['hasPermission']]);
+    });
+
+    Route::group(["prefix" => "product_patrimony"], function () {
+        Route::get("/",                                            ["as" => "product_patrimony.index",   "uses" => "ProductPatrimonyController@index", 'middleware'   =>  ['hasPermission']]);
     });
 });
 

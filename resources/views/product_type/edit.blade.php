@@ -138,9 +138,17 @@
           }
         });
 
-        $("#product_type_composition, #product_patrimony").on('change', function(){
+        $("#product_type_composition").on('change', function(){
           if(this.checked){
             $("#product_type_packing").prop('checked', false)
+            $("#product_patrimony").prop('checked', false)
+          }
+        })
+
+        $("#product_patrimony").on('change', function(){
+          if(this.checked){
+            $("#product_type_packing").prop('checked', false)
+            $("#product_type_composition").prop('checked', false)
           }
         })
       });
