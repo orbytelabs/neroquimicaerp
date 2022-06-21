@@ -471,12 +471,24 @@
                                             <span class="hide-menu"> Tipo </span>
                                         </a>
                                     </li>
+                                    <li class="sidebar-item">
+                                        <a href="{{route('stock_request.create')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Solicitação de produto </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
+                                        <a href="{{route('stock_request.indexrequest')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Aprovar solicitação de produtos </span>
+                                        </a>
+                                    </li>
 
                                     <li class="sidebar-item">
                                         <a href="{{route('purchase_request.index')}}" class="sidebar-link">
                                             <span class="hide-menu"> Solicitação de Compra </span>
                                         </a>
                                     </li>
+                                    
 
                                     <li class="sidebar-item">
                                         <a href="{{route('purchase_request.indexToApprove')}}" class="sidebar-link">

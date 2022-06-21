@@ -132,7 +132,7 @@
                               +'<a href="/stock_request/'+data.id_stock_requisition+'/approve" class="text-primary edit">'
                                 +'<i class="mdi mdi-check-circle"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteRequest('+data.id_request_product+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteRequest('+data.id_stock_requisition+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
