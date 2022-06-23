@@ -77,7 +77,6 @@
                   </td>
                   <td> 
                      <input type="text"  value="{{$product['product_batch_name']}}" class="form-control select-products" disabled>
-                     <input type="hidden" id="id_product_batch-{{$index}}" name="id_product_batch[]" value="{{$product['id_product_batch']}}" class="form-control select-products" >
                   </td>
                   <td>
                      <input type="number" class="form-control" aria-label="Quantidade"value ="{{$product['stock_requisition_product_qty']}}" aria-describedby="basic-addon1" disabled>
@@ -197,7 +196,6 @@
             
             successmsg("Solicitação aprovada!");
             setTimeout(() => {
-               window.location.replace("{{route('stock_request.indexrequest')}}")
             }, 500);
            
           })
@@ -205,7 +203,6 @@
             // chamar função de erro
             errormsg("Não foi possivel aprovar a solicitação");
             setTimeout(() => {
-               window.location.replace("{{route('stock_request.indexrequest')}}")
             }, 500);
           });
         

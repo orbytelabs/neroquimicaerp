@@ -64,6 +64,7 @@
                                                                     required
                                                                     data-validation-required-message="Esse campo é obrigatório"
                                                                     value ="{{date('Y-m-d')}}T{{date('H:i:s')}}"
+                                                                    disabled
                                                                 />
                                                             </div>
                                                 </div>
@@ -95,7 +96,7 @@
                                                     <th>Quantidade</th>
                                                     <th>UN</th>
                                                     <th>Disponivel</th>
-                                                    <th><button type="button" class="btn btn-outline-dark addProductlist" onclick="AddsProduct()">+</button></th>
+                                                    <th><button type="button" id="buttonPlus" class="btn btn-outline-dark addProductlist" onclick="AddsProduct()" disabled >+</button></th>
                                                 </tr>
                                             </thead>
                                             <tbody id="table-body">
@@ -225,12 +226,17 @@
     });
     }
     $(function(){
-       
-
+        
         $("#select-stock_requisition_origin").select2();
         $("#select-stock_requisition_destiny").select2();
 
-      $("#select-stock_requisition_origin").on('change', function(){
+        $("#select-stock_requisition_destiny" ).on('change', function(){
+        $('#buttonPlus').prop('disabled', false);
+
+        })
+
+      $("#select-stock_requisition_origin" ).on('change', function(){
+        $('#update').prop('disabled', true);
         var $id = $(this).val();
         order =0;
         $.ajax({
@@ -242,10 +248,13 @@
         }
         })
         .done(function(data){
+            
           console.log(data);
+              
           $(".select-products").html(data);
           $(".select-products").select2(); 
 
+        
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
@@ -286,7 +295,13 @@ function qtyBatch(order){
     $('#unit-'+order).val(unit);
     $('#quantidade-'+order).attr('max', qtd);
 }
+
+
 function AddsProduct(){
+
+
+   
+
     var id = $("#select-stock_requisition_origin").val();
       var html = "";
       

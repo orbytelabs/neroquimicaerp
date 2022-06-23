@@ -24,6 +24,7 @@ class StockRequisitionProducts extends Model
 
             'stock_requisition_product_qty',
             'id_product',
+            'id_product_batch',
             'id_stock_requisition'
 
         ];
@@ -37,6 +38,8 @@ class StockRequisitionProducts extends Model
         
             'stock_requisition_product_qty' => 'float',
             'id_product' => 'integer',
+            'id_product_batch' => 'integer',
+
 
         ];
 }

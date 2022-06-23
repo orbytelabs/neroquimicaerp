@@ -149,7 +149,7 @@
         function deleteRequest(){
           var id = $("#modal-delete-request-product-id_request_product").val();
           $.ajax({
-            url : "/request_product/"+ id,
+            url : "/stock_request/"+ id,
             type : 'delete',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){
@@ -159,7 +159,6 @@
           .done(function(msg){
             $('#list-request-product').DataTable().destroy()
             $("#modal-delete-request_product").modal('hide');
-            successmsg("Solicitação rejeitada!");
             setTimeout(() => {
                 listRequestProduct();
             }, 500);

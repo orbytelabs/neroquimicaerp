@@ -24,9 +24,8 @@ class StockRequisitionsController extends Controller
         $products = StockRequisitionProducts::selectRaw('sys_stock_requisition_products.*, p.product_name, b.product_batch_name')
         ->join('sys_products as p', 'sys_stock_requisition_products.id_product', '=', 'p.id_product')
         ->join('sys_product_batches as b', 'sys_stock_requisition_products.id_product_batch', '=', 'b.id_product_batch')
-        ->where('sys_stock_requisition_products.id_stock_requisition', $id)->get()->toarray();
+        ->where('sys_stock_requisition_products.id_stock_requisition', $id)->get()->toArray();
 
-        
         return view('stock_request.approve', compact('requesition', 'products'));
     }
     public function approve($id){
@@ -37,9 +36,9 @@ class StockRequisitionsController extends Controller
     ->leftJoin('sys_stock as d', 'sys_stock_requisitions.stock_requisition_destiny', '=', 'd.id_stock')
     ->leftJoin('sys_users as u', 'sys_stock_requisitions.stock_requisition_requester', '=', 'u.id_user')
     ->where('sys_stock_requisitions.id_stock_requisition', $id)
-    ->get()->toarray();
+    ->get()->first();
 
-    return $requesition[0];
+    return $requesition;
 
 
     }
@@ -52,7 +51,7 @@ class StockRequisitionsController extends Controller
 
         //Buscar itens requistados
 
-        
+        dd($input);
 
       try{
 
