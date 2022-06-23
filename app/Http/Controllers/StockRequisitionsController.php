@@ -57,7 +57,7 @@ class StockRequisitionsController extends Controller
 
         foreach($input['id_product_batch'] as $index => $data){
             
-            //Consultar lotes do produto
+            //Consultar lotes do produto ATT
             $batches = ProductBatches::find($data);
 
             // Atualizar quantidade atual
