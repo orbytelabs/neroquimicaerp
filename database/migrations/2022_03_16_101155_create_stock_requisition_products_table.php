@@ -16,10 +16,10 @@ return new class extends Migration
         Schema::create('sys_stock_requisition_products', function (Blueprint $table) {
             $table->increments('id_stock_requisition_product');
             $table->integer('id_product')->unsigned();
-            $table->float('stock_requisition_product_qty', 5, 2);
+            $table->float('stock_requisition_product_qty', 12, 5);
             $table->integer('id_stock_requisition')->unsigned();
-            $table->integer('id_product_batch')->unsigned();
-
+            $table->integer('id_product_batch')->unsigned()->nullable();
+            $table->float('stock_requisition_approved_qty', 12, 5);
             
 
             $table->foreign('id_product')->references('id_product')->on('sys_products')->onDelete('restrict')->onUpdate('restrict');

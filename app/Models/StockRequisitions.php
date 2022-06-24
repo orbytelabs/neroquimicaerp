@@ -26,7 +26,9 @@ class StockRequisitions extends Model
             'stock_requisition_destiny',
             'stock_requisition_requester',
             'stock_requisition_obs',
-            'created_at'
+            'created_at',
+            'is_production',
+            'stock_requisition_status',
         
         ];
 
@@ -43,5 +45,7 @@ class StockRequisitions extends Model
             'stock_requisition_requester'  => 'integer',
             'stock_requisition_obs' => 'string',
             'created_at' => 'datetime',
-];
+            'is_production' => 'integer',
+            'stock_requisition_status' => 'integer',
+        ];
 }

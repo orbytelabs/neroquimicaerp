@@ -337,7 +337,9 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/viewProduction/{id}",                                            ["as" => "production.viewProduction",   "uses" => "ProductionController@viewProduction", 'middleware'   =>  ['hasPermission']]);
         Route::post("/store",                                            ["as" => "production.store",   "uses" => "ProductionController@store", 'middleware'   =>  ['hasPermission']]);
         Route::get("/getProductComposition/{id}",                                            ["as" => "production.getProductComposition",   "uses" => "ProductionController@getProductComposition"]);
+        Route::post("/requestMaterial/{id}",                                            ["as" => "production.requestMaterial",   "uses" => "ProductionController@requestMaterial", 'middleware'   =>  ['hasPermission']]);
         Route::post("/startProduction/{id}",                                            ["as" => "production.startProduction",   "uses" => "ProductionController@startProduction", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/endProduction/{id}",                                            ["as" => "production.endProduction",   "uses" => "ProductionController@endProduction", 'middleware'   =>  ['hasPermission']]);
         Route::delete("/cancelProduction/{id}",                                            ["as" => "production.cancelProduction",   "uses" => "ProductionController@cancelProduction", 'middleware'   =>  ['hasPermission']]);
     });
 

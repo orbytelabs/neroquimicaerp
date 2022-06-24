@@ -25,6 +25,8 @@ class ProductionProducts extends Model
         'production_product_qty',
         'production_product_description',
         'production_product_status',
+        'production_product_remaining_qty',
+        'id_product_batch',
     ];
 
     /**
@@ -39,5 +41,7 @@ class ProductionProducts extends Model
         'production_product_batch' => 'string',
         'production_product_qty' => 'float',
         'production_product_description' => 'string', 
+        'production_product_remaining_qty' => 'float',
+        'id_product_batch' => 'integer',
     ];
 }

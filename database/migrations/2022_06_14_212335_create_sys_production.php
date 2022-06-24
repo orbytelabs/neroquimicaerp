@@ -37,6 +37,7 @@ return new class extends Migration
             $table->integer('production_product_status')->nullable();
             $table->string('production_product_batch');
             $table->float('production_product_qty', 12, 6);
+            $table->float('production_product_remaining_qty', 12, 6);
             $table->string('production_product_description')->nullable();
             $table->integer('id_product_batch')->unsigned()->nullable();
             

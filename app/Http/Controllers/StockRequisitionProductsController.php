@@ -41,35 +41,32 @@ class StockRequisitionProductsController extends Controller
     public function store(Request $request)
     {
         $input = $request->all();
-
-      try{
-
-        $description = StockRequisitions::create([
-            'created_by' => Auth::user()->id_user,
-            'stock_requisition_origin' => $input['stock_requisition_origin'],
-            'stock_requisition_destiny' => $input['stock_requisition_destiny'],
-            'stock_requisition_obs' => $input['stock_requisition_obs'],
-            'stock_requisition_requester' => Auth::user()->id_user,
-        ]);
-
-
-        foreach($input['products'] as $index => $data){
-
-            StockRequisitionProducts::create([
-
-                'id_product' => $input['products'][$index],
-                'stock_requisition_product_qty' => $input['stock_requisition_product_qty'][$index],
-                'id_stock_requisition' => $description['id_stock_requisition']
-
-                
+        
+        try{
+            $description = StockRequisitions::create([
+                'created_by' => Auth::user()->id_user,
+                'stock_requisition_origin' => $input['stock_requisition_origin'],
+                'stock_requisition_destiny' => $input['stock_requisition_destiny'],
+                'stock_requisition_obs' => $input['stock_requisition_obs'],
+                'stock_requisition_requester' => Auth::user()->id_user,
+                'is_production' => 0,
+                'stock_requisition_status' => 1,
             ]);
 
-        }
-    } catch(Exception $e){
-        DB::rollback();
-        return false;
-    }
+            foreach($input['products'] as $index => $data){
 
+                StockRequisitionProducts::create([
+                    'id_product' => $input['products'][$index],
+                    'stock_requisition_product_qty' => $input['stock_requisition_product_qty'][$index],
+                    'id_stock_requisition' => $description['id_stock_requisition'],
+                    'stock_requisition_approved_qty' => $input['stock_requisition_product_qty'][$index],
+                    'id_product_batch' => $input['batches'][$index]
+                ]);
+            }
+        } catch(Exception $e){
+            DB::rollback();
+            return false;
+        }
     }
 
     public function destroy($request){
@@ -95,6 +92,7 @@ class StockRequisitionProductsController extends Controller
         ->join('sys_users as u', 'sys_stock_requisitions.stock_requisition_requester', '=', 'u.id_user')
         ->where('ssua.id_user', Auth::user()->id_user)
         ->where('ssua.stock_user_access_permission', ">", 1)
+        ->where('stock_requisition_status', 1)
         ->get();
 
 

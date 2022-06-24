@@ -24,6 +24,9 @@ class ProductionComposition extends Model
         'id_new_product_batch',
         'id_production_product',
         'production_composition_qty',
+        'production_composition_approved_qty',
+        'production_composition_status',
+        'id_stock_requisition',
     ];
 
     /**
@@ -37,5 +40,8 @@ class ProductionComposition extends Model
         'id_new_product_batch' => 'integer',
         'id_production_product' => 'integer',
         'production_composition_qty' => 'float',
+        'production_composition_approved_qty' => 'float',
+        'production_composition_status' => 'integer',
+        'id_stock_requisition' => 'integer',
     ];
 }

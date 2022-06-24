@@ -21,12 +21,11 @@ class StockRequisitionProducts extends Model
         * @var array<int, string>
         */
         protected $fillable = [
-
             'stock_requisition_product_qty',
             'id_product',
+            'id_stock_requisition',
             'id_product_batch',
-            'id_stock_requisition'
-
+            'stock_requisition_approved_qty',
         ];
 
         /**
@@ -38,8 +37,9 @@ class StockRequisitionProducts extends Model
         
             'stock_requisition_product_qty' => 'float',
             'id_product' => 'integer',
+            'id_stock_requisition' => 'integer',
             'id_product_batch' => 'integer',
-
+            'stock_requisition_approved_qty' => 'float',
 
         ];
 }

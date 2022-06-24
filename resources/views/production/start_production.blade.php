@@ -28,9 +28,9 @@
                                 <p>Lote:</p>
                                 <label>{{$data['production_product_batch']}}</label>
                             </div>
-                            <div class="col-md-1">
+                            <div class="col-md-2">
                                 <p>Qtd:</p>
-                                <label>{{$data['production_product_qty']}}</label>
+                                <label>{{$data['production_product_qty']}} (Falta: {{$data['production_product_remaining_qty']}})</label>
                             </div>
                             <div class="col-md-3">
                                 <p>Embalagem:</p>
@@ -48,11 +48,11 @@
                                     @endif
                                 </label>
                             </div>
-                            <div class="col-md-4">
-                                @if($data['production_product_status'] == 1)
-                                <a href="javascript:void(0)" onclick="startProduction({{$data['id_production_product']}})">
+                            <div class="col-md-3">
+                                @if($data['production_product_status'] < 3 && $data['production_product_remaining_qty'] > 0)
+                                <a href="javascript:void(0)" onclick="requestMaterial({{$data['id_production_product']}})">
                                     <button type="button" class="btn btn-info rounded-pill px-4">
-                                        Iniciar Produção
+                                        Solicitar material
                                     </button>
                                 </a>
                                 @endif
@@ -67,48 +67,102 @@
                             <p>{{$value['composition_name']." (".$value['product_composition_qty']."".$value['product_unit']." p/un | Total necessário: ".($value['product_composition_qty']*$data['production_product_qty']).$value['product_unit'].")"}}</p>
                         @endforeach
                         <div class="col-md-12">
-                            <table class="table table-striped table-bordered no-wrap">
-                                <thead>
-                                    <tr>
-                                        <th>Componente</th>
-                                        <th>Lote</th>
-                                        <th>Qtd</th>
-                                        <th>UN</th>
-                                        <th>
-                                            @if($data['production_product_status'] == 1)
-                                            <a href="javascript:void(0)" onclick="addProduct({{$data['id_product']}}, {{$index}});" class="btn btn-sm btn-outline-secondary delete ms-2">
-                                                <i class="mdi mdi-plus"></i>
-                                            </a>
-                                            @endif
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody id="table-body">
-                                    @foreach($data['product_composition'] as $idx => $value)
-                                    <tr>
-                                        <td class="col-md-6">
-                                            <select disabled class="form-control">
-                                                <option selected>{{$value['composition_name']}}</option>
-                                            </select>
-                                        </td>
-                                        <td class="col-md-3">
-                                            <select disabled class="form-control">
-                                                <option selected>{{$value['product_batch_name']}}</option>
-                                            </select>
-                                        </td>
-                                        <td class="col-md-1">
-                                            <input type="text" disabled class="form-control" value="{{$value['production_composition_qty']}}">
-                                        </td>
-                                        <td class="col-md-1">
-                                            <input type="text" disabled class="form-control" value="{{$value['product_unit']}}">
-                                        </td>
-                                        <td>
-                                            
-                                        </td>
-                                    </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+                            @if($data['solicitation'])
+                                <h5 class="mt-3"><b>Solicitações</b></h5>
+                            @endif
+                            @foreach($data['solicitation'] as $idx => $value)
+                                <div class="mb-3">
+                                    <h5>Solicitação: {{$value['id_stock_requisition']}} | Status da produção: <b>
+                                        @if($value['composition_status'] == 1)
+                                            Aguardando Produção
+                                        @elseif($value['composition_status'] == 2)
+                                            Produção Iniciada
+                                        @else
+                                            Produção Finalizada
+                                        @endif
+                                    </b></h5>
+                                    <table class="table table-striped table-bordered no-wrap">
+                                        <thead>
+                                            <tr>
+                                                <th>Componente</th>
+                                                <th>Lote</th>
+                                                <th>Qtd</th>
+                                                <th>Aprovado.</th>
+                                                <th>UN</th>
+                                                <th>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($value['product_composition'] as $i => $v)
+                                                <tr>
+                                                    <td class="col-md-3">
+                                                        <select disabled class="form-control">
+                                                            <option selected>{{$v['composition_name']}}</option>
+                                                        </select>
+                                                    </td>
+                                                    <td class="col-md-3">
+                                                        <select disabled class="form-control">
+                                                            <option selected>{{$v['product_batch_name']}}</option>
+                                                        </select>
+                                                    </td>
+                                                    <td class="col-md-1">
+                                                        <input type="text" disabled class="form-control" value="{{$v['production_composition_qty']}}">
+                                                    </td>
+                                                    <td class="col-md-1">
+                                                        <input type="text" disabled class="form-control" value="{{$v['approved_quantity']}}">
+                                                    </td>
+                                                    <td class="col-md-1">
+                                                        <input type="text" disabled class="form-control" value="{{$v['product_unit']}}">
+                                                    </td>
+                                                    <td>
+                                                        @if($v['stock_requisition_status'] == 1)
+                                                            Aguardando Aprovação
+                                                        @else
+                                                            Aprovado
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                    @if($value['composition_status'] == 1 && $value['requisition_status'] == 2)
+                                        <a href="javascript:void(0)" onclick="startProduction({{$value['id_stock_requisition']}})">
+                                            <button type="button" class="btn btn-info rounded-pill px-4">
+                                                Iniciar produção
+                                            </button>
+                                        </a>
+                                    @elseif($value['composition_status'] == 2)
+                                        <a href="javascript:void(0)" onclick="endProduction({{$value['id_stock_requisition']}})">
+                                            <button type="button" class="btn btn-info rounded-pill px-4">
+                                                Finalizar produção
+                                            </button>
+                                        </a>
+                                    @endif
+                                </div>
+                            @endforeach
+
+                            @if($data['production_product_status'] < 3)
+                                <h5><b>Adicionar componentes</b></h5>
+                                <table class="table table-striped table-bordered no-wrap">
+                                    <thead>
+                                        <tr>
+                                            <th>Componente</th>
+                                            <th>Lote</th>
+                                            <th>Qtd</th>
+                                            <th>UN</th>
+                                            <th>
+                                                <a href="javascript:void(0)" onclick="addProduct({{$data['id_product']}}, {{$index}});" class="btn btn-sm btn-outline-secondary delete ms-2">
+                                                    <i class="mdi mdi-plus"></i>
+                                                </a>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-body">
+                                    
+                                    </tbody>
+                                </table>
+                            @endif
                         </div>
                     </div>
                     @endforeach
@@ -210,6 +264,25 @@
         count_products = [];
     });
 
+    function requestMaterial(id){
+        $.ajax({
+            url : "/production/requestMaterial/"+id,
+            type : 'post',
+            data : $("#form-production").serialize(),
+        })
+        .done(function(msg){
+            // chamar função de acerto.
+            successmsg("Requisição feita com sucesso com sucesso!!!");
+            setTimeout(() => {
+                window.location.replace("{{route('production.viewProduction', $production->id_production)}}")
+            }, 1500);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg(jqXHR.responseJSON.message);
+        });
+    }
+
     function startProduction(id){
         $.ajax({
             url : "/production/startProduction/"+id,
@@ -219,6 +292,25 @@
         .done(function(msg){
             // chamar função de acerto.
             successmsg("Produção iniciada com sucesso!!!");
+            setTimeout(() => {
+                window.location.replace("{{route('production.viewProduction', $production->id_production)}}")
+            }, 1500);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg(jqXHR.responseJSON.message);
+        });
+    }
+    
+    function endProduction(id){
+        $.ajax({
+            url : "/production/endProduction/"+id,
+            type : 'post',
+            data : $("#form-production").serialize(),
+        })
+        .done(function(msg){
+            // chamar função de acerto.
+            successmsg("Produção finalizada com sucesso!!!");
             setTimeout(() => {
                 window.location.replace("{{route('production.viewProduction', $production->id_production)}}")
             }, 1500);

@@ -27,12 +27,12 @@
 
                     <div class="col-md-3">
                         <label>Prazo maximo</label>
-                        <input name="solicitation_maxdate" id="solicitation_maxdate" type="date" class="form-control" value="">
+                        <input name="solicitation_maxdate" required data-validation-required-message="Esse campo é obrigatório" id="solicitation_maxdate" type="date" class="form-control" value="">
                     </div>
 
                     <div class="col-md-3">
                         <label>Estoque<span class="text-danger"></span></label>
-                        <select id="id_stock" name="id_stock" class="form-control select2" required data-validation-required-message="Esse campo é obrigatório"></select>
+                        <select id="id_stock" required data-validation-required-message="Esse campo é obrigatório" name="id_stock" class="form-control select2" required data-validation-required-message="Esse campo é obrigatório"></select>
                     </div>
                 </div>
 

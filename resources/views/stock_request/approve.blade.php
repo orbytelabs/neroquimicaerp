@@ -12,6 +12,7 @@
       <div class="card-body">
          <form autocomplete="off" class="mt-4" novalidate id="form-product_request_approve">
          @csrf
+         <input type="hidden" id="id_stock_requisition" name="id_stock_requisition" value="{{$requesition['id_stock_requisition']}}" class="form-control select-products" >
          <input type="hidden" id="stock_requisition_destiny" name="stock_requisition_destiny" value="{{$requesition['stock_requisition_destiny']}}" class="form-control select-products" >
          <div class="mb-3 row">
             <div class="col-md-3">
@@ -52,9 +53,7 @@
                      class="form-control "
                      rows="6"
                      value="{{$requesition['stock_requisition_obs']}}"
-                     readonly>
-                  {{$requesition['stock_requisition_obs']}}
-                  </textarea>
+                     readonly>{{$requesition['stock_requisition_obs']}}</textarea>
                </div>
             </div>
          </div>
@@ -71,12 +70,14 @@
             <tbody id="table-body">
                @foreach($products as $index => $product)
                <tr id="tr-approve-product-{{$index}}">
+                  <input type="hidden" name="id_stock_requisition_product[]" value="{{$product['id_stock_requisition_product']}}" class="form-control select-products">
                   <td> 
                      <input type="text" value="{{$product['product_name']}}" class="form-control select-products" disabled>
                      <input type="hidden" id="product-{{$index}}" name="id_product[]" value="{{$product['id_product']}}" class="form-control select-products">
                   </td>
                   <td> 
                      <input type="text"  value="{{$product['product_batch_name']}}" class="form-control select-products" disabled>
+                     <input type="hidden" id="batch-{{$index}}" name="id_product_batch[]" value="{{$product['id_product_batch']}}" class="form-control select-products">
                   </td>
                   <td>
                      <input type="number" class="form-control" aria-label="Quantidade"value ="{{$product['stock_requisition_product_qty']}}" aria-describedby="basic-addon1" disabled>
@@ -92,7 +93,7 @@
             <button type="submit" class="btn btn-info rounded-pill px-4">
             Salvar
             </button>
-            <a href="{{route('stock_request.create')}}">
+            <a href="{{route('stock_request.indexrequest')}}">
             <button type="button" class="btn btn-danger rounded-pill px-4">
             Voltar
             </button>
@@ -101,33 +102,6 @@
       </div>
    </div>
 </div>
-<!-- Modal delete Tipo de produto -->
-<div id="modal-delete-approve_product" class="modal fade" tabindex="-1"
-   aria-labelledby="danger-header-modalLabel" aria-hidden="true">
-   <div class="modal-dialog">
-      <div class="modal-content">
-         <input type="hidden" id="modal-delete-request-product-id_approve_product">
-         <div class="modal-header modal-colored-header bg-danger text-white">
-            <h4 class="modal-title" id="danger-header-modalLabel">Deseja cancelar produto?
-            </h4>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-         </div>
-         <div class="modal-body">
-            <h5 class="mt-0">Cuidado</h5>
-            <p>Realmente deseja seguir com essa ação?.
-            </p>
-         </div>
-         <div class="modal-footer">
-            <button type="button" class="btn text-secondary btn-light-secondary"
-               data-bs-dismiss="modal">VOLTAR</button>
-            <button type="button" onclick="deleteRequest()" class="btn btn-danger font-medium">SIM</button>
-         </div>
-      </div>
-      <!-- /.modal-content -->
-   </div>
-   <!-- /.modal-dialog -->
-</div>
-<!-- /.modal -->
 
 @endsection
 @push('scripts')
@@ -179,66 +153,25 @@
       });
     })(window, document, jQuery);
     
-
     function ApproveRequest(){
-
         $.ajax({
-
             url: "{{route('stock_request.approvestore')}}",
             type: "post",
             data: $('#form-product_request_approve').serialize(),
-
             beforeSend: function() {
             
             }
         }).done(function(msg){
-
-            
             successmsg("Solicitação aprovada!");
             setTimeout(() => {
+               window.location.replace("{{route('stock_request.indexrequest')}}")
             }, 500);
-           
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
             errormsg("Não foi possivel aprovar a solicitação");
-            setTimeout(() => {
-            }, 500);
           });
-        
-
     }
-
-    function openModalDeleteRequest(id_approve_product){
-          $("#modal-delete-approve_product").modal('show');
-          $("#modal-delete-request-product-id_approve_product").val(id_approve_product);
-        }
-
-
-    function deleteRequest(){
-         
-          var id = $("#modal-delete-request-product-id_approve_product").val();
-          $.ajax({
-            url : "/stock_request/"+ id,
-            type : 'delete',
-            data : {'_token': "{{csrf_token()}}"},
-            beforeSend : function(){
-              // chamar loading.
-            }
-          })
-          .done(function(msg){
-            $('#list-products').DataTable().destroy()
-            $("#modal-delete-approve_product").modal('hide');
-            successmsg("Produto cancelado!");
-            setTimeout(() => {
-            }, 500);
-           
-          })
-          .fail(function(jqXHR, textStatus, msg){
-            // chamar função de erro
-            errormsg("Não foi possivel cancelar a solicitação");
-          });
-        }
 
 </script>
 

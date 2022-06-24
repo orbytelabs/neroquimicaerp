@@ -19,8 +19,8 @@
                                                     <label for="disabledTextInput">Usuario</label>
                                                     <input type="text" id="disabledTextInput" class="form-control" placeholder= "{{Auth::user()->user_f_name}} {{Auth::user()->user_s_name}}">
                                                 </div>
-                                            </div>
                                             </fieldset>
+                                            </div>
 
                                             <div class="col-md-3">
                                                     <div class="mb-2 form-group">
@@ -52,7 +52,7 @@
                                                 </div>
 
                                                 
-                                                <div class="col-md-2 form-group">
+                                                <div class="col-md-3 form-group">
                                                         <label>Data</label>
                                                             <div class="controls">
                                                                 <input
@@ -72,7 +72,7 @@
 
                                         <div class="mb-3 row">
                                             
-                                            <div class="col-md-11 form-group">
+                                            <div class="col-md-12 form-group">
                                                 <label>Observações<span class="text-danger"></span></label>
                                                 <div class="controls">
                                                     <textarea
@@ -110,11 +110,6 @@
                                             <button type="submit" class="btn btn-info rounded-pill px-4">
                                                 Salvar
                                             </button>
-                                            <a href="{{route('stock_request.create')}}">
-                                                <button type="button" class="btn btn-danger rounded-pill px-4">
-                                                    Voltar
-                                                </button>
-                                            </a>
                                         </div>  
                                         
         </div>

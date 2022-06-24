@@ -8,6 +8,9 @@ use App\Models\Production;
 use App\Models\ProductComposition;
 use App\Models\ProductionComposition;
 use App\Models\ProductBatches;
+use App\Models\Products;
+use App\Models\StockRequisitions;
+use App\Models\StockRequisitionProducts;
 use Auth;
 use DB;
 
@@ -66,6 +69,7 @@ class ProductionController extends Controller
                     'production_product_qty' => $input['product_qtd'][$index],
                     'production_product_description' => $input['product_description'][$index],
                     'production_product_status' => 1,
+                    'production_product_remaining_qty' => $input['product_qtd'][$index],
                 ]);
             }
 
@@ -88,11 +92,30 @@ class ProductionController extends Controller
             ->join('sys_products', 'sys_product_composition.id_composition', '=', 'sys_products.id_product')
             ->where('sys_product_composition.id_product', $data['id_product'])->get()->toArray();
 
-            $products[$index]['product_composition'] = ProductionComposition::selectRaw('CONCAT("(", product.product_sku, ") ", product.product_name) as composition_name, batch.product_batch_name, product.product_unit, production_composition_qty')
-            ->join('sys_production_products as pdp', 'pdp.id_production_product', '=', 'sys_production_compositions.id_production_product')
-            ->join('sys_products as product', 'sys_production_compositions.id_product', '=', 'product.id_product')
-            ->join('sys_product_batches as batch', 'sys_production_compositions.id_product_batch', '=', 'batch.id_product_batch')
-            ->where('pdp.id_product', $data['id_product'])->get()->toArray();
+            $stockRequisition = StockRequisitions::selectRaw('DISTINCT sys_stock_requisitions.id_stock_requisition, pc.production_composition_status, stock_requisition_status')
+            ->join('sys_production_compositions as pc', 'pc.id_stock_requisition', '=', 'sys_stock_requisitions.id_stock_requisition')
+            ->where('id_production_product', $data['id_production_product'])->get()->toArray();
+
+            $products[$index]['solicitation'] = [];
+
+            foreach($stockRequisition as $i => $value){
+                $products[$index]['solicitation'][$value['id_stock_requisition']]['id_stock_requisition'] = $value['id_stock_requisition'];
+                $products[$index]['solicitation'][$value['id_stock_requisition']]['composition_status'] = $value['production_composition_status'];
+                $products[$index]['solicitation'][$value['id_stock_requisition']]['requisition_status'] = $value['stock_requisition_status'];
+                
+                $products[$index]['solicitation'][$value['id_stock_requisition']]['product_composition'] = 
+                ProductionComposition::selectRaw('CONCAT("(", product.product_sku, ") ", product.product_name) as composition_name, batch.product_batch_name, product.product_unit')
+                ->selectRaw('production_composition_qty, srp.stock_requisition_approved_qty as approved_quantity, stock_requisition_status')
+                ->join('sys_stock_requisitions as str', 'sys_production_compositions.id_stock_requisition', '=', 'str.id_stock_requisition')
+                ->join('sys_stock_requisition_products as srp', 'srp.id_stock_requisition', '=', 'str.id_stock_requisition')
+                ->join('sys_production_products as pdp', 'pdp.id_production_product', '=', 'sys_production_compositions.id_production_product')
+                ->join('sys_products as product', 'sys_production_compositions.id_product', '=', 'product.id_product')
+                ->join('sys_product_batches as batch', 'sys_production_compositions.id_product_batch', '=', 'batch.id_product_batch')
+                ->where('pdp.id_product', $data['id_product'])
+                ->where('srp.id_stock_requisition', $value['id_stock_requisition'])
+                ->whereRaw('srp.id_product = sys_production_compositions.id_product')
+                ->get()->toArray();
+            }
         }
         
         return view('production.start_production', compact('products', 'production'));
@@ -110,12 +133,14 @@ class ProductionController extends Controller
         return response()->json($data);
     }
 
-    public function startProduction(Request $request, $id){
+    public function requestMaterial(Request $request, $id){
         $input = $request->all();
         $requested_products = [];
         $composition_quantity = [];
         
         $ProductionProducts = ProductionProducts::find($id);
+        $Production = Production::find($ProductionProducts->id_production);
+        $Product = Products::find($ProductionProducts->id_product);
         $composition = ProductionProducts::selectRaw('pcp.*') // pegar a composição do produto.
         ->join('sys_product_composition as pcp', 'pcp.id_product', '=', 'sys_production_products.id_product')
         ->where('id_production_product', $id)->get()->toArray();
@@ -130,38 +155,49 @@ class ProductionController extends Controller
         }
 
         foreach($composition as $index => $data){ // verificar se foi inserido a quantidade de componentes necessaria
-            $requested_products = $ProductionProducts->production_product_qty * $data['product_composition_qty'];
+            $requested_products = $ProductionProducts->production_product_remaining_qty * $data['product_composition_qty'];
 
             if(!isset($composition_quantity[$data['id_composition']]) || $requested_products != $composition_quantity[$data['id_composition']]){
-                return response()->json([
-                    'code' => 401,
-                    'message' => 'O produto não possui todos os componentes necessários para ser produzido.',
-                ], 401);
+                if(isset($composition_quantity[$data['id_composition']]) && $requested_products % $composition_quantity[$data['id_composition']] != 0){
+                    return response()->json([
+                        'code' => 401,
+                        'message' => 'O produto não possui todos os componentes necessários para ser produzido.',
+                    ], 401);
+                }
             }
         }
 
         try{
+            $stockRequisition = StockRequisitions::create([
+                'created_by' => Auth::user()->id_user,
+                'stock_requisition_origin' => $Production->id_stock,
+                'stock_requisition_destiny' => 1,
+                'stock_requisition_obs' => 'Solicitação de materia prima para a produção do item: ('.$Product->product_sku.') '.$Product->product_name,
+                'stock_requisition_requester' => Auth::user()->id_user,
+                'is_production' => 1,
+                'stock_requisition_status' => 1,
+            ]);
+    
             foreach($input['product_id'][$id_product] as $index => $data){ 
                 $batch = ProductBatches::find($input['batch_id'][$id_product][$index]);
     
                 if($batch->product_batch_act_qty - $input['product_qtd'][$id_product][$index] >= 0){ // verificar se é possivel retirar a quantidade do lote escolhido
-                    $batch->product_batch_act_qty -= $input['product_qtd'][$id_product][$index]; // retirar a quantidade do lote escolhido
-                    
-                    $new_batch = ProductBatches::create([ // criar um novo lote no estoque de produção para alocar os produtos.
-                        'product_batch_name' => 'PROD'.$ProductionProducts->id_production_product.'-'.strtoupper(substr(md5(date('d/m/Y H:i:s'), null), 0, 8)),
-                        'product_batch_price' => $batch->product_batch_price,
-                        'product_batch_qty' => $input['product_qtd'][$id_product][$index],
-                        'product_batch_act_qty' => $input['product_qtd'][$id_product][$index],
-                        'product_batch_validity' => $batch->product_batch_validity,
-                        'id_product' => $batch->id_product,
-                        'id_stock' => 1,
+                    //$batch->product_batch_act_qty -= $input['product_qtd'][$id_product][$index]; // retirar a quantidade do lote escolhido
+            
+                    StockRequisitionProducts::create([
+                        'id_product' => $data,
+                        'id_product_batch' => $input['batch_id'][$id_product][$index],
+                        'stock_requisition_product_qty' => $input['product_qtd'][$id_product][$index],
+                        'id_stock_requisition' => $stockRequisition['id_stock_requisition'],
+                        'stock_requisition_approved_qty' => $input['product_qtd'][$id_product][$index],
                     ]);
-    
+                    
                     ProductionComposition::create([ // 
                         'id_product' => $data,
                         'id_product_batch' => $input['batch_id'][$id_product][$index],
-                        'id_new_product_batch' => $new_batch->id_product_batch,
+                        'id_stock_requisition' => $stockRequisition['id_stock_requisition'],
                         'id_production_product' => $ProductionProducts->id_production_product,
+                        'production_composition_status' => 1,
                         'production_composition_qty' => $input['product_qtd'][$id_product][$index],
                     ]);
 
@@ -175,7 +211,7 @@ class ProductionController extends Controller
                 }
             }
     
-            $ProductionProducts->production_product_status = 2; // status de em produção
+            $ProductionProducts->production_product_status = 2; // status de aguardando materiais.
 
             $Production = Production::find($ProductionProducts->id_production);
             $Production->production_status = 2; //status de em produção
@@ -183,6 +219,91 @@ class ProductionController extends Controller
             $ProductionProducts->save();
             $Production->save();
 
+        } catch(Exception $e){
+            DB::rollback();
+            return false;
+        }
+    }
+
+    public function startProduction($id){
+        try{
+            $compositions = ProductionComposition::where('id_stock_requisition', $id)->update([
+                'production_composition_status' => 2,
+            ]);
+
+            $compositions = ProductionComposition::where('id_stock_requisition', $id)->get();
+            
+            foreach($compositions as $index => $data){
+                $batch = ProductBatches::find($data->id_new_product_batch);
+                $batch->product_batch_act_qty = 0;
+                $batch->save();
+            }
+
+        } catch(Exception $e){
+            DB::rollback();
+            return false;
+        }
+    }
+
+    public function endProduction($id){
+        try{
+            $ProductionCompositions = ProductionComposition::where('id_stock_requisition', $id)->update([
+                'production_composition_status' => 3,
+            ]);
+
+            $ProductionCompositions = ProductionComposition::where('id_stock_requisition', $id)->get();
+    
+            foreach($ProductionCompositions as $index => $data){
+                $composition = ProductionComposition::selectRaw('sys_production_compositions.id_new_product_batch, sys_production_compositions.production_composition_approved_qty, pc.product_composition_qty as qty, pdp.id_production_product')
+                ->join('sys_production_products as pdp', 'pdp.id_production_product', '=', 'sys_production_compositions.id_production_product')
+                ->join('sys_product_composition as pc', 'pdp.id_product', '=', 'pc.id_product')
+                ->where('sys_production_compositions.id_product', $data->id_product)
+                ->where('sys_production_compositions.id_stock_requisition', $id)
+                ->where('pc.id_composition', $data->id_product)
+                ->get()->first();
+                
+                $quantity[$data->id_product] = floor($composition->production_composition_approved_qty / $composition->qty); // verificar quanto do produto consegue ser produzido com essa quantidade
+            }
+
+            $lower_quantity = min($quantity);
+
+            $ProductionProducts = ProductionProducts::find($composition->id_production_product);
+            $Production = Production::find($ProductionProducts->id_production);
+            $oldBatch = ProductBatches::find($composition->id_new_product_batch);
+            
+            if($ProductionProducts->id_product_batch){
+                $batch = ProductBatches::find($ProductionProducts->id_product_batch);
+                $batch->product_batch_act_qty += $lower_quantity;
+                $batch->product_batch_qty += $lower_quantity;
+                $batch->save();
+            }
+            else{
+                $batch = ProductBatches::create([
+                    'product_batch_name' => $Production->production_number,
+                    'id_product' => $ProductionProducts->id_product,
+                    'product_batch_price' => $oldBatch->product_batch_price,
+                    'product_batch_qty' => $lower_quantity,
+                    'product_batch_act_qty' => $lower_quantity,
+                    'product_batch_validity' => $oldBatch->product_batch_validity,
+                    'id_stock' => $Production->id_stock,
+                ]);
+
+                $ProductionProducts->id_product_batch = $batch->id_product_batch;
+                $ProductionProducts->save();
+            }
+
+            if($ProductionProducts->production_product_qty <= $batch->product_batch_qty){
+                $ProductionProducts->production_product_status = 3;
+                $ProductionProducts->save();
+            }
+
+            $quantity_products = ProductionProducts::selectRaw('count(*) as total, sum(if(production_product_status = 3, 1, 0)) as total_end')
+            ->where('id_production', $Production->id_production)->first();
+            
+            if($quantity_products->total == $quantity_products->total_end){
+                $Production->production_status = 3;
+                $Production->save();
+            }
         } catch(Exception $e){
             DB::rollback();
             return false;
