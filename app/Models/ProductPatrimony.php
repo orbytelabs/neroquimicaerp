@@ -12,6 +12,7 @@ class ProductPatrimony extends Model
     use HasFactory, SoftDeletes;
 
     public $table = 'sys_product_patrimony';
+    protected $primaryKey = 'id_product_patrimony';
 
             /**
         * The attributes that are mass assignable.
@@ -27,8 +28,9 @@ class ProductPatrimony extends Model
             'product_patrimony_brand',
             'product_patrimony_specs',
             'product_patrimony_acessories',
-            'id_stock',
+            'id_department',
             'id_product_batch',
+            'id_product',
         ];
 
         /**
@@ -40,13 +42,14 @@ class ProductPatrimony extends Model
             
             'product_patrimony_tag'      => 'string',
             'product_patrimony_date'     => 'datetime', 
-            'product_patrimony_model'    => 'char',
-            'product_patrimony_serial'   => 'char',
-            'product_patrimony_brand'    => 'char',
-            'product_patrimony_specs'    => 'char',
-            'product_patrimony_acessories'  => 'char',
-            'id_stock' => 'integer',
+            'product_patrimony_model'    => 'string',
+            'product_patrimony_serial'   => 'string',
+            'product_patrimony_brand'    => 'string',
+            'product_patrimony_specs'    => 'string',
+            'product_patrimony_acessories'  => 'string',
+            'id_department' => 'integer',
             'id_product_batch' => 'integer',
+            'id_product' => 'integer',
         ];
 
 }

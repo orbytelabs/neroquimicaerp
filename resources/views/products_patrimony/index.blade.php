@@ -26,20 +26,14 @@
                     <th>#</th>
                     <th>Produto</th>
                     <th>Setor</th>
+                    <th>Data</th>
+                    <th>Serial</th>
                     <th>Marca</th>
-                    <th>Info.</th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>(PDL-CP0912) Computador</td>
-                        <td>Informatica</td>
-                        <td>LG</td>
-                        <td>cpu: intel i3 5370
-                            placa: asus 370PL
-                        </td>
-                    </tr>
+                    
                 </tbody>
             </table>
         </div>
@@ -78,10 +72,50 @@
 
     <script>
         $(function(){
-
+          listProductsPatrimony()
         });
 
-
+        function listProductsPatrimony(){
+          $('#list-tippings').DataTable( {
+            processing: true,
+            serverSide: true,
+            autoWidth: true,
+            "dom": '<"pull-right"f><"pull-left"l>tip',
+            "language": {
+                "lengthMenu": "Exibindo _MENU_ registros por página",
+                "zeroRecords": "Nenhum registro",
+                "info": "Exibindo a página _PAGE_ de _PAGES_",
+                "infoEmpty": "Nenhum registro",
+                "infoFiltered": "(Exibindo _MAX_ resultados)",
+                "sSearch":       	"Pesquisar",
+                "oPaginate": {
+                    "sFirst":    	"Primeira",
+                    "sPrevious": 	"<",
+                    "sNext":     	">",
+                    "sLast":     	"Ultima"
+                },
+            },
+            ajax: {
+              url: "{{route('product_patrimony.list')}}",
+              dataSrc: 'data'
+            },
+            columns: [
+              { data: 'id_product_patrimony'},
+              { data: 'p_name'},
+              { data: 'department_name'},
+              { data: 'custom_date'},
+              { data: 'product_patrimony_serial'},
+              { data: 'product_patrimony_brand'},
+              { data: null, render: function(data, idx, tp){
+                return '<div  class="action-btn" style="float: right; font-size: 22px;">'
+                        +'<a href="product_patrimony/'+data.id_product_patrimony+'/view" class="text-primary edit">'
+                            +'<i class="mdi mdi-eye"></i>'
+                        +'</a>'
+                    +'</div>';                  
+              }},
+            ]
+          });
+        }
     </script>
 
 @endpush

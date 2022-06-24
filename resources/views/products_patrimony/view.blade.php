@@ -1,0 +1,235 @@
+@extends('layouts.layout')
+@push('css')
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
+<style>
+  .select2-results__group:hover{
+    background-color: #5897fb;
+    color: white;
+    cursor: pointer;
+  }
+
+  .img-thumbnail{
+    max-height: 340px !important;
+    /* max-width: 100% !important; */
+  }
+
+  .select2-container--default .select2-selection--multiple{
+    border: 1px solid #e9ecef !important;
+  }
+
+  .select2-results__option.select2-results__option--selectable:not(:hover){
+    color: #67757c;
+    background: white;
+  }
+
+  .select2-results__group:hover+ul .select2-results__option.select2-results__option--selectable{
+    background-color: #eef5f9;
+    /* color: white; */
+  }
+
+  .select2-results__option--selected{
+    background-color: #ddd !important;
+    color: #67757c;
+  }
+</style>
+@endpush
+@section('content')
+<div class="col-12">
+    <div class="card mx-2">
+        <div class="border-bottom title-part-padding">
+            <h4 class="card-title mb-0">Visualizar patrimonio</h4>
+        </div>
+        <div class="card-body">
+            <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-tipping">
+                @csrf
+                <div class="mb-3 row">
+                    <div class="col-md-12">
+                        <div class="row mb-3">
+                            <div class="col-md-4 form-group">
+                                <label>Produto <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    type="text"
+                                    name="product_id"
+                                    id="product_id"
+                                    value="{{$patrimony->p_name}}"
+                                    class="form-control"
+                                    disabled
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3 form-group">
+                                <label>Setor <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                      name="id_department"
+                                      value="{{$patrimony->department_name}}"
+                                      disabled
+                                      id="id_department"
+                                      class="form-control"
+                                      required
+                                      data-validation-required-message="Esse campo é obrigatório">
+                                </div>
+                            </div>
+                            <div class="col-md-2 mb-3 form-group">
+                                <label>Data <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    type="text"
+                                    name="product_patrimony_date"
+                                    value="{{$patrimony->custom_date}}"
+                                    disabled
+                                    id="product_patrimony_date"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3 form-group">
+                                <label>Tag <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    type="text"
+                                    name="product_patrimony_tag"
+                                    value="{{$patrimony->product_patrimony_tag}}"
+                                    disabled
+                                    id="product_patrimony_tag"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3 form-group">
+                                <label>Modelo <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    type="text"
+                                    name="product_patrimony_model"
+                                    value="{{$patrimony->product_patrimony_model}}"
+                                    disabled
+                                    id="product_patrimony_model"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3 form-group">
+                                <label>Serial <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    type="text"
+                                    name="product_patrimony_serial"
+                                    value="{{$patrimony->product_patrimony_serial}}"
+                                    disabled
+                                    id="product_patrimony_serial"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3 form-group">
+                                <label>Marca <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    type="text"
+                                    name="product_patrimony_brand"
+                                    value="{{$patrimony->product_patrimony_brand}}"
+                                    disabled
+                                    id="product_patrimony_brand"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 form-group">
+                                <label>Especificações <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <textarea
+                                    type="text"
+                                    name="product_patrimony_specs"
+                                    disabled
+                                    id="product_patrimony_specs"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    >{{$patrimony->product_patrimony_specs}}</textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 form-group">
+                                <label>Acessorios <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <textarea
+                                    type="text"
+                                    name="product_patrimony_acessories"
+                                    disabled
+                                    id="product_patrimony_acessories"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    >{{$patrimony->product_patrimony_acessories}}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-xs-right">
+                    <a href="{{route('product_patrimony.index')}}">
+                        <button type="button" class="btn btn-secondary rounded-pill px-4">
+                            voltar
+                        </button>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endsection
+@push('scripts')
+
+    <!-- All Jquery -->
+    <!-- -------------------------------------------------------------- -->
+    <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
+    <!-- Bootstrap tether Core JavaScript -->
+    <script src="{{url('/js/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
+    <!-- apps -->
+    <script src="{{url('/js/app.min.js')}}"></script>
+    <script src="{{url('/js/app.init.js')}}"></script>
+    <script src="{{url('/js/app-style-switcher.js')}}"></script>
+    <!-- slimscrollbar scrollbar JavaScript -->
+    <script src="{{url('/js/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js')}}"></script>
+    <script src="{{url('/js/extra-libs/sparkline/sparkline.js')}}"></script>
+    <!--Wave Effects -->
+    <script src="{{url('/js/waves.js')}}"></script>
+    <!--Menu sidebar -->
+    <script src="{{url('/js/sidebarmenu.js')}}"></script>
+    <!--Custom JavaScript -->
+    <script src="{{url('/js/feather.min.js')}}"></script>
+    <script src="{{url('/js/custom.min.js')}}"></script>
+    <script src="{{url('/js/extra-libs/jqbootstrapvalidation/validation.js')}}"></script>
+    <!-- Toast mensages -->
+    <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
+    <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
+    <script src="{{url('/js/notification-toast.js')}}"></script>
+    <!-- mask cpf -->
+    <script src="{{url('/js/libs/inputmask/dist/min/jquery.inputmask.bundle.min.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.date.extensions.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/jquery.inputmask.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
+    <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
+    <!-- select2 -->
+    
+
+    <script>
+
+    </script>
+@endpush

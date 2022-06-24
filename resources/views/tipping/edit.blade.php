@@ -41,72 +41,125 @@
             <h4 class="card-title mb-0">Realizar tombamento</h4>
         </div>
         <div class="card-body">
-            <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-create-users">
+            <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-tipping">
                 @csrf
-                <div class="mb-3 form-group row">
+                <div class="mb-3 row">
                     <div class="col-md-12">
                         <div class="row mb-3">
-                            <div class="col-md-4">
+                            <div class="col-md-4 form-group">
                                 <label>Produto <span class="text-danger">*</span></label>
                                 <div class="controls">
+                                  <input type="hidden" name="id_product" value="{{$product->id_product}}">
                                     <input
                                     type="text"
                                     name="product_id"
+                                    id="product_id"
                                     class="form-control"
                                     disabled
                                     required
-                                    value="{{$product->product_name}}"
+                                    value="({{$product->product_sku}}) {{$product->product_name}}"
                                     data-validation-required-message="Esse campo é obrigatório"
                                     />
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <label>Marca <span class="text-danger">*</span></label>
+                            <div class="col-md-3 mb-3 form-group">
+                                <label>Setor <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <select
+                                      name="id_department"
+                                      id="id_department"
+                                      class="form-control"
+                                      required
+                                      data-validation-required-message="Esse campo é obrigatório">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2 mb-3 form-group">
+                                <label>Data <span class="text-danger">*</span></label>
                                 <div class="controls">
                                     <input
-                                    type="text"
-                                    name="product_id"
+                                    type="date"
+                                    name="product_patrimony_date"
+                                    id="product_patrimony_date"
                                     class="form-control"
-                                    
                                     required
                                     data-validation-required-message="Esse campo é obrigatório"
                                     />
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-3 mb-3 form-group">
+                                <label>Tag <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    type="text"
+                                    name="product_patrimony_tag"
+                                    id="product_patrimony_tag"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3 form-group">
                                 <label>Modelo <span class="text-danger">*</span></label>
                                 <div class="controls">
                                     <input
                                     type="text"
-                                    name="product_id"
+                                    name="product_patrimony_model"
+                                    id="product_patrimony_model"
                                     class="form-control"
-                                    
                                     required
                                     data-validation-required-message="Esse campo é obrigatório"
                                     />
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <label>Especificações <span class="text-danger">*</span></label>
+                            <div class="col-md-4 mb-3 form-group">
+                                <label>Serial <span class="text-danger">*</span></label>
                                 <div class="controls">
                                     <input
                                     type="text"
-                                    name="product_id"
+                                    name="product_patrimony_serial"
+                                    id="product_patrimony_serial"
                                     class="form-control"
-                                    
                                     required
                                     data-validation-required-message="Esse campo é obrigatório"
                                     />
                                 </div>
                             </div>
-                            <div class="col-md-12">
-                                <label>Descrição <span class="text-danger">*</span></label>
+                            <div class="col-md-4 mb-3 form-group">
+                                <label>Marca <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    type="text"
+                                    name="product_patrimony_brand"
+                                    id="product_patrimony_brand"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 form-group">
+                                <label>Especificações <span class="text-danger">*</span></label>
                                 <div class="controls">
                                     <textarea
                                     type="text"
-                                    name="product_id"
+                                    name="product_patrimony_specs"
+                                    id="product_patrimony_specs"
                                     class="form-control"
-                                    
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    ></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3 form-group">
+                                <label>Acessorios <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <textarea
+                                    type="text"
+                                    name="product_patrimony_acessories"
+                                    id="product_patrimony_acessories"
+                                    class="form-control"
                                     required
                                     data-validation-required-message="Esse campo é obrigatório"
                                     ></textarea>
@@ -177,9 +230,52 @@
           preventSubmit: true,
           submitSuccess: function($form, event){
             event.preventDefault();
-            createUsers();
+            store();
           }
         });
       })(window, document, jQuery);
+
+      $(function(){
+        $("#id_department").select2({
+            placeholder: 'Escolha um departamento',
+            ajax: {
+                url: '{{route("department.getToSelect")}}',
+                type: 'get',
+                dataType: 'json',
+                delay: 250,
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function(obj) {
+                            return { id: obj.id, text: obj.name };
+                        })
+                    };
+                },
+                cache: true
+            }
+        });
+      })
+
+      function store(){
+        $.ajax({
+          url : "{{route('tippings.store')}}",
+          type : 'post',
+          data : $("#form-tipping").serialize(),
+          beforeSend : function(){
+            // chamar loading.
+          }
+        })
+        .done(function(data){
+          // chamar função de acerto.
+          successmsg("Tombamento realizado com sucesso!!!");
+
+          setTimeout(() => {
+            window.location.replace("{{route('tippings.index')}}")
+          }, 1500);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg();
+        });
+      }
     </script>
 @endpush
