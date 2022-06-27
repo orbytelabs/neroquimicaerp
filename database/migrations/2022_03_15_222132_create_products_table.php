@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('product_sku', 45);
             $table->integer('product_ncm');
             $table->integer('product_cest');
+            $table->integer('product_stock_low');
             $table->integer('id_product_type')->unsigned();
             $table->integer('id_product_category')->unsigned();
             $table->string('product_description', 255);

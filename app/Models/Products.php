@@ -29,6 +29,7 @@ class Products extends Model
         'product_description',
         'product_unit',
         'product_active',
+        'product_stock_low',
     ];
 
 /**
@@ -46,6 +47,7 @@ class Products extends Model
         'product_description' => 'string',
         'product_unit'        => 'string',
         'product_active'      => 'integer', 
+        'product_stock_low'   => 'integer',
 
     ];
 

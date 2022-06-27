@@ -28,6 +28,32 @@
                                             />
                                         </div>
                             </div>
+                            <div class="col-md-2 form-group">
+                                <label>Taxa Anual (%)<span class="text-danger">*</span></label>
+                                        <div class="controls">
+                                            <input
+                                                autocomplete="off"
+                                                type="text"
+                                                name="product_category_depreciation"
+                                                class="form-control"
+                                                required
+                                                data-validation-required-message="Esse campo é obrigatório"
+                                            />
+                                        </div>
+                            </div>
+                            <div class="col-md-2 form-group">
+                                <label>Vida útil<span class="text-danger">*</span></label>
+                                        <div class="controls">
+                                            <input
+                                                autocomplete="off"
+                                                type="text"
+                                                name="product_category_lifespan"
+                                                class="form-control"
+                                                required
+                                                data-validation-required-message="Esse campo é obrigatório"
+                                            />
+                                        </div>
+                            </div>
                     </div>
                     
                     <div class="row mb-3">
