@@ -188,6 +188,8 @@ class SetupSeeder extends Seeder
         $product_category = [[
             'product_category_name' => 'teste',
             'product_category_active' => 1,
+            'product_category_depreciation' => 20,
+            'product_category_lifespan' => 20,
             'created_by' => 1,
             "created_at" => $currentTimestamp,
             "updated_at" => $currentTimestamp,
@@ -212,6 +214,26 @@ class SetupSeeder extends Seeder
                 'product_type_composition' => 0,
                 'product_patrimony' => 0,
                 'product_type_packing' => 1,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ],
+            [
+                'product_type_name' => 'Patrimônio',
+                'product_type_active' => 1,
+                'product_type_composition' => 0,
+                'product_patrimony' => 1,
+                'product_type_packing' => 0,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ],
+            [
+                'product_type_name' => 'Produto Final',
+                'product_type_active' => 1,
+                'product_type_composition' => 0,
+                'product_patrimony' => 0,
+                'product_type_packing' => 0,
                 'created_by' => 1,
                 "created_at" => $currentTimestamp,
                 "updated_at" => $currentTimestamp,
@@ -248,31 +270,57 @@ class SetupSeeder extends Seeder
 
         DB::table('sys_company')->insert($company);
 
-        $cost_center = [[
-            'cost_center_name' => 'Produção',
-            'cost_center_active' => 1, 
-            'cost_center_spending_goal' => 0,
-            'cost_center_profit_goal' => 0,
-            'cost_center_description' => 'Centro de custo de produção',
-        ]];
+        $cost_center = [
+            
+            [
+                'cost_center_name' => 'Produção',
+                'cost_center_active' => 1, 
+                'cost_center_spending_goal' => 0,
+                'cost_center_profit_goal' => 0,
+                'cost_center_description' => 'Centro de custo de produção',
+            ],
+            [
+                'cost_center_name' => 'Almoxarifado',
+                'cost_center_active' => 1, 
+                'cost_center_spending_goal' => 0,
+                'cost_center_profit_goal' => 0,
+                'cost_center_description' => 'Centro de custo do Almoxarifado',
+            ]
+        ];
 
         DB::table('sys_cost_center')->insert($cost_center);
 
-        $department = [[
-            'department_name' => 'Produção',
-            'department_active' => 1,
-            'department_description' => 'Produção',
-            'id_cost_center' => 1,
-        ]];
+        $department = [
+            [
+                'department_name' => 'Produção',
+                'department_active' => 1,
+                'department_description' => 'Produção',
+                'id_cost_center' => 1,
+            ],
+            [
+                'department_name' => 'Almoxarifado',
+                'department_active' => 1,
+                'department_description' => 'Almoxarifado',
+                'id_cost_center' => 2,
+            ]
+        ];
 
         DB::table('sys_departments')->insert($department);
 
-        $stock = [[
-            'stock_name' => 'Produção',
-            'stock_description' => 'Estoque de produção',
-            'id_department' => 1,
-            'stock_active' => 1,
-        ]];
+        $stock = [
+            [
+                'stock_name' => 'Produção',
+                'stock_description' => 'Estoque de produção',
+                'id_department' => 1,
+                'stock_active' => 1,
+            ],
+            [
+                'stock_name' => 'Almoxarifado Central',
+                'stock_description' => 'Almoxarifado',
+                'id_department' => 2,
+                'stock_active' => 1,
+            ]
+        ];
 
         DB::table('sys_stock')->insert($stock);
     }
