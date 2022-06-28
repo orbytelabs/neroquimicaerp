@@ -28,6 +28,8 @@
                   <tr>
                     <th>#</th>
                     <th>Categoria de produto</th>
+                    <th>Taxa Anual (%)</th>
+                    <th>Vida útil</th>
                     <th>Status</th>
                     <th></th>
                   </tr>
@@ -129,6 +131,8 @@
               columns: [
                   { data: 'id_product_category' },
                   { data: 'product_category_name' },
+                  { data: 'product_category_depreciation' },
+                  { data: 'product_category_lifespan' },
                   { data: 'product_category_active', render: function(data){
                     return (data == 1 ? 'Ativo' : 'Inativo');
                   }},
