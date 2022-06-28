@@ -38,25 +38,42 @@
 <div class="col-12">
     <div class="card mx-2">
         <div class="border-bottom title-part-padding">
-            <h4 class="card-title mb-0">Visualizar patrimonio</h4>
+            <h4 class="card-title mb-0">Realizar tombamento</h4>
         </div>
         <div class="card-body">
             <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-tipping">
                 @csrf
-                <div class="mb-3 row">
+                <input type="hidden" name="id_product_batch" value="{{$product->id_product_batch}}">
+                <div class="mb-1 row">
                     <div class="col-md-12">
                         <div class="row mb-3">
                             <div class="col-md-4 form-group">
                                 <label>Produto <span class="text-danger">*</span></label>
                                 <div class="controls">
+                                  <input type="hidden" name="id_product" value="{{$product->id_product}}">
                                     <input
                                     type="text"
                                     name="product_id"
                                     id="product_id"
-                                    value="{{$patrimony->p_name}}"
                                     class="form-control"
                                     disabled
                                     required
+                                    value="({{$product->product_sku}}) {{$product->product_name}}"
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                            <div class="col-md-3 form-group">
+                                <label>Valor <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                  <input
+                                    type="text"
+                                    name="product_id"
+                                    id="product_id"
+                                    class="form-control"
+                                    disabled
+                                    required
+                                    value="R${{$product->product_batch_price * (1-($product->product_category_depreciation/100*$product->time_different))}}"
                                     data-validation-required-message="Esse campo é obrigatório"
                                     />
                                 </div>
@@ -64,24 +81,21 @@
                             <div class="col-md-3 mb-3 form-group">
                                 <label>Setor <span class="text-danger">*</span></label>
                                 <div class="controls">
-                                    <input
+                                    <select
                                       name="id_department"
-                                      value="{{$patrimony->department_name}}"
-                                      disabled
                                       id="id_department"
                                       class="form-control"
                                       required
                                       data-validation-required-message="Esse campo é obrigatório">
+                                    </select>
                                 </div>
                             </div>
                             <div class="col-md-2 mb-3 form-group">
                                 <label>Data <span class="text-danger">*</span></label>
                                 <div class="controls">
                                     <input
-                                    type="text"
+                                    type="date"
                                     name="product_patrimony_date"
-                                    value="{{$patrimony->custom_date}}"
-                                    disabled
                                     id="product_patrimony_date"
                                     class="form-control"
                                     required
@@ -89,14 +103,12 @@
                                     />
                                 </div>
                             </div>
-                            <div class="col-md-3 mb-3 form-group">
+                            <div class="col-md-2 mb-3 form-group">
                                 <label>Tag <span class="text-danger">*</span></label>
                                 <div class="controls">
                                     <input
                                     type="text"
                                     name="product_patrimony_tag"
-                                    value="{{$patrimony->product_patrimony_tag}}"
-                                    disabled
                                     id="product_patrimony_tag"
                                     class="form-control"
                                     required
@@ -110,8 +122,6 @@
                                     <input
                                     type="text"
                                     name="product_patrimony_model"
-                                    value="{{$patrimony->product_patrimony_model}}"
-                                    disabled
                                     id="product_patrimony_model"
                                     class="form-control"
                                     required
@@ -119,14 +129,12 @@
                                     />
                                 </div>
                             </div>
-                            <div class="col-md-4 mb-3 form-group">
+                            <div class="col-md-3 mb-3 form-group">
                                 <label>Serial <span class="text-danger">*</span></label>
                                 <div class="controls">
                                     <input
                                     type="text"
                                     name="product_patrimony_serial"
-                                    value="{{$patrimony->product_patrimony_serial}}"
-                                    disabled
                                     id="product_patrimony_serial"
                                     class="form-control"
                                     required
@@ -134,14 +142,12 @@
                                     />
                                 </div>
                             </div>
-                            <div class="col-md-4 mb-3 form-group">
+                            <div class="col-md-3 mb-3 form-group">
                                 <label>Marca <span class="text-danger">*</span></label>
                                 <div class="controls">
                                     <input
                                     type="text"
                                     name="product_patrimony_brand"
-                                    value="{{$patrimony->product_patrimony_brand}}"
-                                    disabled
                                     id="product_patrimony_brand"
                                     class="form-control"
                                     required
@@ -155,12 +161,11 @@
                                     <textarea
                                     type="text"
                                     name="product_patrimony_specs"
-                                    disabled
                                     id="product_patrimony_specs"
                                     class="form-control"
                                     required
                                     data-validation-required-message="Esse campo é obrigatório"
-                                    >{{$patrimony->product_patrimony_specs}}</textarea>
+                                    ></textarea>
                                 </div>
                             </div>
                             <div class="col-md-6 mb-3 form-group">
@@ -169,21 +174,42 @@
                                     <textarea
                                     type="text"
                                     name="product_patrimony_acessories"
-                                    disabled
                                     id="product_patrimony_acessories"
                                     class="form-control"
                                     required
                                     data-validation-required-message="Esse campo é obrigatório"
-                                    >{{$patrimony->product_patrimony_acessories}}</textarea>
+                                    ></textarea>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+                <hr>
+                <h5><b>Dados Contábeis</b></h5>
+                <div class="row mt-3 mb-4">
+                  <div class="col-md-2">
+                    <label>Categoria:</label>
+                    <p>{{$product->product_category_name}}</p>
+                  </div>
+                  <div class="col-md-3">
+                    <label>Tx. Depreciação Anual:</label>
+                    <p>{{$product->product_category_depreciation}}%</p>
+                  </div>
+                  <div class="col-md-2">
+                    <label>Vida Útil:</label>
+                    <p>{{$product->product_category_lifespan}}</p>
+                  </div>
+                </div>
                 <div class="text-xs-right">
-                    <a href="{{route('product_patrimony.index')}}">
-                        <button type="button" class="btn btn-secondary rounded-pill px-4">
-                            voltar
+                    <button
+                    type="submit"
+                    class="btn btn-info rounded-pill px-4"
+                    >
+                    Salvar
+                    </button>
+                    <a href="{{route('tippings.index')}}">
+                        <button type="button" class="btn btn-danger rounded-pill px-4">
+                            Cancelar
                         </button>
                     </a>
                 </div>
@@ -230,6 +256,58 @@
     
 
     <script>
+      !(function (window, document, $) {
+      "use strict";
+        $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
+          preventSubmit: true,
+          submitSuccess: function($form, event){
+            event.preventDefault();
+            store();
+          }
+        });
+      })(window, document, jQuery);
 
+      $(function(){
+        $("#id_department").select2({
+            placeholder: 'Escolha um departamento',
+            ajax: {
+                url: '{{route("department.getToSelect")}}',
+                type: 'get',
+                dataType: 'json',
+                delay: 250,
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function(obj) {
+                            return { id: obj.id, text: obj.name };
+                        })
+                    };
+                },
+                cache: true
+            }
+        });
+      })
+
+      function store(){
+        $.ajax({
+          url : "{{route('tippings.store')}}",
+          type : 'post',
+          data : $("#form-tipping").serialize(),
+          beforeSend : function(){
+            // chamar loading.
+          }
+        })
+        .done(function(data){
+          // chamar função de acerto.
+          successmsg("Tombamento realizado com sucesso!!!");
+
+          setTimeout(() => {
+            window.location.replace("{{route('tippings.index')}}")
+          }, 1500);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg();
+        });
+      }
     </script>
 @endpush

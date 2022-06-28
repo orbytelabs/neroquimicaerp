@@ -39,7 +39,7 @@ class ProductCategorys extends Model
     protected $casts = [
        
         'product_category_name' => 'string',
-        'product_category_depreciation' => 'integer',
+        'product_category_depreciation' => 'float',
         'product_category_lifespan' => 'integer',
         'product_category_active' => 'integer',
         'created_at' => 'datetime',

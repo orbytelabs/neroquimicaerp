@@ -103,7 +103,7 @@
                   { data: 'quantity' },
                   { data: null, render: function(data){
                     return '<div class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="tippings/'+data.id_product+'/edit" class="text-primary edit">'
+                              +'<a href="tippings/'+data.id_product+'/create" class="text-primary edit">'
                                 +'<i class="mdi mdi-currency-usd"></i>'
                               +'</a>'
                             +'</div>';

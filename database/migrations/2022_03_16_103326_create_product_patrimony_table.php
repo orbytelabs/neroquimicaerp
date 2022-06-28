@@ -22,6 +22,9 @@ return new class extends Migration
             $table->string('product_patrimony_serial',120);
             $table->string('product_patrimony_specs',600);
             $table->string('product_patrimony_acessories',600);
+            $table->datetime('product_patrimony_acquisition_date');
+            $table->float('product_patrimony_price', 21, 4);
+            $table->string('product_patrimony_status', 200);
 
             $table->integer('id_product')->unsigned();
             $table->foreign('id_product')->references('id_product')->on('sys_products');

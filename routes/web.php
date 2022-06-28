@@ -361,7 +361,7 @@ Route::group(["middleware" => "auth"], function () {
     Route::group(["prefix" => "tippings"], function () {
         Route::get("/",                                            ["as" => "tippings.index",   "uses" => "ProductPatrimonyController@indexTipping", 'middleware'   =>  ['hasPermission']]);
         Route::get("/listTipping",                                            ["as" => "tippings.listTipping",   "uses" => "ProductPatrimonyController@listTipping", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/{id}/edit",                                            ["as" => "tippings.edit",   "uses" => "ProductPatrimonyController@editTipping", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id}/create",                                            ["as" => "tippings.create",   "uses" => "ProductPatrimonyController@createTipping", 'middleware'   =>  ['hasPermission']]);
         Route::post("/store",                                            ["as" => "tippings.store",   "uses" => "ProductPatrimonyController@storeTipping", 'middleware'   =>  ['hasPermission']]);
     });
 
@@ -369,7 +369,9 @@ Route::group(["middleware" => "auth"], function () {
     Route::group(["prefix" => "product_patrimony"], function () {
         Route::get("/",                                            ["as" => "product_patrimony.index",   "uses" => "ProductPatrimonyController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list",                                            ["as" => "product_patrimony.list",   "uses" => "ProductPatrimonyController@list", 'middleware'   =>  ['hasPermission']]);
-        Route::get("{id}/view",                                            ["as" => "product_patrimony.view",   "uses" => "ProductPatrimonyController@view", 'middleware'   =>  ['hasPermission']]);
+        Route::get("{id}/edit",                                            ["as" => "product_patrimony.edit",   "uses" => "ProductPatrimonyController@edit", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/update",                                            ["as" => "product_patrimony.update",   "uses" => "ProductPatrimonyController@update", 'middleware'   =>  ['hasPermission']]);
+        Route::delete("/{id}",                                            ["as" => "product_patrimony.writeOff",   "uses" => "ProductPatrimonyController@writeOff", 'middleware'   =>  ['hasPermission']]);
     });
     
     // Solicitação de Estoque
