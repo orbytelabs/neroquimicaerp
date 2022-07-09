@@ -33,16 +33,18 @@ class DepartmentController extends Controller
     }
 
     public function list(Request $request){
-        $departments = Department::selectRaw('id_department, department_name, department_description')
+        $data = Department::selectRaw('id_department, department_name, department_description')
         ->selectRaw('cost_center_name, department_active')
-        ->leftJoin('sys_cost_center as scc', 'scc.id_cost_center', '=', 'sys_departments.id_cost_center')
-        ->get()->toArray();
+        ->leftJoin('sys_cost_center as scc', 'scc.id_cost_center', '=', 'sys_departments.id_cost_center');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($departments),
-            "recordsFiltered" => count($departments),
-            'data' => $departments,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;

@@ -376,7 +376,7 @@
         $("#table-body").append(html);
 
         $("#select-product_id-"+id+"-"+count_products[id]).select2({
-            placeholder: 'Escolha uma embalagem',
+            placeholder: 'Escolha um produto',
             ajax: {
                 url: '/production/getProductComposition/'+id,
                 type: 'get',

@@ -21,13 +21,16 @@ class PurchaseReasonController extends Controller
     }
 
     public function list(Request $request){
-        $purchaseReason = PurchaseReason::all();
+        $data = PurchaseReason::selectRaw('*');
         
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
+
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($purchaseReason),
-            "recordsFiltered" => count($purchaseReason),
-            'data' => $purchaseReason,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;

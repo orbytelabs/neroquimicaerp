@@ -41,13 +41,15 @@ class PurchaseOrderController extends Controller
                 ->leftJoin('sys_providers', 'spb.id_provider', '=', 'sys_providers.id_provider')
                 ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
                 ->where('sys_purchase_orders.id_status', 4)
-                ->groupBy('spb.id_purchase_budget', 'id_purchase_order')
-                ->get()->toArray();
+                ->groupBy('spb.id_purchase_budget', 'id_purchase_order');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($data),
-            "recordsFiltered" => count($data),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
             'data' => $data,
         ];
 

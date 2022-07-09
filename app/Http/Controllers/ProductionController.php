@@ -11,6 +11,10 @@ use App\Models\ProductBatches;
 use App\Models\Products;
 use App\Models\StockRequisitions;
 use App\Models\StockRequisitionProducts;
+use App\Models\Quotations;
+use App\Models\QuotationProducts;
+use App\Models\Sales;
+use App\Models\SaleProducts;
 use Auth;
 use DB;
 
@@ -26,17 +30,19 @@ class ProductionController extends Controller
     }
 
     public function list(Request $request){
-        $transations = Production::
+        $data = Production::
         selectRaw('sys_productions.*, DATE_FORMAT(production_maxdate, "%d/%m/%Y") as custom_date, stock_name, user_f_name, user_s_name')
         ->join('sys_stock', 'sys_productions.id_stock', '=', 'sys_stock.id_stock')
-        ->join('sys_users', 'sys_productions.created_by', '=', 'sys_users.id_user')
-        ->get()->toArray();
+        ->join('sys_users', 'sys_productions.created_by', '=', 'sys_users.id_user');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($transations),
-            "recordsFiltered" => count($transations),
-            'data' => $transations,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;
@@ -84,7 +90,7 @@ class ProductionController extends Controller
 
         $products = ProductionProducts::selectRaw('sys_production_products.*, CONCAT("(", product.product_sku, ") ", product.product_name) as product_name, product.product_unit, CONCAT("(", packing.product_sku, ") ", packing.product_name) as packing_name')
         ->join('sys_products as product', 'sys_production_products.id_product', '=', 'product.id_product')
-        ->join('sys_products as packing', 'sys_production_products.id_packing', '=', 'packing.id_product')
+        ->leftJoin('sys_products as packing', 'sys_production_products.id_packing', '=', 'packing.id_product')
         ->where('id_production', $production_id)->get()->toArray();
 
         foreach($products as $index => $data){
@@ -116,6 +122,7 @@ class ProductionController extends Controller
                 ->whereRaw('srp.id_product = sys_production_compositions.id_product')
                 ->get()->toArray();
             }
+
         }
         
         return view('production.start_production', compact('products', 'production'));
@@ -252,7 +259,7 @@ class ProductionController extends Controller
             ]);
 
             $ProductionCompositions = ProductionComposition::where('id_stock_requisition', $id)->get();
-    
+            
             foreach($ProductionCompositions as $index => $data){
                 $composition = ProductionComposition::selectRaw('sys_production_compositions.id_new_product_batch, sys_production_compositions.production_composition_approved_qty, pc.product_composition_qty as qty, pdp.id_production_product')
                 ->join('sys_production_products as pdp', 'pdp.id_production_product', '=', 'sys_production_compositions.id_production_product')
@@ -292,17 +299,48 @@ class ProductionController extends Controller
                 $ProductionProducts->save();
             }
 
-            if($ProductionProducts->production_product_qty <= $batch->product_batch_qty){
+            if($ProductionProducts->production_product_qty <= $batch->product_batch_qty){ //caso a quantidade requerida do numero tenha sido atingida
+                // finaliza a produção do produto
                 $ProductionProducts->production_product_status = 3;
                 $ProductionProducts->save();
+
+                // caso a produção tenha o id_quotation
+                if($Production->id_quotation){
+                    // atualiza o id do lote dos produtos.
+                    QuotationProducts::where('id_quotation', $Production->id_quotation)
+                    ->where('id_product', $ProductionProducts->id_product)
+                    ->update(['id_product_batch' => $batch->id_product_batch]);
+
+                    $Sale = Sales::where('id_quotation', $Production->id_quotation)->first();
+                    SaleProducts::where('id_sale', $Sale->id_sale)
+                    ->where('id_product', $ProductionProducts->id_product)
+                    ->update([
+                        'id_product_batch' => $batch->id_product_batch
+                    ]);
+                }
             }
 
             $quantity_products = ProductionProducts::selectRaw('count(*) as total, sum(if(production_product_status = 3, 1, 0)) as total_end')
             ->where('id_production', $Production->id_production)->first();
             
-            if($quantity_products->total == $quantity_products->total_end){
+            if($quantity_products->total == $quantity_products->total_end){ // caso todos os produtos tenham sido finalizado
+                // finaliza a produção
                 $Production->production_status = 3;
                 $Production->save();
+
+                // caso a produção tenha sido finalizada e tenha o id_quotation
+                if($Production->id_quotation){
+                    // passa a cotação para o proximo passo.
+                    $Quotation = Quotations::find($Production->id_quotation);
+
+                    Sales::where('id_quotation', $Production->id_quotation)
+                    ->update([
+                        'sale_status' => 'Aguardando NF',
+                    ]);
+
+                    $Quotation->quotation_status = 3;
+                    $Quotation->save();
+                }
             }
         } catch(Exception $e){
             DB::rollback();

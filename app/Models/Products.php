@@ -71,4 +71,8 @@ class Products extends Model
     public function production(){
         return $this->belongsToMany(ProductionProducts::class, 'sys_production_products', 'id_product', 'id_production');
     }
+
+    public function quotationProducts(){
+        return $this->belongsToMany(Quotations::class, 'sys_quotation_products', 'id_product', 'id_quotation')->withPivot('id_quotation_product');
+    }
 }

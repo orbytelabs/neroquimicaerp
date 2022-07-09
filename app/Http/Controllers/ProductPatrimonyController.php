@@ -33,12 +33,13 @@ class ProductPatrimonyController extends Controller
             });
         }
 
-        $data = $data->get()->toArray();
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($data),
-            "recordsFiltered" => count($data),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
             'data' => $data,
         ];
 
@@ -83,13 +84,15 @@ class ProductPatrimonyController extends Controller
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'pd.id_product_type')
         ->where('sys_product_types.product_patrimony', 1)
         ->where('product_batch_act_qty', '>', 0)
-        ->groupBy('sys_product_batches.id_product')
-        ->get()->toArray();
+        ->groupBy('sys_product_batches.id_product');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($data),
-            "recordsFiltered" => count($data),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
             'data' => $data,
         ];
 

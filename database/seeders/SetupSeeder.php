@@ -280,6 +280,13 @@ class SetupSeeder extends Seeder
                 'cost_center_description' => 'Centro de custo de produção',
             ],
             [
+                'cost_center_name' => 'Venda',
+                'cost_center_active' => 1, 
+                'cost_center_spending_goal' => 0,
+                'cost_center_profit_goal' => 0,
+                'cost_center_description' => 'Centro de custo de venda',
+            ],
+            [
                 'cost_center_name' => 'Almoxarifado',
                 'cost_center_active' => 1, 
                 'cost_center_spending_goal' => 0,
@@ -298,10 +305,16 @@ class SetupSeeder extends Seeder
                 'id_cost_center' => 1,
             ],
             [
+                'department_name' => 'Venda',
+                'department_active' => 1,
+                'department_description' => 'Venda',
+                'id_cost_center' => 2,
+            ],
+            [
                 'department_name' => 'Almoxarifado',
                 'department_active' => 1,
                 'department_description' => 'Almoxarifado',
-                'id_cost_center' => 2,
+                'id_cost_center' => 3,
             ]
         ];
 
@@ -315,9 +328,15 @@ class SetupSeeder extends Seeder
                 'stock_active' => 1,
             ],
             [
+                'stock_name' => 'Venda',
+                'stock_description' => 'Estoque de venda',
+                'id_department' => 2,
+                'stock_active' => 1,
+            ],
+            [
                 'stock_name' => 'Almoxarifado Central',
                 'stock_description' => 'Almoxarifado',
-                'id_department' => 2,
+                'id_department' => 3,
                 'stock_active' => 1,
             ]
         ];

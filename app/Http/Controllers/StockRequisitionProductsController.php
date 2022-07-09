@@ -85,27 +85,25 @@ class StockRequisitionProductsController extends Controller
 
     public function ListRequest(Request $request)
     {
-        $requestList = StockRequisitions::selectRaw('sys_stock_requisitions.id_stock_requisition, stock_requisition_origin, sys_stock_requisitions.created_at as date, o.stock_name as origin,  d.stock_name as destiny, stock_requisition_destiny , stock_requisition_obs as obs, CONCAT(u.user_f_name," ",u.user_s_name) as requester')
+        $data = StockRequisitions::selectRaw('sys_stock_requisitions.id_stock_requisition, stock_requisition_origin, sys_stock_requisitions.created_at as date, o.stock_name as origin,  d.stock_name as destiny, stock_requisition_destiny , stock_requisition_obs as obs, CONCAT(u.user_f_name," ",u.user_s_name) as requester')
         ->join('sys_stock_user_accesses as ssua', 'sys_stock_requisitions.stock_requisition_origin', '=', 'ssua.id_stock')
         ->join('sys_stock as o', 'sys_stock_requisitions.stock_requisition_origin', '=', 'o.id_stock')
         ->join('sys_stock as d', 'sys_stock_requisitions.stock_requisition_destiny', '=', 'd.id_stock')
         ->join('sys_users as u', 'sys_stock_requisitions.stock_requisition_requester', '=', 'u.id_user')
         ->where('ssua.id_user', Auth::user()->id_user)
         ->where('ssua.stock_user_access_permission', ">", 1)
-        ->where('stock_requisition_status', 1)
-        ->get();
-
-
+        ->where('stock_requisition_status', 1);
         
-        $table = [
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
+        $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal"=> count($requestList),
-            "recordsFiltered" => count($requestList),
-            "data" => $requestList,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
-        
         return $table;
     }
 

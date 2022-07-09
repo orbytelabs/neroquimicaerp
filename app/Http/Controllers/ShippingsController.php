@@ -24,16 +24,18 @@ class ShippingsController extends Controller
     }
 
     public function list(Request $request){
-        $shippings = Shippings::selectRaw('id_shipping, shipping_name, shipping_corporate_name, shipping_ie')
+        $data = Shippings::selectRaw('id_shipping, shipping_name, shipping_corporate_name, shipping_ie')
                     ->selectRaw('shipping_cep, shipping_address_street, shipping_address_city, shipping_address_state')
-                    ->selectRaw('shipping_address_country, if(shipping_active = 1, "Ativo", "Inativo") as custom_active')
-                    ->get()->toArray();
+                    ->selectRaw('shipping_address_country, if(shipping_active = 1, "Ativo", "Inativo") as custom_active');
         
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
+
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($shippings),
-            "recordsFiltered" => count($shippings),
-            'data' => $shippings,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;
@@ -89,9 +91,12 @@ class ShippingsController extends Controller
     }
 
     public function show($shipping_id){
-        $shippings = Shippings::find($shipping_id);
+        $shippings = Shippings::
+        leftJoin('sys_shipping_contacts as sc', 'sc.id_shipping', '=', 'sys_shippings.id_shipping')
+        ->where('sys_shippings.id_shipping', $shipping_id)
+        ->orderBy('shipping_contact_main', 'desc')->first();
 
-        return view("shippings.show", compact('shippings'));
+        return $shippings;
     }
 
     public function destroy($shipping_id){
@@ -105,6 +110,18 @@ class ShippingsController extends Controller
         }
 
         return view('shippings.index');
+    }
+
+    public function getShippings(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = Shippings::selectRaw('id_shipping as id, shipping_name as name')
+        ->whereRaw('shipping_name like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
     }
 
 }

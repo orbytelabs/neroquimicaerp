@@ -22,15 +22,17 @@ class StockController extends Controller
     }
 
     public function list(Request $request){
-        $stocks = Stock::selectRaw("id_stock, stock_name, department_name, stock_description, stock_active")
-                    ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department')
-                    ->get()->toArray();
+        $data = Stock::selectRaw("id_stock, stock_name, department_name, stock_description, stock_active")
+                    ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($stocks),
-            "recordsFiltered" => count($stocks),
-            'data' => $stocks,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;

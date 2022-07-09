@@ -33,7 +33,8 @@ class Shippings extends Model
         'shipping_address_country',
         'shipping_active',
         'created_at',
-        'created_by'
+        'created_by',
+        'shipping_cnpj',
     ];
 
     /**
@@ -54,6 +55,7 @@ class Shippings extends Model
         'shipping_address_country'  => 'string' ,
         'shipping_active'            => 'integer',
         'created_at'                => 'datetime',
-        'created_by'                 => 'integer'
+        'created_by'                 => 'integer',
+        'shipping_cnpj' => 'string',
     ];
 }

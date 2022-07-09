@@ -15,16 +15,18 @@ class ProductsController extends Controller
     }
 
     public function list(Request $request){
-        $products = Products::selectRaw('sys_products.*, sys_product_categorys.product_category_name, sys_product_types.product_type_name')
+        $data = Products::selectRaw('sys_products.*, sys_product_categorys.product_category_name, sys_product_types.product_type_name')
                     ->join('sys_product_categorys', 'sys_product_categorys.id_product_category', '=', 'sys_products.id_product_category')
-                    ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
-                    ->get()->toArray();
+                    ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type');
         
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
+
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($products),
-            "recordsFiltered" => count($products),
-            'data' => $products,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;
@@ -152,6 +154,20 @@ class ProductsController extends Controller
         ->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_types.product_type_composition', 1)
+        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
+
+    public function getProductsToSelling(Request $request){ // pegar produtos que possuam composição
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
+        ->where('sys_product_types.product_type_composition', 0)
+        ->where('sys_product_types.product_type_packing', 0)
+        ->where('sys_product_types.product_patrimony', 0)
         ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);

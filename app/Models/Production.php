@@ -25,6 +25,7 @@ class Production extends Model
         'production_maxdate',
         'production_status',
         'id_stock',
+        'id_quotation',
     ];
 
     /**
@@ -39,6 +40,7 @@ class Production extends Model
         'production_number' => 'string',
         'production_maxdate' => 'datetime',
         'id_stock' => 'integer', 
+        'id_quotation' => 'integer',
     ];
 
     public function products(){
