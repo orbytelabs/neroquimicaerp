@@ -70,33 +70,46 @@
                     
                   </div>
                   <div class="mb-3 row">
-                          <div class="col-md-4 form-group">
-                                <label>Unidade<span class="text-danger">*</span></label>
-                                    <div class="controls">
-                                    <input
-                                      autocomplete="off"
-                                      type="text"
-                                      name="product_unit"
-                                      class="form-control"
-                                      required
-                                      data-validation-required-message="Esse campo é obrigatório"
-                                    />
-                                    </div>
-                         </div>
-                         <div class="col-md-4 form-group">
-                                <label>Nivel crítico<span class="text-danger">*</span></label>
-                                    <div class="controls">
-                                    <input
-                                      autocomplete="off"
-                                      type="text"
-                                      name="product_stock_low"
-                                      class="form-control"
-                                      required
-                                      data-validation-required-message="Esse campo é obrigatório"
-                                    />
-                                    </div>
-                         </div>
-                </div>
+                    <div class="col-md-4 form-group">
+                      <label>Unidade<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_unit"
+                          class="form-control"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4 form-group">
+                      <label>Nivel crítico<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_stock_low"
+                          class="form-control"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4 form-group">
+                      <label>Aliq. IPI<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_ipi"
+                          class="form-control"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                  </div>
                 
                 <div class="col-md-12 form-group mb-3">
                   <label>Descrição<span class="text-danger">*</span></label>

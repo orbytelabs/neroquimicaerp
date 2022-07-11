@@ -288,7 +288,7 @@ class SalesController extends Controller
                 foreach($products as $index => $data){
                     $link = 'https://apidoni.ibpt.org.br/api/v1/produtos';
 
-                    $imposto = $client->request('POST', $link, [
+                    /*$imposto = $client->request('POST', $link, [
                         'headers' => [
                           'Accept' => 'application/json',
                           'Authorization' => 'Basic',
@@ -306,6 +306,10 @@ class SalesController extends Controller
                             "gtin": "'.$data['sale_product_gtin'].'",
                         }'
                     ]);
+                    "percentualFederal": '.$imposto['Nacional'].',
+                    "percentualEstadual": '.$imposto['Estadual'].',
+                    "percentualMunicipal": '.$imposto['Municipal'].'
+                    */
 
                     $json .= '{
                         "cfop": "'.$data['sale_product_cfop'].'",
@@ -321,9 +325,9 @@ class SalesController extends Controller
                         "impostos": {
                             "percentualAproximadoTributos": {
                                 "detalhado": {
-                                    "percentualFederal": '.$imposto['Nacional'].',
-                                    "percentualEstadual": '.$imposto['Estadual'].',
-                                    "percentualMunicipal": '.$imposto['Municipal'].'
+                                    "percentualFederal": 0,
+                                    "percentualEstadual": 0,
+                                    "percentualMunicipal": 0,
                                 },
                                 "fonte": "De Olho no Imposto"
                             },
