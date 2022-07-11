@@ -180,6 +180,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/getProducts",                              ["as" => "products.getProducts",    "uses" => "ProductsController@getProducts"]);
         Route::get("/getFeedstock",                              ["as" => "products.getFeedstock",    "uses" => "ProductsController@getFeedstock"]);
         Route::get("/getProductsToSelling",                              ["as" => "products.getProductsToSelling",    "uses" => "ProductsController@getProductsToSelling"]);
+        Route::get("/{product_id}/getStateTax/{state}",                              ["as" => "products.getStateTax",    "uses" => "ProductsController@getStateTax", 'middleware'    =>  ['hasPermission']]);        
     });
 
     // Shippings

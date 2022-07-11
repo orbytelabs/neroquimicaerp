@@ -46,6 +46,14 @@ class ProductsController extends Controller
         try{
             $product = Products::create($input);
             $product->stock()->attach($input['id_stock']);
+
+            foreach($input['product_tax_state'] as $index => $data){
+                ProductTaxes::create([
+                    'id_product' => $product->id_product,
+                    'product_tax_state' => $data,
+                    'product_tax_value' => ($input['product_tax_value'][$index] != '' ? $input['product_tax_value'][$index] : 0),
+                ]);
+            }
         }
         catch(Exception $e){
             DB::rollback();
@@ -69,7 +77,9 @@ class ProductsController extends Controller
                         ->where('sys_products.id_product', $product_id)
                         ->get()->toArray();
 
-        return view("products.edit", compact('product', 'product_stock'));
+        $taxes = ProductTaxes::where('id_product', $product_id)->get()->toArray();
+
+        return view("products.edit", compact('product', 'product_stock', 'taxes'));
     }
 
     public function update(Request $request, $product_id){
@@ -82,6 +92,14 @@ class ProductsController extends Controller
             $product->update($input);
             $product->stock()->detach();
             $product->stock()->attach($input['id_stock']);
+
+            $product->productTaxes()->detach();
+            foreach($input['product_tax_state'] as $index => $data){
+                $product->productTaxes()->attach($data, [
+                    'product_tax_value' => ($input['product_tax_value'][$index] != '' ? $input['product_tax_value'][$index] : 0),
+                ]);
+            }
+            
         }
         catch(Exception $e){
             DB::rollback();
@@ -96,6 +114,12 @@ class ProductsController extends Controller
         $product = Products::find($product_id);
 
         return $product;
+    }
+
+    public function getStateTax($product_id, $state){
+        return ProductTaxes::where('id_product', $product_id)
+        ->where('product_tax_state', $state)
+        ->first();
     }
 
     public function destroy($product_id){

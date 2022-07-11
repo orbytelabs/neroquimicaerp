@@ -190,6 +190,69 @@
                   </div>
                 </div>
 
+
+                <div class="row">
+                  <h5>Imposto ICMS</h5>
+                  <div class="col-md-12">
+                    <table class="table table-striped table-bordered no-wrap">
+                      <thead>
+                        <tr>
+                          <th class="col-md-6">Estado</th>
+                          <th class="col-md-6">Aliquota</th>
+                          <th>
+                            <a href="javascript:void(0)" onclick="newProductTax();" class="btn btn-sm btn-outline-secondary delete ms-2">
+                              <i class="mdi mdi-plus"></i>
+                            </a>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody id="table-body">
+                        @foreach($taxes as $index => $data)
+                        <tr id='tr-{{$index}}'>
+                          <td>
+                            <select id='product_tax_state-{{$index}}' name='product_tax_state[]' class='form-control select2'>
+                              <option {{$data['product_tax_state'] == "AC" ? 'selected' : ''}} value='AC'>Acre</option>
+                              <option {{$data['product_tax_state'] == "AL" ? 'selected' : ''}} value='AL'>Alagoas</option>
+                              <option {{$data['product_tax_state'] == "AP" ? 'selected' : ''}} value='AP'>Amapá</option>
+                              <option {{$data['product_tax_state'] == "AM" ? 'selected' : ''}} value='AM'>Amazonas</option>
+                              <option {{$data['product_tax_state'] == "BA" ? 'selected' : ''}} value='BA'>Bahia</option>
+                              <option {{$data['product_tax_state'] == "CE" ? 'selected' : ''}} value='CE'>Ceará</option>
+                              <option {{$data['product_tax_state'] == "DF" ? 'selected' : ''}} value='DF'>Distrito Federal</option>
+                              <option {{$data['product_tax_state'] == "ES" ? 'selected' : ''}} value='ES'>Espírito Santo</option>
+                              <option {{$data['product_tax_state'] == "GO" ? 'selected' : ''}} value='GO'>Goiás</option>
+                              <option {{$data['product_tax_state'] == "MA" ? 'selected' : ''}} value='MA'>Maranhão</option>
+                              <option {{$data['product_tax_state'] == "MT" ? 'selected' : ''}} value='MT'>Mato Grosso</option>
+                              <option {{$data['product_tax_state'] == "MS" ? 'selected' : ''}} value='MS'>Mato Grosso do Sul</option>
+                              <option {{$data['product_tax_state'] == "MG" ? 'selected' : ''}} value='MG'>Minas Gerais</option>
+                              <option {{$data['product_tax_state'] == "PA" ? 'selected' : ''}} value='PA'>Pará</option>
+                              <option {{$data['product_tax_state'] == "PB" ? 'selected' : ''}} value='PB'>Paraíba</option>
+                              <option {{$data['product_tax_state'] == "PR" ? 'selected' : ''}} value='PR'>Paraná</option>
+                              <option {{$data['product_tax_state'] == "PE" ? 'selected' : ''}} value='PE'>Pernambuco</option>
+                              <option {{$data['product_tax_state'] == "PI" ? 'selected' : ''}} value='PI'>Piauí</option>
+                              <option {{$data['product_tax_state'] == "RJ" ? 'selected' : ''}} value='RJ'>Rio de Janeiro</option>
+                              <option {{$data['product_tax_state'] == "RN" ? 'selected' : ''}} value='RN'>Rio Grande do Norte</option>
+                              <option {{$data['product_tax_state'] == "RS" ? 'selected' : ''}} value='RS'>Rio Grande do Sul</option>
+                              <option {{$data['product_tax_state'] == "RO" ? 'selected' : ''}} value='RO'>Rondônia</option>
+                              <option {{$data['product_tax_state'] == "RR" ? 'selected' : ''}} value='RR'>Roraima</option>
+                              <option {{$data['product_tax_state'] == "SC" ? 'selected' : ''}} value='SC'>Santa Catarina</option>
+                              <option {{$data['product_tax_state'] == "SP" ? 'selected' : ''}} value='SP'>São Paulo</option>
+                              <option {{$data['product_tax_state'] == "SE" ? 'selected' : ''}} value='SE'>Sergipe</option>
+                              <option {{$data['product_tax_state'] == "TO" ? 'selected' : ''}} value='TO'>Tocantins</option>
+                            </select>
+                          </td>
+                          <td>
+                            <input class='form-control' value="{{$data['product_tax_value']}}" id='product_tax_value-{{$index}}' name='product_tax_value[]'>
+                          </td>
+                          <td>
+                            <a href='javascript:void(0)' onclick='deleteTax({{$index}})' class='text-danger delete'><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i></a>
+                          </td>
+                        </tr>
+                        @endforeach
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
 <!--
                   <div class="mb-3 form-group">
                     <label>Permissões <span class="text-danger">*</span></label>
@@ -260,6 +323,11 @@
           }
         });
       })(window, document, jQuery);
+
+      $(function(){
+        count = {{count($taxes)}};
+        $(".select2").select2();
+      });
 
       $("#id_product_category").select2({
         placeholder: 'Escolha uma Categoria',
@@ -335,6 +403,56 @@
           // chamar função de erro
           errormsg();
         });
+      }
+
+      function newProductTax(){
+        var html = "<tr id='tr-"+count+"'>"
+                    +"<td>"
+                      +"<select id='product_tax_state-"+count+"' name='product_tax_state[]' class='form-control select2'>"
+                        +"<option value='AC'>Acre</option>"
+                        +"<option value='AL'>Alagoas</option>"
+                        +"<option value='AP'>Amapá</option>"
+                        +"<option value='AM'>Amazonas</option>"
+                        +"<option value='BA'>Bahia</option>"
+                        +"<option value='CE'>Ceará</option>"
+                        +"<option value='DF'>Distrito Federal</option>"
+                        +"<option value='ES'>Espírito Santo</option>"
+                        +"<option value='GO'>Goiás</option>"
+                        +"<option value='MA'>Maranhão</option>"
+                        +"<option value='MT'>Mato Grosso</option>"
+                        +"<option value='MS'>Mato Grosso do Sul</option>"
+                        +"<option value='MG'>Minas Gerais</option>"
+                        +"<option value='PA'>Pará</option>"
+                        +"<option value='PB'>Paraíba</option>"
+                        +"<option value='PR'>Paraná</option>"
+                        +"<option value='PE'>Pernambuco</option>"
+                        +"<option value='PI'>Piauí</option>"
+                        +"<option value='RJ'>Rio de Janeiro</option>"
+                        +"<option value='RN'>Rio Grande do Norte</option>"
+                        +"<option value='RS'>Rio Grande do Sul</option>"
+                        +"<option value='RO'>Rondônia</option>"
+                        +"<option value='RR'>Roraima</option>"
+                        +"<option value='SC'>Santa Catarina</option>"
+                        +"<option value='SP'>São Paulo</option>"
+                        +"<option value='SE'>Sergipe</option>"
+                        +"<option value='TO'>Tocantins</option>"
+                      +"</select>"
+                    +"</td>"
+                    +"<td>"
+                      +"<input class='form-control' id='product_tax_value-"+count+"' name='product_tax_value[]'>"
+                    +"</td>"
+                    +"<td>"
+                      +"<a href='javascript:void(0)' onclick='deleteTax("+count+")' class='text-danger delete'><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i></a>"
+                    +"</td>"
+                  +"</tr>"
+
+        $("#table-body").append(html);
+        $("#product_tax_state-"+count).select2();
+        count++;
+      }
+
+      function deleteTax(id){
+        $("#tr-"+id).remove();
       }
 
     </script>

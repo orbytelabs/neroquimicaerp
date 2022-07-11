@@ -29,15 +29,15 @@ class QuotationController extends Controller
 
         $data = Quotations::selectRaw('quotation_status, sys_quotations.id_quotation, client_name, client_cnpj, client_contact_phone, DATE_FORMAT(quotation_date, "%d/%m/%Y") as c_quotation_date, DATE_FORMAT(quotation_validation_date, "%d/%m/%Y") as c_validation_date')
                             ->selectRaw('sum(quotation_product_quantity * quotation_product_sale_price) as total_selling')
-                            ->join('sys_clients as c', 'c.id_client', '=', 'sys_quotations.id_client')
+                            ->leftJoin('sys_clients as c', 'c.id_client', '=', 'sys_quotations.id_client')
                             ->leftJoin('sys_client_contacts as cc', 'c.id_client', '=', 'cc.id_client')
-                            ->join('sys_quotation_products as qp', 'sys_quotations.id_quotation', '=', 'qp.id_quotation')
+                            ->leftJoin('sys_quotation_products as qp', 'sys_quotations.id_quotation', '=', 'qp.id_quotation')
                             ->where(function($query){
                                 $query->where('client_contact_main', 1)
                                     ->orWhereNull('id_client_contact');
                             })
                             ->groupBy('sys_quotations.id_quotation', 'cc.id_client_contact')
-                            ->orderBy('client_contact_main', 'desc');
+                            ->orderBy('sys_quotations.id_quotation', 'desc', 'client_contact_main', 'desc');
     
         if($search != ""){
             $data = $data->where(function($query) use($input, $search){

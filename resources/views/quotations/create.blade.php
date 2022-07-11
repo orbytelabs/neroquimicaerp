@@ -120,6 +120,8 @@
                                             <label>Endereço</label>
                                             <input disabled class="form-control" id="client_address" value="">
                                         </div>
+
+                                        <input type="hidden" id="client_state" value="">
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="tab-3">
@@ -694,6 +696,7 @@
                 $("#client_contact_phone").val(data.client_contact_phone).change();
                 $("#client_contact_email").val(data.client_contact_email).change();
                 $("#client_address").val(data.client_address_street+", "+data.client_address_number+" - "+data.client_address_district+" - "+data.client_address_state).change();
+                $("#client_state").val(data.client_address_state);
                 
             })
             .fail(function(jqXHR, textStatus, msg){
@@ -743,8 +746,27 @@
             })
             .done(function(data){
                 // chamar função de acerto.
-                console.log(data);
                 $("#quotation_product_cest").val(data.product_cest);
+                $("#quotation_product_ipi").val(data.product_ipi);
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+
+            // pegar a taxa icms do produto.
+            var state = $("#client_state").val();
+            $.ajax({
+                url : "/products/"+$(input).val()+"/getStateTax/"+state,
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                console.log(data);
+                $("#quotation_product_icms").val(data.product_tax_value);
             })
             .fail(function(jqXHR, textStatus, msg){
                 // chamar função de erro

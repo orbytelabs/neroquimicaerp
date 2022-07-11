@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('product_tax_state');
             $table->float('product_tax_value');
 
-            $table->integer('id_product');
+            $table->integer('id_product')->unsigned();
             $table->foreign('id_product')->references('id_product')->on('sys_products');
 
             $table->timestamps();

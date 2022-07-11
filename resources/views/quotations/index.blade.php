@@ -208,7 +208,10 @@
                   { data: 'c_quotation_date', name: 'DATE_FORMAT(quotation_date, "%d/%m/%Y")'},
                   { data: 'c_validation_date', name: 'DATE_FORMAT(quotation_validation_date, "%d/%m/%Y")'},
                   { data: 'total_selling', name: 'sum(quotation_product_quantity * quotation_product_sale_price)', render: function(data){
-                    return data.toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
+                    if(data)
+                      return data.toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
+                    
+                    return '';
                   }},
                   { data: null, render: function(data, idx, tp){
                     var html =  '<div class="dropdown">'

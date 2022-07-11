@@ -178,6 +178,28 @@
                   </div>
                 </div>
 
+                <div class="row">
+                  <h5>Imposto ICMS</h5>
+                  <div class="col-md-12">
+                    <table class="table table-striped table-bordered no-wrap">
+                      <thead>
+                        <tr>
+                          <th class="col-md-6">Estado</th>
+                          <th class="col-md-6">Aliquota</th>
+                          <th>
+                            <a href="javascript:void(0)" onclick="newProductTax();" class="btn btn-sm btn-outline-secondary delete ms-2">
+                              <i class="mdi mdi-plus"></i>
+                            </a>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody id="table-body">
+
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
 <!--
                   <div class="mb-3 form-group">
                     <label>Permissões <span class="text-danger">*</span></label>
@@ -248,6 +270,10 @@
           }
         });
       })(window, document, jQuery);
+
+      $(function(){
+        count = 0;
+      });
 
       $("#id_product_category").select2({
         placeholder: 'Escolha uma Categoria',
@@ -323,6 +349,56 @@
           // chamar função de erro
           errormsg();
         });
+      }
+
+      function newProductTax(){
+        var html = "<tr id='tr-"+count+"'>"
+                    +"<td>"
+                      +"<select id='product_tax_state-"+count+"' name='product_tax_state[]' class='form-control select2'>"
+                        +"<option value='AC'>Acre</option>"
+                        +"<option value='AL'>Alagoas</option>"
+                        +"<option value='AP'>Amapá</option>"
+                        +"<option value='AM'>Amazonas</option>"
+                        +"<option value='BA'>Bahia</option>"
+                        +"<option value='CE'>Ceará</option>"
+                        +"<option value='DF'>Distrito Federal</option>"
+                        +"<option value='ES'>Espírito Santo</option>"
+                        +"<option value='GO'>Goiás</option>"
+                        +"<option value='MA'>Maranhão</option>"
+                        +"<option value='MT'>Mato Grosso</option>"
+                        +"<option value='MS'>Mato Grosso do Sul</option>"
+                        +"<option value='MG'>Minas Gerais</option>"
+                        +"<option value='PA'>Pará</option>"
+                        +"<option value='PB'>Paraíba</option>"
+                        +"<option value='PR'>Paraná</option>"
+                        +"<option value='PE'>Pernambuco</option>"
+                        +"<option value='PI'>Piauí</option>"
+                        +"<option value='RJ'>Rio de Janeiro</option>"
+                        +"<option value='RN'>Rio Grande do Norte</option>"
+                        +"<option value='RS'>Rio Grande do Sul</option>"
+                        +"<option value='RO'>Rondônia</option>"
+                        +"<option value='RR'>Roraima</option>"
+                        +"<option value='SC'>Santa Catarina</option>"
+                        +"<option value='SP'>São Paulo</option>"
+                        +"<option value='SE'>Sergipe</option>"
+                        +"<option value='TO'>Tocantins</option>"
+                      +"</select>"
+                    +"</td>"
+                    +"<td>"
+                      +"<input class='form-control' id='product_tax_value-"+count+"' name='product_tax_value[]'>"
+                    +"</td>"
+                    +"<td>"
+                      +"<a href='javascript:void(0)' onclick='deleteTax("+count+")' class='text-danger delete'><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i></a>"
+                    +"</td>"
+                  +"</tr>"
+
+        $("#table-body").append(html);
+        $("#product_tax_state-"+count).select2();
+        count++;
+      }
+
+      function deleteTax(id){
+        $("#tr-"+id).remove();
       }
 
     </script>
