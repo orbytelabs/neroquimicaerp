@@ -292,6 +292,8 @@ class ProductionController extends Controller
                     'product_batch_qty' => $lower_quantity,
                     'product_batch_act_qty' => $lower_quantity,
                     'product_batch_validity' => $oldBatch->product_batch_validity,
+                    'product_batch_ipi' => $oldBatch->product_batch_ipi,
+                    'product_batch_icms' => $oldBatch->product_batch_icms,
                     'id_stock' => $Production->id_stock,
                 ]);
 

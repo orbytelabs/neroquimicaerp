@@ -45,6 +45,8 @@ class SaleInvoice extends Model
         'sale_invoice_auth_date',
         'sale_invoice_protocol',
         'sale_invoice_cancel_date',
+        'sale_invoice_cst_icms',
+        'sale_invoice_cst_ipi',
         'id_sale',
     ];
 
@@ -80,5 +82,7 @@ class SaleInvoice extends Model
         'sale_invoice_auth_date' => 'datetime',
         'sale_invoice_protocol' => 'string',
         'sale_invoice_cancel_date' => 'datetime',
+        'sale_invoice_cst_icms' => 'integer',
+        'sale_invoice_cst_ipi' => 'integer',
     ];
 }

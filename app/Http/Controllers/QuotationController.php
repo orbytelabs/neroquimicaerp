@@ -204,6 +204,8 @@ class QuotationController extends Controller
             'quotation_product_profit_percentage' => $input['quotation_product_profit_percentage'],
             'quotation_product_sale_price' => $input['quotation_product_sale_price'],
             'quotation_product_gtin' => $input['quotation_product_gtin'],
+            'quotation_product_icms' => $input['quotation_product_icms'],
+            'quotation_product_ipi' => $input['quotation_product_ipi'],
             'id_product_batch' => $input['id_product_batch'] == 'produzir' ? null : $input['id_product_batch'],
         ]);
 
@@ -257,6 +259,8 @@ class QuotationController extends Controller
             'quotation_product_profit_percentage' => $input['quotation_product_profit_percentage'],
             'quotation_product_sale_price' => $input['quotation_product_sale_price'],
             'quotation_product_gtin' => $input['quotation_product_gtin'],
+            'quotation_product_icms' => $input['quotation_product_icms'],
+            'quotation_product_ipi' => $input['quotation_product_ipi'],
             'id_product_batch' => $input['id_product_batch'] == 'produzir' ? null : $input['id_product_batch'],
         ]);
 
@@ -447,6 +451,8 @@ class QuotationController extends Controller
                 'sale_product_profit_percentage' => $data->quotation_product_profit_percentage,
                 'sale_product_sale_price' => $data->quotation_product_sale_price,
                 'sale_product_gtin' => $data->quotation_product_gtin,
+                'sale_product_icms' => $data->quotation_product_icms,
+                'sale_product_ipi' => $data->quotation_product_ipi,
                 'id_product_batch' => $data->id_product_batch,
                 'id_sale' => $Sale->id_sale,
                 'id_product' => $data->id_product,

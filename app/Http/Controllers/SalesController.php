@@ -328,35 +328,21 @@ class SalesController extends Controller
                                 "fonte": "De Olho no Imposto"
                             },
                             "icms": {
-                                "situacaoTributaria": "",
-                                "origem": 0,
-                                "aliquota": 0,
-                                "baseCalculo": 0,
-                                "modalidadeBaseCalculo": 0,
-                                "percentualReducaoBaseCalculo": 0,
-                                "baseCalculoST": 0,
-                                "aliquotaST": 0,
-                                "modalidadeBaseCalculoST": 0,
-                                "percentualReducaoBaseCalculoST": 0,
-                                "percentualMargemValorAdicionadoST": 0
+                                "situacaoTributaria": "'.$input['icms_situation'].'",
+                                "origem": "0",
+                                "aliquota": '.$data['sale_product_icms'].',
                             },
                             "pis": {
-                                "situacaoTributaria": "",
-                                "porAliquota": {
-                                "aliquota": 0
-                                }
+                                "situacaoTributaria": "07",
+                                "aliquota": 0,
                             },
                             "cofins": {
-                                "situacaoTributaria": "",
-                                "porAliquota": {
-                                "aliquota": 0
-                                }
+                                "situacaoTributaria": "07",
+                                "aliquota": 0,
                             },
                             "ipi": {
-                                "situacaoTributaria": "",
-                                "porAliquota": {
-                                "aliquota": 0
-                                }
+                                "situacaoTributaria": "'.$input['ipi_situation'].'",
+                                "aliquota": '.$data['sale_product_ipi'].',
                             }
                         },
                     },';
@@ -369,6 +355,8 @@ class SalesController extends Controller
                         'product_batch_price' => $batch->product_batch_price,
                         'product_batch_qty' => $data['sale_product_quantity'],
                         'product_batch_validity' => $batch->product_batch_validity,
+                        'product_batch_ipi' => $batch->product_batch_ipi,
+                        'product_batch_icms' => $batch->product_batch_icms,
                         'id_product' => $batch->id_product,
                         'id_stock' => 2,
                         'product_batch_act_qty' => $data['sale_product_quantity'],
@@ -418,6 +406,8 @@ class SalesController extends Controller
             'sale_invoice_delivery_time' => $input['sale_delivery_time'],
             'sale_invoice_delivery_method' => $input['sale_delivery_method'],
             'sale_invoice_payment_terms' => $input['sale_payment_terms'],
+            'sale_invoice_cst_icms' => $input['icms_situation'],
+            'sale_invoice_cst_ipi' => $input['ipi_situation'],
             'id_sale' => $id,
         ]);
     }

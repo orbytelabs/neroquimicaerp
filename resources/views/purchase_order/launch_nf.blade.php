@@ -315,7 +315,7 @@
                         </div>
                         <div class="col">
                             <label style="font-size: 13px;" class="control-label">Desc.</label>
-                            <input type="text" value="{{$product['product_description']}}" name="purchase_invoice_product_desc[]" class="form-control">
+                            <input type="text" value="{{$product['product_name']}}" name="purchase_invoice_product_desc[]" class="form-control">
                         </div>
                         <div class="col">
                             <label style="font-size: 13px;" class="control-label">NCM/SH</label>
@@ -348,6 +348,10 @@
                         <div class="col">
                             <label style="font-size: 13px;" class="control-label">BCICMS</label>
                             <input type="text" value="" name="purchase_invoice_product_scims[]" class="form-control">
+                        </div>
+                        <div class="col">
+                            <label style="font-size: 13px;" class="control-label">ALIQ. IPI</label>
+                            <input type="text" value="" name="purchase_invoice_product_ipi[]" class="form-control">
                         </div>
                         <div class="col">
                             <label style="font-size: 13px;" class="control-label">Val ICMS</label>

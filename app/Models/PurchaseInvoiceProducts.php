@@ -34,6 +34,7 @@ class PurchaseInvoiceProducts extends Model
             'purchase_invoice_product_scims',
             'purchase_invoice_product_val_icms',
             'purchase_invoice_product_alo_icms',
+            'purchase_invoice_product_alo_ipi',
         ];
 
         /**
@@ -56,5 +57,6 @@ class PurchaseInvoiceProducts extends Model
             'purchase_invoice_product_scims' => 'string',
             'purchase_invoice_product_val_icms' => 'string',
             'purchase_invoice_product_alo_icms' => 'string',
+            'purchase_invoice_product_alo_ipi' => 'string',
         ];
 }

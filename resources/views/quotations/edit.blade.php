@@ -249,6 +249,14 @@
                                             <input class="form-control calculateTotal" type="number" id="quotation_product_tax" name="quotation_product_tax" value="">
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
+                                            <label>ALIQ ICMS</label>
+                                            <input class="form-control" type="number" id="quotation_product_icms" name="quotation_product_icms" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>ALIQ IPI</label>
+                                            <input class="form-control" type="number" id="quotation_product_ipi" name="quotation_product_ipi" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
                                             <label>Comissão Vendedor</label>
                                             <input class="form-control calculateTotal" type="number" id="quotation_product_seller_commission" name="quotation_product_seller_commission" value="">
                                         </div>
@@ -309,6 +317,8 @@
                                                     <th>Compra</th>
                                                     <th>Diluição</th>
                                                     <th>Impostos</th>
+                                                    <th>ICMS</th>
+                                                    <th>IPI</th>
                                                     <th>Comissão</th>
                                                     <th>Taxa Adm</th>
                                                     <th>Embalagem</th>
@@ -335,6 +345,8 @@
                                                         <td>{{$data['quotation_product_purchase_price']}}</td>
                                                         <td>{{$data['quotation_product_dilution']}}</td>
                                                         <td>{{$data['quotation_product_tax']}}</td>
+                                                        <td>{{$data['quotation_product_icms']}}</td>
+                                                        <td>{{$data['quotation_product_ipi']}}</td>
                                                         <td>{{$data['quotation_product_seller_commission']}}</td>
                                                         <td>{{$data['quotation_product_admin_tax']}}</td>
                                                         <td>{{$data['quotation_product_packing_price']}}</td>
@@ -463,6 +475,8 @@
                                                 <th>Compra</th>
                                                 <th>Diluição</th>
                                                 <th>Impostos</th>
+                                                <th>ICMS</th>
+                                                <th>IPI</th>
                                                 <th>Comissão</th>
                                                 <th>Taxa Adm</th>
                                                 <th>Embalagem</th>
@@ -488,6 +502,8 @@
                                                     <td>{{$data['quotation_product_purchase_price']}}</td>
                                                     <td>{{$data['quotation_product_dilution']}}</td>
                                                     <td>{{$data['quotation_product_tax']}}</td>
+                                                    <td>{{$data['quotation_product_icms']}}</td>
+                                                    <td>{{$data['quotation_product_ipi']}}</td>
                                                     <td>{{$data['quotation_product_seller_commission']}}</td>
                                                     <td>{{$data['quotation_product_admin_tax']}}</td>
                                                     <td>{{$data['quotation_product_packing_price']}}</td>
@@ -1000,6 +1016,8 @@
                     +'<td>'+value['quotation_product_purchase_price']+'</td>'
                     +'<td>'+value['quotation_product_dilution']+'</td>'
                     +'<td>'+value['quotation_product_tax']+'</td>'
+                    +'<td>'+value['quotation_product_icms']+'</td>'
+                    +'<td>'+value['quotation_product_ipi']+'</td>'
                     +'<td>'+value['quotation_product_seller_commission']+'</td>'
                     +'<td>'+value['quotation_product_admin_tax']+'</td>'
                     +'<td>'+value['quotation_product_packing_price']+'</td>'
@@ -1033,6 +1051,8 @@
                             +'<td>'+value['quotation_product_purchase_price']+'</td>'
                             +'<td>'+value['quotation_product_dilution']+'</td>'
                             +'<td>'+value['quotation_product_tax']+'</td>'
+                            +'<td>'+value['quotation_product_icms']+'</td>'
+                            +'<td>'+value['quotation_product_ipi']+'</td>'
                             +'<td>'+value['quotation_product_seller_commission']+'</td>'
                             +'<td>'+value['quotation_product_admin_tax']+'</td>'
                             +'<td>'+value['quotation_product_packing_price']+'</td>'
@@ -1056,6 +1076,8 @@
         $("#quotation_product_purchase_price").val("")
         $("#quotation_product_dilution").val("")
         $("#quotation_product_tax").val("")
+        $("#quotation_product_icms").val("");
+        $("#quotation_product_ipi").val("");
         $("#quotation_product_seller_commission").val("")
         $("#quotation_product_admin_tax").val("")
         $("#quotation_product_packing_price").val("")
@@ -1107,6 +1129,8 @@
             $("#quotation_product_purchase_price").val(data.quotation_product_purchase_price)
             $("#quotation_product_dilution").val(data.quotation_product_dilution)
             $("#quotation_product_tax").val(data.quotation_product_tax)
+            $("#quotation_product_icms").val(data.quotation_product_icms);
+            $("#quotation_product_ipi").val(data.quotation_product_ipi);
             $("#quotation_product_seller_commission").val(data.quotation_product_seller_commission)
             $("#quotation_product_admin_tax").val(data.quotation_product_admin_tax)
             $("#quotation_product_packing_price").val(data.quotation_product_packing_price)

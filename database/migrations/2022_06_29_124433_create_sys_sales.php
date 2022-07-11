@@ -64,6 +64,8 @@ return new class extends Migration
             $table->float('sale_product_shipping_price', 21, 4);
             $table->float('sale_product_total_price', 21, 4);
             $table->string('sale_product_gtin');
+            $table->float('sale_product_icms', 21,2)->nullable();
+            $table->float('sale_product_ipi', 21,2)->nullable();
 
             $table->integer('id_product_batch')->unsigned()->nullable();
             $table->foreign('id_product_batch')->references('id_product_batch')->on('sys_product_batches');

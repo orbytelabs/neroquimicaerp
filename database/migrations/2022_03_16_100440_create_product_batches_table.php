@@ -20,6 +20,8 @@ return new class extends Migration
             $table->float('product_batch_qty', 21, 2);
             $table->float('product_batch_act_qty', 21, 2);
             $table->datetime('product_batch_validity');
+            $table->float('product_batch_ipi', 21, 2)->nullable();
+            $table->float('product_batch_icms', 21, 2)->nullable();
 
             $table->integer('id_stock')->unsigned();
             $table->foreign('id_stock')->references('id_stock')->on('sys_stock');

@@ -75,6 +75,8 @@ class StockRequisitionsController extends Controller
                     'product_batch_qty' => $input['qtyNew'][$index],
                     'product_batch_act_qty' => $input['qtyNew'][$index],
                     'product_batch_validity' => $batches->product_batch_validity,
+                    'product_batch_ipi' => $batches->product_batch_ipi,
+                    'product_batch_icms' => $batches->product_batch_icms,
                     'id_stock' => $input['stock_requisition_destiny'],
                 ]);
 

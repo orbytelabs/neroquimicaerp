@@ -40,6 +40,8 @@ class SaleProducts extends Model
         'id_product_batch',
         'id_sale',
         'id_product',
+        'sale_product_icms',
+        'sale_product_ipi',
     ];
 
     /**
@@ -68,5 +70,7 @@ class SaleProducts extends Model
         'id_product_batch' => 'integer',
         'id_sale' => 'integer',
         'id_product' => 'integer',
+        'sale_product_icms' => 'float',
+        'sale_product_ipi' => 'float',
     ];
 }

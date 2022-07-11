@@ -38,6 +38,9 @@ return new class extends Migration
             $table->string('sale_invoice_protocol')->nullable();
             $table->datetime('sale_invoice_cancel_date')->nullable();
 
+            $table->integer('sale_invoice_cst_icms')->nullable();
+            $table->integer('sale_invoice_cst_ipi')->nullable();
+
             $table->string('sale_invoice_cancel_code')->nullable();
 
             //$table->string('sale_invoice_correction_code')->nullable();
