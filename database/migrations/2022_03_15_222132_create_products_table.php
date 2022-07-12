@@ -19,11 +19,11 @@ return new class extends Migration
             $table->string('product_sku', 45);
             $table->integer('product_ncm');
             $table->integer('product_cest');
-            $table->integer('product_stock_low');
+            $table->float('product_stock_low', 21, 4);
             $table->integer('id_product_type')->unsigned();
             $table->integer('id_product_category')->unsigned();
             $table->string('product_description', 255);
-            $table->string('product_unit', 2);
+            $table->string('product_unit', 6);
             $table->integer('product_active');
             $table->float('product_ipi', 21, 2)->nullable();
 

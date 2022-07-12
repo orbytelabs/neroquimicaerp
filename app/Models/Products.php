@@ -48,8 +48,8 @@ class Products extends Model
         'product_description' => 'string',
         'product_unit'        => 'string',
         'product_active'      => 'integer', 
-        'product_stock_low'   => 'integer',
-        'product_ipi' => 'float',
+        'product_stock_low'   => 'float',
+        'product_ipi'         => 'float',
 
     ];
 

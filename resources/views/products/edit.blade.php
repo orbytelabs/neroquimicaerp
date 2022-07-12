@@ -34,7 +34,8 @@
                         <div class="controls">
                             <input
                               autocomplete="off"
-                              type="number"
+                              type="text"
+                              maxlength="8"
                               name="product_ncm"
                               value="{{$product->product_ncm}}"
                               class="form-control"
@@ -49,6 +50,7 @@
                         <input
                           autocomplete="off"
                           type="text"
+                          maxlength="7"
                           name="product_cest"
                           value="{{$product->product_cest}}"
                           class="form-control"
@@ -77,15 +79,70 @@
                     <div class="col-md-4 form-group">
                         <label>Unidade<span class="text-danger">*</span></label>
                         <div class="controls">
-                        <input
-                          autocomplete="off"
-                          type="text"
-                          name="product_unit"
-                          value="{{$product->product_unit}}"
-                          class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
-                        />
+                          <select autocomplete="off" id="product_unit" name="product_unit" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
+                            </option>
+                            <option {{$product->product_unit == "AMPOLA" ? 'selected' : ''}} value="AMPOLA">AMPOLA
+                            <option {{$product->product_unit == "BALDE" ? 'selected' : ''}} value="BALDE">BALDE
+                            <option {{$product->product_unit == "BANDEJ" ? 'selected' : ''}} value="BANDEJ">BANDEJA (BANDEJ)
+                            <option {{$product->product_unit == "BARRA" ? 'selected' : ''}} value="BARRA">BARRA
+                            <option {{$product->product_unit == "BISNAG" ? 'selected' : ''}} value="BISNAG">BISNAGA (BISNAG)
+                            <option {{$product->product_unit == "BLOCO" ? 'selected' : ''}} value="BLOCO">BLOCO
+                            <option {{$product->product_unit == "BOBINA" ? 'selected' : ''}} value="BOBINA">BOBINA
+                            <option {{$product->product_unit == "BOMB" ? 'selected' : ''}} value="BOMB">BOMBONA (BOMB)
+                            <option {{$product->product_unit == "CAPS" ? 'selected' : ''}} value="CAPS">CAPSULA (CAPS)
+                            <option {{$product->product_unit == "CART" ? 'selected' : ''}} value="CART">CARTELA (CART)
+                            <option {{$product->product_unit == "CENTO" ? 'selected' : ''}} value="CENTO">CENTO
+                            <option {{$product->product_unit == "CJ" ? 'selected' : ''}} value="CJ">CONJUNTO (CJ)
+                            <option {{$product->product_unit == "CM" ? 'selected' : ''}} value="CM">CENTIMETRO (CM)
+                            <option {{$product->product_unit == "CM2" ? 'selected' : ''}} value="CM2">CENTIMETRO QUADRADO (CM2)
+                            <option {{$product->product_unit == "CX" ? 'selected' : ''}} value="CX">CAIXA (CX)
+                            <option {{$product->product_unit == "CX2" ? 'selected' : ''}} value="CX2">CAIXA COM 2 UNIDADES (CX2)
+                            <option {{$product->product_unit == "CX3" ? 'selected' : ''}} value="CX3">CAIXA COM 3 UNIDADES (CX3)
+                            <option {{$product->product_unit == "CX5" ? 'selected' : ''}} value="CX5">CAIXA COM 5 UNIDADES (CX5)
+                            <option {{$product->product_unit == "CX10" ? 'selected' : ''}} value="CX10">CAIXA COM 10 UNIDADES (CX10)
+                            <option {{$product->product_unit == "CX15" ? 'selected' : ''}} value="CX15">CAIXA COM 15 UNIDADES (CX15)
+                            <option {{$product->product_unit == "CX20" ? 'selected' : ''}} value="CX20">CAIXA COM 20 UNIDADES (CX20)
+                            <option {{$product->product_unit == "CX25" ? 'selected' : ''}} value="CX25">CAIXA COM 25 UNIDADES (CX25)
+                            <option {{$product->product_unit == "CX50" ? 'selected' : ''}} value="CX50">CAIXA COM 50 UNIDADES (CX50)
+                            <option {{$product->product_unit == "CX100" ? 'selected' : ''}} value="CX100">CAIXA COM 100 UNIDADES (CX100)
+                            <option {{$product->product_unit == "DISP" ? 'selected' : ''}} value="DISP">DISPLAY (DISP)
+                            <option {{$product->product_unit == "DUZIA" ? 'selected' : ''}} value="DUZIA">DUZIA
+                            <option {{$product->product_unit == "EMBAL" ? 'selected' : ''}} value="EMBAL">EMBALAGEM (EMBAL)
+                            <option {{$product->product_unit == "FARDO" ? 'selected' : ''}} value="FARDO">FARDO
+                            <option {{$product->product_unit == "FOLHA" ? 'selected' : ''}} value="FOLHA">FOLHA
+                            <option {{$product->product_unit == "FRASCO" ? 'selected' : ''}} value="FRASCO">FRASCO
+                            <option {{$product->product_unit == "GALAO" ? 'selected' : ''}} value="GALAO">GALÃO
+                            <option {{$product->product_unit == "GF" ? 'selected' : ''}} value="GF">GARRAFA (GF)
+                            <option {{$product->product_unit == "GRAMAS" ? 'selected' : ''}} value="GRAMAS">GRAMAS
+                            <option {{$product->product_unit == "JOGO" ? 'selected' : ''}} value="JOGO">JOGO
+                            <option {{$product->product_unit == "KG" ? 'selected' : ''}} value="KG">QUILOGRAMA (KG)
+                            <option {{$product->product_unit == "KIT" ? 'selected' : ''}} value="KIT">KIT
+                            <option {{$product->product_unit == "LATA" ? 'selected' : ''}} value="LATA">LATA
+                            <option {{$product->product_unit == "LITRO" ? 'selected' : ''}} value="LITRO">LITRO
+                            <option {{$product->product_unit == "M" ? 'selected' : ''}} value="M">METRO (M)
+                            <option {{$product->product_unit == "M2" ? 'selected' : ''}} value="M2">METRO QUADRADO (M2)
+                            <option {{$product->product_unit == "M3" ? 'selected' : ''}} value="M3">METRO CÚBICO (M3)
+                            <option {{$product->product_unit == "MILHEI" ? 'selected' : ''}} value="MILHEI">MILHEIRO (MILHEI)
+                            <option {{$product->product_unit == "ML" ? 'selected' : ''}} value="ML">MILILITRO (ML)
+                            <option {{$product->product_unit == "MWH" ? 'selected' : ''}} value="MWH">MEGAWATT HORA (MWH)
+                            <option {{$product->product_unit == "PACOTE" ? 'selected' : ''}} value="PACOTE">PACOTE
+                            <option {{$product->product_unit == "PALETE" ? 'selected' : ''}} value="PALETE">PALETE
+                            <option {{$product->product_unit == "PARES" ? 'selected' : ''}} value="PARES">PARES
+                            <option {{$product->product_unit == "PC" ? 'selected' : ''}} value="PC">PEÇA (PC)
+                            <option {{$product->product_unit == "POTE" ? 'selected' : ''}} value="POTE">POTE
+                            <option {{$product->product_unit == "K" ? 'selected' : ''}} value="K">QUILATE (K)
+                            <option {{$product->product_unit == "RESMA" ? 'selected' : ''}} value="RESMA">RESMA (RESMA)
+                            <option {{$product->product_unit == "ROLO" ? 'selected' : ''}} value="ROLO">ROLO
+                            <option {{$product->product_unit == "SACO" ? 'selected' : ''}} value="SACO">SACO
+                            <option {{$product->product_unit == "SACOLA" ? 'selected' : ''}} value="SACOLA">SACOLA
+                            <option {{$product->product_unit == "TAMBOR" ? 'selected' : ''}} value="TAMBOR">TAMBOR
+                            <option {{$product->product_unit == "TANQUE" ? 'selected' : ''}} value="TANQUE">TANQUE
+                            <option {{$product->product_unit == "TON" ? 'selected' : ''}} value="TON">TONELADA (TON)
+                            <option {{$product->product_unit == "TUBO" ? 'selected' : ''}} value="TUBO">TUBO
+                            <option {{$product->product_unit == "UNID" ? 'selected' : ''}} value="UNID">UNIDADE (UNID)
+                            <option {{$product->product_unit == "VASIL" ? 'selected' : ''}} value="VASIL">VASILHAME (VASIL)
+                            <option {{$product->product_unit == "VIDRO" ? 'selected' : ''}} value="VIDRO">VIDRO
+                          </select>
                         </div>
                     </div>
                     <div class="col-md-4 form-group">
@@ -94,6 +151,7 @@
                         <input
                           autocomplete="off"
                           type="text"
+                          step="0.0001"
                           name="product_stock_low"
                           value="{{$product->product_stock_low}}"
                           class="form-control"
@@ -107,7 +165,8 @@
                       <div class="controls">
                         <input
                           autocomplete="off"
-                          type="text"
+                          type="number"
+                          step="0.01"
                           name="product_ipi"
                           value="{{$product->product_ipi}}"
                           class="form-control"
@@ -210,7 +269,7 @@
                         @foreach($taxes as $index => $data)
                         <tr id='tr-{{$index}}'>
                           <td>
-                            <select id='product_tax_state-{{$index}}' name='product_tax_state[]' class='form-control select2'>
+                            <select id='product_tax_state-{{$index}}'  name='product_tax_state[]' class='form-control select2'>
                               <option {{$data['product_tax_state'] == "AC" ? 'selected' : ''}} value='AC'>Acre</option>
                               <option {{$data['product_tax_state'] == "AL" ? 'selected' : ''}} value='AL'>Alagoas</option>
                               <option {{$data['product_tax_state'] == "AP" ? 'selected' : ''}} value='AP'>Amapá</option>
@@ -241,7 +300,7 @@
                             </select>
                           </td>
                           <td>
-                            <input class='form-control' value="{{$data['product_tax_value']}}" id='product_tax_value-{{$index}}' name='product_tax_value[]'>
+                            <input class='form-control' type='number' step='0.01' value="{{$data['product_tax_value']}}" id='product_tax_value-{{$index}}' name='product_tax_value[]'>
                           </td>
                           <td>
                             <a href='javascript:void(0)' onclick='deleteTax({{$index}})' class='text-danger delete'><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i></a>
@@ -329,60 +388,7 @@
         $(".select2").select2();
       });
 
-      $("#id_product_category").select2({
-        placeholder: 'Escolha uma Categoria',
-        ajax: {
-          url: '{{route("product_category.getToSelect")}}',
-          type: 'get',
-          dataType: 'json',
-          delay: 250,
-          processResults: function (data) {
-            return {
-              results: $.map(data, function(obj) {
-                return { id: obj.id, text: obj.name };
-              })
-            };
-          },
-          cache: true
-        }
-      });
-
-      $("#id_stock").select2({
-        placeholder: 'Escolha um tipo',
-        ajax: {
-          url: '{{route("stocks.getToSelect")}}',
-          type: 'get',
-          dataType: 'json',
-          delay: 250,
-          processResults: function (data) {
-            return {
-              results: $.map(data, function(obj) {
-                return { id: obj.id, text: obj.name };
-              })
-            };
-          },
-          cache: true
-        }
-      });
-
-      $("#id_product_type").select2({
-        placeholder: 'Escolha um tipo',
-        ajax: {
-          url: '{{route("product_type.getToSelect")}}',
-          type: 'get',
-          dataType: 'json',
-          delay: 250,
-          processResults: function (data) {
-            return {
-              results: $.map(data, function(obj) {
-                return { id: obj.id, text: obj.name };
-              })
-            };
-          },
-          cache: true
-        }
-      });
-
+      
       function updateProducts(){
         $.ajax({
           url : "{{route('products.update', $product->id_product)}}",
@@ -439,7 +445,7 @@
                       +"</select>"
                     +"</td>"
                     +"<td>"
-                      +"<input class='form-control' id='product_tax_value-"+count+"' name='product_tax_value[]'>"
+                      +"<input class='form-control' type='number' step='0.01' id='product_tax_value-"+count+"' name='product_tax_value[]'>"
                     +"</td>"
                     +"<td>"
                       +"<a href='javascript:void(0)' onclick='deleteTax("+count+")' class='text-danger delete'><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i></a>"
@@ -454,6 +460,62 @@
       function deleteTax(id){
         $("#tr-"+id).remove();
       }
+      $( document ).ready(function() {
+        $("#product_unit").select2()
+        $("#id_product_category").select2({
+          placeholder: 'Escolha uma Categoria',
+          ajax: {
+            url: '{{route("product_category.getToSelect")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+              return {
+                results: $.map(data, function(obj) {
+                  return { id: obj.id, text: obj.name };
+                })
+              };
+            },
+            cache: true
+          }
+        });
+        
+        $("#id_stock").select2({
+          placeholder: 'Escolha um tipo',
+          ajax: {
+            url: '{{route("stocks.getToSelect")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+              return {
+                results: $.map(data, function(obj) {
+                  return { id: obj.id, text: obj.name };
+                })
+              };
+            },
+            cache: true
+          }
+        });
 
+        $("#id_product_type").select2({
+          placeholder: 'Escolha um tipo',
+          ajax: {
+            url: '{{route("product_type.getToSelect")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+              return {
+                results: $.map(data, function(obj) {
+                  return { id: obj.id, text: obj.name };
+                })
+              };
+            },
+            cache: true
+          }
+        });
+        });
+      
     </script>
 @endpush

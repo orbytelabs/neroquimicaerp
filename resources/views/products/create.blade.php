@@ -33,7 +33,9 @@
                         <div class="controls">
                             <input
                               autocomplete="off"
-                              type="number"
+                              type="text"
+                              pattern="\d*"
+                              maxlength="8"
                               name="product_ncm"
                               class="form-control"
                               required
@@ -47,6 +49,8 @@
                         <input
                           autocomplete="off"
                           type="text"
+                          pattern="\d*"
+                          maxlength="7"
                           name="product_cest"
                           class="form-control"
                           required
@@ -73,14 +77,79 @@
                     <div class="col-md-4 form-group">
                       <label>Unidade<span class="text-danger">*</span></label>
                       <div class="controls">
-                        <input
+                        <!-- <input
                           autocomplete="off"
                           type="text"
                           name="product_unit"
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
-                        />
+                        /> -->
+
+                        <select autocomplete="off" id="product_unit" name="product_unit" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
+                          </option>
+                          <option value="AMPOLA">AMPOLA
+                          <option value="BALDE">BALDE
+                          <option value="BANDEJ">BANDEJA (BANDEJ)
+                          <option value="BARRA">BARRA
+                          <option value="BISNAG">BISNAGA (BISNAG)
+                          <option value="BLOCO">BLOCO
+                          <option value="BOBINA">BOBINA
+                          <option value="BOMB">BOMBONA (BOMB)
+                          <option value="CAPS">CAPSULA (CAPS)
+                          <option value="CART">CARTELA (CART)
+                          <option value="CENTO">CENTO
+                          <option value="CJ">CONJUNTO (CJ)
+                          <option value="CM">CENTIMETRO (CM)
+                          <option value="CM2">CENTIMETRO QUADRADO (CM2)
+                          <option value="CX">CAIXA (CX)
+                          <option value="CX2">CAIXA COM 2 UNIDADES (CX2)
+                          <option value="CX3">CAIXA COM 3 UNIDADES (CX3)
+                          <option value="CX5">CAIXA COM 5 UNIDADES (CX5)
+                          <option value="CX10">CAIXA COM 10 UNIDADES (CX10)
+                          <option value="CX15">CAIXA COM 15 UNIDADES (CX15)
+                          <option value="CX20">CAIXA COM 20 UNIDADES (CX20)
+                          <option value="CX25">CAIXA COM 25 UNIDADES (CX25)
+                          <option value="CX50">CAIXA COM 50 UNIDADES (CX50)
+                          <option value="CX100">CAIXA COM 100 UNIDADES (CX100)
+                          <option value="DISP">DISPLAY (DISP)
+                          <option value="DUZIA">DUZIA
+                          <option value="EMBAL">EMBALAGEM (EMBAL)
+                          <option value="FARDO">FARDO
+                          <option value="FOLHA">FOLHA
+                          <option value="FRASCO">FRASCO
+                          <option value="GALAO">GALÃO
+                          <option value="GF">GARRAFA (GF)
+                          <option value="GRAMAS">GRAMAS
+                          <option value="JOGO">JOGO
+                          <option value="KG">QUILOGRAMA (KG)
+                          <option value="KIT">KIT
+                          <option value="LATA">LATA
+                          <option value="LITRO">LITRO
+                          <option value="M">METRO (M)
+                          <option value="M2">METRO QUADRADO (M2)
+                          <option value="M3">METRO CÚBICO (M3)
+                          <option value="MILHEI">MILHEIRO (MILHEI)
+                          <option value="ML">MILILITRO (ML)
+                          <option value="MWH">MEGAWATT HORA (MWH)
+                          <option value="PACOTE">PACOTE
+                          <option value="PALETE">PALETE
+                          <option value="PARES">PARES
+                          <option value="PC">PEÇA (PC)
+                          <option value="POTE">POTE
+                          <option value="K">QUILATE (K)
+                          <option value="RESMA">RESMA (RESMA)
+                          <option value="ROLO">ROLO
+                          <option value="SACO">SACO
+                          <option value="SACOLA">SACOLA
+                          <option value="TAMBOR">TAMBOR
+                          <option value="TANQUE">TANQUE
+                          <option value="TON">TONELADA (TON)
+                          <option value="TUBO">TUBO
+                          <option value="UNID">UNIDADE (UNID)
+                          <option value="VASIL">VASILHAME (VASIL)
+                          <option value="VIDRO">VIDRO
+                        </select>
                       </div>
                     </div>
                     <div class="col-md-4 form-group">
@@ -88,7 +157,8 @@
                       <div class="controls">
                         <input
                           autocomplete="off"
-                          type="text"
+                          type="number"
+                          step="0.0001"
                           name="product_stock_low"
                           class="form-control"
                           required
@@ -101,9 +171,11 @@
                       <div class="controls">
                         <input
                           autocomplete="off"
-                          type="text"
+                          type="number"
                           name="product_ipi"
                           class="form-control"
+                          maxlength="6"
+                          step="0.01"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
@@ -125,6 +197,7 @@
                     ></textarea>
                   </div>
                 </div>
+                
 
                   <div class="mb-3 row">
                     <div class="col-md-3 form-group">
@@ -167,7 +240,7 @@
                           </select>
                       </div>
                   </div>
-                  
+
                 </div>
                 <div class="row mb-3">
                   <div class="col-md-12">
@@ -178,7 +251,7 @@
                   </div>
                 </div>
 
-                <div class="row">
+                <div class="row mt-3">
                   <h5>Imposto ICMS</h5>
                   <div class="col-md-12">
                     <table class="table table-striped table-bordered no-wrap">
@@ -199,7 +272,6 @@
                     </table>
                   </div>
                 </div>
-
 <!--
                   <div class="mb-3 form-group">
                     <label>Permissões <span class="text-danger">*</span></label>
@@ -292,7 +364,7 @@
           cache: true
         }
       });
-
+      $("#product_unit").select2({})
       $("#id_stock").select2({
         placeholder: 'Escolha um estoque',
         ajax: {
@@ -385,7 +457,7 @@
                       +"</select>"
                     +"</td>"
                     +"<td>"
-                      +"<input class='form-control' id='product_tax_value-"+count+"' name='product_tax_value[]'>"
+                      +"<input type='number' step='0.01' class='form-control' id='product_tax_value-"+count+"' name='product_tax_value[]'>"
                     +"</td>"
                     +"<td>"
                       +"<a href='javascript:void(0)' onclick='deleteTax("+count+")' class='text-danger delete'><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i></a>"
