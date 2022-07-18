@@ -30,13 +30,16 @@ class CostCenterController extends Controller
     }
 
     public function list(Request $request){
-        $cost = costCenter::all();
+        $data = costCenter::selectRaw("*");
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($cost),
-            "recordsFiltered" => count($cost),
-            'data' => $cost,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;

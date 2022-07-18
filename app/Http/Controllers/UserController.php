@@ -27,16 +27,18 @@ class UserController extends Controller
     }
 
     public function list(Request $request){
-        $users = User::selectRaw('id_user, user_f_name, user_img, user_s_name, user_email, user_cpf, DATE_FORMAT(sys_users.created_at, "%d/%m/%Y") as created_at_format')
+        $data = User::selectRaw('id_user, user_f_name, user_img, user_s_name, user_email, user_cpf, DATE_FORMAT(sys_users.created_at, "%d/%m/%Y") as created_at_format')
         ->selectRaw('status_description')
-        ->leftJoin('sys_status', 'sys_users.id_status', '=', 'sys_status.id_status')
-        ->get()->toArray();
+        ->leftJoin('sys_status', 'sys_users.id_status', '=', 'sys_status.id_status');
         
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
+
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($users),
-            "recordsFiltered" => count($users),
-            'data' => $users,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;
@@ -246,5 +248,23 @@ class UserController extends Controller
         }
 
         return false;
+    }
+
+    public function getSellers(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = User::selectRaw('sys_users.id_user as id, CONCAT(user_f_name, " ",user_s_name) as name')
+        ->join('sys_users_access as ua', 'ua.id_user', '=', 'sys_users.id_user')
+        ->join('sys_routes as r', 'r.id_route', '=', 'ua.id_route')
+        ->whereRaw('CONCAT(user_f_name, " ",user_s_name) like "%'.$search.'%"')
+        ->where(function($query){
+            $query->where('route', 'seller')
+            ->orWhere('route', 'all');
+        })
+        ->get();
+        
+        return response()->json($data);
     }
 }

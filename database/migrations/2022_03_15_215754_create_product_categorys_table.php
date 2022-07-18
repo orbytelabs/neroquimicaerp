@@ -17,7 +17,7 @@ return new class extends Migration
             $table->increments('id_product_category');
             $table->char('product_category_name', 45);
             $table->integer('product_category_active');
-            $table->integer('product_category_depreciation');
+            $table->float('product_category_depreciation', 6, 4);
             $table->integer('product_category_lifespan');
             $table->integer('created_by')->unsigned();
 

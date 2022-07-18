@@ -24,13 +24,16 @@ class ClientsController extends Controller
 
     public function list(Request $request){
         
-        $clients = Clients::all();
+        $data = Clients::selectRaw('sys_clients.*');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($clients),
-            "recordsFiltered" => count($clients),
-            'data' => $clients,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;
@@ -51,6 +54,7 @@ class ClientsController extends Controller
         if(isset($input['make_provider']) && $input['make_provider'] == 'on'){
             $provider = [
                 'provider_name' => isset($input['client_name']) ? $input['client_name'] : null,
+                'provider_cnpj' => isset($input['client_cnpj']) ? $input['client_cnpj'] : null,
                 'provider_corporate_name' => isset($input['client_corporate_name']) ? $input['client_corporate_name'] : null,
                 'provider_ie' => isset($input['client_ie']) ? $input['client_ie'] : null,
                 'provider_cep' => isset($input['client_cep']) ? $input['client_cep'] : null,
@@ -105,7 +109,9 @@ class ClientsController extends Controller
     }
 
     public function show($client_id){
-        $Client = Clients::find($client_id);
+        $Client = Clients::leftJoin('sys_client_contacts as cc', 'cc.id_client', '=', 'sys_clients.id_client')
+        ->where('sys_clients.id_client', $client_id)
+        ->orderBy('client_contact_main', 'desc')->first();
 
         return $Client;
     }
@@ -121,5 +127,17 @@ class ClientsController extends Controller
         }
 
         return view("clients.index");
+    }
+
+    public function getClients(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = Clients::selectRaw('id_client as id, client_name as name')
+        ->whereRaw('client_name like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
     }
 }

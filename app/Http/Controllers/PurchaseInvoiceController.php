@@ -101,6 +101,7 @@ class PurchaseInvoiceController extends Controller
                     'purchase_invoice_product_val_un' => $input['purchase_invoice_product_val_un'][$index],
                     'purchase_invoice_product_val_total' => $input['purchase_invoice_product_val_total'][$index],
                     'purchase_invoice_product_scims' => $input['purchase_invoice_product_scims'][$index],
+                    'purchase_invoice_product_alo_ipi' => $input['purchase_invoice_product_ipi'][$index],
                     'purchase_invoice_product_val_icms' => $input['purchase_invoice_product_val_icms'][$index],
                     'purchase_invoice_product_alo_icms' => $input['purchase_invoice_product_alo_icms'][$index],
                 ]);
@@ -110,6 +111,8 @@ class PurchaseInvoiceController extends Controller
                     'product_batch_price' => $input['purchase_invoice_product_val_un'][$index],
                     'product_batch_qty' => $input['purchase_invoice_product_qty'][$index],
                     'product_batch_act_qty' => $input['purchase_invoice_product_qty'][$index],
+                    'product_batch_ipi' => $input['purchase_invoice_product_ipi'][$index],
+                    'product_batch_icms' => $input['purchase_invoice_product_alo_icms'][$index],
                     'id_product' => $data,
                     'id_stock' => $PurchaseRequest->stock_id,
                     'product_bacth_validity' => $input['product_bacth_validity'][$index],

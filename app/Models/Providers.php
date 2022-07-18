@@ -31,6 +31,7 @@ class Providers extends Model
    'provider_address_city',     
    'provider_address_state',     
    'provider_address_country',   
+   'provider_cnpj',
    'provider_active',           
    'created_at',              
    'created_by'               
@@ -53,6 +54,7 @@ class Providers extends Model
    'provider_address_city'     => 'string',
    'provider_address_state'    => 'string',
    'provider_address_country'   => 'string',
+   'provider_cnpj' => 'string',
    'provider_active'           => 'integer',
    'created_at'                => 'datetime',
    'created_by'                => 'integer',

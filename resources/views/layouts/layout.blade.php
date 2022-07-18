@@ -285,7 +285,7 @@
                                     <div class="notify" id="notification-alert">
                                     <!-- <span class="heartbit"></span> 
                                     <span class="point"></span> -->
-                                </div>
+                                    </div>
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end mailbox dropdown-menu-animate-up">
                                     <ul class="list-style-none">
@@ -520,6 +520,20 @@
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('contracts.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-briefcase"></i>
                                     <span class="hide-menu">Contratos</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('quotations.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Ordem de venda</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sales.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Gerenciar vendas</span>
                                 </a>
                             </li>
 

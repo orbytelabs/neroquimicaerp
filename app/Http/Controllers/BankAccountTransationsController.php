@@ -24,13 +24,16 @@ class BankAccountTransationsController extends Controller
         $transations = BankAccountTransations::
         selectRaw('id_bank_account_transation, DATE_FORMAT(bank_account_transation_date, "%d/%m/%Y") as custom_date')
         ->selectRaw('bank_account_transation_description, bank_account_transation_value, bank_account_transation_type')
-        ->where('id_bank_account', $bank_account_id)->get()->toArray();
+        ->where('id_bank_account', $bank_account_id);
+
+        $pre_data = $transations->get()->toArray();
+        $data = $transations->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($transations),
-            "recordsFiltered" => count($transations),
-            'data' => $transations,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;

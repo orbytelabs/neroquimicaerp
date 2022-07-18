@@ -1,0 +1,1302 @@
+@extends('layouts.layout')
+@push('css')
+
+@endpush
+@section('content')
+<div class="row">
+  <!-- Column -->
+    <div class="col-lg-12 col-xl-12 col-md-12">
+        <div class="card mx-2">
+            <div class="card-body">
+                <h4 class="card-title">Cotação</h4>
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="nav nav-tabs mb-3">
+                            <li class="nav-item">
+                                <a id="menu-1" onClick="javascript:void(0);" data-toggle="tab" aria-expanded="true" class="nav-link active">
+                                    <span class="d-none d-lg-block">Informações</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a id="menu-2" href="javascript:void(0);" data-toggle="tab" aria-expanded="false" class="nav-link">
+                                    <span class="d-none d-lg-block">Cliente</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a id="menu-3" href="javascript:void(0);" data-toggle="tab" aria-expanded="false" class="nav-link">
+                                    <span class="d-none d-lg-block">Entrega</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a id="menu-4" href="javascript:void(0);" data-toggle="tab" aria-expanded="false" class="nav-link">
+                                    <span class="d-none d-lg-block">Pagamento</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a id="menu-5" href="javascript:void(0);" data-toggle="tab" aria-expanded="false" class="nav-link">
+                                    <span class="d-none d-lg-block">Produtos</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a id="menu-6" href="javascript:void(0);" data-toggle="tab" aria-expanded="false" class="nav-link">
+                                    <span class="d-none d-lg-block">Geral</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <form id="form-quotation">
+                        @csrf
+                        <div class="col-md-12">
+                            <div class="tab-content">
+                                <!-- Informações da cotação -->
+                                <div class="tab-pane show active" id="tab-1">
+                                    <input type="hidden" id="id_quotation" value="{{$quotation->id_quotation}}" name="id_quotation">
+                                    <div class="row mt-2">
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Nª da cotação</label>
+                                            <input disabled class="form-control" id="quotation_code_ex" value="{{$quotation->quotation_code}}">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Data da cotação</label>
+                                            <input class="form-control" type="date" required id="quotation_date" value="{{date_format($quotation->quotation_date, 'Y-m-d')}}" name="quotation_date" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Validade</label>
+                                            <input class="form-control" type="date" required id="quotation_validation_date" value="{{date_format($quotation->quotation_validation_date, 'Y-m-d')}}" name="quotation_validation_date" value="">
+                                        </div>
+
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Vendedor</label>
+                                            <select class="form-control select2" required id="id_seller" value="{{$quotation->id_seller}}" name="id_seller">
+                                                @if($quotation->seller)
+                                                <option value="{{$quotation->seller->id_user}}" selected>{{$quotation->seller->user_f_name." ".$quotation->seller->user_s_name}}</option>
+                                                @endif
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Regime Financeiro</label>
+                                            <select class="form-control select2" required id="quotation_financial_regime" name="quotation_financial_regime">
+                                                <option {{$quotation->quotation_financial_regime == 0 ? 'selected' : ''}} value="0">NORMAL</option>
+                                                <option {{$quotation->quotation_financial_regime == 1 ? 'selected' : ''}} value="1">SEM FINANCEIRO</option>
+                                                <option {{$quotation->quotation_financial_regime == 2 ? 'selected' : ''}} value="2">SEM FINANCEIRO INVERTIDO</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- FIM Informações da cotação -->
+                                <!-- Informações do cliente -->
+                                <div class="tab-pane" id="tab-2">
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Cliente</label>
+                                            <select class="form-control select2" id="id_client" value="" name="id_client">
+                                                @if($quotation->client)
+                                                <option value="{{$quotation->client->id_client}}" selected>{{$quotation->client->client_name}}</option>
+                                                @endif
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>CNPJ</label>
+                                            <input disabled class="form-control" id="client_cnpj" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>IE</label>
+                                            <input disabled class="form-control" id="client_ie" value="">
+                                        </div>
+
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Contato</label>
+                                            <input disabled class="form-control" id="client_contact_name" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Telefone</label>
+                                            <input disabled class="form-control" id="client_contact_phone" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>E-mail</label>
+                                            <input disabled class="form-control" id="client_contact_email" value="">
+                                        </div>
+
+                                        <div class="col-md-6 mb-3 form-group">
+                                            <label>Endereço</label>
+                                            <input disabled class="form-control" id="client_address" value="">
+                                        </div>
+
+                                        <input type="hidden" id="client_state" value="">
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab-3">
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Forma de entrega</label>
+                                            <select class="form-control select2" id="quotation_delivery_method" value="{{$quotation->quotation_delivery_method}}" name="quotation_delivery_method">
+                                                <option {{$quotation->quotation_delivery_method == 1 ? 'selected' : ''}} value="1">Frete FOP</option>
+                                                <option {{$quotation->quotation_delivery_method == 2 ? 'selected' : ''}} value="2">Frete CIF</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Prazo de entrega</label>
+                                            <input class="form-control" type="number" id="quotation_delivery_time" value="{{$quotation->quotation_delivery_time}}" name="quotation_delivery_time" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Valor do Frete</label>
+                                            <input type="number" class="form-control" id="quotation_delivery_price" value="{{$quotation->quotation_delivery_price}}" name="quotation_delivery_price" value="">
+                                        </div>
+
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Transportadora</label>
+                                            <select class="form-control select2" id="id_shipping" name="id_shipping">
+                                                @if($quotation->shipping)
+                                                <option value="{{$quotation->shipping->id_shipping}}" selected>{{$quotation->shipping->shipping_name}}</option>
+                                                @endif
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>CNPJ</label>
+                                            <input disabled class="form-control" id="shipping_cnpj" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>IE</label>
+                                            <input disabled class="form-control" id="shipping_ie" value="">
+                                        </div>
+
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Contato</label>
+                                            <input disabled class="form-control" id="shipping_contact_name" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Telefone</label>
+                                            <input disabled class="form-control" id="shipping_contact_phone" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>E-mail</label>
+                                            <input disabled class="form-control" id="shipping_contact_email" value="">
+                                        </div>
+
+                                        <div class="col-md-6 mb-3 form-group">
+                                            <label>Endereço</label>
+                                            <input disabled class="form-control" id="shipping_address" value="">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab-4">
+                                    <div class="row">
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Condição de pagamento</label>
+                                            <input class="form-control" id="quotation_payment_terms" value="{{$quotation->quotation_payment_terms}}" name="quotation_payment_terms" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Metodo de pagamento</label>
+                                            <select class="form-control select2" id="quotation_payment_method" value="{{$quotation->quotation_payment_method}}" name="quotation_payment_method">
+                                                <option {{$quotation->quotation_payment_method == 1 ? 'selected' : ''}} value="1">Dinheiro</option>
+                                                <option {{$quotation->quotation_payment_method == 2 ? 'selected' : ''}} value="2">Cartao</option>
+                                                <option {{$quotation->quotation_payment_method == 3 ? 'selected' : ''}} value="3">Boleto</option>
+                                                <option {{$quotation->quotation_payment_method == 4 ? 'selected' : ''}} value="4">Cheque</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
+                                            <label>Desconto</label>
+                                            <input type="number" class="form-control" id="quotation_payment_discount" value="{{$quotation->quotation_payment_discount}}" name="quotation_payment_discount" value="">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab-5">
+                                    <div class="row">
+                                        <input type="hidden" id="id_quotation_product" value="">
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Produto</label>
+                                            <select class="form-control select2" id="id_product" name="id_product">
+                                                
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Lote</label>
+                                            <select class="form-control select2" id="id_product_batch" name="id_product_batch">
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>CEST</label>
+                                            <input class="form-control" id="quotation_product_cest" name="quotation_product_cest" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>CFOP</label>
+                                            <input class="form-control" id="quotation_product_cfop" name="quotation_product_cfop" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>GTIN</label>
+                                            <input class="form-control" id="quotation_product_gtin" name="quotation_product_gtin" value="">
+                                        </div>
+
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>CSOSN</label>
+                                            <input class="form-control" id="quotation_product_csosn" name="quotation_product_csosn" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Quantidade</label>
+                                            <input class="form-control" type="number" id="quotation_product_quantity" name="quotation_product_quantity" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Valor de compra</label>
+                                            <input class="form-control calculateTotal" type="number" id="quotation_product_purchase_price" name="quotation_product_purchase_price" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Diluição</label>
+                                            <input class="form-control calculateTotal" type="number" id="quotation_product_dilution" name="quotation_product_dilution" value="">
+                                        </div>
+
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Impostos (%)</label>
+                                            <input class="form-control calculateTotal" type="number" id="quotation_product_tax" name="quotation_product_tax" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>ALIQ ICMS</label>
+                                            <input class="form-control" type="number" id="quotation_product_icms" name="quotation_product_icms" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>ALIQ IPI</label>
+                                            <input class="form-control" type="number" id="quotation_product_ipi" name="quotation_product_ipi" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Comissão Vendedor</label>
+                                            <input class="form-control calculateTotal" type="number" id="quotation_product_seller_commission" name="quotation_product_seller_commission" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Taxa Administrativa (%)</label>
+                                            <input class="form-control calculateTotal" type="number" id="quotation_product_admin_tax" name="quotation_product_admin_tax" value="">
+                                        </div>
+
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Embalagem</label>
+                                            <input class="form-control calculateTotal" type="number" id="quotation_product_packing_price" name="quotation_product_packing_price" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Despesas Extras</label>
+                                            <input class="form-control calculateTotal" type="number" id="quotation_product_expenses" name="quotation_product_expenses" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Frete</label>
+                                            <input class="form-control calculateTotal" type="number" id="quotation_product_shipping_price" name="quotation_product_shipping_price" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Custo Total</label>
+                                            <input class="form-control" type="number" disabled id="quotation_product_total_price_view" value="">
+                                            <input class="form-control" type="hidden" id="quotation_product_total_price" name="quotation_product_total_price" value="">
+                                        </div>
+                                        
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Lucro (%)</label>
+                                            <input class="form-control" disabled id="quotation_product_profit_percentage_view" value="">
+                                            <input class="form-control" type="hidden" id="quotation_product_profit_percentage" name="quotation_product_profit_percentage" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Lucro</label>
+                                            <input class="form-control" disabled id="quotation_product_profit_view" value="">
+                                            <input class="form-control" type="hidden" id="quotation_product_profit" name="quotation_product_profit" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Valor de Venda</label>
+                                            <input class="form-control calculateTotal" type="number" id="quotation_product_sale_price" name="quotation_product_sale_price" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <button type="button" id="btn-add-product" onclick="addProduct()" class="btn btn-info mt-4 rounded-pill px-4">Adicionar Produto</button>
+                                            <button style="display: none;" type="button" id="btn-update-product" onclick="updateProduct()" class="btn btn-info mt-4 rounded-pill px-4">Atualizar Produto</button>
+                                        </div>
+
+                                        <hr>
+
+                                        <table class="table table-bordered nowrap display">
+                                            <thead>
+                                                <tr>
+                                                    <th>Produto</th>
+                                                    <th>Lote</th>
+                                                    <th>CEST</th>
+                                                    <th>CFOP</th>
+                                                    <th>GTIN</th>
+                                                    <th>CSOSN</th>
+                                                    <th>Quantidade</th>
+                                                    <th>Compra</th>
+                                                    <th>Diluição</th>
+                                                    <th>Impostos</th>
+                                                    <th>ICMS</th>
+                                                    <th>IPI</th>
+                                                    <th>Comissão</th>
+                                                    <th>Taxa Adm</th>
+                                                    <th>Embalagem</th>
+                                                    <th>Despesas</th>
+                                                    <th>Frete</th>
+                                                    <th>Custo Total</th>
+                                                    <th>Lucro (%)</th>
+                                                    <th>Lucro</th>
+                                                    <th>Venda</th>
+                                                    <th>Total</th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="table-products">
+                                                @foreach($products as $index => $data)
+                                                    <tr id="tr-'value['id_quotation_product']'">
+                                                        <td>{{$data['products']['product_name']}}</td>
+                                                        <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
+                                                        <td>{{$data['quotation_product_cest']}}</td>
+                                                        <td>{{$data['quotation_product_cfop']}}</td>
+                                                        <td>{{$data['quotation_product_gtin']}}</td>
+                                                        <td>{{$data['quotation_product_csosn']}}</td>
+                                                        <td>{{$data['quotation_product_quantity']}}</td>
+                                                        <td>{{$data['quotation_product_purchase_price']}}</td>
+                                                        <td>{{$data['quotation_product_dilution']}}</td>
+                                                        <td>{{$data['quotation_product_tax']}}</td>
+                                                        <td>{{$data['quotation_product_icms']}}</td>
+                                                        <td>{{$data['quotation_product_ipi']}}</td>
+                                                        <td>{{$data['quotation_product_seller_commission']}}</td>
+                                                        <td>{{$data['quotation_product_admin_tax']}}</td>
+                                                        <td>{{$data['quotation_product_packing_price']}}</td>
+                                                        <td>{{$data['quotation_product_expenses']}}</td>
+                                                        <td>{{$data['quotation_product_shipping_price']}}</td>
+                                                        <td>{{$data['quotation_product_total_price']}}</td>
+                                                        <td>{{$data['quotation_product_profit_percentage']}}'</td>
+                                                        <td>{{$data['quotation_product_profit']}}</td>
+                                                        <td>{{$data['quotation_product_sale_price']}}</td>
+                                                        <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
+                                                        <td>
+                                                            <div class="action-btn" style="float: right; font-size: 22px;">
+                                                                <a href="javascript:void(0);" onclick="editProduct({{$data['id_quotation_product']}})" class="text-primary edit">
+                                                                    <i class="mdi mdi-eye"></i>
+                                                                </a>
+                                                                <a href="javascript:void(0);" onclick="openModalDeleteProduct({{$data['id_quotation_product']}})" class="text-danger delete ms-2">
+                                                                    <i class="mdi mdi-delete"></i>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab-6">
+                                    <div class="row">
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Nª da cotação</label>
+                                            <input class="form-control" id="quotation_code_ex_view" disabled value="">
+                                        </div>
+                                        <div class="col-md-2 mb-3 form-group">
+                                            <label>Data da cotação</label>
+                                            <input class="form-control" type="date" id="quotation_date_view" disabled value="">
+                                        </div>
+                                        <div class="col-md-2 mb-3 form-group">
+                                            <label>Validade</label>
+                                            <input class="form-control" type="date" id="quotation_validation_date_view" disabled value="">
+                                        </div>
+
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Vendedor</label>
+                                            <input class="form-control" id="id_seller_view" disabled>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Regime Financeiro</label>
+                                            <select class="form-control select2" id="quotation_financial_regime_view" disabled>
+                                                <option value="0">NORMAL</option>
+                                                <option value="1">SEM FINANCEIRO</option>
+                                                <option value="2">SEM FINANCEIRO INVERTIDO</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Cliente</label>
+                                            <input class="form-control" id="id_client_view" disabled>
+                                        </div>
+
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Contato</label>
+                                            <input disabled class="form-control" id="client_contact_name_view">
+                                        </div>
+
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Telefone</label>
+                                            <input disabled class="form-control" id="client_contact_phone_view" value="">
+                                        </div>
+
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>E-mail</label>
+                                            <input disabled class="form-control" id="client_contact_email_view" value="">
+                                        </div>
+                                        
+                                        <div class="col-md-8 mb-3 form-group">
+                                            <label>Endereço</label>
+                                            <input disabled class="form-control" id="client_address_view" value="">
+                                        </div>
+                                        
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Forma de entrega</label>
+                                            <select class="form-control select2" id="quotation_delivery_method_view" disabled >
+                                                <option value="1">Frete FOP</option>
+                                                <option value="2">Frete CIF</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Prazo de entrega</label>
+                                            <input class="form-control" type="number" id="quotation_delivery_time_view" disabled value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Valor do Frete</label>
+                                            <input type="number" class="form-control" id="quotation_delivery_price_view" disabled value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Transportadora</label>
+                                            <input class="form-control" disabled id="id_shipping_view" name="id_shipping">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Condição de pagamento</label>
+                                            <input class="form-control" id="quotation_payment_terms_view" disabled value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Metodo de pagamento</label>
+                                            <select class="form-control select2" id="quotation_payment_method_view" disabled>
+                                                <option value="1">Dinheiro</option>
+                                                <option value="2">Cartao</option>
+                                                <option value="3">Boleto</option>
+                                                <option value="4">Cheque</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Desconto</label>
+                                            <input type="number" class="form-control" id="quotation_payment_discount_view" disabled value="">
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <table class="table table-bordered nowrap display">
+                                        <thead>
+                                            <tr>
+                                                <th>Produto</th>
+                                                <th>Lote</th>
+                                                <th>CEST</th>
+                                                <th>CFOP</th>
+                                                <th>CSOSN</th>
+                                                <th>Quantidade</th>
+                                                <th>Compra</th>
+                                                <th>Diluição</th>
+                                                <th>Impostos</th>
+                                                <th>ICMS</th>
+                                                <th>IPI</th>
+                                                <th>Comissão</th>
+                                                <th>Taxa Adm</th>
+                                                <th>Embalagem</th>
+                                                <th>Despesas</th>
+                                                <th>Frete</th>
+                                                <th>Custo Total</th>
+                                                <th>Lucro (%)</th>
+                                                <th>Lucro</th>
+                                                <th>Venda</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="table-products-view">
+                                            @foreach($products as $index => $data)
+                                                <tr id="tr-'value['id_quotation_product']'">
+                                                    <td>{{$data['products']['product_name']}}</td>
+                                                    <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
+                                                    <td>{{$data['quotation_product_cest']}}</td>
+                                                    <td>{{$data['quotation_product_cfop']}}</td>
+                                                    <td>{{$data['quotation_product_gtin']}}</td>
+                                                    <td>{{$data['quotation_product_csosn']}}</td>
+                                                    <td>{{$data['quotation_product_quantity']}}</td>
+                                                    <td>{{$data['quotation_product_purchase_price']}}</td>
+                                                    <td>{{$data['quotation_product_dilution']}}</td>
+                                                    <td>{{$data['quotation_product_tax']}}</td>
+                                                    <td>{{$data['quotation_product_icms']}}</td>
+                                                    <td>{{$data['quotation_product_ipi']}}</td>
+                                                    <td>{{$data['quotation_product_seller_commission']}}</td>
+                                                    <td>{{$data['quotation_product_admin_tax']}}</td>
+                                                    <td>{{$data['quotation_product_packing_price']}}</td>
+                                                    <td>{{$data['quotation_product_expenses']}}</td>
+                                                    <td>{{$data['quotation_product_shipping_price']}}</td>
+                                                    <td>{{$data['quotation_product_total_price']}}</td>
+                                                    <td>{{$data['quotation_product_profit_percentage']}}'</td>
+                                                    <td>{{$data['quotation_product_profit']}}</td>
+                                                    <td>{{$data['quotation_product_sale_price']}}</td>
+                                                    <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="text-xs-right mt-2">
+                                <button type="submit" class="btn btn-info rounded-pill px-4">Proximo</button>
+                                <a href="javascript:void(0)" onclick="previousTab();">
+                                    <button type="button" class="btn btn-secondary rounded-pill px-4">
+                                        Voltar
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+  <!-- Column -->
+</div>
+
+<!-- Modal adicionar cheques -->
+<div id="modal-delete-product" class="modal fade" tabindex="-1"
+    aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-id_quotation_product">
+            <div class="modal-header modal-colored-header bg-danger text-white">
+                <h4 class="modal-title" id="danger-header-modalLabel">Deletar Produto
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0">Cuidado</h5>
+                <p>Ao deletar um produto, todos os dados atrelados a ele serão apagados junto.
+                </p>
+                <p>Realmente deseja seguir com essa ação?.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="deleteProduct()" class="btn btn-danger font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<!-- Modal adicionar cheques -->
+<div id="modal-check" class="modal fade" tabindex="-1"
+    aria-labelledby="info-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-colored-header bg-info text-white">
+                <h4 class="modal-title" id="info-header-modalLabel">Dados de pagamento via cheque
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="form-store-check">
+                @csrf
+                <div class="modal-body" id="div-modal-check">
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="storeCheck()" class="btn btn-info font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+@endsection
+@push('scripts')
+    <!-- All Jquery -->
+    <!-- -------------------------------------------------------------- -->
+    <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
+    <!-- Bootstrap tether Core JavaScript -->
+    <script src="{{url('/js/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
+    <!-- apps -->
+    <script src="{{url('/js/app.min.js')}}"></script>
+    <script src="{{url('/js/app.init.js')}}"></script>
+    <script src="{{url('/js/app-style-switcher.js')}}"></script>
+    <!-- slimscrollbar scrollbar JavaScript -->
+    <script src="{{url('/js/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js')}}"></script>
+    <script src="{{url('/js/extra-libs/sparkline/sparkline.js')}}"></script>
+    <!--Wave Effects -->
+    <script src="{{url('/js/waves.js')}}"></script>
+    <!--Menu sidebar -->
+    <script src="{{url('/js/sidebarmenu.js')}}"></script>
+    <!--Custom JavaScript -->
+    <script src="{{url('/js/feather.min.js')}}"></script>
+    <script src="{{url('/js/custom.min.js')}}"></script>
+    <script src="{{url('/js/extra-libs/jqbootstrapvalidation/validation.js')}}"></script>
+    <!-- Toast mensages -->
+    <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
+    <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
+    <script src="{{url('/js/notification-toast.js')}}"></script>
+    <!-- mask cpf -->
+    <script src="{{url('/js/libs/inputmask/dist/min/jquery.inputmask.bundle.min.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.date.extensions.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/jquery.inputmask.js')}}"></script>
+    <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
+    <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
+    <script src="{{url('/js/jquery.md5.js')}}"></script>
+    <!-- select2 -->
+
+    <script>
+    !(function (window, document, $) {
+        "use strict";
+        $("#form-quotation input,select,textarea").not("[type=submit]").jqBootstrapValidation({
+          preventSubmit: true,
+          submitSuccess: function($form, event){
+            event.preventDefault();
+            updateQuotation();
+          }
+        });
+    })(window, document, jQuery);
+
+    $(function(){
+        $(".select2").select2();
+        tab = 1;
+
+        setTimeout(() => {
+            $.ajax({
+                url : "/shippings/"+$('#id_shipping').val()+"/show",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#shipping_cnpj").val(data.shipping_cnpj).change();
+                $("#shipping_ie").val(data.shipping_ie).change();
+                $("#shipping_contact_name").val(data.shipping_contact_name).change();
+                $("#shipping_contact_phone").val(data.shipping_contact_phone).change();
+                $("#shipping_contact_email").val(data.shipping_contact_email).change();
+                $("#shipping_address").val(data.shipping_address_street+", "+data.shipping_address_number+" - "+data.shipping_address_district+" - "+data.shipping_address_state).change();
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+            
+            $.ajax({
+                url : "/clients/"+$('#id_client').val()+"/show",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#client_cnpj").val(data.client_cnpj).change();
+                $("#client_ie").val(data.client_ie).change();
+                $("#client_contact_name").val(data.client_contact_name).change();
+                $("#client_contact_phone").val(data.client_contact_phone).change();
+                $("#client_contact_email").val(data.client_contact_email).change();
+                $("#client_address").val(data.client_address_street+", "+data.client_address_number+" - "+data.client_address_district+" - "+data.client_address_state).change();
+                $("#client_state").val(data.client_address_state);
+                
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        }, 1200);
+
+        $(".calculateTotal").on('keyup', function(){
+            calculateTotalProduct();
+        })
+
+        $('#quotation_validation_date').on('change', function(){
+            var agora = new Date();
+            var escolhida = new Date(this.value);
+            
+            if (escolhida < agora){
+                this.value = [agora.getFullYear(),
+                agora.getMonth() + 1,
+                agora.getDate()].map(v => v < 10 ? '0' + v : v).join('-');
+            }
+        });
+
+        $("#id_seller").select2({
+            placeholder: 'Escolha um vendedor',
+            ajax: {
+            url: '{{route("users.getSellers")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
+        });
+
+        $("#id_shipping").select2({
+            placeholder: 'Escolha uma transportadora',
+            ajax: {
+            url: '{{route("shippings.getShippings")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
+        });
+
+        $("#id_shipping").on('change', function(){
+            $.ajax({
+                url : "/shippings/"+$(this).val()+"/show",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#shipping_cnpj").val(data.shipping_cnpj).change();
+                $("#shipping_ie").val(data.shipping_ie).change();
+                $("#shipping_contact_name").val(data.shipping_contact_name).change();
+                $("#shipping_contact_phone").val(data.shipping_contact_phone).change();
+                $("#shipping_contact_email").val(data.shipping_contact_email).change();
+                $("#shipping_address").val(data.shipping_address_street+", "+data.shipping_address_number+" - "+data.shipping_address_district+" - "+data.shipping_address_state).change();
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
+
+        $("#id_client").select2({
+            placeholder: 'Escolha um cliente',
+            ajax: {
+            url: '{{route("clients.getClients")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
+        });
+
+        $("#id_client").on('change', function(){
+            $.ajax({
+                url : "/clients/"+$(this).val()+"/show",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#client_cnpj").val(data.client_cnpj).change();
+                $("#client_ie").val(data.client_ie).change();
+                $("#client_contact_name").val(data.client_contact_name).change();
+                $("#client_contact_phone").val(data.client_contact_phone).change();
+                $("#client_contact_email").val(data.client_contact_email).change();
+                $("#client_address").val(data.client_address_street+", "+data.client_address_number+" - "+data.client_address_district+" - "+data.client_address_state).change();
+                
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
+
+        $("#quotation_payment_method").on('change', function(){
+            var $select = this;
+
+            if($($select).val() == 4){
+                var terms = $("#quotation_payment_terms").val();
+                terms = terms.split('/');
+                generateCheque(terms.length)
+            }
+        });
+
+        $("#id_product").select2({
+            placeholder: 'Escolha um produto',
+            ajax: {
+                url: '/products/getProductsToSelling/',
+                type: 'get',
+                dataType: 'json',
+                delay: 250,
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function(obj) {
+                            return { id: obj.id, text: obj.name };
+                        })
+                    };
+                },
+                cache: true
+            }
+        });
+
+        $("#id_product").on('change', function(){
+            var input = this;
+
+            // pegar os dados do produto.
+            $.ajax({
+                url : "/products/"+$(input).val()+"/show",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#quotation_product_cest").val(data.product_cest);
+                $("#quotation_product_ipi").val(data.product_ipi);
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+
+            // pegar a taxa icms do produto.
+            var state = $("#client_state").val();
+            $.ajax({
+                url : "/products/"+$(input).val()+"/getStateTax/"+state,
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                console.log(data);
+                $("#quotation_product_icms").val(data.product_tax_value);
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+
+            // trazer os lotes que possuem esse produto.
+            $("#id_product_batch").select2({
+                placeholder: 'Escolha um lote',
+                ajax: {
+                    url: '/product_batches/getProductBatchesToSelling/'+$(input).val(),
+                    type: 'get',
+                    dataType: 'json',
+                    delay: 250,
+                    processResults: function (data) {
+                        return {
+                            results: $.map(data, function(obj) {
+                                return { id: obj.id, text: obj.name };
+                            })
+                        };
+                    },
+                    cache: true
+                }
+            });
+        });
+
+        $("#id_product_batch").on('change', function(){
+            var input = this;
+            
+            // pegar os dados do lote.
+            $.ajax({
+                url : "/product_batches/"+$(input).val()+"/getProductionValue",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#quotation_product_purchase_price").val(data.production_value);
+
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        });
+    });
+
+    function generateCheque(quantity){
+        $("#modal-check").modal("show");
+
+        var html = "";
+        for(i = 0; i < quantity; i++){
+            html += "<div class='row mb-2'>"
+                        +"<h5>Cheque #"+(i+1)+"</h5>"
+                        +"<div class='col-md-4 form-group'>"
+                            +"<label>Numero</label>"
+                            +"<input type='text' class='form-control' name='check[]' placeholder='Insira o numero do cheque'>"
+                        +"</div>"
+                        +"<div class='col-md-4 form-group'>"
+                            +"<label>Valor</label>"
+                            +"<input type='number' class='form-control' name='check_value[]' placeholder='Insira o valor do cheque'>"
+                        +"</div>"
+                        +"<div class='col-md-4 form-group'>"
+                            +"<label>Data</label>"
+                            +"<input type='date' class='form-control' name='check_date[]' placeholder='Insira a data do cheque'>"
+                        +"</div>"
+                    +"</div>"
+        }
+        
+        $("#div-modal-check").html(html);
+    }
+
+    function calculateTotalProduct(){
+        var v_compra = parseFloat($("#quotation_product_purchase_price").val() == '' ? 0 : $("#quotation_product_purchase_price").val()),
+        diluicao = parseFloat($("#quotation_product_dilution").val() == '' ? 0 : $("#quotation_product_dilution").val()),
+        imposto = parseFloat($("#quotation_product_tax").val() == '' ? 0 : $("#quotation_product_tax").val()),
+        comissao = parseFloat($("#quotation_product_seller_commission").val() == '' ? 0 : $("#quotation_product_seller_commission").val()),
+        adm = parseFloat($("#quotation_product_admin_tax").val() == '' ? 0 : $("#quotation_product_admin_tax").val()),
+        embalagem = parseFloat($("#quotation_product_packing_price").val() == '' ? 0 : $("#quotation_product_packing_price").val()),
+        extra = parseFloat($("#quotation_product_expenses").val() == '' ? 0 : $("#quotation_product_expenses").val()),
+        frete = parseFloat($("#quotation_product_shipping_price").val() == '' ? 0 : $("#quotation_product_shipping_price").val()),
+        v_venda = parseFloat($("#quotation_product_sale_price").val() == '' ? 0 : $("#quotation_product_sale_price").val());
+
+        var custo = 0;
+        diluicao = parseFloat(v_compra * (diluicao / 100));
+        imposto = parseFloat(v_venda * (imposto / 100));
+        comissao = parseFloat(v_venda * (comissao / 100));
+        adm = parseFloat(v_venda * (adm / 100));
+        custo = parseFloat(embalagem + extra + frete - diluicao + imposto + comissao + adm + v_compra);
+
+        var lucro = v_venda - custo;
+        var p_lucro = (lucro / v_venda) * 100;
+
+        $("#quotation_product_total_price_view").val(custo);
+        $("#quotation_product_total_price").val(custo);
+
+        $("#quotation_product_profit_percentage_view").val(p_lucro.toFixed(2));
+        $("#quotation_product_profit_percentage").val(p_lucro.toFixed(2));
+
+        $("#quotation_product_profit_view").val(lucro);
+        $("#quotation_product_profit").val(lucro);
+    }
+
+    function storeCheck(){
+        var $id = $("#id_quotation").val();
+        $.ajax({
+            url : "/quotations/"+$id+"/storeCheck",
+            type : 'post',
+            data : $("#form-store-check").serialize(),
+            beforeSend : function(){
+                // chamar loading.
+            }
+        })
+        .done(function(data){
+            // chamar função de acerto.
+            successmsg("Salvo com sucesso!!!");
+            $("#modal-check").modal("hide");
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
+        });
+    }
+
+    function addProduct(){
+        var $id = $("#id_quotation").val();
+        $.ajax({
+            url : "/quotations/"+$id+"/addProduct",
+            type : 'post',
+            data : $("#form-quotation").serialize(),
+            beforeSend : function(){
+                // chamar loading.
+            }
+        })
+        .done(function(data){
+            // chamar função de acerto.
+            successmsg("Salvo com sucesso!!!");
+            // adicionar o produto na table.
+            addProductTable(data);
+            
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
+        });
+    }
+
+    function addProductTable(data){
+        var html = "";
+        var html_view = "";
+
+        $.each(data, function(index, value){
+            html += '<tr id="tr-'+value['id_quotation_product']+'">'
+                    +'<td>'+value['products']['product_name']+'</td>'
+                    +'<td>'+(value['batchs'] ? value['batchs']['product_batch_name'] : 'Produzir')+'</td>'
+                    +'<td>'+value['quotation_product_cest']+'</td>'
+                    +'<td>'+value['quotation_product_cfop']+'</td>'
+                    +'<td>'+value['quotation_product_gtin']+'</td>'
+                    +'<td>'+value['quotation_product_csosn']+'</td>'
+                    +'<td>'+value['quotation_product_quantity']+'</td>'
+                    +'<td>'+value['quotation_product_purchase_price']+'</td>'
+                    +'<td>'+value['quotation_product_dilution']+'</td>'
+                    +'<td>'+value['quotation_product_tax']+'</td>'
+                    +'<td>'+value['quotation_product_icms']+'</td>'
+                    +'<td>'+value['quotation_product_ipi']+'</td>'
+                    +'<td>'+value['quotation_product_seller_commission']+'</td>'
+                    +'<td>'+value['quotation_product_admin_tax']+'</td>'
+                    +'<td>'+value['quotation_product_packing_price']+'</td>'
+                    +'<td>'+value['quotation_product_expenses']+'</td>'
+                    +'<td>'+value['quotation_product_shipping_price']+'</td>'
+                    +'<td>'+value['quotation_product_total_price']+'</td>'
+                    +'<td>'+value['quotation_product_profit_percentage']+'%</td>'
+                    +'<td>'+value['quotation_product_profit']+'</td>'
+                    +'<td>'+value['quotation_product_sale_price']+'</td>'
+                    +'<td>'+(value['quotation_product_sale_price'] * value['quotation_product_quantity'])+'</td>'
+                    +'<td>'
+                        +'<div class="action-btn" style="float: right; font-size: 22px;">'
+                            +'<a href="javascript:void(0);" onclick="editProduct('+value['id_quotation_product']+')" class="text-primary edit">'
+                                +'<i class="mdi mdi-eye"></i>'
+                            +'</a>'
+                            +'<a href="javascript:void(0);" onclick="openModalDeleteProduct('+value['id_quotation_product']+')" class="text-danger delete ms-2">'
+                                +'<i class="mdi mdi-delete"></i>'
+                            +'</a>'
+                        +'</div>'
+                    +'</td>'
+                +'</tr>';
+
+            html_view += '<tr id="tr-'+value['id_quotation_product']+'">'
+                            +'<td>'+value['products']['product_name']+'</td>'
+                            +'<td>'+(value['batchs'] ? value['batchs']['product_batch_name'] : 'Produzir')+'</td>'
+                            +'<td>'+value['quotation_product_cest']+'</td>'
+                            +'<td>'+value['quotation_product_cfop']+'</td>'
+                            +'<td>'+value['quotation_product_gtin']+'</td>'
+                            +'<td>'+value['quotation_product_csosn']+'</td>'
+                            +'<td>'+value['quotation_product_quantity']+'</td>'
+                            +'<td>'+value['quotation_product_purchase_price']+'</td>'
+                            +'<td>'+value['quotation_product_dilution']+'</td>'
+                            +'<td>'+value['quotation_product_tax']+'</td>'
+                            +'<td>'+value['quotation_product_icms']+'</td>'
+                            +'<td>'+value['quotation_product_ipi']+'</td>'
+                            +'<td>'+value['quotation_product_seller_commission']+'</td>'
+                            +'<td>'+value['quotation_product_admin_tax']+'</td>'
+                            +'<td>'+value['quotation_product_packing_price']+'</td>'
+                            +'<td>'+value['quotation_product_expenses']+'</td>'
+                            +'<td>'+value['quotation_product_shipping_price']+'</td>'
+                            +'<td>'+value['quotation_product_total_price']+'</td>'
+                            +'<td>'+value['quotation_product_profit_percentage']+'%</td>'
+                            +'<td>'+value['quotation_product_profit']+'</td>'
+                            +'<td>'+value['quotation_product_sale_price']+'</td>'
+                            +'<td>'+(value['quotation_product_sale_price'] * value['quotation_product_quantity'])+'</td>'
+                        +'</tr>';
+        });
+
+        $("#id_product").html("")
+        $("#id_product_batch").html("")
+        $("#quotation_product_cest").val("")
+        $("#quotation_product_cfop").val("")
+        $("#quotation_product_gtin").val("");
+        $("#quotation_product_csosn").val("")
+        $("#quotation_product_quantity").val("")
+        $("#quotation_product_purchase_price").val("")
+        $("#quotation_product_dilution").val("")
+        $("#quotation_product_tax").val("")
+        $("#quotation_product_icms").val("");
+        $("#quotation_product_ipi").val("");
+        $("#quotation_product_seller_commission").val("")
+        $("#quotation_product_admin_tax").val("")
+        $("#quotation_product_packing_price").val("")
+        $("#quotation_product_expenses").val("")
+        $("#quotation_product_shipping_price").val("")
+        $("#quotation_product_total_price").val("")
+        $("#quotation_product_total_price_view").val("")
+        $("#quotation_product_profit_percentage").val("")
+        $("#quotation_product_profit_percentage_view").val("")
+        $("#quotation_product_profit").val("")
+        $("#quotation_product_profit_view").val("")
+        $("#quotation_product_sale_price").val("").change();
+
+        $("#table-products").html(html);
+        $("#table-products-view").html(html_view);
+
+        $(".products").val("").change();
+        $("#id_product").val(null).change();
+        $("#id_product_batch").val(null).change();
+    }
+
+    function editProduct($id){
+        // pegar os dados do lote.
+        $.ajax({
+            url : "/quotations/"+$id+"/editProduct",
+            type : 'get',
+            beforeSend : function(){
+                // chamar loading.
+            }
+        })
+        .done(function(data){
+            $("#tr-"+$id).remove();
+            // chamar função de acerto.
+            $("#id_quotation_product").val(data.id_quotation_product);
+            $("#id_product").html("<option value='"+data.products.id_product+"' selected>"+data.products.product_name+"</option>")
+
+            if(data.batchs){
+                $("#id_product_batch").html("<option value='"+data.batchs.id_product_batch+"' selected>"+data.batchs.product_batch_name+"</option>")
+            }
+            else{
+                $("#id_product_batch").html("<option value='produzir' selected>Produzir</option>")
+            }
+
+            $("#quotation_product_cest").val(data.quotation_product_cest)
+            $("#quotation_product_cfop").val(data.quotation_product_cfop)
+            $("#quotation_product_gtin").val(data.quotation_product_gtin)
+            $("#quotation_product_csosn").val(data.quotation_product_csosn)
+            $("#quotation_product_quantity").val(data.quotation_product_quantity)
+            $("#quotation_product_purchase_price").val(data.quotation_product_purchase_price)
+            $("#quotation_product_dilution").val(data.quotation_product_dilution)
+            $("#quotation_product_tax").val(data.quotation_product_tax)
+            $("#quotation_product_icms").val(data.quotation_product_icms);
+            $("#quotation_product_ipi").val(data.quotation_product_ipi);
+            $("#quotation_product_seller_commission").val(data.quotation_product_seller_commission)
+            $("#quotation_product_admin_tax").val(data.quotation_product_admin_tax)
+            $("#quotation_product_packing_price").val(data.quotation_product_packing_price)
+            $("#quotation_product_expenses").val(data.quotation_product_expenses)
+            $("#quotation_product_shipping_price").val(data.quotation_product_shipping_price)
+            $("#quotation_product_total_price").val(data.quotation_product_total_price)
+            $("#quotation_product_total_price_view").val(data.quotation_product_total_price)
+            $("#quotation_product_profit_percentage").val(data.quotation_product_profit_percentage)
+            $("#quotation_product_profit_percentage_view").val(data.quotation_product_profit_percentage)
+            $("#quotation_product_profit").val(data.quotation_product_profit)
+            $("#quotation_product_profit_view").val(data.quotation_product_profit)
+            $("#quotation_product_sale_price").val(data.quotation_product_sale_price).change();
+            $("#btn-add-product").hide();
+            $("#btn-update-product").show();
+
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
+        });
+    }
+
+    function updateProduct(){
+        var $id = $("#id_quotation_product").val();
+
+        $.ajax({
+            url : "/quotations/"+$id+"/updateProduct",
+            type : 'post',
+            data : $("#form-quotation").serialize(),
+            beforeSend : function(){
+                // chamar loading.
+            }
+        })
+        .done(function(data){
+            // chamar função de acerto.
+            $("#btn-add-product").show();
+            $("#btn-update-product").hide();
+            successmsg("Atualizado com sucesso!!!");
+            // adicionar o produto na table.
+            addProductTable(data);
+
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
+        });
+    }
+
+    function openModalDeleteProduct($id){
+        $("#modal-id_quotation_product").val($id).change();
+        $("#modal-delete-product").modal('show');
+    }
+
+    function deleteProduct(){
+        var $id = $("#modal-id_quotation_product").val();
+
+        $.ajax({
+            url : "/quotations/"+$id+"/deleteProduct",
+            type : 'delete',
+            data : $("#form-quotation").serialize(),
+            beforeSend : function(){
+                // chamar loading.
+            }
+        })
+        .done(function(data){
+            // chamar função de acerto.
+            successmsg("Deletado com sucesso!!!");
+            $("#modal-delete-product").modal('hide');
+            // adicionar o produto na table.
+            addProductTable(data);
+            
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
+        });
+    }
+
+    function nextTab(){
+        if(tab == 6){
+            window.location.replace("{{route('quotations.index')}}")
+            return true;
+        }
+
+        $("#tab-"+tab).removeClass("show").removeClass("active");
+        $("#menu-"+tab).removeClass('active');
+        tab++;
+
+        if(tab == 6){
+            $("#quotation_code_ex_view").val($("#quotation_code_ex").val());
+            $("#quotation_date_view").val($("#quotation_date").val());
+            $("#quotation_validation_date_view").val($("#quotation_validation_date").val());
+            $("#id_seller_view").val($("#id_seller option:selected").text());
+            $("#quotation_financial_regime_view").val($("#quotation_financial_regime").val());
+            $("#id_client_view").val($("#id_client option:selected").text());
+            $("#client_contact_name_view").val($("#client_contact_name").val());
+            $("#client_contact_phone_view").val($("#client_contact_phone").val());
+            $("#client_contact_email_view").val($("#client_contact_email").val());
+            $("#client_address_view").val($("#client_address").val());
+            $("#quotation_delivery_method_view").val($("#quotation_delivery_method").val());
+            $("#quotation_delivery_time_view").val($("#quotation_delivery_time").val());
+            $("#quotation_delivery_price_view").val($("#quotation_delivery_price").val());
+            $("#id_shipping_view").val($("#id_shipping option:selected").text());
+            $("#quotation_payment_terms_view").val($("#quotation_payment_terms").val());
+            $("#quotation_payment_method_view").val($("#quotation_payment_method").val());
+            $("#quotation_payment_discount_view").val($("#quotation_payment_discount").val());
+        }
+
+        $("#tab-"+tab).addClass("show").addClass("active");
+        $("#menu-"+tab).addClass('active');
+    }
+
+    function previousTab(){
+        if(tab == 1){
+            window.location.replace("{{route('quotations.index')}}")
+            return true;
+        }
+
+        $("#tab-"+tab).removeClass("show").removeClass("active");
+        $("#menu-"+tab).removeClass('active');
+        tab--;
+        $("#tab-"+tab).addClass("show").addClass("active");
+        $("#menu-"+tab).addClass('active');
+    }
+
+    function updateQuotation(){
+        $.ajax({
+            url : "{{route('quotations.update', $quotation->id_quotation)}}",
+            type : 'post',
+            data : $("#form-quotation").serialize(),
+            beforeSend : function(){
+                // chamar loading.
+            }
+        })
+        .done(function(data){
+            // chamar função de acerto.
+            $("#id_quotation").val(data);
+            nextTab();
+            successmsg("Salvo com sucesso!!!");
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
+        });
+    }
+    </script>
+@endpush

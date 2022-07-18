@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Products;
+use App\Models\ProductTaxes;
 use App\Http\Controllers\Controller;
 
 class ProductsController extends Controller
@@ -15,16 +16,18 @@ class ProductsController extends Controller
     }
 
     public function list(Request $request){
-        $products = Products::selectRaw('sys_products.*, sys_product_categorys.product_category_name, sys_product_types.product_type_name')
+        $data = Products::selectRaw('sys_products.*, sys_product_categorys.product_category_name, sys_product_types.product_type_name')
                     ->join('sys_product_categorys', 'sys_product_categorys.id_product_category', '=', 'sys_products.id_product_category')
-                    ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
-                    ->get()->toArray();
+                    ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type');
         
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
+
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($products),
-            "recordsFiltered" => count($products),
-            'data' => $products,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;
@@ -43,6 +46,14 @@ class ProductsController extends Controller
         try{
             $product = Products::create($input);
             $product->stock()->attach($input['id_stock']);
+
+            foreach($input['product_tax_state'] as $index => $data){
+                ProductTaxes::create([
+                    'id_product' => $product->id_product,
+                    'product_tax_state' => $data,
+                    'product_tax_value' => ($input['product_tax_value'][$index] != '' ? $input['product_tax_value'][$index] : 0),
+                ]);
+            }
         }
         catch(Exception $e){
             DB::rollback();
@@ -66,7 +77,9 @@ class ProductsController extends Controller
                         ->where('sys_products.id_product', $product_id)
                         ->get()->toArray();
 
-        return view("products.edit", compact('product', 'product_stock'));
+        $taxes = ProductTaxes::where('id_product', $product_id)->get()->toArray();
+
+        return view("products.edit", compact('product', 'product_stock', 'taxes'));
     }
 
     public function update(Request $request, $product_id){
@@ -79,6 +92,14 @@ class ProductsController extends Controller
             $product->update($input);
             $product->stock()->detach();
             $product->stock()->attach($input['id_stock']);
+
+            $product->productTaxes()->detach();
+            foreach($input['product_tax_state'] as $index => $data){
+                $product->productTaxes()->attach($data, [
+                    'product_tax_value' => ($input['product_tax_value'][$index] != '' ? $input['product_tax_value'][$index] : 0),
+                ]);
+            }
+            
         }
         catch(Exception $e){
             DB::rollback();
@@ -93,6 +114,12 @@ class ProductsController extends Controller
         $product = Products::find($product_id);
 
         return $product;
+    }
+
+    public function getStateTax($product_id, $state){
+        return ProductTaxes::where('id_product', $product_id)
+        ->where('product_tax_state', $state)
+        ->first();
     }
 
     public function destroy($product_id){
@@ -152,6 +179,20 @@ class ProductsController extends Controller
         ->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_types.product_type_composition', 1)
+        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
+
+    public function getProductsToSelling(Request $request){ // pegar produtos que possuam composição
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
+        ->where('sys_product_types.product_type_composition', 0)
+        ->where('sys_product_types.product_type_packing', 0)
+        ->where('sys_product_types.product_patrimony', 0)
         ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);

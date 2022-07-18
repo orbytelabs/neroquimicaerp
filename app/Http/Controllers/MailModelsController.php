@@ -26,13 +26,16 @@ class MailModelsController extends Controller
     }
 
     public function list(Request $request){
-        $mailModel = MailModels::all();
+        $data = MailModels::selectRaw('*');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($mailModel),
-            "recordsFiltered" => count($mailModel),
-            'data' => $mailModel,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;

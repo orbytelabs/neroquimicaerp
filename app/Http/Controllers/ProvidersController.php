@@ -26,13 +26,16 @@ class ProvidersController extends Controller
     }
 
     public function list(Request $request){
-        $providers = Providers::all();
+        $data = Providers::selectRaw('*');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($providers),
-            "recordsFiltered" => count($providers),
-            'data' => $providers,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;
@@ -56,6 +59,7 @@ class ProvidersController extends Controller
         if(isset($input['make_client']) && $input['make_client'] == 'on'){
             $client = [
                 'client_name' => isset($input['provider_name']) ? $input['provider_name'] : null,
+                'client_cnpj' => isset($input['provider_cnpj']) ? $input['provider_cnpj'] : null,
                 'client_corporate_name' => isset($input['provider_corporate_name']) ? $input['provider_corporate_name'] : null,
                 'client_ie' => isset($input['provider_ie']) ? $input['provider_ie'] : null,
                 'client_cep' => isset($input['provider_cep']) ? $input['provider_cep'] : null,
@@ -131,6 +135,18 @@ class ProvidersController extends Controller
         }
         catch(Exception $e){
         }
+    }
+
+    public function getProviders(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = Providers::selectRaw('id_provider as id, provider_name as name')
+        ->whereRaw('provider_name like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
     }
 
 }

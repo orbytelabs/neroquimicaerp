@@ -90,27 +90,30 @@ class PurchaseBudgetsController extends Controller
     }
 
     public function listToApproveBudget(Request $request){
-        $purchaseRequest = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
+        $data = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
         ->join('sys_stock', 'sys_purchase_requests.id_stock', '=', 'sys_stock.id_stock')
         ->join('sys_purchase_reasons as spr', 'sys_purchase_requests.id_purchase_reason', '=', 'spr.id_purchase_reason')
         ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')
         ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
         ->join('sys_purchase_budgets as pb', 'sys_purchase_requests.id_purchase_request', '=', 'pb.id_purchase_request')
         ->where('purchase_request_status', 2)
-        ->where('purchase_request_approved', 1)->get()->toArray();
+        ->where('purchase_request_approved', 1);
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($purchaseRequest),
-            "recordsFiltered" => count($purchaseRequest),
-            'data' => $purchaseRequest,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;
     }
 
     public function listToBudget(Request $request){
-        $purchaseRequest = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
+        $data = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
                             ->join('sys_stock', 'sys_purchase_requests.id_stock', '=', 'sys_stock.id_stock')
                             ->join('sys_purchase_reasons as spr', 'sys_purchase_requests.id_purchase_reason', '=', 'spr.id_purchase_reason')
                             ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')
@@ -118,13 +121,16 @@ class PurchaseBudgetsController extends Controller
                             ->where('purchase_request_status', 1)
                             //->whereRaw('sys_purchase_requests.id_purchase_request != pb.id_purchase_request')
                             ->where('purchase_request_approved', 1)
-                            ->where('purchase_request_buyer', Auth::user()->id_user)->get()->toArray();
+                            ->where('purchase_request_buyer', Auth::user()->id_user);
         
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
+                    
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($purchaseRequest),
-            "recordsFiltered" => count($purchaseRequest),
-            'data' => $purchaseRequest,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;

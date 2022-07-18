@@ -182,7 +182,7 @@
     function generateCode(final = null){
         var now = new Date($.now());
         var md5 = $.md5(now);
-        console.log(final)
+        
         if(final)
             return md5.substring(final-8, final).toUpperCase()
 

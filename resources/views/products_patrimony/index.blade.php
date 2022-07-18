@@ -24,12 +24,16 @@
                 <thead>
                   <tr>
                     <th>#</th>
+                    <th>Tag</th>
                     <th>Produto</th>
-                    <th>Setor</th>
-                    <th>Data</th>
                     <th>Serial</th>
                     <th>Marca</th>
-                    <th></th>
+                    <th>Setor</th>
+                    <th>Patrimonio</th>
+                    <th>Aquisição</th>
+                    <th>Valor Residual</th>
+                    <th>Status</th>
+                    <th>
                   </tr>
                 </thead>
                 <tbody>
@@ -42,6 +46,42 @@
   </div>
   <!-- Column -->
 </div>
+
+<!-- Modal write off patrimony -->
+<div id="modal-write-off-patrimony" class="modal fade" tabindex="-1"
+    aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-write-off-patrimony-id_patrimony">
+            <div class="modal-header modal-colored-header bg-danger text-white">
+                <h4 class="modal-title" id="danger-header-modalLabel">Dar baixa no patrimonio
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0">Cuidado</h5>
+                <p>Ao dar baixa em um produto patrimoniado, não será possível voltar atrás.
+                </p>
+                <p>Realmente deseja seguir com essa ação? se sim, escolha um motivo da baixa.
+                </p>
+                <p>Motivo da baixa:</p>
+                <select class="form-control select2" id="modal-write-off-patrimony-status">
+                  <option value="Venda">Venda</option>
+                  <option value="Perda">Perda</option>
+                  <option value="Danificado">Danificado</option>
+                  <option value="Doação">Doação</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn text-secondary btn-light-secondary" data-bs-dismiss="modal">VOLTAR</button>
+              <button type="button" onclick="writeOffPatrimony()" class="btn btn-danger font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
 
 @endsection
 @push('scripts')
@@ -73,6 +113,7 @@
     <script>
         $(function(){
           listProductsPatrimony()
+          $(".select2").select2();
         });
 
         function listProductsPatrimony(){
@@ -100,24 +141,63 @@
               dataSrc: 'data'
             },
             columns: [
-              { data: 'id_product_patrimony'},
-              { data: 'p_name'},
-              { data: 'department_name'},
-              { data: 'custom_date'},
-              { data: 'product_patrimony_serial'},
-              { data: 'product_patrimony_brand'},
+              { data: 'id_product_patrimony', name: 'id_product_patrimony'},
+              { data: 'product_patrimony_tag', name: 'product_patrimony_tag'},
+              { data: 'p_name', name: 'CONCAT("(", product_sku, ") ", product_name)'},
+              { data: 'product_patrimony_serial', name: 'product_patrimony_serial'},
+              { data: 'product_patrimony_brand', name: 'product_patrimony_brand'},
+              { data: 'department_name', name: 'department_name'},
+              { data: 'patrimony_date', name: 'DATE_FORMAT(product_patrimony_date, "%d/%m/%Y")'},
+              { data: 'acquisition_date', name: 'DATE_FORMAT(product_patrimony_acquisition_date, "%d/%m/%Y")'},
+              { data: null, name: 'product_patrimony_price', render: function(data){
+                var valor = data['product_patrimony_price'] * (1-(data['product_category_depreciation']/100*data['time_different']));
+                return valor.toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
+              }},
+              { data: 'product_patrimony_status', name: 'product_patrimony_status'},
               { data: null, render: function(data, idx, tp){
-                return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                        +'<a href="product_patrimony/'+data.id_product_patrimony+'/view" class="text-primary edit">'
-                            +'<i class="mdi mdi-eye"></i>'
-                        +'</a>'
-                    +'</div>';                  
+                var html = '<div  class="action-btn" style="float: right; font-size: 22px;">';
+                  if(data.product_patrimony_status == 'Ativo'){
+                    html += '<a href="javascript:void(0);" onClick="openModalWriteOffPatrimony('+data.id_product_patrimony+')" class="text-danger edit">'
+                                  +'<i class="mdi mdi-clipboard-arrow-down"></i>'
+                              +'</a>';
+                  }
+                      html += '<a href="product_patrimony/'+data.id_product_patrimony+'/edit" class="text-primary edit">'
+                                  +'<i class="mdi mdi-eye"></i>'
+                              +'</a>'
+                          +'</div>';
+                return html;
               }},
             ]
           });
         }
 
         
+        function openModalWriteOffPatrimony(id){
+          $("#modal-write-off-patrimony").modal('show');
+          $("#modal-write-off-patrimony-id_patrimony").val(id);
+        }
+
+        function writeOffPatrimony(){
+          $id = $("#modal-write-off-patrimony-id_patrimony").val();
+          $.ajax({
+            url : "/product_patrimony/"+$id,
+            type : 'delete',
+            data : {'_token': "{{csrf_token()}}", 'status': $("#modal-write-off-patrimony-status").val()},
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(msg){
+            successmsg("Baixa realizada com sucesso!!!");
+            setTimeout(() => {
+              window.location.replace("{{route('product_patrimony.index')}}")
+          }, 1500);
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("Não foi possivel realizar a baixa no produto");
+          });
+        }
     </script>
 
 @endpush

@@ -32,7 +32,7 @@ return new class extends Migration
         Schema::create('sys_production_products', function (Blueprint $table) {
             $table->increments('id_production_product');
             $table->integer('id_product')->unsigned();
-            $table->integer('id_packing')->unsigned();
+            $table->integer('id_packing')->unsigned()->nullable();
             $table->integer('id_production')->unsigned();
             $table->integer('production_product_status')->nullable();
             $table->string('production_product_batch');

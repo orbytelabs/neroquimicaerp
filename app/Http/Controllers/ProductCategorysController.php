@@ -68,14 +68,16 @@ class ProductCategorysController extends Controller
     public function list(Request $request)
     
     {
-        $productCategory = ProductCategorys::all();
+        $data = ProductCategorys::selectRaw('*');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
-
             "draw" => $request->input('draw'),
-            "recordsTotal"=> count($productCategory),
-            "recordsFiltered" => count($productCategory),
-            "data" => $productCategory,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;

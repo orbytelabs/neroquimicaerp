@@ -87,6 +87,7 @@ return new class extends Migration
             $table->string('purchase_invoice_product_scims')->nullable();
             $table->string('purchase_invoice_product_val_icms')->nullable();
             $table->string('purchase_invoice_product_alo_icms')->nullable();
+            $table->string('purchase_invoice_product_alo_ipi')->nullable();
 
             $table->foreign('id_purchase_invoice')->references('id_purchase_invoice')->on('sys_purchase_invoice');
             $table->foreign('id_product')->references('id_product')->on('sys_products');

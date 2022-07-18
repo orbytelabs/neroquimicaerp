@@ -65,22 +65,23 @@ class ProductTypesController extends Controller
 
     public function list(Request $request)
     {
-        
-        
-        $productTypes = ProductTypes::all()->toArray();
+        $data = ProductTypes::selectRaw('*');
 
-        for($i=0; $i < count($productTypes);$i++){
-            $productTypes[$i]['product_patrimony']= $this->getStatusShow($productTypes[$i]['product_patrimony']);
-            $productTypes[$i]['product_type_composition']= $this->getStatusShow($productTypes[$i]['product_type_composition']);
-            $productTypes[$i]['product_type_active']= $this->getStatus($productTypes[$i]['product_type_active']);
-            $productTypes[$i]['product_type_packing']= $this->getStatusShow($productTypes[$i]['product_type_packing']);
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
+
+        for($i=0; $i < count($data);$i++){
+            $data[$i]['product_patrimony']= $this->getStatusShow($data[$i]['product_patrimony']);
+            $data[$i]['product_type_composition']= $this->getStatusShow($data[$i]['product_type_composition']);
+            $data[$i]['product_type_active']= $this->getStatus($data[$i]['product_type_active']);
+            $data[$i]['product_type_packing']= $this->getStatusShow($data[$i]['product_type_packing']);
         }
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal"=> count($productTypes),
-            "recordsFiltered" => count($productTypes),
-            "data" => $productTypes,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
 

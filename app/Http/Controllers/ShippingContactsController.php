@@ -19,13 +19,17 @@ class ShippingContactsController extends Controller
     }
 
     public function list(Request $request, $shipping_id){
-        $contacts = ShippingContacts::selectRaw('sys_shipping_contacts.*, DATE_FORMAT(sys_shipping_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_shipping', $shipping_id)->get()->toArray();
+        $data = ShippingContacts::selectRaw('sys_shipping_contacts.*, DATE_FORMAT(sys_shipping_contacts.created_at, "%d/%m/%Y") as created_at_format')
+        ->where('id_shipping', $shipping_id);
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($contacts),
-            "recordsFiltered" => count($contacts),
-            'data' => $contacts,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
         ];
 
         return $table;

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->increments('id_client');
             $table->char('client_name', 45);
             $table->char('client_corporate_name', 45);
+            $table->string('client_cnpj')->nullable();
             $table->char('client_ie', 30);
             $table->integer('client_cep');
             $table->char('client_address_street', 45);
