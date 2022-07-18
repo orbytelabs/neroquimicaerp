@@ -115,6 +115,7 @@
         </div>
     </div>
 </div>
+</form>
 
 <!-- Modal delete Tipo de produto -->
 <div id="modal-delete-request_product" class="modal fade" tabindex="-1"

@@ -516,6 +516,12 @@
                                     <span class="hide-menu">Ordem de compra</span>
                                 </a>
                             </li>
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('contracts.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Contratos</span>
+                                </a>
+                            </li>
 
                             <!-- 
                             <li class="sidebar-item">

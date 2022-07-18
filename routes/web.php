@@ -274,8 +274,8 @@ Route::group(["middleware" => "auth"], function () {
 
     // Liberação de estoque por usuario
     Route::group(["prefix" => "stock_user"], function () {
-        Route::get("/",                                            ["as" => "stock_user.index",   "uses" => "StockUserAccessController@index", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/{id}/get_stock",                                            ["as" => "stock_user.get_stock",   "uses" => "StockUserAccessController@getStock", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/",                                             ["as" => "stock_user.index",   "uses" => "StockUserAccessController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/{id}/get_stock",                               ["as" => "stock_user.get_stock",   "uses" => "StockUserAccessController@getStock", 'middleware'   =>  ['hasPermission']]);
         Route::post("/",                                            ["as" => "stock_user.update",   "uses" => "StockUserAccessController@update", 'middleware'   =>  ['hasPermission']]);
     });
 
@@ -383,5 +383,38 @@ Route::group(["middleware" => "auth"], function () {
         Route::delete("/{id}",                                      ["as" => "stock_request.delete", "uses" => "StockRequisitionProductsController@destroy", 'middleware' => ['hasPermission']]);
         Route::get("/{id}/approve",                                 ["as" => "stock_request.approve",    "uses" => "StockRequisitionsController@approveRequest", "middleware" => ['hasPermission']]);
         Route::post("/approve",                                     ["as" => "stock_request.approvestore",    "uses" => "StockRequisitionsController@ApproveStore", "middleware" => ['hasPermission']]);
+    });
+
+    // Gerenciar estoque
+
+    Route::group(["prefix" => "stock_product"], function(){
+
+        Route::get("/",                                     ["as" => "stock_product.index",   "uses" => "ProductStocksController@index", "middleware"   =>  ['hasPermission']]);
+        Route::get("/listShowProduct",                      ["as" => "stock_product.listShowProduct", "uses" => "ProductStocksController@listShowProduct", "middleware" => ['hasPermission']]);
+        Route::get("/getStockAccess",                       ["as" => "stock_product.getStockAccess", "uses" => "ProductStocksController@getStockAccess", "middleware"  =>  ['hasPermission']] );
+    });
+
+    // Serviços
+
+    Route::group(["prefix" => "services"], function(){
+        Route::get("/create",                               ["as" => "services.create", "uses" => "ServicesController@create", "middleware" => ["hasPermission"]]); 
+        Route::post("/store",                                ["as" => "services.store", "uses" => "ServicesController@store", "middleware" => ["hasPermission"]]); 
+        Route::get("/getServiceFeedstock",                  ["as" => "services.getServiceFeedstock", "uses" => "ServicesController@getServiceFeedstock", "middleware" => ["hasPermission"]]);
+        Route::get("/list",                                 ["as" => "services.list", "uses" => "ServicesController@list", "middleware"   =>  ['hasPermission']]);   
+        Route::get("/index",                                ["as" => "services.index", "uses" => "ServicesController@index", "middleware" => ["hasPermission"]]);
+        Route::get("{id_service}/edit",                     ["as" => "services.edit", "uses" => "ServicesController@edit", "middleware" => ["hasPermission"]]); 
+    });
+
+    // Contratos
+
+    Route::group(["prefix" => "contracts"], function(){
+        Route::get("/create",                               ["as" => "contracts.create", "uses" => "ContractsController@create", 'middleware' => ["hasPermission"]]);
+        Route::post("/store",                               ["as" => "contracts.store", "uses" => "ContractsController@store", 'middleware' => ["hasPermission"]]); 
+        Route::get("/index",                                ["as" => "contracts.index", "uses" => "ContractsController@index", 'middleware' => ["hasPermission"]]);
+        Route::get("/list",                                 ["as" => "contracts.list", "uses" => "ContractsController@list", 'middleware' => ["hasPermission"]]);
+        Route::post("{id}/close",                           ["as" => "contracts.close", "uses" => "ContractsController@closeContract", 'middleware' => ["hasPermission"]]);
+        Route::get("/{id}/edit",                            ["as" => "contracts.edit",   "uses" => "ContractsController@edit", 'middleware'   =>  ['hasPermission']]);
+        Route::match(["put", "patch"],"/{id_contract}",     ["as" => "contracts.update",   "uses" => "ContractsController@update", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/billings",                        ["as" => "contracts.billings", "uses" => "ContractsController@billings", 'middleware'    =>  ['hasPermission']]);
     });
 });
