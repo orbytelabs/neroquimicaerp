@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\ContractFile;
+
 
 class Contract extends Model
 {
@@ -19,8 +21,8 @@ class Contract extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        
         'id_contract',
-        'contract_file',
         'id_client',
         'value_month_contract', 
         'contract_expiration',
@@ -36,12 +38,14 @@ class Contract extends Model
         
         'id_contract' => 'integer',
         'id_client' => 'integer',
-        'contract_file' => 'string',
         'value_month_contract' => 'float', 
         'contract_expiration' => 'datetime',
         'id_status' => 'integer',
     ];
 
+    public function files(){
+        return $this->hasMany(ContractFile::class);
+    }
 
 
 }

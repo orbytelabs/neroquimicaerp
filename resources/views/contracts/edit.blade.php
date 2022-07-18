@@ -25,10 +25,11 @@
                             value="{{$contracts->name}}"
                             required
                             data-validation-required-message="Esse campo é obrigatório"
+                            disabled
                           />
                       </div>
                     </div>
-                    <div class="col-md-2 form-group">
+                    <div class="col-md-3 form-group">
                       <label>Valor Mensal do contrato <span class="text-danger">*</span></label>
                       <div class="controls">
                         <input
@@ -43,27 +44,27 @@
                         />
                       </div>
                     </div>
-                    <div class="col-md-2 form-group">
+                    <div class="col-md-3 form-group">
                         <label>Vencimento do contrato <span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
                               autocomplete="off"
-                              type="text"
+                              type="date"
                               name="contract_expiration"
-                              value="{{$contracts->contract_expiration}}"
+                              value="{{date_format($contracts->contract_expiration, 'Y-m-d')}}"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-3 form-group">
                       <label>Enviar contrato<span class="text-danger">*</span></label>
                           <input id="contract_file" type="file" value="{{$contracts->contract_file}}"name="contract_file[]" class="form-control" multiple/>
                     </div>
                   </div>
-                  <div class="row">
-                    <div class="col-md-9 form-group">
+                  <div class="row mt-4">
+                    <div class="col-md-12 form-group ">
                         <p>Contratos</p>
                         <div>
                         <table id="list-contracts" class="table table-bordered nowrap display">
@@ -80,10 +81,10 @@
                                     <td>{{$contracts->contract_file}}</td>
                                     <td>
                                         <div class="form-check form-switch">
-                                            <input class="form-check-input checkboxVigente0" checked type="checkbox" role="switch" name="checkboxVigente[]" id="checkboxVigente0">
-                                            <a href="javascript:void(0)" onclick="openModalcloseDocument('1')" class="text-danger delete ms-2">
-                                              <i class="mdi mdi-check-circle"></i>
-                                            </a>'
+                                            <input class="form-check-input checkboxVigente1" checked type="checkbox" role="switch" name="checkboxVigente[]" id="checkboxVigente1">
+                                            <a href="javascript:void(0)" onclick="openModalcloseDocument()" class="text-danger delete ms-2">
+                                              <i style='font-size: 19px;' class='mdi mdi-delete'></i>
+                                            </a>
                                         </div>
                                     </td>
                                 </tr>
@@ -113,7 +114,7 @@
     aria-labelledby="danger-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <input type="hidden" id="modal-delete-document-id_contract">
+            <input type="hidden" id="modal-delete-document-id_document">
             <div class="modal-header modal-colored-header bg-danger text-white">
                 <h4 class="modal-title" id="danger-header-modalLabel">Deseja encerrar contrato ?
                 </h4>
@@ -209,7 +210,7 @@
       }
       
 
-    var contContratos=2;
+    var contContratos=1;
     function addContractTable(arquivo){
         contContratos++;
         if(contContratos==2){
@@ -222,7 +223,7 @@
         +'<td>'+contContratos+'</td><td>'+arquivo+'</td>'
           +'<td><div class="form-check form-switch"><input class="form-check-input checkboxVigente" '+checked+' type="checkbox" role="switch" name="checkboxVigente[]" id="checkboxVigente'+contContratos+'"> '
           +'<a href="javascript:void(0)" onclick="openModalcloseDocument('+contContratos+')" class="text-danger delete ms-2">'
-            +'<i class="mdi mdi-check-circle"></i>'
+            +'<i style="font-size: 19px;" class="mdi mdi-delete"></i>'
           +'</a>'
         +'</td></div></tr>';
         $("table#list-contracts tbody").append(tr);     
@@ -249,16 +250,16 @@
     }
 
       
-    function openModalcloseContract(id_contract){
+    function openModalcloseDocument(id_document){
           $("#modal-delete-document").modal('show');
-          $("#modal-delete-document-id_contract").val(id_contract);
+          $("#modal-delete-document-id_document").val(id_document);
         }
 
 
     function closeDocument(){
-          var id = $("#modal-delete-document-id_contract").val();
+          var id = $("#modal-delete-document-id_document").val();
           $.ajax({
-            url : "/contracts/"+id+"/close",
+            url : "/contracts/"+id+"/closeDocument",
             type : 'post',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){

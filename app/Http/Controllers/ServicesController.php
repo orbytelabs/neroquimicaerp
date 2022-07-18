@@ -17,7 +17,7 @@ class ServicesController extends Controller
     public function edit($id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         $services = Service::find($id);
-        $serviceProducts = Service::selectRaw('services.id_product, services.stock_service_product_qty, services.service_total_products')
+        $serviceProducts = Service::selectRaw('sys_services.id_product, sys_services.stock_service_product_qty, sys_services.service_total_products')
         ->get()->toArray();
 
         return view("services.edit", compact('services, serviceProduct'));
@@ -25,10 +25,22 @@ class ServicesController extends Controller
     
     function store(Request $request){
         
-        $service =  $request->all();
+        $services =  $request->all();
+
             try{
-                //Salvar novo serviço no banco de dados
-                $service = Service::create($service);
+                $service = Service::create($services);
+                $services->Expense()->attach([
+                     
+                    'id_product' => $sevices['id_product'],
+                    'service_product_qty' => $service['stock_requisition_product_qty'],
+                    'service_total_product' => $service['service_total_product'],
+                    'service_manual' => $service['services'],
+                    'service_manual_qty'    => $service['services_qty'],
+                    'service_manual_total'  => $service['service_manual_total'],  
+                    'service_manual_value'  =>  $service['service_value'],
+                    'service_manual_unit'   => $service['unit_service'],
+    
+                ]);
             }
             catch(Exception $e){
                 DB::rollback();
@@ -44,7 +56,7 @@ class ServicesController extends Controller
     }
 
     public function list(Request $request){
-        $services = Service::selectRaw('services.id_service, services.service_name, services.service_description, services.service_percentage')
+        $services = Service::selectRaw('sys_services.id, sys_services.service_name, sys_services.service_description, sys_services.service_percentage')
                     ->get()->toArray();
         
         $table = [

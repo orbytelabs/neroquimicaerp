@@ -27,7 +27,7 @@
                         <h4 class="card-title">Gerencia de estoque</h4>
                     </div>
                 <form autocomplete="off" class="mt-4" novalidate id="form-product_stock">
-
+                  @csrf
                     <div class="row mb-3">   
                         <div class="col-md-4 form-group">
                             <label>Estoque<span class="text-danger"></span></label>
@@ -151,7 +151,7 @@
             var $id = $(this).val();
             $.ajax({
               url : "/stock_product/listShowProduct",
-                type : 'get',
+                type : 'post',
                 data : $("#form-product_stock").serialize(),
                 beforeSend : function(){
                   // chamar loading.
@@ -167,10 +167,34 @@
             });
         });
 
+      });
+
       function listStocks(data){
 
           $("#div-new-stock_product").html("");
           var html = "";
+
+          $("#list-show-product").DataTable( {
+            processing: true,
+            serverSide: true,
+            autoWidth: true,
+            "dom": '<"pull-right"f><"pull-left"l>tip',
+            "language": {
+                "lengthMenu": "Exibindo _MENU_ registros por página",
+                "zeroRecords": "Nenhum registro",
+                "info": "Exibindo a página _PAGE_ de _PAGES_",
+                "infoEmpty": "Nenhum registro",
+                "infoFiltered": "(Exibindo _MAX_ resultados)",
+                "sSearch":       	"Pesquisar",
+                "oPaginate": {
+                    "sFirst":    	"Primeira",
+                    "sPrevious": 	"<",
+                    "sNext":     	">",
+                    "sLast":     	"Ultima"
+                },
+            }
+          });
+
           $("#table-body").html(html);
           count = 0;
           $("#list-show-product").show();
@@ -179,6 +203,7 @@
             console.log(value);
             var classe= (value['quantity'] == 0) ? 'stock-zero' : ( (value['quantity'] <= value['product_stock_low']) ? 'stock-low' : '');
             var title= (value['quantity'] == 0) ? 'Sem estoque' : ( (value['quantity'] <= value['product_stock_low']) ? 'Estoque crítico' : '');
+            var quantity= (value['quantity'] == 0) ? 'Sem estoque' : ( (value['quantity'] <= value['product_stock_low']) ? 'Estoque crítico' : value['quantity']);
 
             html += '<tr id="tr-stock-product-'+count+'">'
 
@@ -201,23 +226,19 @@
                             +'<input data-id="'+count+'" id="description-'+count+'" class="form-control" value="'+value['product_description']+'"  title="'+value['product_description']+'"  disabled>'
                         +'</td>'
                         +'<td class="col-md-1">'
-                            +'<input data-id="'+count+'" id="quantity-'+count+'" class="form-control '+ classe +'" value="'+value['quantity']+'" title="'+title+'" disabled>'
+                            +'<input data-id="'+count+'" id="quantity-'+count+'" class="form-control '+ classe +'" value="'+quantity+'" title="'+title+'" disabled>'
                         +'</td>'
                         +'<td class="col-md-1">'
                             +'<input data-id="'+count+'" id="active-'+count+'" class="form-control" value="'+(value['product_active']==1 ? 'Ativo' : 'Inativo' )+'" disabled>'
                         +'</td>'
                         
                     +'</tr>'; 
-                    
             count++;
-      });
-
-      $("#table-body").append(html);
-       
-        
-    }
-    });
-
+              
+          $("#table-body").append(html);
+              
+        });
+      }
         function openModalDeleteRequest(id_request_product){
           $("#modal-delete-request_product").modal('show');
           $("#modal-delete-request-product-id_request_product").val(id_request_product);
@@ -246,6 +267,7 @@
             errormsg("Não foi possivel cancelar a solicitação");
           });
         }
+
     </script>
 
 @endpush

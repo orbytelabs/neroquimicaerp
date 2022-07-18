@@ -65,6 +65,8 @@
                                                 <button type="submit" class="btn btn-info rounded-pill px-4">
                                                     Salvar
                                                 </button>
+                                                    <label style="margin-top: 5px;margin-left: 783px;margin-right: 15px;color: black;background-color: white; width: 240px; " >Valor total :<span class="text-danger"></span></label>
+                                                    <input type="text" id="value_total" name="service_total" value="R$ 0,00" class="btn btn-info border border-dark px-4" style="margin-top: 5px;margin-left: -53px;margin-right: 15px;color: black;background-color: white; width: 240px; " readonly>
                                             </div>  
                                             
                                         
@@ -93,7 +95,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="deleteRow()" class="btn btn-danger font-medium">SIM</button>
+                <button type="button" onclick="deleteProductRow()" class="btn btn-danger font-medium">SIM</button>
             </div>
         </div>
         <!-- /.modal-content -->
@@ -101,6 +103,35 @@
     <!-- /.modal-dialog -->
 </div>
 <!-- /.modal -->
+
+<!-- Modal delete Serviços -->
+<div id="modal-delete-service" class="modal fade" tabindex="-1"
+    aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-delete-service-product-id_service">
+            <div class="modal-header modal-colored-header bg-danger text-white">
+                <h4 class="modal-title" id="danger-header-modalLabel">Deseja excluir o serviço da lista ?
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0">Cuidado</h5>
+                <p>Realmente deseja seguir com essa ação?.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="deleteServiceRow()" class="btn btn-danger font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
 
 @endsection
 @push('scripts')
@@ -222,35 +253,15 @@
                         delay: 250,
                         processResults: function (data) {
                             return {
-                            results: $.map(data, function(obj) {
-                                return { id: obj.id, text: obj.name };
-                            })
+                                results: $.map(data, function(obj) {
+                                            return { id: obj.id_product, text: obj.product_name };
+                                        })
                             };
                         },
                         cache: true
                         }
                 });
 
-                $("#select-product-"+order).on('change', function(){
-
-                    $.ajax({
-
-                        url : "/services/getServiceFeedstock",
-                        type: 'get',
-                        data: {'_token': "{{csrf_token()}}"},
-                        beforeSend : function(){
-                            // chamar loading.
-                        }
-                    })
-                        .done(function(data){
-                            $("#medium-"+order).val(data['medium']).change();
-                            $("#unit-"+order).val(data['product_unit']).change();
-                        })
-                        .fail(function(jqXHR, textStatus, msg){
-                            // chamar função de erro
-                            errormsg();
-                        });
-        });
       order++;
       load_eventos();
     }
@@ -274,7 +285,7 @@
                                     +'<input type="text"  class="form-control-plaintext subtotal "  id="subtotal-service'+order+'" disabled>'
                                 +'</td>'
                                 +'<td>'
-                                    +'<a href="javascript:void(0)" onclick="openModalDeleteProduct-service('+order+')" class="text-danger delete ">'
+                                    +'<a href="javascript:void(0)" onclick="openModalDeleteService('+order+')" class="text-danger delete ">'
                                         +"<i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i>"
                                     +'</a>'
                                 +'</td>'
@@ -293,13 +304,27 @@
           $("#modal-delete-service-product-id_service_product").val(id_service_product);
         }
 
-    function deleteRow(){
+    function deleteProductRow(){
 
        id = $("#modal-delete-service-product-id_service_product").val();
         $("#modal-delete-service_product").modal('hide');
 
       $("#tr-service-product-"+id).remove();
       
+    }
+
+    function openModalDeleteService(id_service){
+          $("#modal-delete-service").modal('show');
+          $("#modal-delete-service-product-id_service").val(id_service);
+        }
+
+    function deleteServiceRow(){
+
+        id = $("#modal-delete-service-product-id_service").val();
+        $("#modal-delete-service").modal('hide');
+
+        $("#tr-service-"+id).remove();
+
     }
 
     function load_eventos(){
@@ -320,12 +345,18 @@
     }
     function calcularTotal(){
         var total= 0;
-        $("input.subtotal").each(function( index ) {
-            var subtotal= removeCifrao($(this).val());
-            //console.log("SUBTOTAL:" + subtotal); 
-            total= parseFloat(total) + parseFloat(subtotal);
-        });
-        //console.log("TOTAL:" + Moeda(total)); 
+        var lucro= $("#service_percentage").val();
+
+            $("input.subtotal").each(function( index ) {
+                var subtotal= removeCifrao($(this).val());
+                //console.log("SUBTOTAL:" + subtotal); 
+                total= parseFloat(total) + parseFloat(subtotal);
+                total += parseFloat(total)* parseFloat(lucro) / 100;
+            });
+            $("#value_total").val(Moeda(total));
+
+
+
     }
 
     function Moeda(val=0,cifrao=true){

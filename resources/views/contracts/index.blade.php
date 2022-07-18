@@ -143,7 +143,7 @@
                   { data: 'id_contract' },
                   { data: 'name'},
                   { data: 'value_month_contract'},
-                  { data: 'contract_expiration'},
+                  { data: 'expiration_date'},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="/contracts/'+data.id_contract+'/edit" class="text-primary edit" title="Editar">'

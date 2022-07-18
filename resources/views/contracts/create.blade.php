@@ -16,7 +16,8 @@
                       <div class="col-md-3 form-group">
                         <label>Cliente: <span class="text-danger">*</span></label>
                         <div class="controls">
-                        <input  type="hidden" name="id_status" value="1" class="form-control"/>
+                          <input  type="hidden" name="id_status" value="1" class="form-control"/>
+                          <input id="Contractstatus" type="hidden" name="status" value="1" class="form-control"/>
                           <select id="select-clients" name="id_client" class="form-control">
                               <option selected>Selecionar</option>
                               @foreach($clients as $client)
@@ -25,7 +26,7 @@
                           </select>
                         </div>
                       </div>
-                      <div class="col-md-2 form-group">
+                      <div class="col-md-3 form-group">
                         <label>Valor Mensal do contrato <span class="text-danger">*</span></label>
                         <div class="controls">
                           <input
@@ -38,7 +39,7 @@
                           />
                         </div>
                       </div>
-                      <div class="col-md-2 form-group">
+                      <div class="col-md-3 form-group">
                           <label>Vencimento do contrato <span class="text-danger">*</span></label>
                           <div class="controls">
                               <input
@@ -51,7 +52,7 @@
                               />
                           </div>
                     </div>
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-3 form-group">
                           <label>Enviar contrato<span class="text-danger">*</span></label>
                                 <input id="contract_file" type="file" name="contract_file" class="form-control"/>
                     </div>

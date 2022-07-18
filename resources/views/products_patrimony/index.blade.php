@@ -116,6 +116,8 @@
             ]
           });
         }
+
+        
     </script>
 
 @endpush
