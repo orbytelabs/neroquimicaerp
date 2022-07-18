@@ -50,6 +50,8 @@ Route::group(["middleware" => "auth"], function () {
         Route::get('/hasPermission',                               ["as" => "users.hasPermission", "uses" => "UserController@hasPermission"]);
         Route::get('/getSellers',                               ["as" => "users.getSellers", "uses" => "UserController@getSellers"]);
     });
+});
+
 
     // Bank Accounts
     Route::group(["prefix" => "bank_accounts"], function () {
