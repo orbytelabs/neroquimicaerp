@@ -23,8 +23,8 @@ class UpdateUser extends FormRequest
             'user_f_name' => 'required',
             'user_s_name' => 'required',
             'user_cpf' => 'required',
-            'user_email' => 'required|unique:sys_users,user_email',
-            'username' => 'required|unique:sys_users,username',
+            'user_email' => 'required',
+            'username' => 'required',
             'password' => 'nullable',
         ];
 

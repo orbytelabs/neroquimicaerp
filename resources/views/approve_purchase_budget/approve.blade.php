@@ -61,37 +61,59 @@
                                         </div>
                                     </div>
                                 </div>
+                            </div>
 
-                                <hr>
+                            <hr class="mt-1">
 
-                                <h4>Informações do orçamento</h4>
-                                <div class="col-md-2 col-lg-2">
+                            <div class="row">
+                                <h4 class="mb-2">Transportadora: {{$budget['shipping_name']}} </h4>
+                                <div class="mb-2">
+                                    <div class="btn-group">
+                                        <div>
+                                            <p style="margin-bottom: 0px">Tempo de Entrega</p>
+                                            <label style="width: 100%; text-align: center;"><span style="font-size: 17px; font-weight: bold; top: -2px; position: relative;">{{round($budget['avg_shipping_rate_time'], 2)}}</span> <i style="font-size: 24px; color: #e9ba10" class="mdi mdi-star"></i></label>
+                                        </div>
+                                    </div>
+                                    <div class="btn-group">
+                                        <div>
+                                            <p style="margin-bottom: 0px; margin-left: 20px;">Atendimento</p>
+                                            <label style="width: 100%; text-align: center;"><span style="font-size: 17px; font-weight: bold; top: -2px; position: relative;">{{round($budget['avg_shipping_rate_attendance'], 2)}}</span> <i style="font-size: 24px; color: #e9ba10" class="mdi mdi-star"></i></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="mt-1">
+
+                            <div class="row">
+                                <h4 class="mb-4">Informações do orçamento</h4>
+                                <div class="col-md-3">
                                     <div class="mb-3 form-group">
                                         <label>Tempo de entrega</label>
                                         <p>{{$budget['purchase_budget_deliverytime']}} Dias</p>
                                     </div>
                                 </div>
-                                <div class="col-md-2 col-lg-1">
+                                <div class="col-md-3">
                                     <div class="mb-3 form-group">
                                         <label>Data limite</label>
                                         <p>{{$budget['max_date']}}</p>
                                     </div>
                                 </div>
-                                <div class="col-md-1 col-lg-1">
+                                <div class="col-md-3">
                                     <div class="mb-3 form-group">
                                         <label>Frete</label>
                                         <p>R${{number_format($budget['purchase_budget_shippingprice'], 2, ',', '.')}}</p>
                                     </div>
                                 </div>
 
-                                <div class="col-md-2 col-lg-1">
+                                <div class="col-md-3">
                                     <div class="mb-3 form-group">
-                                        <label>Termo de pag.</label>
+                                        <label>Condição de pag.</label>
                                         <p>{{$budget['purchase_budget_paymentterm']}}</p>
                                     </div>
                                 </div>
 
-                                <div class="col-md-2 col-lg-1">
+                                <div class="col-md-3">
                                     <div class="mb-3 form-group">
                                         <label>Metodo de pag.</label>
                                         @if($budget['purchase_budget_paymentmethod'] == 1)
@@ -110,22 +132,22 @@
                                     </div>
                                 </div>
 
-                                @if($budget['purchase_budget_paymentmethod'] == 1 || $budget['purchase_budget_paymentmethod'] == 5)
-                                    <div class="col-md-1 col-lg-1">
+                                @if($budget['purchase_budget_paymentmethod'] == 5)
+                                    <div class="col-md-3">
                                         <div class="mb-3 form-group">
                                             <label>Banco</label>
                                             <p>{{$budget['purchase_budget_paymentbank']}}</p>
                                         </div>
                                     </div>
 
-                                    <div class="col-md-2 col-lg-1">
+                                    <div class="col-md-3">
                                         <div class="mb-3 form-group">
                                             <label>Agência</label>
                                             <p>{{$budget['purchase_budget_paymentagency']}}</p>
                                         </div>
                                     </div>
 
-                                    <div class="col-md-2 col-lg-1">
+                                    <div class="col-md-3">
                                         <div class="mb-3 form-group">
                                             <label>Conta</label>
                                             <p>{{$budget['purchase_budget_paymentaccount']}}</p>
@@ -133,51 +155,37 @@
                                     </div>
                                 @endif
 
-                                <div class="col-md-2 col-lg-1">
+                                <div class="col-md-3">
                                     <div class="mb-3 form-group">
                                         <label>Total</label>
                                         <p>R${{number_format($budget['budget_product_total'], 2, ',', '.')}}</p>
                                     </div>
                                 </div>
                             </div>
-
                             <hr>
-
                             <div id="div-provider-products-'+count_provider+'" class="mt-2 row">
-                                <h4>Produtos:</h4>
-                                @foreach($budget['products'] as $index => $product)
-                                    <div class="col-md-6" id="div-product-'+count_provider+'-'+count_product[count_provider]+'">
-                                        <div class="row">
-                                            <div class="col-md-4">
-                                                <div class="mb-3 form-group">
-                                                    <label>Produto</label>
-                                                    <p>{{$product['custom_product']}}</p>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-2">
-                                                <div class="mb-3 form-group">
-                                                    <label>Preço</label>
-                                                    <p>R${{number_format($product['budget_product_price'], 2, ',', '.')}}</p>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <div class="mb-3 form-group">
-                                                    <label>Quantidade</label>
-                                                    <p>{{$product['budget_product_qty']}}</p>
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3">
-                                                <div class="mb-3 form-group {{$index == 0 || $index % 2 == 0 ? 'custom-border' : ''}}">
-                                                    <label>Total</label>
-                                                    <p>R${{number_format($product['budget_product_qty'] * $product['budget_product_price'], 2, ',', '.')}}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
+                                <div class="col-md-12">
+                                    <table class="table table-striped table-responsive table-bordered nowrap display">
+                                        <thead>
+                                            <tr>
+                                                <th>Produto</th>
+                                                <th>Preço</th>
+                                                <th>Quantidade</th>
+                                                <th>Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($budget['products'] as $index => $product)
+                                            <tr>
+                                                <td>{{$product['custom_product']}}</td>
+                                                <td>R${{number_format($product['budget_product_price'], 2, ',', '.')}}</td>
+                                                <td>{{$product['budget_product_qty']}}</td>
+                                                <td>R${{number_format($product['budget_product_qty'] * $product['budget_product_price'], 2, ',', '.')}}</td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                             @if($i == 0) <!-- definir o mais barato -->
                                 <button type="button" onclick="modalApprovedBudget(1, {{$budget['id_purchase_budget']}} , 1)" class="btn btn-info rounded-pill px-4 mt-2">Aprovar</button>

@@ -58,7 +58,7 @@
                         <input type="text" class="form-control" value="{{$order->custom_maxdate}}" disabled>
                     </div>
                     <div class="col-md-2">
-                        <label>Termo de pag.</label>
+                        <label>Condição de pag.</label>
                         <input type="text" id="purchase_budget_paymentterm" name="purchase_budget_paymentterm" class="form-control" value="{{$order->purchase_budget_paymentterm}}">
                     </div>
                     <div class="col-md-2">
@@ -73,12 +73,17 @@
                         </select>
                     </div>
 
-                    @if($order['purchase_budget_paymentmethod'] == 1 || $order['purchase_budget_paymentmethod'] == 5)
+                    
+                    <div class="col-md-4" id="pix_code" {{$order['purchase_budget_paymentmethod'] == 4 ? "" : "style='display: none;'"}}>
+                        <label>Codigo PIX</label>
+                        <input type="text" name="purchase_budget_pix_key" class="form-control" value="{{$order->purchase_budget_pix_key}}">
+                    </div>
+                    
+                    @if($order['purchase_budget_paymentmethod'] == 5)
                     <div id="div-bank" class="col-md-6 row">
                     @else
                     <div style="display: none;" id="div-bank" class="col-md-6 row">
                     @endif
-
                         <div class="col-md-4">
                             <label>Banco</label>
                             <input type="text" name="purchase_budget_paymentbank" class="form-control" value="{{$order->purchase_budget_paymentbank}}">
@@ -106,8 +111,9 @@
                     </div>
 
                     <h4 class="mt-4"><b>Dados do fornecedor:</b></h4>
-                    <div class="col-md-12">
-                        <label>{{$order->provider_name}}</label>
+                    <div class="col-md-4">
+                        <label>Nome Fantasia</label>
+                        <input type="text" class="form-control" value="{{$order->provider_name}}" disabled>
                     </div>
                     <div class="col-md-4">
                         <label>Empresa</label>
@@ -121,7 +127,28 @@
                         <label>Cep</label>
                         <input type="text" class="form-control" value="{{$order->provider_cep}}" disabled>
                     </div>
+
+                    <h4 class="mt-4"><b>Dados da transportadora:</b></h4>
+                    <div class="col-md-4">
+                        <label>Nome Fantasia</label>
+                        <input type="text" class="form-control" value="{{$order->shipping_name}}" disabled>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Empresa</label>
+                        <input type="text" class="form-control" value="{{$order->shipping_corporate_name}}" disabled>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Estado</label>
+                        <input type="text" class="form-control" value="{{$order->shipping_address_state}}" disabled>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Cep</label>
+                        <input type="text" class="form-control" value="{{$order->shipping_cep}}" disabled>
+                    </div>
+
+                    @if($provider_contacts)
                     <h5 class="mt-3"><b>Contatos</b></h5>
+                    @endif
 
                     @foreach($provider_contacts as $contact)
                         <div class="col-md-2">
@@ -222,10 +249,10 @@
                                     @if(isset($payment['id']))
                                         <input type="hidden" name="id[{{$index}}]" value="{{$payment['id']}}">
                                     @endif
-                                    <div class="col-md-4">
+                                    <!-- <div class="col-md-4">
                                         <label>Numero</label>
                                         <input type="text" name="number[{{$index}}]" class="form-control" value="{{$payment['number']}}">
-                                    </div>
+                                    </div> -->
                                     <div class="col-md-2">
                                         <label>Valor</label>
                                         <input type="number" name="value[{{$index}}]" class="payment-value form-control" value="{{$payment['value']}}">
@@ -346,10 +373,13 @@
 
                 $("#div-payments").html('');
 
-                if($(this).val() == 1 || $(this).val() == 5)
-                    $("#div-bank").show();
-                else
-                    $("#div-bank").hide();
+                $("#div-bank").hide(300);
+                $("#pix_code").hide(300);
+
+                if($(this).val() == 5)
+                    $("#div-bank").show(300);
+                else if($(this).val() == 4)
+                    $("#pix_code").show(300)
                 
                 
                 $.each(terms_array, function(index, value){
@@ -492,10 +522,10 @@
                                 +'<div class="col-md-1">'
                                     +'Outro #'+$count_payments
                                 +'</div>'
-                                +'<div class="col-md-4">'
+                                /*+'<div class="col-md-4">'
                                     +'<label>Numero</label>'
                                     +'<input type="text" name="number['+$count_payments+']" class="form-control" value="">'
-                                +'</div>'
+                                +'</div>'*/
                                 +'<div class="col-md-2">'
                                     +'<label>Valor</label>'
                                     +'<input type="number" name="value['+$count_payments+']" class="payment-value form-control" value="">'

@@ -32,6 +32,15 @@
     background-color: #ddd !important;
     color: #67757c;
   }
+
+  .accordion-item{
+    background-color: white !important;
+  }
+
+  .accordion-button{
+    background-color: white !important;
+    color: #67757c !important;
+  }
 </style>
 @endpush
 @section('content')
@@ -41,109 +50,415 @@
             <h4 class="card-title mb-0">Lançamento de NF</h4>
         </div>
         <div class="card-body">
-            <form class="" novalidate method="post" enctype="multipart/form-data" id="form-generate_nf">
+            <div class="row">
+                <div class="col-md-12">
+                    <ul class="nav nav-tabs mb-3">
+                        <li class="nav-item">
+                            <a id="menu-1" href="javascript::void();" onClick="changeMenu(1)" data-toggle="tab" aria-expanded="true" class="nav-link active">
+                                <span class="d-none d-lg-block">Emitente/Destinatario</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="menu-2" href="javascript::void();" onClick="changeMenu(2)" data-toggle="tab" aria-expanded="false" class="nav-link">
+                                <span class="d-none d-lg-block">Cabeçalho da Nota</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="menu-3" href="javascript::void();" onClick="changeMenu(3)" data-toggle="tab" aria-expanded="false" class="nav-link">
+                                <span class="d-none d-lg-block">Transportadora</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="menu-4" href="javascript::void();" onClick="changeMenu(4)" data-toggle="tab" aria-expanded="false" class="nav-link">
+                                <span class="d-none d-lg-block">Dados dos Produtos</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a id="menu-5" href="javascript::void();" onClick="changeMenu(5)" data-toggle="tab" aria-expanded="false" class="nav-link">
+                                <span class="d-none d-lg-block">Calculo do imposto</span>
+                            </a>
+                        </li>    
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <form class="" novalidate method="post" enctype="multipart/form-data" id="form-generate_nf">
+                    @csrf
+                    <div class="col-md-12">
+                        <div class="tab-content">
+                            <!-- Informações da cotação -->
+                            <div class="tab-pane show active" id="tab-1">
+                                <h5 class="mb-3"><b>EMITENTE</b></h5>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-8">
+                                        <label>Nome/Razão Social</label>
+                                        <input type="text" value="{{$provider->provider_corporate_name}}" name="purchase_invoice_sender_name" class="form-control">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>CNPJ/CNPF</label>
+                                        <input type="text" name="purchase_invoice_sender_document" class="form-control cnpj-inputmask">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label>Endereço</label>
+                                        <input type="text" value="{{$provider->provider_address_street.' '.$provider->provider_address_number}}" name="purchase_invoice_sender_address" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Bairro</label>
+                                        <input type="text" value="{{$provider->provider_address_district}}" name="purchase_invoice_sender_district" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>CEP</label>
+                                        <input type="text" value="{{$provider->provider_cep}}" name="purchase_invoice_sender_cep" class="form-control cep-inputmask">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label>Municipio</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>UF</label>
+                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>IE</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <h5 class="mt-4 mb-3"><b>DESTINATARIO/REMETENTE</b></h5>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-8">
+                                        <label>Nome/Razão Social</label>
+                                        <input type="text" value="{{$provider->provider_corporate_name}}" name="purchase_invoice_sender_name" class="form-control">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>CNPJ/CNPF</label>
+                                        <input type="text" name="purchase_invoice_sender_document" class="form-control cnpj-inputmask">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label>Endereço</label>
+                                        <input type="text" value="{{$provider->provider_address_street.' '.$provider->provider_address_number}}" name="purchase_invoice_sender_address" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Bairro</label>
+                                        <input type="text" value="{{$provider->provider_address_district}}" name="purchase_invoice_sender_district" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>CEP</label>
+                                        <input type="text" value="{{$provider->provider_cep}}" name="purchase_invoice_sender_cep" class="form-control cep-inputmask">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label>Municipio</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>UF</label>
+                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>IE</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="text-xs-right mt-4">
+                                    <a href="{{route('purchase_order.index')}}">
+                                        <button type="button" class="btn btn-danger rounded-pill px-4">
+                                            Cancelar
+                                        </button>
+                                    </a>
+                                    <button type="button" class="btn btn-info rounded-pill px-4" onclick="nextTab();">Proximo</button>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="tab-2">
+                                <div class="row mb-3">
+                                    <div class="col-md-3">
+                                        <label>Nª NF</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                    
+                                    <div class="col-md-1">
+                                        <label>Serie</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-8">
+                                        <label>Chave de Acesso</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-9">
+                                        <label>Protocolo de Autorização de uso</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                    
+                                    <div class="col-md-3">
+                                        <label>Natureza da Operação</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-3">
+                                        <label>Data da Emissão</label>
+                                        <input type="date" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label>Data da Saida</label>
+                                        <input type="date" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                    
+                                    <div class="col-md-2">
+                                        <label>Hora de Saida</label>
+                                        <input type="time" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <h5 class="mt-4 mb-3"><b>FATURA/DUPLICATA</b></h5>
+
+                                <div class="row">
+                                    @foreach($order_payments as $index => $data)
+                                        @if($index == 1 || $index % 3 == 1)
+                                            <div class="col-md-4 mb-3" style="border-right: 1px #455a64 solid; border-left: 1px #455a64 solid;">
+                                        @else
+                                            <div class="col-md-4 mb-3">
+                                        @endif
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <label>{{str_pad($index+1 , 3 , '0' , STR_PAD_LEFT)}}</label>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label>{{$data['date']}}</label>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <label>{{number_format($data['value'], 2, ',', '.')}}</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+
+                                <div class="text-xs-right mt-4">
+                                    <a href="javascript::void();">
+                                        <button onclick="previousTab()" type="button" class="btn btn-secondary rounded-pill px-4">
+                                            Voltar
+                                        </button>
+                                    </a>
+                                    <button type="button" class="btn btn-info rounded-pill px-4" onclick="nextTab();">Proximo</button>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="tab-3">
+                                <div class="row mb-3">
+                                    <div class="col-md-8">
+                                        <label>Nome/Razão Social</label>
+                                        <input type="text" value="{{$provider->provider_corporate_name}}" name="purchase_invoice_sender_name" class="form-control">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label>CNPJ/CNPF</label>
+                                        <input type="text" name="purchase_invoice_sender_document" class="form-control cnpj-inputmask">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label>Endereço</label>
+                                        <input type="text" value="{{$provider->provider_address_street.' '.$provider->provider_address_number}}" name="purchase_invoice_sender_address" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Bairro</label>
+                                        <input type="text" value="{{$provider->provider_address_district}}" name="purchase_invoice_sender_district" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>CEP</label>
+                                        <input type="text" value="{{$provider->provider_cep}}" name="purchase_invoice_sender_cep" class="form-control cep-inputmask">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label>Municipio</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>UF</label>
+                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>IE</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="text-xs-right mt-4">
+                                    <a href="javascript::void();">
+                                        <button onclick="previousTab()" type="button" class="btn btn-secondary rounded-pill px-4">
+                                            Voltar
+                                        </button>
+                                    </a>
+                                    <button type="button" class="btn btn-info rounded-pill px-4" onclick="nextTab();">Proximo</button>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="tab-4">
+                                <div class="accordion" id="accordionExample">
+                                @foreach($products as $i => $product)
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header" id="heading-{{$i}}">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{$i}}" aria-expanded="{{$i == 0 ? 'true' : 'false'}}" aria-controls="collapseOne">
+                                                {{$product['product_sku'].' - '.$product['product_name']}} | Qtd: {{$product['quantity']}}{{$product['product_unit']}} | Total: R${{$product['total_price']}}
+                                            </button>
+                                        </h2>
+                                        <div id="collapse-{{$i}}" class="accordion-collapse collapse {{$i == 0 ? 'show' : ''}}" aria-labelledby="heading-{{$i}}" data-bs-parent="#accordionExample">
+                                            <div class="accordion-body">
+                                                <div class="row mb-2">
+                                                    <input type="hidden" value="{{$product['id_product']}}" name="id_product[]" class="form-control">
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">NCM/SH</label>
+                                                        <input type="text" value="{{$product['product_ncm']}}" name="purchase_invoice_product_ncmsh[]" class="form-control">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">CSOSN</label>
+                                                        <input type="text" value="" name="purchase_invoice_product_cson[]" class="form-control">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">CFOP</label>
+                                                        <input type="text" value="" name="purchase_invoice_product_cfop[]" class="form-control">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">Val. UN.</label>
+                                                        <input type="text" value="{{$product['price']}}" name="purchase_invoice_product_val_un[]" class="form-control">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">BCICMS</label>
+                                                        <input type="text" value="" name="purchase_invoice_product_scims[]" class="form-control">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">Val ICMS</label>
+                                                        <input type="text" value="" name="purchase_invoice_product_val_icms[]" class="form-control">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">ALIQ ICMS</label>
+                                                        <input type="text" value="" name="purchase_invoice_product_alo_icms[]" class="form-control">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">ALIQ. IPI</label>
+                                                        <input type="text" value="" name="purchase_invoice_product_ipi[]" class="form-control">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">Lote</label>
+                                                        <input type="text" value="" name="product_batch_name[]" class="form-control">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">Validade</label>
+                                                        <input type="date" value="" name="product_bacth_validity[]" class="form-control">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @endforeach
+                                </div>
+                                <div class="text-xs-right mt-4">
+                                    <a href="javascript::void();">
+                                        <button onclick="previousTab()" type="button" class="btn btn-secondary rounded-pill px-4">
+                                            Voltar
+                                        </button>
+                                    </a>
+                                    <button type="button" class="btn btn-info rounded-pill px-4" onclick="nextTab();">Proximo</button>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="tab-5">
+                                <div class="row mb-3">
+                                    <div class="col-md-2">
+                                        <label>BC ICMS</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>Valor do ICMS</label>
+                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>BC ICMS Sub</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <label>Valor do ICMS Sub</label>
+                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label>Valor Total dos Produtos</label>
+                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-2">
+                                        <label>Valor do Frete</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>Valor do Seguro</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label>Desconto</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <label>Valor do IPI</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label>Valor Total da Nota</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-2">
+                                        <label>Outras Despesas</label>
+                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="text-xs-right mt-4">
+                                    <a href="javascript::void();">
+                                        <button onclick="previousTab()" type="button" class="btn btn-secondary rounded-pill px-4">
+                                            Voltar
+                                        </button>
+                                    </a>
+                                    <button type="submit" class="btn btn-info rounded-pill px-4">Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!--<form class="" novalidate method="post" enctype="multipart/form-data" id="form-generate_nf">
                 @csrf()
-                <h4 class="mb-3">IDENTIFICAÇÃO DO EMITENTE</h4>
-
-                <div class="row mb-2">
-                    <div class="col-md-4">
-                        <label>Nome</label>
-                        <input type="text" value="{{$company->company_name}}" name="purchase_invoice_issuer_name" class="form-control">
-                    </div>
-                    <div class="col-md-4">
-                        <label>COD NF</label>
-                        <input type="text" name="purchase_invoice_issuer_nf_cod" class="form-control">
-                    </div>
-                    <div class="col-md-4">
-                        <label>Chave de acesso</label>
-                        <input type="text" name="purchase_invoice_issuer_access_key" class="form-control">
-                    </div>
-                </div>
-
-                <div class="row mb-2">
-                    <div class="col-md-7">
-                        <label>Natureza da operação</label>
-                        <input type="text" value="compra" name="purchase_invoice_issuer_operation_nature" class="form-control">
-                    </div>
-                    <div class="col-md-5">
-                        <label>Protocolo de autorização de uso</label>
-                        <input type="text" name="purchase_invoice_issuer_authorization_protocol" class="form-control">
-                    </div>
-                </div>
-
-                <div class="row mb-2">
-                    <div class="col-md-4">
-                        <label>Inscrição estadual</label>
-                        <input type="text" value="{{$company->company_ie}}" name="purchase_invoice_ie" class="form-control">
-                    </div>
-                    <div class="col-md-4">
-                        <label>Inscrição do subst. tributario</label>
-                        <input type="text" name="purchase_invoice_issuer_subst_tributary" class="form-control">
-                    </div>
-                    <div class="col-md-4">
-                        <label>CNPJ</label>
-                        <input type="text" value="{{$company->company_cnpj}}" name="purchase_invoice_issuer_cnpj" class="form-control cnpj-inputmask">
-                    </div>
-                </div>
-
-                <h4 class="mt-4 mb-3">DESTINATARIO/REMETENTE</h4>
-
-                <div class="row mb-2">
-                    <div class="col-md-8">
-                        <label>Nome/Razão Social</label>
-                        <input type="text" value="{{$provider->provider_corporate_name}}" name="purchase_invoice_sender_name" class="form-control">
-                    </div>
-                    <div class="col-md-2">
-                        <label>CNPJ/CNPF</label>
-                        <input type="text" name="purchase_invoice_sender_document" class="form-control cnpj-inputmask">
-                    </div>
-                    <div class="col-md-2">
-                        <label>Data de emissão</label>
-                        <input type="date" name="purchase_invoice_emition_date" class="form-control">
-                    </div>
-                </div>
-
-                <div class="row mb-2">
-                    <div class="col-md-6">
-                        <label>Endereço</label>
-                        <input type="text" value="{{$provider->provider_address_street.' '.$provider->provider_address_number}}" name="purchase_invoice_sender_address" class="form-control">
-                    </div>
-                    <div class="col-md-2">
-                        <label>Bairro</label>
-                        <input type="text" value="{{$provider->provider_address_district}}" name="purchase_invoice_sender_district" class="form-control">
-                    </div>
-                    <div class="col-md-2">
-                        <label>CEP</label>
-                        <input type="text" value="{{$provider->provider_cep}}" name="purchase_invoice_sender_cep" class="form-control cep-inputmask">
-                    </div>
-                    <div class="col-md-2">
-                        <label>Data de entrada</label>
-                        <input type="date" name="purchase_invoice_entrace_date" class="form-control">
-                    </div>
-                </div>
-
-                <div class="row mb-2">
-                    <div class="col-md-4">
-                        <label>Municipio</label>
-                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
-                    </div>
-                    <div class="col-md-2">
-                        <label>Fone</label>
-                        <input type="text" name="purchase_invoice_sender_phone" class="form-control">
-                    </div>
-                    <div class="col-md-1">
-                        <label>UF</label>
-                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
-                    </div>
-                    <div class="col-md-3">
-                        <label>IE</label>
-                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
-                    </div>
-                    <div class="col-md-2">
-                        <label>Hora de saida</label>
-                        <input type="time" name="purchase_invoice_left_time" class="form-control">
-                    </div>
-                </div>
 
                 <h4 class="mt-4 mb-3">FATURA/DUPLICATA</h4>
 
@@ -371,13 +686,12 @@
                         </button>
                     </a>
                 </div>
-            </form>
+            </form> -->
         </div>
     </div>
 </div>
 @endsection
 @push('scripts')
-
     <!-- All Jquery -->
     <!-- -------------------------------------------------------------- -->
     <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
@@ -410,6 +724,7 @@
     <script src="{{url('/js/libs/inputmask/dist/inputmask/jquery.inputmask.js')}}"></script>
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
     <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
+    <script src="{{url('/js/jquery.md5.js')}}"></script>
     <!-- select2 -->
     
 
@@ -424,6 +739,44 @@
             }
             });
         })(window, document, jQuery);
+
+        $(function(){
+            tab = 1;
+        })
+
+        function changeMenu(number){
+            $("#tab-"+tab).removeClass("show").removeClass("active");
+            $("#menu-"+tab).removeClass('active');
+
+            $("#tab-"+number).addClass("show").addClass("active");
+            $("#menu-"+number).addClass('active');
+
+            tab = number;
+        }
+
+        function nextTab(){
+            if(tab == 5){
+                return true;
+            }
+
+            $("#tab-"+tab).removeClass("show").removeClass("active");
+            $("#menu-"+tab).removeClass('active');
+            tab++;
+            $("#tab-"+tab).addClass("show").addClass("active");
+            $("#menu-"+tab).addClass('active');
+        }
+
+        function previousTab(){
+            if(tab == 1){
+                return true;
+            }
+
+            $("#tab-"+tab).removeClass("show").removeClass("active");
+            $("#menu-"+tab).removeClass('active');
+            tab--;
+            $("#tab-"+tab).addClass("show").addClass("active");
+            $("#menu-"+tab).addClass('active');
+        }
 
         function generateNF(){
             $.ajax({

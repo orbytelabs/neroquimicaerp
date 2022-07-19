@@ -31,7 +31,7 @@ class PurchaseOrderController extends Controller
     }
 
     public function list(Request $request){
-        $data = PurchaseOrder::selectRaw('id_purchase_order, provider_name, DATE_FORMAT(purchase_budget_maxdate, "%d/%m/%Y") as custom_maxdate, purchase_budget_deliverytime')
+        $data = PurchaseOrder::selectRaw('id_purchase_order, purchase_request_status, provider_name, DATE_FORMAT(purchase_budget_maxdate, "%d/%m/%Y") as custom_maxdate, purchase_budget_deliverytime')
                 ->selectRaw('purchase_budget_shippingprice, purchase_budget_paymentterm, purchase_budget_paymentmethod')
                 ->selectRaw('purchase_budget_paymentbank, CONCAT(sys_users.user_f_name, " ", sys_users.user_s_name) as buyer_name')
                 ->selectRaw('sum(budget_product_price * budget_product_qty) as budget_product_total')
@@ -41,6 +41,7 @@ class PurchaseOrderController extends Controller
                 ->leftJoin('sys_providers', 'spb.id_provider', '=', 'sys_providers.id_provider')
                 ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
                 ->where('sys_purchase_orders.id_status', 4)
+                ->where('purchase_request_approved', 1)
                 ->groupBy('spb.id_purchase_budget', 'id_purchase_order');
 
         $pre_data = $data->get()->toArray();
@@ -62,11 +63,13 @@ class PurchaseOrderController extends Controller
         ->selectRaw('purchase_budget_shippingprice, purchase_budget_paymentterm, purchase_budget_paymentmethod')
         ->selectRaw('purchase_budget_paymentbank, purchase_budget_paymentagency, purchase_budget_paymentaccount')
         ->selectRaw('sum(budget_product_price * budget_product_qty) as budget_product_total')
-        ->selectRaw('provider_corporate_name, provider_cep, provider_address_state, spb.id_provider')
+        ->selectRaw('provider_corporate_name, provider_cep, provider_address_state, spb.id_provider, purchase_budget_pix_key')
+        ->selectRaw('shipping_corporate_name, shipping_name, shipping_cep, shipping_address_state')
         ->leftJoin('sys_purchase_budgets as spb', 'sys_purchase_orders.id_purchase_budget', '=', 'spb.id_purchase_budget')
         ->leftJoin('sys_purchase_requests as spr', 'sys_purchase_orders.id_purchase_request', '=', 'spr.id_purchase_request')
         ->leftJoin('sys_users', 'purchase_request_buyer', '=', 'sys_users.id_user')
         ->leftJoin('sys_providers', 'spb.id_provider', '=', 'sys_providers.id_provider')
+        ->leftJoin('sys_shippings as s', 'spb.id_shipping', '=', 's.id_shipping')
         ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
         ->where('id_purchase_order', $id_order)
         ->groupBy('spb.id_purchase_budget', 'id_purchase_order')
@@ -75,7 +78,7 @@ class PurchaseOrderController extends Controller
         $provider_contacts = ProviderContacts::where('id_provider', $order->id_provider)->get()->toArray();
 
         $array = explode("/", $order->purchase_budget_paymentterm);
-        $date = date('d/m/Y', strtotime($order->custom_maxdate));
+        $date = $order->purchase_budget_maxdate;
 
         $order_payments = PurchaseOrderPayments::selectRaw('id_purchase_order_payment as id, purchase_order_payment_number as number')
         ->selectRaw('purchase_order_payment_value as value, purchase_order_payment_type as type, purchase_order_payment_user_name as user')
@@ -108,8 +111,13 @@ class PurchaseOrderController extends Controller
         $PurchaseRequest = PurchaseRequest::find($PurchaseOrder->id_purchase_request);
 
         try{
+            if($input['purchase_budget_paymentterm'] == "0")
+                $status = 4;
+            else
+                $status = 5;
+
             $PurchaseRequest->update([
-                'purchase_request_status' => 4,
+                'purchase_request_status' => $status,
             ]);
             
             $PurchaseOrder->update([
@@ -125,7 +133,9 @@ class PurchaseOrderController extends Controller
                 'purchase_budget_paymentaccount' => isset($input['purchase_budget_paymentaccount']) ? $input['purchase_budget_paymentaccount'] : null,
             ]);
 
-            foreach($input['number'] as $index => $data){
+            PurchaseOrderPayments::where('id_purchase_order', $id)->delete();
+
+            foreach($input['value'] as $index => $data){
                 $date = str_replace('/', '-', $input['date'][$index]);
                 $custom_date = date('Y-m-d H:i:s', strtotime($date));
 
@@ -134,12 +144,12 @@ class PurchaseOrderController extends Controller
                         'id_purchase_order_payment' => isset($input['id']) && isset($input['id'][$index]) ? $input['id'][$index] : null,
                     ],
                     [
-                    'id_purchase_order' => $id,
-                    'purchase_order_payment_number' => $data,
-                    'purchase_order_payment_value' => $input['value'][$index],
-                    'purchase_order_payment_type' => isset($input['type']) && isset($input['type'][$index]) ? $input['type'][$index] : null,
-                    'purchase_order_payment_user_name' => isset($input['user']) && isset($input['user'][$index]) ? $input['user'][$index] : null,
-                    'purchase_order_payment_date' => $custom_date,
+                        'id_purchase_order' => $id,
+                        'purchase_order_payment_number' => isset($input['value'][$index]) && $input['value'][$index] ? $input['value'][$index] : null,
+                        'purchase_order_payment_value' => $data,
+                        'purchase_order_payment_type' => isset($input['type']) && isset($input['type'][$index]) ? $input['type'][$index] : null,
+                        'purchase_order_payment_user_name' => isset($input['user']) && isset($input['user'][$index]) ? $input['user'][$index] : null,
+                        'purchase_order_payment_date' => $custom_date,
                     ]
                 );
             }
@@ -167,7 +177,7 @@ class PurchaseOrderController extends Controller
         ->selectRaw('DATE_FORMAT(purchase_order_payment_date, "%d/%m/%Y") as date')
         ->where('id_purchase_order', $id)->get()->toArray();
 
-        $products = PurchaseBudgetProducts::selectRaw('sys_products.id_product, product_sku, product_description, product_unit, product_ncm')
+        $products = PurchaseBudgetProducts::selectRaw('sys_products.id_product, product_sku, product_description, product_unit, product_ncm, product_name')
                     ->selectRaw('budget_product_price as price, budget_product_qty as quantity, (budget_product_price * budget_product_qty) as total_price')
                     ->leftJoin('sys_products', 'sys_purchase_budget_products.id_product', '=', 'sys_products.id_product')
                     ->where('id_purchase_budget', $PurchaseOrder->id_purchase_budget)
@@ -191,7 +201,13 @@ class PurchaseOrderController extends Controller
         return view('purchase_order.barcode', compact('barcode'));
     }
 
-    
+    public function cancelOrder($id){
+        $order = PurchaseOrder::find($id);
+        $purchase = PurchaseRequest::find($order->id_purchase_request);
+
+        $purchase->purchase_request_approved = 0;
+        $purchase->save();
+    }
  
     ////Define Function
     function generateBarcode($text) { // Part 1, make list of widths

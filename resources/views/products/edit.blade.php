@@ -238,17 +238,8 @@
                           </div>
                       </div>
                 </div>
-                <div class="row mb-3">
-                  <div class="col-md-12">
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" {{$product->product_active ? 'checked' : ''}} type="checkbox" role="switch" name="product_active" id="product_active">
-                      <label class="form-check-label text-info" for="product_active">Produto ativo?</label>
-                    </div>
-                  </div>
-                </div>
 
-
-                <div class="row">
+                <div class="row mt-4">
                   <h5>Imposto ICMS</h5>
                   <div class="col-md-12">
                     <table class="table table-striped table-bordered no-wrap">
@@ -309,6 +300,16 @@
                     </table>
                   </div>
                 </div>
+
+                <div class="row mb-3 mt-3">
+                  <div class="col-md-12">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" {{$product->product_active ? 'checked' : ''}} type="checkbox" role="switch" name="product_active" id="product_active">
+                      <label class="form-check-label text-info" for="product_active">Produto ativo?</label>
+                    </div>
+                  </div>
+                </div>
+
 
 <!--
                   <div class="mb-3 form-group">

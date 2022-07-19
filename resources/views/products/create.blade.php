@@ -240,16 +240,8 @@
                   </div>
 
                 </div>
-                <div class="row mb-3">
-                  <div class="col-md-12">
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" checked type="checkbox" role="switch" name="product_active" id="product_active">
-                      <label class="form-check-label text-info" for="product_active">Produto ativo?</label>
-                    </div>
-                  </div>
-                </div>
 
-                <div class="row mt-3">
+                <div class="row mt-4">
                   <h5>Imposto ICMS</h5>
                   <div class="col-md-12">
                     <table class="table table-striped table-bordered no-wrap">
@@ -268,6 +260,15 @@
 
                       </tbody>
                     </table>
+                  </div>
+                </div>
+
+                <div class="row mt-3 mb-3">
+                  <div class="col-md-12">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" checked type="checkbox" role="switch" name="product_active" id="product_active">
+                      <label class="form-check-label text-info" for="product_active">Produto ativo?</label>
+                    </div>
                   </div>
                 </div>
 <!--

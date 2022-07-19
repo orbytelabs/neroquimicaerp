@@ -17,25 +17,24 @@
     <div class="card mx-2">
       <div class="card-body">
         <div class="d-flex no-block align-items-center mb-4">
-          <h4 class="card-title">Ordens de Pagamento</h4>
+          <h4 class="card-title">Ordens de Compra</h4>
           <div class="ms-auto">
           </div>
         </div>
         <div>
-            <table id="list-purchase_order" class="table table-bordered nowrap display">
+            <table id="list-purchase_order" class="table table-striped table-responsive table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
+                    <th>Fornecedor</th>
+                    <th>Metodo de PG.</th>
+                    <th>Cond</th>
                     <th>Entrega</th>
                     <th>Frete</th>
                     <th>Total</th>
-                    <th>Banco</th>
-                    <th>Termo de pagamento</th>
-                    <th>Metodo de pagamento</th>
-                    <th>Fornecedor</th>
                     <!-- <th>Comprador</th> -->
                     <th>Data Limite</th>
-                    <th></th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -49,6 +48,36 @@
   </div>
   <!-- Column -->
 </div>
+
+<!-- Modal delete purchase_request -->
+<div id="modal-delete-purchase_order" class="modal fade" tabindex="-1"
+    aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-delete-purchase_request-id_purchase_request">
+            <div class="modal-header modal-colored-header bg-danger text-white">
+                <h4 class="modal-title" id="danger-header-modalLabel">Cancelar Ordem
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0">Cuidado</h5>
+                <p>Ao cancelar uma ordem, todos os dados atrelados a ela serão apagadas junto.
+                </p>
+                <p>Realmente deseja seguir com essa ação?.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="cancelOrder()" class="btn btn-danger font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
 
 @endsection
 @push('scripts')
@@ -85,7 +114,7 @@
         function list(){
             $('#list-purchase_order').DataTable( {
                 processing: true,
-                serverSide: true,
+                //serverSide: true,
                 autoWidth: true,
                 "dom": '<"pull-right"f><"pull-left"l>tip',
                 "language": {
@@ -108,19 +137,7 @@
                 },
                 columns: [
                     { data: 'id_purchase_order' },
-                    { data: 'purchase_budget_deliverytime', render: function(data){
-                      return data+" Dias.";
-                    }},
-                    { data: 'purchase_budget_shippingprice', render: function(data){
-                      return data.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-                    }},
-                    { data: 'budget_product_total', render: function(data){
-                      return data.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-                    }},
-                    { data: 'purchase_budget_paymentbank', render: function(data){
-                      return data != null ? data : '-'
-                    }},
-                    { data: 'purchase_budget_paymentterm'},
+                    { data: 'provider_name'},
                     { data: 'purchase_budget_paymentmethod', render: function(data){
                       if(data == 1)
                         return 'Cartão'
@@ -135,22 +152,73 @@
                       else if(data == 6)
                         return 'Cheque'
                     }},
-                    { data: 'provider_name'},
+                    { data: 'purchase_budget_paymentterm', render:function(data){
+                      return data == 0 ? 'À Vista' : data;
+                    }},
+                    { data: 'purchase_budget_deliverytime', render: function(data){
+                      return data+" Dias.";
+                    }},
+                    { data: 'purchase_budget_shippingprice', render: function(data){
+                      return data.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                    }},
+                    { data: 'budget_product_total', render: function(data){
+                      return data.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                    }},
                     //{ data: 'buyer_name'},
                     { data: 'custom_maxdate'},
                     { data: null, render: function(data, idx, tp){
-                        return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                                  +'<a href="/purchase_order/'+data['id_purchase_order']+'/launch_nf"  class="text-primary delete ms-2">'
-                                    +'<i class="mdi mdi-currency-usd"></i>'
-                                  +'</a>'
-                                  +'<a href="/purchase_order/'+data['id_purchase_order']+'/conciliate"  class="text-success delete ms-2">'
-                                    +'<i class="mdi mdi-eye"></i>'
-                                  +'</a>'
-                                +'</div>';
+                      
+                      var html = '<div  class="action-btn" style="float: right; font-size: 22px;">';
+                      if(data['purchase_request_status'] == 5){
+                        html += '<a href="/purchase_order/'+data['id_purchase_order']+'/launch_nf"  class="text-primary delete">'
+                                  +'<i class="mdi mdi-receipt"></i>'
+                                +'</a>';
+                      }
+                                    
+                      if(data['purchase_request_status'] != 5){
+                        html +='<a href="/purchase_order/'+data['id_purchase_order']+'/conciliate"  class="text-success delete">'
+                                +'<i class="mdi mdi-currency-usd"></i>'
+                              +'</a>'
+                              +'<a href="javascript::void();" onclick="openModalCancelOrder('+data['id_purchase_order']+')" class="text-danger delete">'
+                                +'<i class="mdi mdi-delete"></i>'
+                              +'</a>';
+                      }
+                                  
+                      html += '</div>';
+
+                      return html;
                     }},
                 ]
             });
-        }
+      }
+
+      function openModalCancelOrder(id){
+        $id = id;
+        $("#modal-delete-purchase_order").modal('show');
+      }
+
+      function cancelOrder(){
+        $.ajax({
+          url : "/purchase_order/"+$id+"/cancelOrder",
+          type : 'delete',
+          data : {'_token': "{{csrf_token()}}"},
+          beforeSend : function(){
+            // chamar loading.
+          }
+        })
+        .done(function(msg){
+          $('#list-purchase_order').DataTable().destroy()
+          $("#modal-delete-purchase_order").modal('hide');
+          setTimeout(() => {
+            list();
+          }, 500);
+          successmsg("Ordem cancelada com sucesso!!!");
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg("Não foi possivel deletar o motivo");
+        });
+      }
 
     </script>
 
