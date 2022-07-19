@@ -34,6 +34,8 @@ class Quotations extends Model
         'id_client',
         'id_seller',
         'id_shipping',
+        'created_at',
+        'updated_at',
     ];
 
     /**
@@ -56,6 +58,8 @@ class Quotations extends Model
         'id_client' => 'integer',
         'id_seller' => 'integer',
         'id_shipping' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public function checks(){

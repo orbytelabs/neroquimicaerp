@@ -54,6 +54,7 @@ class Stock extends Model
         ->join('sys_stock_user_accesses as ssua', 'sys_stock.id_stock', '=', 'ssua.id_stock')
         ->where('ssua.id_user', $user_id)
         ->whereIn('ssua.stock_user_access_permission', [1,3])
+        ->whereNotIn('sys_stock.id_stock', [1, 2, 3])
         ->whereRaw('stock_name like "%'.$search.'%"')->get()->toArray();
 
         $groups = [];

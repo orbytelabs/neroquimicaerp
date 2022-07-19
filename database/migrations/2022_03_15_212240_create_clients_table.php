@@ -15,17 +15,17 @@ return new class extends Migration
     {
         Schema::create('sys_clients', function (Blueprint $table) {
             $table->increments('id_client');
-            $table->char('client_name', 45);
-            $table->char('client_corporate_name', 45);
+            $table->string('client_name');
+            $table->string('client_corporate_name');
             $table->string('client_cnpj')->nullable();
-            $table->char('client_ie', 30);
+            $table->string('client_ie')->nullable();
             $table->integer('client_cep');
-            $table->char('client_address_street', 45);
+            $table->string('client_address_street');
             $table->integer('client_address_number');
-            $table->char('client_address_district', 45);
-            $table->char('client_address_city', 45);
-            $table->char('client_address_country', 45);
-            $table->char('client_address_state', 2);
+            $table->string('client_address_district');
+            $table->string('client_address_city');
+            $table->string('client_address_country');
+            $table->string('client_address_state', 2);
             $table->integer('client_active');
             $table->integer('created_by')->unsigned();
 

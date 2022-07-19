@@ -76,8 +76,6 @@
                               name="shipping_ie"
                               value="{{$shipping->shipping_ie}}"
                               class="form-control"
-                              required
-                              data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
@@ -124,8 +122,6 @@
                           id="shipping_address_number"
                           value="{{$shipping->shipping_address_number}}"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>

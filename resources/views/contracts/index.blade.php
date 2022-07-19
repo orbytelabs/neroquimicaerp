@@ -16,13 +16,13 @@
             </div>
           </div>
          @csrf
-         <table id="list-contracts" class="table table-bordered nowrap display">
+         <table id="list-contracts" class="table table-striped table-responsive table-bordered nowrap display">
             <thead>
                <tr>
                   <th class= "col-sm-1">#</th>
                   <th class= "col-sm-4">Cliente</th>
-                  <th class= "col-sm-3">Valor Mensal do contrato</th>
-                  <th class= "col-sm-2">Vencimento do contrato</th>
+                  <th class= "col-sm-3">Valor Mensal</th>
+                  <th class= "col-sm-2">Vencimento</th>
                   <th class= "col-sm-2">Ações</th>
                </tr>
             </thead>
@@ -118,7 +118,7 @@
 
           $('#list-contracts').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
@@ -155,8 +155,8 @@
                               +'<a href="/contracts/'+data.id_contract+'/approve" class="text-primary edit">'
                                 +'<i class="mdi mdi-clipboard-account"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalcloseContract('+data.id_contract+')" class="text-success delete ms-2">'
-                                +'<i class="mdi mdi-check-circle"></i>'
+                              +'<a href="javascript:void(0)" onclick="openModalcloseContract('+data.id_contract+')" class="text-danger delete ms-2">'
+                                +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
                   }},

@@ -42,6 +42,8 @@ class SaleProducts extends Model
         'id_product',
         'sale_product_icms',
         'sale_product_ipi',
+        'created_at',
+        'updated_at',
     ];
 
     /**
@@ -72,5 +74,7 @@ class SaleProducts extends Model
         'id_product' => 'integer',
         'sale_product_icms' => 'float',
         'sale_product_ipi' => 'float',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 }

@@ -218,7 +218,10 @@
                                   +'<button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">'
                                     +'Ações'
                                   +'</button>'
-                                +'<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">';
+                                  +'<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">'
+                                    +'<a href="quotations/'+data.id_quotation+'/copy" class="dropdown-item text-primary edit">'
+                                      +'<i class="mdi mdi-content-copy"></i> Copiar'
+                                    +'</a>';
                           if(data.quotation_status == 1){
                             html += '<a href="javascript:void(0)" onclick="openModalStartOrder('+data.id_quotation+')" class="dropdown-item text-primary">'
                                       +'<i class="mdi mdi-calendar-text"></i> Criar ordem de venda'
@@ -228,10 +231,10 @@
                                     +'</a>'
                                     +'<a href="javascript:void(0)" onclick="openModalDelete('+data.id_quotation+')" class="dropdown-item text-danger delete">'
                                       +'<i class="mdi mdi-delete"></i> Deletar'
-                                    +'</a>' 
+                                    +'</a>'
                           }
                           html += '</div>'
-                                +'</div>'
+                                +'</div>';
                     return html;
                   }},
               ]

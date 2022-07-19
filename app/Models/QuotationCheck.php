@@ -24,6 +24,8 @@ class QuotationCheck extends Model
         'quotation_check_value',
         'quotation_check_maxdate',
         'id_quotation',
+        'created_at',
+        'updated_at',
     ];
 
     /**
@@ -36,5 +38,7 @@ class QuotationCheck extends Model
         'quotation_check_value' => 'float',
         'quotation_check_maxdate' => 'datetime',
         'id_quotation' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 }

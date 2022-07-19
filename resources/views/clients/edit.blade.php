@@ -52,8 +52,6 @@
                               name="client_ie"
                               value="{{$client->client_ie}}"
                               class="form-control"
-                              required
-                              data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
@@ -99,8 +97,6 @@
                           name="client_address_number"
                           value="{{$client->client_address_number}}"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>

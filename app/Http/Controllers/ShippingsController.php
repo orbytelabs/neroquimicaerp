@@ -53,6 +53,12 @@ class ShippingsController extends Controller
         $input['shipping_cep'] =  str_replace("-", "", $input['shipping_cep']);
         $input['created_by'] = Auth::user()->id_user;
 
+        if($input['shipping_address_number'] == "")
+            $input['shipping_address_number'] = 'NA';
+
+        if($input['shipping_ie'] == "")
+            $input['shipping_ie'] = 'ISENTO';
+
         try{
             $shippings = Shippings::create($input);
         }
@@ -79,6 +85,12 @@ class ShippingsController extends Controller
 
         $input['shipping_active'] = $input['shipping_active'] == 'on' ? true : false;
         $input['shipping_cep'] =  str_replace("-", "", $input['shipping_cep']);
+
+        if($input['shipping_address_number'] == "")
+            $input['shipping_address_number'] = 'NA';
+
+        if($input['shipping_ie'] == "")
+            $input['shipping_ie'] = 'ISENTO';
 
         try{
             $shipping->update($input);

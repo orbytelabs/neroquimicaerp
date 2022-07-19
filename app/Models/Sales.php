@@ -36,6 +36,8 @@ class Sales extends Model
         'id_client',
         'id_seller',
         'id_shipping',
+        'created_at',
+        'updated_at',
     ];
 
     /**
@@ -60,6 +62,8 @@ class Sales extends Model
         'id_seller' => 'integer',
         'id_quotation' => 'integer',
         'id_shipping' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
 

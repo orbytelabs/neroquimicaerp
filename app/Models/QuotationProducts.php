@@ -42,6 +42,8 @@ class QuotationProducts extends Model
         'id_product_batch',
         'id_quotation',
         'id_product',
+        'created_at',
+        'updated_at',
     ];
 
     /**
@@ -72,6 +74,8 @@ class QuotationProducts extends Model
         'id_product_batch' => 'integer',
         'id_quotation' => 'integer',
         'id_product' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 
     public function products(){

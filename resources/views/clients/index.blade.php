@@ -23,7 +23,7 @@
           </div>
         </div>
         <div>
-            <table id="list-clients" class="table table-bordered nowrap display">
+            <table id="list-clients" class="table table-responsive table-striped table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -32,7 +32,7 @@
                     <th>CEP</th>
                     <th>Estado</th>
                     <th>Cidade</th>
-                    <th></th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -113,7 +113,7 @@
         function listClients(){
           $('#list-clients').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {

@@ -18,8 +18,8 @@ return new class extends Migration
             $table->increments('id_service_expense');
 
             $table->integer('id_product')->unsigned()->nullable();
-            $table->integer('service_product_qty')->nullable();
             $table->integer('id_service')->unsigned()->nullable();
+            $table->integer('service_product_qty')->nullable();
             $table->string('service_manual')->nullable();
             $table->integer('service_manual_qty')->nullable();
             $table->integer('service_total')->nullable();

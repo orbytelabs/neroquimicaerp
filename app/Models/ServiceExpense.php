@@ -22,19 +22,14 @@ class ServiceExpense extends Model
     * @var array<int, string>
     */
     protected $fillable = [
-
+        'id_service',
         'id_product',
         'service_product_qty',
-        'service_product_medium',
-        'service_total_product',
+        'service_total',
         'service_manual',
         'service_manual_qty',
-        'service_manual_total',
-        'service_medium_value',
         'service_manual_value',
         'service_manual_unit'
-
-    
     ];
 
     /**
@@ -43,7 +38,7 @@ class ServiceExpense extends Model
     * @var array<string, string>
     */
     protected $casts = [
-         
+        'id_service' => 'integer',
         'id_product' => 'integer',
         'service_product_qty' => 'integer',
         'service_manual' => 'string',
@@ -51,8 +46,6 @@ class ServiceExpense extends Model
         'service_total'  => 'integer',  
         'service_manual_value'  => 'float',
         'service_manual_unit'   => 'integer',
-
-
     ];
 
     public function Expense()

@@ -23,7 +23,7 @@
           </div>
         </div>
         <div>
-            <table id="list-products" class="table table-bordered nowrap display">
+            <table id="list-products" class="table table-responsive table-striped table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -36,12 +36,10 @@
                     <th>Descrição</th>
                     <th>Unidade</th>
                     <th>Status</th>
-                    <th></th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
-
-
 
                 </tbody>
             </table>
@@ -117,7 +115,7 @@
         function listproducts(){
           $('#list-products').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {

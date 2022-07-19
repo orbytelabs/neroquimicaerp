@@ -63,6 +63,11 @@ class LoginController extends Controller
 
         $User = User::where('username', $username)->first();
 
+        if(!$User)
+            return back()->withErrors([
+                'email' => 'Credenciais inválidas.',
+            ]);
+
         if($User->id_status == 3){
             return back()->withErrors([
                 'email' => 'Usuario bloqueado por excesso de tentativas.',

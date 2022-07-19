@@ -22,9 +22,6 @@ return new class extends Migration
             $table->integer('id_contract')->unsigned();
 
             $table->foreign('id_contract')->references('id_contract')->on('sys_contracts');
-
-
-
             
             $table->timestamps();
         });

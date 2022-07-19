@@ -66,8 +66,6 @@
                               name="provider_ie"
                               id="provider_ie"
                               class="form-control"
-                              required
-                              data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
@@ -111,8 +109,6 @@
                           name="provider_address_number"
                           id="provider_address_number"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>

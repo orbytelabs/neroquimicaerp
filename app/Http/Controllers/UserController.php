@@ -12,6 +12,7 @@ use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Controller;
 use App\Models\NotificationTypesUsers;
 use Auth;
+use DB;
 
 class UserController extends Controller
 {
@@ -58,6 +59,9 @@ class UserController extends Controller
 
         // retirar mascara de cpf
         $input['user_cpf'] =  str_replace('.', '', str_replace("-", "", $input['user_cpf']));
+        if($input['user_cpf'][0] == '0')
+            $input['user_cpf'] = '1'.$input['user_cpf'];
+
         $input['created_by'] =  Auth::user()->id_user;
         $input['user_attempts'] = 0;
 
@@ -75,9 +79,11 @@ class UserController extends Controller
 
         try{
             $user = User::create($input);
-            $user->routes()->attach($input['user_routes']);
 
-            if($input['user_notifications']){
+            if(isset($input['user_routes']))
+                $user->routes()->attach($input['user_routes']);
+
+            if(isset($input['user_notifications'])){
                 $user->notificationTypes()->attach($input['user_notifications']);
             }
 
@@ -97,6 +103,7 @@ class UserController extends Controller
             MailModelsController::sendEmail($user->id_user, 1);
         }
         catch(Exception $e){
+            DB::rollback();
             return redirect(route("users.create", $input));
         }
 
@@ -137,14 +144,18 @@ class UserController extends Controller
         try{
             $user->update($input);
             $user->routes()->detach();
-            $user->routes()->attach($input['user_routes']);
+
+            if(isset($input['user_routes']))
+                $user->routes()->attach($input['user_routes']);
+
             $user->notificationTypes()->detach();
 
-            if($input['user_notifications']){
+            if(isset($input['user_notifications'])){
                 $user->notificationTypes()->attach($input['user_notifications']);
             }
         }
         catch(Exception $e){
+            DB::rollback();
             return redirect(route("users.create", $input));
         }
 

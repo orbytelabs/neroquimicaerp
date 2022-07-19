@@ -26,10 +26,10 @@ class UpdateProvider extends FormRequest
         return [
             'provider_name' => 'required',
             'provider_corporate_name' => 'required',
-            'provider_ie' => 'required',
+            //'provider_ie' => 'required',
             'provider_cep' => 'required',
             'provider_address_street' => 'required',
-            'provider_address_number' => 'required',
+            //'provider_address_number' => 'required',
             'provider_address_city' => 'required',
             'provider_address_state' => 'required',
             'provider_address_country' => 'required',

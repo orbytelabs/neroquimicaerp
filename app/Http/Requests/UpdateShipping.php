@@ -26,10 +26,10 @@ class UpdateShipping extends FormRequest
         return [
             'shipping_name' => 'required',
             'shipping_corporate_name' => 'required',
-            'shipping_ie' => 'required',
+            //'shipping_ie' => 'required',
             'shipping_cep' => 'required',
             'shipping_address_street' => 'required',
-            'shipping_address_number' => 'required',
+            //'shipping_address_number' => 'required',
             'shipping_address_district' => 'required',
             'shipping_address_city' => 'required',
             'shipping_address_state' => 'required',

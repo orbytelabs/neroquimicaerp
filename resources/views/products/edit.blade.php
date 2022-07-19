@@ -230,9 +230,7 @@
                                 id="id_stock"
                                 name="id_stock[]"
                                 multiple
-                                class="form-control select2"
-                                required
-                                data-validation-required-message="Esse campo é obrigatório">
+                                class="form-control select2">
                               @foreach($product_stock as $ps)
                                 <option value="{{$ps['id']}}" selected>{{$ps['name']}}</option>
                               @endforeach

@@ -23,7 +23,8 @@ class StockController extends Controller
 
     public function list(Request $request){
         $data = Stock::selectRaw("id_stock, stock_name, department_name, stock_description, stock_active")
-                    ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department');
+                    ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department')
+                    ->whereNotIn('id_stock', [1, 2, 3]); // adicionar o 3
 
         $pre_data = $data->get()->toArray();
         $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
@@ -44,6 +45,7 @@ class StockController extends Controller
 
         $data = Stock::selectRaw('id_stock as id, stock_name as name')
         ->whereRaw('stock_name like "%'.$search.'%"')
+        ->whereNotIn('id_stock', [1, 2, 3])
         ->get();
         
         return response()->json($data);

@@ -29,15 +29,16 @@ class ContractsController extends Controller
         return view('contracts.billings',  compact('contracts'));
 
     }
-    public function edit($id_contact){
+    public function edit($id_contract){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         // provavelmente serao dados necessarios nos selects
-        $contracts = Contract::selectRaw('sys_contracts.id_contract, sys_contract_files.contract_file, sys_contract_files.status,sys_contracts.value_month_contract,sys_contracts.contract_expiration, sys_clients.client_name as name')
+        $contracts = Contract::selectRaw('sys_contracts.id_contract, sys_contracts.value_month_contract, sys_contracts.contract_expiration, sys_clients.client_name as name')
         ->join('sys_clients', 'sys_clients.id_client', '=', 'sys_contracts.id_client')
-        ->join('sys_contract_files', 'sys_contract_files.id_contract_file', '=', 'sys_contracts.id_contract')
-        ->where('id_contract', $id_contact)->first();
+        ->where('sys_contracts.id_contract', $id_contract)->first();
 
-        return view("contracts.edit", compact('contracts'));
+        $files = ContractFile::where('id_contract', $id_contract)->get()->toArray();
+
+        return view("contracts.edit", compact('contracts', 'files'));
     }
 
     public function list(Request $request){
@@ -46,8 +47,6 @@ class ContractsController extends Controller
         ->join('sys_clients', 'sys_clients.id_client', '=', 'sys_contracts.id_client')
         ->where('sys_contracts.id_status', 1)
         ->get();
-
-
 
         $table = [
             "draw" => $request->input('draw'),
@@ -61,60 +60,58 @@ class ContractsController extends Controller
 
     public function closeContract(UpdateContract $request, $id_contract)
     {   
-            $contract = Contract::find($id_contract);
-            $contracts = $request->input('id_status');
+        $contract = Contract::find($id_contract);
+        $contracts = $request->input('id_status');
             
-            try{
-                $contracts->id_status = 0;
-                $contract->update($contract);
-            }catch(Exception $e){
-                return redirect(route("contracts.index"));
-            }
+        try{
+            $contracts->id_status = 0;
+            $contract->update($contract);
+        }catch(Exception $e){
+            return redirect(route("contracts.index"));
+        }
 
-            return view('contracts.index');
-    
-
+        return view('contracts.index');
     }
 
     public function closeDocument(Request $request, $id_document)
     {   
-            $documents = ContractFile::find($id_document);
-            
-            try{
-                $document->delete($documents);
-            }catch(Exception $e){
-                return redirect(route("contracts.index"));
+        $documents = ContractFile::find($id_document);
+        $id_contract = $documents->id_contract;
+        
+        try{
+            if(unlink(public_path().'/uploads/contracts/'.$documents->contract_file)){
+                $documents->delete();
             }
-
-            return view("contracts.edit", compact('contracts'));
-            
-    
-
+        }catch(Exception $e){
+            return redirect(route("contracts.index"));
+        }
     }
 
 
     public function store(Request $request){
-
         $contracts = $request->all();
 
         //verificar se prencheu os campos
         $client = Clients::find($contracts['id_client']);
 
-
-         // subir imagem do usuario.
+         // subir contrato
         if($request->hasFile('contract_file')){
-
-                $file = $request->file('contract_file');
-                $new_name = $client['id_client'].'-'. $this->removeCaracterEspecial($client['client_name']).'-'.$contracts['contract_expiration'].'.pdf';
-                $destinationPath = public_path().'/uploads/contracts' ;
-                $file->move($destinationPath, $new_name);
-                
+            $file = $request->file('contract_file');
+            $new_name = $client['id_client'].'-'. $this->removeCaracterEspecial($client['client_name']).'-'.$contracts['contract_expiration'].'-'.substr(md5(date('Y-m-d H:i:s')), 0, 5).'.pdf';
+            $destinationPath = public_path().'/uploads/contracts';
+            $file->move($destinationPath, $new_name);
         }
         
-       try{
-            $contract = Contract::create($contracts);
-            
-            $contracts->files()->attach($new_name, $contracts['status']);
+        try{
+            if($request->hasFile('contract_file')){
+                $contract = Contract::create($contracts);
+
+                ContractFile::create([
+                    'id_contract' => $contract->id_contract,
+                    'contract_file' => $new_name,
+                    'status' => 1,
+                ]);
+            }
         }
         catch(Exception $e){
         }
@@ -122,37 +119,12 @@ class ContractsController extends Controller
         return view("contracts.index");
     }   
 
-
-
     public function update(Request $request, $id_contract){
-
         $contracts = $request->all();
-        //verificar se prencheu os campos
-        $contract_files = $request->input('contract_file', 'status');
-
-        $contract = Contract::find($id_contact);
-        $contract_file = ContractFile::find($contracts['id_contract_file']);
-        $client = Clients::find($contracts['clients']);
-
-         // subir imagem do usuario.
-        if($request->hasFile('contract_file')){
-            $files = $request->file('contract_file');
-            foreach($files as $file){
-                $ext= '.' . $file->getClientOriginalExtension();
-                $new_name = $client['id_client'].'-'. $this->removeCaracterEspecial($client['client_name']).'-'.$i.'-'.$contracts['contract_expiration'].$ext;
-                $destinationPath = public_path().'/uploads/contracts' ;
-                $file->move($destinationPath, $new_name);
-
-                $contract_files['contract_file'] = $arquivos;
-                $i++;
-            }
-           
-        }
-       // if(empty($contracts['contract_file'])){
-       //   echo'Nenhum arquivo enviado!';
-       //}
+        $contract = Contract::find($id_contract);
+        
         try{
-            $contract_file->update($arquivos);
+            //q$contract_file->update($arquivos);
             $contract->update($contracts);
         }
         catch(Exception $e){
@@ -160,7 +132,37 @@ class ContractsController extends Controller
         }
 
         return view("contracts.index");
+    }
 
+    public function newFile(Request $request, $id){
+        $Contract = Contract::find($id);
+        $client = Clients::find($Contract->id_client);
+        $contracts = $request->all();
+
+        // subir contrato
+        if($request->hasFile('contract_file')){
+            $file = $request->file('contract_file');
+            $new_name = $client['id_client'].'-'. $this->removeCaracterEspecial($client['client_name']).'-'.$contracts['contract_expiration'].'-'.substr(md5(date('Y-m-d H:i:s')), 0, 5).'.pdf';
+            $destinationPath = public_path().'/uploads/contracts';
+            $file->move($destinationPath, $new_name);
+
+            try{
+                $contractFile = ContractFile::create([
+                    'id_contract' => $Contract->id_contract,
+                    'contract_file' => $new_name,
+                    'status' => 0,
+                ]);
+
+                return $contractFile->id_contract_file;
+            } catch(Exception $e){
+                DB::rollback();
+            }
+        }
+    }
+
+    public function changeMainFile(Request $request, $id){
+        ContractFile::where('id_contract', $id)->update(['status' => 0]);
+        $file = ContractFile::find($request->input('file_id'))->update(['status' => 1]);
     }
 
     private function removeCaracterEspecial($texto='',$minusculo=false,$sub=''){
@@ -172,6 +174,4 @@ class ContractsController extends Controller
             return $texto;
         }
     }
-
-    
 }

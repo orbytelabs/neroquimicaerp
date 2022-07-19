@@ -21,8 +21,6 @@ class Contract extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        
-        'id_contract',
         'id_client',
         'value_month_contract', 
         'contract_expiration',
@@ -35,8 +33,6 @@ class Contract extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        
-        'id_contract' => 'integer',
         'id_client' => 'integer',
         'value_month_contract' => 'float', 
         'contract_expiration' => 'datetime',
@@ -46,6 +42,4 @@ class Contract extends Model
     public function files(){
         return $this->hasMany(ContractFile::class);
     }
-
-
 }

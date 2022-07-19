@@ -24,6 +24,8 @@ class QuotationBillet extends Model
         'quotation_billet_value',
         'quotation_billet_maxdate',
         'id_quotation',
+        'created_at',
+        'updated_at',
     ];
 
     /**
@@ -36,5 +38,7 @@ class QuotationBillet extends Model
         'quotation_billet_value' => 'float',
         'quotation_billet_maxdate' => 'datetime',
         'id_quotation' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
     ];
 }

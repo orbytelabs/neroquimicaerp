@@ -50,8 +50,6 @@ Route::group(["middleware" => "auth"], function () {
         Route::get('/hasPermission',                               ["as" => "users.hasPermission", "uses" => "UserController@hasPermission"]);
         Route::get('/getSellers',                               ["as" => "users.getSellers", "uses" => "UserController@getSellers"]);
     });
-});
-
 
     // Bank Accounts
     Route::group(["prefix" => "bank_accounts"], function () {
@@ -423,7 +421,6 @@ Route::group(["middleware" => "auth"], function () {
     });
 
     // Contratos
-
     Route::group(["prefix" => "contracts"], function(){
         Route::get("/create",                               ["as" => "contracts.create", "uses" => "ContractsController@create", 'middleware' => ["hasPermission"]]);
         Route::post("/store",                               ["as" => "contracts.store", "uses" => "ContractsController@store", 'middleware' => ["hasPermission"]]); 
@@ -433,14 +430,18 @@ Route::group(["middleware" => "auth"], function () {
         Route::delete("{id}/closeDocument",                 ["as" => "contracts.closeDocument", "uses" => "ContractsController@closeDocument", 'middleware' => ["hasPermission"]]);
         Route::get("/{id}/edit",                            ["as" => "contracts.edit",   "uses" => "ContractsController@edit", 'middleware'   =>  ['hasPermission']]);
         Route::match(["put", "patch"],"/{id_contract}",     ["as" => "contracts.update",   "uses" => "ContractsController@update", 'middleware'   =>  ['hasPermission']]);
-        Route::get("{id}/billings",                         ["as" => "contracts.billings", "uses" => "ContractsController@billings", 'middleware'    =>  ['hasPermission']]);
-   
+        Route::get("{id}/billings",                             ["as" => "contracts.billings", "uses" => "ContractsController@billings", 'middleware'    =>  ['hasPermission']]);
+        Route::post("/newFile/{id}",                               ["as" => "contracts.newFile", "uses" => "ContractsController@newFile"]); 
+        Route::put("/changeMainFile/{id}",                               ["as" => "contracts.changeMainFile", "uses" => "ContractsController@changeMainFile"]); 
+    });
+
     // cotação de venda
     Route::group(["prefix" => "quotations"], function () {
         Route::get("/",                                            ["as" => "quotations.index",   "uses" => "QuotationController@index", "middleware" => ["hasPermission"]]);
         Route::get("/list",                                            ["as" => "quotations.list",   "uses" => "QuotationController@list"]);
         Route::get("/create",                                            ["as" => "quotations.create",   "uses" => "QuotationController@create", "middleware" => ["hasPermission"]]);
         Route::get("{id}/edit",                                            ["as" => "quotations.edit",   "uses" => "QuotationController@edit", "middleware" => ["hasPermission"]]);
+        Route::get("{id}/copy",                                            ["as" => "quotations.copy",   "uses" => "QuotationController@copy", "middleware" => ["hasPermission"]]);
         Route::post("{id}/update",                                            ["as" => "quotations.update",   "uses" => "QuotationController@update", "middleware" => ["hasPermission"]]);
         Route::delete("/{id}",                                            ["as" => "quotations.destroy",   "uses" => "QuotationController@destroy", "middleware" => ["hasPermission"]]);
         Route::post("/store",                                            ["as" => "quotations.store",   "uses" => "QuotationController@store", "middleware" => ["hasPermission"]]);

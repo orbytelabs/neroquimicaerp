@@ -234,7 +234,7 @@
                               html += '<a href="javascript:void();" onclick="cancelNF('+data.id_sale+')" class="dropdown-item text-danger">'
                                         +'<i class="mdi mdi-close-circle-outline"></i> Cancelar Nota Fiscal'
                                       +'</a>'
-                                      +'<a href="javascript:void();" onclick="openModalStartShipping('+data.id_sale+')" class="dropdown-item text-success">'
+                                      +'<a href="sales/'+data.id_sale+'/correctionNF" class="dropdown-item text-success">'
                                         +'<i class="mdi mdi-border-color"></i> Emitir Carta de Correção'
                                       +'</a>';
                             }
@@ -252,14 +252,14 @@
                               }
                             }
 
-                            if(data.sale_invoice_correction_code){
+                            /*if(data.sale_invoice_correction_code){
                               html += '<a href="javascript:void();" onclick="openModalStartShipping('+data.id_sale+')" class="dropdown-item text-primary">'
                                         +'<i class="mdi mdi-magnify"></i> Consultar Carta de Correção'
                                       +'</a>'
                                       +'<a href="javascript:void();" onclick="openModalStartShipping('+data.id_sale+')" class="dropdown-item text-primary">'
                                         +'<i class="mdi mdi-magnify"></i> Consultar XML da Carta de Correção'
                                       +'</a>'
-                            }
+                            }*/
                           }
                           html += '</div>'
                                 +'</div>'

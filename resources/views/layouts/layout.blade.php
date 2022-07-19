@@ -27,6 +27,11 @@
             .modal{
                 z-index: 1041 !important;
             }
+            
+            .table-responsive{
+                width: 100% !important;
+            }
+
 
             .select2.select2-container.select2-container--default{
                 width: 100% !important;
@@ -49,6 +54,14 @@
             .mini-sidebar .expand-logo .light-logo{
                 max-width: 60% !important;
                 margin-left: 20px !important;
+            }
+
+            .sidebar-nav ul .sidebar-item .sidebar-link{
+                white-space: initial !important;
+            }
+
+            .sidebar-nav ul .sidebar-item .sidebar-link .hide-menu{
+                white-space: initial !important;
             }
 
             .notification-popup{

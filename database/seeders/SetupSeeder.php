@@ -199,7 +199,7 @@ class SetupSeeder extends Seeder
 
         $product_type = [
             [
-                'product_type_name' => 'Composição',
+                'product_type_name' => 'Produto Final',
                 'product_type_active' => 1,
                 'product_type_composition' => 1,
                 'product_patrimony' => 0,
@@ -229,7 +229,7 @@ class SetupSeeder extends Seeder
                 "updated_at" => $currentTimestamp,
             ],
             [
-                'product_type_name' => 'Produto Final',
+                'product_type_name' => 'Composição',
                 'product_type_active' => 1,
                 'product_type_composition' => 0,
                 'product_patrimony' => 0,
@@ -273,18 +273,11 @@ class SetupSeeder extends Seeder
         $cost_center = [
             
             [
-                'cost_center_name' => 'Produção',
+                'cost_center_name' => 'Sistema',
                 'cost_center_active' => 1, 
                 'cost_center_spending_goal' => 0,
                 'cost_center_profit_goal' => 0,
-                'cost_center_description' => 'Centro de custo de produção',
-            ],
-            [
-                'cost_center_name' => 'Venda',
-                'cost_center_active' => 1, 
-                'cost_center_spending_goal' => 0,
-                'cost_center_profit_goal' => 0,
-                'cost_center_description' => 'Centro de custo de venda',
+                'cost_center_description' => 'Centro de custo do Sistema',
             ],
             [
                 'cost_center_name' => 'Almoxarifado',
@@ -299,22 +292,16 @@ class SetupSeeder extends Seeder
 
         $department = [
             [
-                'department_name' => 'Produção',
+                'department_name' => 'Sistema',
                 'department_active' => 1,
-                'department_description' => 'Produção',
+                'department_description' => 'Sistema',
                 'id_cost_center' => 1,
-            ],
-            [
-                'department_name' => 'Venda',
-                'department_active' => 1,
-                'department_description' => 'Venda',
-                'id_cost_center' => 2,
             ],
             [
                 'department_name' => 'Almoxarifado',
                 'department_active' => 1,
                 'department_description' => 'Almoxarifado',
-                'id_cost_center' => 3,
+                'id_cost_center' => 2,
             ]
         ];
 
@@ -330,13 +317,19 @@ class SetupSeeder extends Seeder
             [
                 'stock_name' => 'Venda',
                 'stock_description' => 'Estoque de venda',
-                'id_department' => 2,
+                'id_department' => 1,
+                'stock_active' => 1,
+            ],
+            [
+                'stock_name' => 'Estoque de descarte',
+                'stock_description' => 'Descarte',
+                'id_department' => 1,
                 'stock_active' => 1,
             ],
             [
                 'stock_name' => 'Almoxarifado Central',
                 'stock_description' => 'Almoxarifado',
-                'id_department' => 3,
+                'id_department' => 2,
                 'stock_active' => 1,
             ]
         ];

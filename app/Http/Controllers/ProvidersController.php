@@ -56,6 +56,12 @@ class ProvidersController extends Controller
         $input['provider_cep'] =  str_replace("-", "", $input['provider_cep']);
         $input['created_by'] = Auth::user()->id_user;
 
+        if($input['provider_address_number'] == "")
+            $input['provider_address_number'] = 'NA';
+
+        if($input['provider_ie'] == "")
+            $input['provider_ie'] = 'ISENTO';
+
         if(isset($input['make_client']) && $input['make_client'] == 'on'){
             $client = [
                 'client_name' => isset($input['provider_name']) ? $input['provider_name'] : null,
@@ -102,6 +108,12 @@ class ProvidersController extends Controller
         $input = $request->all();
         $input['provider_active'] = $input['provider_active'] == 'on' ? true : false;
         $input['provider_cep'] =  str_replace("-", "", $input['provider_cep']);
+
+        if($input['provider_address_number'] == "")
+            $input['provider_address_number'] = 'NA';
+
+        if($input['provider_ie'] == "")
+            $input['provider_ie'] = 'ISENTO';
 
         $provider = Providers::find($provider_id);
 

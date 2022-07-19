@@ -22,14 +22,9 @@ class Service extends Model
     * @var array<int, string>
     */
     protected $fillable = [
-
         'service_name',
         'service_description',
         'service_percentage',
-        'id_service_expense'
-
-
-    
     ];
 
     /**
@@ -38,13 +33,9 @@ class Service extends Model
     * @var array<string, string>
     */
     protected $casts = [
-         
         'service_name' => 'string',
         'service_description' => 'string',
         'service_percentage' => 'integer',
-        'id_service_expense' => 'integer',
-
-
     ];
 
     public function Expense(){

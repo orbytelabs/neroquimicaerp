@@ -16,4 +16,15 @@
     <script src="{{url('/js/sidebarmenu.js')}}"></script>
     <script src="{{url('/js/feather.min.js')}}"></script>
     <script src="{{url('/js/custom.min.js')}}"></script>
+
+    <script>
+        $(function(){
+            var urlAtual = window.location.href;
+            var urlClass = new URL(urlAtual);
+            var error = urlClass.searchParams.get("error");
+
+            if(error && error != '')
+                infomsg(error);
+        });
+    </script>
 @endpush

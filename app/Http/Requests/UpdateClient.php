@@ -26,10 +26,9 @@ class UpdateClient extends FormRequest
         return [
             'client_name' => 'required',
             'client_corporate_name' => 'required',
-            'client_ie' => 'required',
             'client_cep' => 'required',
             'client_address_street' => 'required',
-            'client_address_number' => 'required',
+            //'client_address_number' => 'required',
             'client_address_district' => 'required',
             'client_address_city' => 'required',
             'client_address_state' => 'required',

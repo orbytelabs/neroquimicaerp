@@ -10,6 +10,8 @@ use App\Models\QuotationProducts;
 use App\Models\Production;
 use App\Models\ProductionProducts;
 use App\Models\Users;
+use App\Models\QuotationCheck;
+use App\Models\QuotationBillet;
 use Auth;
 
 class QuotationController extends Controller
@@ -306,7 +308,51 @@ class QuotationController extends Controller
         return $Quotation->quotationProducts()->with('products', 'batchs')->get()->toArray();
     }
 
-    public function edit(Request $request, $id){
+    public function copy($id){
+        $quotation = Quotations::find($id);
+        $products = $quotation->quotationProducts()->get();
+
+        $new_quotation = $quotation->replicate();
+        $new_quotation->quotation_code = 'NQCV-'.strtoupper(substr(md5(date('Y-m-d H:i:s')), 0, 8));
+        $new_quotation->created_at = date('Y-m-d H:i:s');
+        $new_quotation->updated_at = date('Y-m-d H:i:s');
+        $new_quotation->save();
+
+        $checks = QuotationCheck::where('id_quotation', $id)->get();
+        $billet = QuotationBillet::where('id_quotation', $id)->get();
+        
+        // cheques
+        foreach($checks as $index => $data){
+            $new_check = $data->replicate();
+            $new_check->id_quotation = $new_quotation->id_quotation;
+            $new_check->created_at = date('Y-m-d H:i:s');
+            $new_check->updated_at = date('Y-m-d H:i:s');
+            $new_check->save();
+        }
+        
+        // produtos
+        foreach($products as $index => $data){
+            $new_product = $data->replicate();
+            $new_product->id_quotation = $new_quotation->id_quotation;
+            $new_product->created_at = date('Y-m-d H:i:s');
+            $new_product->updated_at = date('Y-m-d H:i:s');
+            $new_product->save();
+        }
+
+        //boletos
+        foreach($billet as $index => $data){
+            $new_billet = $data->replicate();
+            $new_billet->id_quotation = $new_quotation->id_quotation;
+            $new_billet->created_at = date('Y-m-d H:i:s');
+            $new_billet->updated_at = date('Y-m-d H:i:s');
+            $new_billet->save();
+        }
+    
+        
+        return redirect()->route('quotations.edit', $new_quotation->id_quotation);
+    }
+
+    public function edit($id){
         $quotation = Quotations::where('sys_quotations.id_quotation', $id)->with('client', 'seller', 'shipping')->first();
         $products = Quotations::find($id)->quotationProducts()->with('products', 'batchs')->get()->toArray();
         

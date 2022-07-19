@@ -13,21 +13,18 @@
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-contracts">
                   @csrf
                   <div class="mb-3 row">
-                      <div class="col-md-3 form-group">
+                      <div class="col-md-6 form-group">
                         <label>Cliente: <span class="text-danger">*</span></label>
                         <div class="controls">
                           <input  type="hidden" name="id_status" value="1" class="form-control"/>
                           <input id="Contractstatus" type="hidden" name="status" value="1" class="form-control"/>
                           <select id="select-clients" name="id_client" class="form-control">
                               <option selected>Selecionar</option>
-                              @foreach($clients as $client)
-                              <option value="{{ $client->id_client }}">{{$client->client_name}}</option>
-                              @endforeach
                           </select>
                         </div>
                       </div>
                       <div class="col-md-3 form-group">
-                        <label>Valor Mensal do contrato <span class="text-danger">*</span></label>
+                        <label>Valor Mensal <span class="text-danger">*</span></label>
                         <div class="controls">
                           <input
                             autocomplete="off"
@@ -40,29 +37,29 @@
                         </div>
                       </div>
                       <div class="col-md-3 form-group">
-                          <label>Vencimento do contrato <span class="text-danger">*</span></label>
-                          <div class="controls">
-                              <input
-                                autocomplete="off"
-                                type="date"
-                                name="contract_expiration"
-                                class="form-control"
-                                required
-                                data-validation-required-message="Esse campo é obrigatório"
-                              />
-                          </div>
+                        <label>Vencimento <span class="text-danger">*</span></label>
+                        <div class="controls">
+                            <input
+                              autocomplete="off"
+                              type="date"
+                              name="contract_expiration"
+                              class="form-control"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório"
+                            />
+                        </div>
                     </div>
-                    <div class="col-md-3 form-group">
-                          <label>Enviar contrato<span class="text-danger">*</span></label>
-                                <input id="contract_file" type="file" name="contract_file" class="form-control"/>
+                    <div class="col-md-6 mt-4 form-group">
+                          <label>Contrato PDF<span class="text-danger">*</span></label>
+                          <input id="contract_file" type="file" name="contract_file" class="form-control"/>
                     </div>
                 </div>
-                    <div class="row">
+                    <div class="row mt-4">
                             <div class="text-xs-right">
                                 <button type="submit" class="btn btn-info rounded-pill px-4">
                                   Salvar
                                 </button>
-                                <a href="{{route('clients.index')}}">
+                                <a href="{{route('contracts.index')}}">
                                 <button type="button" class="btn btn-danger rounded-pill px-4">
                                   Cancelar
                                 </button>
@@ -78,7 +75,6 @@
          
 @endsection
 @push('scripts')
-
     <!-- All Jquery -->
     <!-- -------------------------------------------------------------- -->
     <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
@@ -103,7 +99,7 @@
     <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
     <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
     <script src="{{url('/js/notification-toast.js')}}"></script>
-    <!-- mask cep -->
+    <!-- mask cpf -->
     <script src="{{url('/js/libs/inputmask/dist/min/jquery.inputmask.bundle.min.js')}}"></script>
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.numeric.extensions.js')}}"></script>
@@ -111,9 +107,8 @@
     <script src="{{url('/js/libs/inputmask/dist/inputmask/jquery.inputmask.js')}}"></script>
     <script src="{{url('/js/libs/inputmask/dist/inputmask/inputmask.extensions.js')}}"></script>
     <script src="{{url('/js/pages/forms/mask/mask.init.js')}}"></script>
+    <script src="{{url('/js/jquery.md5.js')}}"></script>
     <!-- select2 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.5/js/select2.full.min.js"></script>
-    <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
     <script>
       !(function (window, document, $) {
@@ -129,8 +124,23 @@
       })(window, document, jQuery);
 
       $(function(){
-        
-        $("#select-clients").select2();
+        $("#select-clients").select2({
+            placeholder: 'Escolha um cliente',
+            ajax: {
+            url: '{{route("clients.getClients")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
+        });
       })
 
       function createContracts(){

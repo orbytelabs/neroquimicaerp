@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ContractFile extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
 
     public $table = 'sys_contract_files';
     public $primaryKey = 'id_contract_file';
@@ -30,16 +30,13 @@ class ContractFile extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        
         'contract_file' => 'string',
         'status' => 'integer',
         'id_contract' => 'integer',
     ];
 
     public function files()
-        {
-            return $this->belongsTo(Contract::class);
-        }  
-
-
+    {
+        return $this->belongsTo(Contract::class);
+    }  
 }

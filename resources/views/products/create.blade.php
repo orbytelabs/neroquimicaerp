@@ -228,15 +228,13 @@
                   </div>
 
                   <div class="col-md-5 form-group">
-                      <label>Estoque<span class="text-danger">*</span></label>
+                      <label>Estoque</label>
                       <div class="controls">
                           <select 
                               id="id_stock"
                               name="id_stock[]"
                               multiple
-                              class="form-control select2"
-                              required
-                              data-validation-required-message="Esse campo é obrigatório">
+                              class="form-control select2">
                           </select>
                       </div>
                   </div>

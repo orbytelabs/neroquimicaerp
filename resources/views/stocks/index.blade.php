@@ -24,7 +24,7 @@
           </div>
         </div>
         <div>
-            <table id="list-stocks" class="table table-bordered nowrap display">
+            <table id="list-stocks" class="table table-striped table-responsive table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -32,7 +32,7 @@
                     <th>Descrição</th>
                     <th>Setor</th>
                     <th>Status</th>
-                    <th></th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -290,7 +290,7 @@
         function listStocks(){
           $('#list-stocks').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
@@ -320,7 +320,7 @@
                     return (data == 0 ? "Inativo" : "Ativo");
                   }},
                   { data: null, render: function(data, idx, tp){
-                    return '<div class="action-btn" style="float: right;">'
+                    return '<div class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="javascript:void(0)" onclick="openModalEditStock('+data.id_stock+')" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
