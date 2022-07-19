@@ -20,9 +20,13 @@ class ContractsController extends Controller
     {
         return view('contracts.index');
     }
-    public function billings()
+    public function billings($id_contact)
     {
-        return view('contracts.billings');
+        $contracts = Contract::selectRaw('sys_contracts.id_contract,sys_contracts.value_month_contract,sys_contracts.contract_expiration, sys_clients.client_name as name')
+        ->join('sys_clients', 'sys_clients.id_client', '=', 'sys_contracts.id_client')
+        ->where('id_contract', $id_contact)->first();
+
+        return view('contracts.billings',  compact('contracts'));
 
     }
     public function edit($id_contact){
@@ -109,12 +113,8 @@ class ContractsController extends Controller
         
        try{
             $contract = Contract::create($contracts);
-            $contracts->files()->attach([
-
-                'contract_file' => $new_name,
-                'status' => '1'
-
-            ]);
+            
+            $contracts->files()->attach($new_name, $contracts['status']);
         }
         catch(Exception $e){
         }

@@ -433,7 +433,8 @@ Route::group(["middleware" => "auth"], function () {
         Route::delete("{id}/closeDocument",                 ["as" => "contracts.closeDocument", "uses" => "ContractsController@closeDocument", 'middleware' => ["hasPermission"]]);
         Route::get("/{id}/edit",                            ["as" => "contracts.edit",   "uses" => "ContractsController@edit", 'middleware'   =>  ['hasPermission']]);
         Route::match(["put", "patch"],"/{id_contract}",     ["as" => "contracts.update",   "uses" => "ContractsController@update", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/billings",                             ["as" => "contracts.billings", "uses" => "ContractsController@billings", 'middleware'    =>  ['hasPermission']]);
+        Route::get("{id}/billings",                         ["as" => "contracts.billings", "uses" => "ContractsController@billings", 'middleware'    =>  ['hasPermission']]);
+   
     // cotação de venda
     Route::group(["prefix" => "quotations"], function () {
         Route::get("/",                                            ["as" => "quotations.index",   "uses" => "QuotationController@index", "middleware" => ["hasPermission"]]);

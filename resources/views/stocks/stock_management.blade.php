@@ -173,7 +173,8 @@
 
           $("#div-new-stock_product").html("");
           var html = "";
-
+          $("#table-body").html(html);
+          count = 0;
           $("#list-show-product").DataTable( {
             processing: true,
             serverSide: true,
@@ -190,15 +191,10 @@
                     "sFirst":    	"Primeira",
                     "sPrevious": 	"<",
                     "sNext":     	">",
-                    "sLast":     	"Ultima"
+                    "sLast":     	"Ult  ima"
                 },
             }
-          });
 
-          $("#table-body").html(html);
-          count = 0;
-          $("#list-show-product").show();
-          
           $.each(data, function(idx, value){
             console.log(value);
             var classe= (value['quantity'] == 0) ? 'stock-zero' : ( (value['quantity'] <= value['product_stock_low']) ? 'stock-low' : '');
@@ -238,6 +234,8 @@
           $("#table-body").append(html);
               
         });
+      });
+
       }
         function openModalDeleteRequest(id_request_product){
           $("#modal-delete-request_product").modal('show');

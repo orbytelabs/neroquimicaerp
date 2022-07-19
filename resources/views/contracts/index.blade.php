@@ -149,7 +149,7 @@
                               +'<a href="/contracts/'+data.id_contract+'/edit" class="text-primary edit" title="Editar">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="/contracts/'+data.id_contract+'/approve" class="text-primary edit">'
+                              +'<a href="/contracts/'+data.id_contract+'/billings" class="text-primary edit">'
                                 +'<i class="mdi mdi-clipboard-check"></i>'
                               +'</a>'
                               +'<a href="/contracts/'+data.id_contract+'/approve" class="text-primary edit">'
