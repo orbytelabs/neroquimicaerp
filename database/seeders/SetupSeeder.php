@@ -100,6 +100,17 @@ class SetupSeeder extends Seeder
                 'route_menu' => 0,
                 "created_at"        => $currentTimestamp,
                 "updated_at"        => $currentTimestamp,
+            ],
+            [
+                'route' => 'purchase_budget.index',
+                'route_method' => 'get',
+                'route_group' => 'Orçamento de Compra',
+                'route_name' => 'Realizar Orçamento',
+                'route_menu_group' => null,
+                'route_menu_icon' => null,
+                'route_menu' => 0,
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
             ]
         ];
 

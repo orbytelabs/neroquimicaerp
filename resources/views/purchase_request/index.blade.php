@@ -23,18 +23,17 @@
           </div>
         </div>
         <div>
-            <table id="list-purchase_request" class="table table-bordered nowrap display">
+            <table id="list-purchase_request" class="table table-striped table-responsive table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Estoque</th>
-                    <th>Ordem de compra</th>
+                    <th>OC</th>
                     <th>Motivo da compra</th>
                     <th>Criado por</th>
                     <th>Comprador</th>
                     <th>Data Limite</th>
                     <th>Status</th>
-                    <th></th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -114,7 +113,7 @@
         function list(){
           $('#list-purchase_request').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
@@ -137,30 +136,39 @@
               },
               columns: [
                   { data: 'id_purchase_request' },
-                  { data: 'stock_name' },
                   { data: 'id_purchase_order'},
                   { data: 'purchase_reason_name'},
                   { data: 'u_name' },
                   { data: 'buyer_name'},
                   { data: 'custom_max_data'},
-                  { data: 'purchase_request_status', render: function(data){
-                    if(data == 0)
+                  { data: null, render: function(data){
+                    if(data.purchase_request_approved == 0)
+                      return 'Reprovado';
+                    if(data.purchase_request_status == 0)
                       return 'Aprovar Solicitação';
-                    else if(data == 1)
+                    else if(data.purchase_request_status == 1)
                       return 'Aguardando Orçamento';
-                    else if(data == 2)
+                    else if(data.purchase_request_status == 2)
                       return 'Aprovar Orçamento';
-                    else if(data == 3)
+                    else if(data.purchase_request_status == 3)
                       return 'Aguardando Ordem de Compra';
-                    else if(data == 4)
-                      return 'Lançamento de NF';
+                    else if(data.purchase_request_status == 4)
+                      return 'Aguardando Pagamento';
+                    else if(data.purchase_request_status == 5)
+                      return 'Aguardando Entrega';
+                    else if(data.purchase_request_status == 6)
+                      return 'Finalizado';
                   }},
                   { data: null, render: function(data, idx, tp){
-                    return '<div  class="action-btn" style="float: right; font-size: 22px;">'
+                    if(data.purchase_request_status == 0){
+                      return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="javascript:void(0)" onclick="openModalDelete('+data.id_purchase_request+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
+                    }
+                    
+                    return '';
                   }},
               ]
           });

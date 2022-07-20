@@ -32,7 +32,7 @@ class PurchaseRequestProducts extends Model
     * @var array<string, string>
     */
     protected $casts = [
-        'purshase_request_products' => 'integer',
-        'purshase_request_product_qty' => 'float',
+        'purchase_request_products' => 'integer',
+        'purchase_request_product_qty' => 'float',
     ];
 }

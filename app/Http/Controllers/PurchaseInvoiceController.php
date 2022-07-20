@@ -33,7 +33,7 @@ class PurchaseInvoiceController extends Controller
             ]);
 
             $PurchaseRequest->update([
-                'purchase_request_status' => 5,
+                'purchase_request_status' => 6,
             ]);
             
             $invoice = PurchaseInvoice::create([

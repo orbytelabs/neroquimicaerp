@@ -334,6 +334,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{id_order}/conciliate",                                            ["as" => "purchase_order.conciliate",   "uses" => "PurchaseOrderController@conciliate", 'middleware'   =>  ['hasPermission']]);
         Route::post("/{id_order}/savePaymentOrder",                                            ["as" => "purchase_order.savePaymentOrder",   "uses" => "PurchaseOrderController@savePaymentOrder", 'middleware'   =>  ['hasPermission']]);
         Route::get("/{id_order}/barcode",                                            ["as" => "purchase_order.barcode",   "uses" => "PurchaseOrderController@barcode", 'middleware'   =>  ['hasPermission']]);
+        Route::delete("/{id_order}/cancelOrder",                                            ["as" => "purchase_order.cancelOrder",   "uses" => "PurchaseOrderController@cancelOrder", 'middleware'   =>  ['hasPermission']]);
     });
         
     // nota fiscal
