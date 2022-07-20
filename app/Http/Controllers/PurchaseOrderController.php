@@ -11,6 +11,7 @@ use App\Models\PurchaseRequest;
 use App\Models\PurchaseBudgetProducts;
 use App\Models\Company;
 use App\Models\Providers;
+use App\Models\Shippings;
 use App\Models\PurchaseInvoice;
 use App\Models\PurchaseInvoiceProducts;
 use App\Models\PurchaseOrderPayments;
@@ -161,33 +162,34 @@ class PurchaseOrderController extends Controller
     public function launchNF($id){
         $company = Company::find(1);
 
-        $PurchaseOrder = PurchaseOrder::selectRaw('id_purchase_order, spb.id_purchase_budget, purchase_order_discount')
+        $PurchaseOrder = PurchaseOrder::selectRaw('id_purchase_order, spb.id_purchase_budget, purchase_budget_shippingprice, purchase_order_discount')
         ->selectRaw('sum(budget_product_price * budget_product_qty) * (1 - (purchase_order_discount / 100)) as budget_product_total')
         ->leftJoin('sys_purchase_budgets as spb', 'sys_purchase_orders.id_purchase_budget', '=', 'spb.id_purchase_budget')
         ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
         ->where('id_purchase_order', $id)
         ->groupBy('spb.id_purchase_budget', 'id_purchase_order')
-        ->first();
+        ->first(); // pegar os dados da order
         
-        $PurchaseBudget = PurchaseBudgets::find($PurchaseOrder->id_purchase_budget);
-        $provider = Providers::find($PurchaseBudget->id_provider);
+        $PurchaseBudget = PurchaseBudgets::find($PurchaseOrder->id_purchase_budget); // apenas para pegar o fornecedor e transporadora
+        $provider = Providers::find($PurchaseBudget->id_provider); // fornecedor
+        $shipping = Shippings::find($PurchaseBudget->id_shipping); // transporatadora
 
         $order_payments = PurchaseOrderPayments::selectRaw('id_purchase_order_payment as id, purchase_order_payment_number as number')
         ->selectRaw('purchase_order_payment_value as value, purchase_order_payment_type as type, purchase_order_payment_user_name as user')
         ->selectRaw('DATE_FORMAT(purchase_order_payment_date, "%d/%m/%Y") as date')
-        ->where('id_purchase_order', $id)->get()->toArray();
+        ->where('id_purchase_order', $id)->get()->toArray(); // pagamentos
 
         $products = PurchaseBudgetProducts::selectRaw('sys_products.id_product, product_sku, product_description, product_unit, product_ncm, product_name')
                     ->selectRaw('budget_product_price as price, budget_product_qty as quantity, (budget_product_price * budget_product_qty) as total_price')
                     ->leftJoin('sys_products', 'sys_purchase_budget_products.id_product', '=', 'sys_products.id_product')
                     ->where('id_purchase_budget', $PurchaseOrder->id_purchase_budget)
-                    ->get()->toArray();
+                    ->get()->toArray(); // produtos
 
-        return view("purchase_order.launch_nf", compact('company', 'provider', 'order_payments', 'PurchaseOrder', 'products'));
+        return view("purchase_order.launch_nf", compact('company', 'shipping', 'provider', 'order_payments', 'PurchaseOrder', 'products'));
     }
 
     public function barcode($id){
-        $products = PurchaseOrder::selectRaw('sys_products.id_product, product_sku')
+        $products = PurchaseOrder::selectRaw('sys_products.id_product, product_sku, spb.id_purchase_budget')
         ->leftJoin('sys_purchase_budgets as spb', 'sys_purchase_orders.id_purchase_budget', '=', 'spb.id_purchase_budget')
         ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
         ->leftJoin('sys_products', 'sys_purchase_budget_products.id_product', '=', 'sys_products.id_product')
