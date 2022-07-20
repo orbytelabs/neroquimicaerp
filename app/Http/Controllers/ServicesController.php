@@ -26,19 +26,19 @@ class ServicesController extends Controller
     function store(Request $request){
         
         $services =  $request->all();
-
+        dd($services);
             try{
                 $service = Service::create($services);
-                $services->Expense()->attach([
-                     
-                    'id_product' => $sevices['id_product'],
-                    'service_product_qty' => $service['stock_requisition_product_qty'],
-                    'service_total_product' => $service['service_total_product'],
-                    'service_manual' => $service['services'],
-                    'service_manual_qty'    => $service['services_qty'],
-                    'service_manual_total'  => $service['service_manual_total'],  
-                    'service_manual_value'  =>  $service['service_value'],
-                    'service_manual_unit'   => $service['unit_service'],
+
+                ServiceExpense::create([
+                    
+                    'id_product' => $sevice->id_product,
+                    'service_product_qty' => $service->stock_requisition_product_qty,
+                    'service_manual' => $service->services,
+                    'service_manual_qty'    => $service->services_qty,
+                    'service_manual_value'  =>  $service->service_value,
+                    'service_manual_unit'   => $service->unit_service,
+                    'service_total'  => $service->service_total,  
     
                 ]);
             }
@@ -75,7 +75,7 @@ class ServicesController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.*, sum(sys_product_batches.product_batch_act_qty) as quantity, median(sys_product_batches.product_batch_price) as medium')
+        $data = Products::selectRaw('sys_products.*, sum(sys_product_batches.product_batch_act_qty) AS quantity, AVG(sys_product_batches.product_batch_price) AS medium')
                         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
                         ->join('sys_product_batches', 'sys_product_batches.id_product', '=', 'sys_products.id_product')
                         ->where('sys_product_types.product_type_composition', 0)

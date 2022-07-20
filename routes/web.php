@@ -428,11 +428,14 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/list",                                 ["as" => "contracts.list", "uses" => "ContractsController@list", 'middleware' => ["hasPermission"]]);
         Route::get("{id}/close",                            ["as" => "contracts.close", "uses" => "ContractsController@closeContract", 'middleware' => ["hasPermission"]]);
         Route::delete("{id}/closeDocument",                 ["as" => "contracts.closeDocument", "uses" => "ContractsController@closeDocument", 'middleware' => ["hasPermission"]]);
+        Route::delete("{id}/closeContract",                 ["as" => "contracts.closeContract", "uses" => "ContractsController@closeContract", 'middleware' => ["hasPermission"]]);
         Route::get("/{id}/edit",                            ["as" => "contracts.edit",   "uses" => "ContractsController@edit", 'middleware'   =>  ['hasPermission']]);
         Route::match(["put", "patch"],"/{id_contract}",     ["as" => "contracts.update",   "uses" => "ContractsController@update", 'middleware'   =>  ['hasPermission']]);
-        Route::get("{id}/billings",                             ["as" => "contracts.billings", "uses" => "ContractsController@billings", 'middleware'    =>  ['hasPermission']]);
-        Route::post("/newFile/{id}",                               ["as" => "contracts.newFile", "uses" => "ContractsController@newFile"]); 
-        Route::put("/changeMainFile/{id}",                               ["as" => "contracts.changeMainFile", "uses" => "ContractsController@changeMainFile"]); 
+        Route::get("{id}/billings",                         ["as" => "contracts.billings", "uses" => "ContractsController@billings", 'middleware'    =>  ['hasPermission']]);
+        Route::post("/newFile/{id}",                        ["as" => "contracts.newFile", "uses" => "ContractsController@newFile"]); 
+        Route::put("/renew/{id}",                           ["as" => "contracts.renew", "uses" => "ContractsController@renewContract"]); 
+        Route::post("/billingsStore/{id}",                  ["as" => "contracts.billingsStore", "uses" => "ContractsController@billingsStore"]); 
+        Route::put("/changeMainFile/{id}",                  ["as" => "contracts.changeMainFile", "uses" => "ContractsController@changeMainFile"]); 
     });
 
     // cotação de venda

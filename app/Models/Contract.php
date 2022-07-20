@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\ContractFile;
+use App\Models\ContractExpense;
+
 
 
 class Contract extends Model
@@ -41,5 +43,8 @@ class Contract extends Model
 
     public function files(){
         return $this->hasMany(ContractFile::class);
+    }
+    public function expense(){
+        return $this->hasMany(ContractExpense::class);
     }
 }

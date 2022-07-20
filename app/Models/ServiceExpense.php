@@ -10,7 +10,7 @@ use App\Models\service;
 
 class ServiceExpense extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
 
     public $table = 'sys_service_expenses';
 

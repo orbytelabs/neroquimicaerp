@@ -7,6 +7,7 @@ use App\Http\Requests\StoreContract;
 use App\Http\Requests\UpdateContract;
 use App\Models\Contract;
 use App\Models\ContractFile;
+use App\Models\ContractExpense;
 use App\Models\Clients;
 
 class ContractsController extends Controller
@@ -43,7 +44,7 @@ class ContractsController extends Controller
 
     public function list(Request $request){
 
-        $contracts = Contract::selectRaw('sys_contracts.id_contract,sys_contracts.value_month_contract, DATE_FORMAT(sys_contracts.contract_expiration, "%d/%m/%Y") as expiration_date, sys_clients.client_name as name')
+        $contracts = Contract::selectRaw('sys_contracts.id_contract, sys_contracts.id_status, sys_contracts.value_month_contract, DATE_FORMAT(sys_contracts.contract_expiration, "%d/%m/%Y") as expiration_date, sys_clients.client_name as name')
         ->join('sys_clients', 'sys_clients.id_client', '=', 'sys_contracts.id_client')
         ->where('sys_contracts.id_status', 1)
         ->get();
@@ -58,14 +59,12 @@ class ContractsController extends Controller
         return $table;
     }
 
-    public function closeContract(UpdateContract $request, $id_contract)
+    public function closeContract(Request $request, $id_contract)
     {   
         $contract = Contract::find($id_contract);
-        $contracts = $request->input('id_status');
             
         try{
-            $contracts->id_status = 0;
-            $contract->update($contract);
+            $contract->delete();
         }catch(Exception $e){
             return redirect(route("contracts.index"));
         }
@@ -89,11 +88,11 @@ class ContractsController extends Controller
 
 
     public function store(Request $request){
+
         $contracts = $request->all();
 
         //verificar se prencheu os campos
         $client = Clients::find($contracts['id_client']);
-
          // subir contrato
         if($request->hasFile('contract_file')){
             $file = $request->file('contract_file');
@@ -133,8 +132,66 @@ class ContractsController extends Controller
 
         return view("contracts.index");
     }
+    
+    public function renewContract(Request $request, $id_contract){
+
+        $contracts = $request->all();
+        $contract = Contract::find($id_contract);
+        $mouth_value = $contract->value_month_contract;
+
+        try{
+            if(!$contracts['value_month_contract']){
+
+                $contracts['value_month_contract'] = $mouth_value;
+            }
+
+            $contract->update($contracts);
+
+        }
+        catch(Exception $e){
+            return false;
+        }
+
+        return view("contracts.index");
+    }
+
+    public function billingsStore(Request $request, $id_contract)
+    {
+        $Contract = Contract::find($id_contract);
+        $expenses = $request->all();
+        try{
+
+            if(isset($expenses['name_expense_service'])){
+
+                foreach($expenses['name_expense_service'] as $index => $data){
+              
+                        ContractExpense::create([
+                        'id_contract' => $Contract->id_contract,
+                        'name_expense_service' => $expenses['name_expense_service'][$index],
+                        'value_expense' =>  $expenses['value'][$index],
+                        'date_expense' =>  $expenses['date_expense'][$index],
+                        ]);
+                }
+            } 
+
+            foreach($expenses['name_expense_product'] as $index => $data){
+              
+                ContractExpense::create([
+                'id_contract' => $Contract->id_contract,
+                'name_expense_service' => $expenses['name_expense_product'][$index],
+                'value_expense' =>  $expenses['value'][$index],
+                'date_expense' =>  $expenses['date_expense'][$index],
+                ]);
+        }
+
+        
+        } catch(Exception $e){
+            DB::rollback();
+        }
+    }
 
     public function newFile(Request $request, $id){
+
         $Contract = Contract::find($id);
         $client = Clients::find($Contract->id_client);
         $contracts = $request->all();

@@ -188,8 +188,8 @@
         
     $.ajax({
 
-        url : "{{route('services.store')}}",
-        type : "POST",
+        url : "/services/store",
+        type : 'post',
         data: $('#form-services').serialize(),
 
         beforeSend: function(){

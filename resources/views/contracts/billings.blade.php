@@ -10,14 +10,14 @@
             <h4 class="card-title mb-0">Faturamento de contrato</h4>
         </div>
          <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-services">
+                <form autocomplete="off" class="mt-4" novalidate id="form-contract-expenses">
                                      @csrf
-                                     <div class="mb-3 row">
-                                        <table id="list-products" class="table table-bordered nowrap display">
+                                    <div class="mb-3 row">
+                                        <table id="list-expenses" class="table table-bordered nowrap display">
                                             <thead>
                                                     <tr>
                                                         <th class= "col-sm-3">Despesas</th>
-                                                        <th class= "col-sm-1">Lote</th>
+                                                        <th class= "col-sm-2">Lote</th>
                                                         <th class= "col-sm-2">Data</th>
                                                         <th class= "col-sm-2">Valor</th>
                                                         <th>
@@ -118,19 +118,19 @@
         preventSubmit: true,
         submitSuccess: function($form, event){
           event.preventDefault();
-          NewSevices();
+          NewExpenses();
         }
       });
     })(window, document, jQuery);
  
 
-    function NewSevices(){
+    function NewExpenses(){
         
     $.ajax({
 
-        url : "{{route('services.store')}}",
-        type : "POST",
-        data: $('#form-services').serialize(),
+        url : "{{route('contracts.billingsStore', $contracts->id_contract)}}",
+        type : 'post',
+        data: $('#form-contract-expenses').serialize(),
 
         beforeSend: function(){
             //nothing todo
@@ -139,9 +139,9 @@
     })
     .done(function(msg){
 
-        successmsg("Serviço feito com sucesso!! ");
+        successmsg("despesas salvas com sucesso!! ");
         setTimeout(() => {
-            window.location.replace("{{route('services.create')}}")
+            window.location.replace("{{route('contracts.index')}}")
           }, 1500);
     })
     .fail(function(jqXHR, textStatus, msg){
@@ -157,12 +157,12 @@
       var html = "";
                 html +=  '<tr id="tr-service-product-'+order+'">' 
                                 +'<td class= "col-sm-3">' 
-                                    +'<select id="select-product-'+order+'" name="products[]" class="form-control select-products" data-order="'+order+'" >'
+                                    +'<select id="select-product-'+order+'" name="name_expense[]" class="form-control select-products" data-order="'+order+'" >'
                                         +'<option selected>Selecionar</option>'
                                     +'</select>'
                                 +' </td>'
-                                +'<td class= "col-sm-3"> '
-                                    +' <select id="select-batch-'+order+'" name="batches[]" class="form-control select-batches batch-'+order+'" data-order="'+order+'" onchange="qtyBatch('+order+')">'
+                                +'<td class= "col-sm-2"> '
+                                    +' <select id="select-batch-'+order+'" name="batch_expense[]" class="form-control select-batches batch-'+order+'" data-order="'+order+'" onchange="qtyBatch('+order+')">'
                                         +'<option selected>Selecionar</option>'
                                     +'</select>'
                                 +' </td>'
@@ -229,16 +229,16 @@
       var html = "";
                 html +=  '<tr id="tr-service-'+order+'">' 
                                 +'<td class= "col-sm-3">'
-                                    +'<input type="text" class="form-control qtd qtd-'+order+'" aria-label="Nome do serviço" id="service-'+order+'" name="services[]" aria-describedby="basic-addon1">'
+                                    +'<input type="text" class="form-control qtd qtd-'+order+'" aria-label="Nome do serviço" id="service-'+order+'" name="name_expense_service[]" aria-describedby="basic-addon1">'
                                 +'</td>'
-                                +'<td class= "col-sm-1">'
+                                +'<td class= "col-sm-2">'
                                     +'<input type="text" readonly class="form-control-plaintext">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="date"  class="form-control date-service"  name="contract_service_date[]"  id="date-service-'+order+'">'
+                                    +'<input type="date"  class="form-control date-service"  name="date_expense[]"  id="date-service-'+order+'">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="number"  class="form-control service_value" name="contract_service_value[]" id="service_value-'+order+'" data-ordem="'+order+'">'
+                                    +'<input type="number"  class="form-control service_value" name="value[]" id="service_value-'+order+'" data-ordem="'+order+'">'
                                 +'</td>'
                                 +'<td>'
                                     +'<a href="javascript:void(0)" onclick="openModalDeleteProduct-service('+order+')" class="text-danger delete ">'

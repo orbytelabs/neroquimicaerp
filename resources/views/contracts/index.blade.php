@@ -20,9 +20,10 @@
             <thead>
                <tr>
                   <th class= "col-sm-1">#</th>
-                  <th class= "col-sm-4">Cliente</th>
-                  <th class= "col-sm-3">Valor Mensal</th>
+                  <th class= "col-sm-3">Cliente</th>
+                  <th class= "col-sm-2">Valor Mensal</th>
                   <th class= "col-sm-2">Vencimento</th>
+                  <th class= "col-sm-2">Status</th>
                   <th class= "col-sm-2">Ações</th>
                </tr>
             </thead>
@@ -34,6 +35,68 @@
    </div>
 </div>
 
+<!-- Modal renovar contrato -->
+<div id="modal-renew-contracts" class="modal fade bd-example-modal-lg" tabindex="-1"
+    aria-labelledby="primary-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <input type="hidden" id="modal-renew-contracts-id_contract">
+            <div class="modal-header modal-colored-header bg-success text-white">
+                <h4 class="modal-title" id="primary-header-modalLabel">Deseja renovar contrato ?
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form autocomplete="off" class="mt-4" novalidate id="form-renew-contract">
+                  @csrf
+                    <div class="mb-3 row">
+                      <div class="col-md-5 form-group">
+                        <label>Valor Mensal</label>
+                        <div class="controls">
+                          <input
+                            autocomplete="off"
+                            type="number"
+                            name="value_month_contract"
+                            class="form-control"
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-5 form-group">
+                        <label>Vencimento <span class="text-danger">*</span></label>
+                        <div class="controls">
+                            <input
+                              autocomplete="off"
+                              type="date"
+                              name="contract_expiration"
+                              class="form-control"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório"
+                            />
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-8 mt-5 ml-auto"> 
+                        <label>Contrato PDF<span class="text-danger">*</span></label>
+                        <input id="renew-contract_file" type="file" name="contract_file" class="form-control"/>
+                      </div>
+                    </div>
+                    </div>
+            </div>
+            <div class="modal-footer">
+                      <div class="row mt-4">
+                              <div class="text-xs-right">
+                                  <button type="button" class="btn text-secondary btn-light-secondary"data-bs-dismiss="modal">VOLTAR</button>
+                                  <button type="button" onclick="RenewContracts()" class="btn btn-success font-medium">SALVAR</button>
+                              </div>
+                      </div>
+                </form>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
 
 <!-- Modal encerrar contrato -->
 <div id="modal-delete-contracts" class="modal fade" tabindex="-1"
@@ -144,16 +207,17 @@
                   { data: 'name'},
                   { data: 'value_month_contract'},
                   { data: 'expiration_date'},
+                  { data: 'id_status'},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="/contracts/'+data.id_contract+'/edit" class="text-primary edit" title="Editar">'
+                              +'<a href="/contracts/'+data.id_contract+'/edit" class="text-primary edit" title="Editar Contrato">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
                               +'<a href="/contracts/'+data.id_contract+'/billings" class="text-primary edit">'
                                 +'<i class="mdi mdi-clipboard-check"></i>'
                               +'</a>'
-                              +'<a href="/contracts/'+data.id_contract+'/approve" class="text-primary edit">'
-                                +'<i class="mdi mdi-clipboard-account"></i>'
+                              +'<a href="javascript:void(0)" title="Renovar Contrato" onclick="openModalRenewContract('+data.id_contract+')" class="text-success ms-2">'
+                                +'<i class="mdi mdi-autorenew"></i>'
                               +'</a>'
                               +'<a href="javascript:void(0)" onclick="openModalcloseContract('+data.id_contract+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
@@ -164,6 +228,62 @@
           });
         }
 
+        function openModalRenewContract(id_contract){
+          $("#modal-renew-contracts").modal('show');
+          $("#modal-renew-contracts-id_contract").val(id_contract);
+        }
+      
+      $("#renew-contract_file").change(function(){
+      
+      var id = $("#modal-renew-contracts-id_contract").val();
+      var arquivo= this.value;
+      var string='C:\\fakepath\\';
+      arquivo = arquivo.toString().replace(string,"");
+
+      var $form = document.getElementById("form-renew-contract")
+      $form = new FormData($form)
+
+      $.ajax({ // adicionar arquivo no banco de dados
+        url : "/contracts/newFile/"+id+"",
+        type : 'post',
+        data : $form,
+        contentType: false,
+        // cache: false,
+        processData: false,
+      })
+      .done(function(data){
+        // chamar função de acerto.
+        successmsg("Arquivo adicionado com sucesso!!!");
+      })
+      .fail(function(jqXHR, textStatus, msg){
+        // chamar função de erro
+        errormsg();
+      });
+    });
+
+        function RenewContracts(){
+          var id = $("#modal-renew-contracts-id_contract").val();
+
+          $.ajax({
+            url : "/contracts/renew/"+id+"",
+            type : 'put',
+            data : $("#form-renew-contract").serialize(),
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(msg){
+            // chamar função de acerto.
+            successmsg("Contrato renovado atualizado com sucesso!!!");
+            setTimeout(() => {
+              window.location.replace("{{route('contracts.index')}}")
+            }, 1500);
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
+          });
+        }
         
         function openModalcloseContract(id_contract){
           $("#modal-delete-contracts").modal('show');
@@ -173,8 +293,8 @@
         function closeContract(){
           var id = $("#modal-delete-contracts-id_contract").val();
           $.ajax({
-            url : "/contracts/"+id+"/close",
-            type : 'post',
+            url : "/contracts/"+id+"/closeContract",
+            type : 'delete',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){
               // chamar loading.
