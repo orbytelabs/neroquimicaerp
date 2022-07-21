@@ -73,7 +73,7 @@ class ServicesController extends Controller
     }
 
     public function list(Request $request){
-        $services = Service::selectRaw('sys_services.id_service,sys_services.service_name, sys_services.service_percentage, sys_services.service_description')
+        $services = Service::selectRaw('sys_services.id_service,sys_services.service_name, sys_services.service_percentage, (SELECT SUM(service_expense_total) as coust  FROM sys_service_expenses WHERE sys_service_expenses.id_service = sys_services.id_service) as coust sys_services.service_description')
                             ->get()
                             ->toArray();
         

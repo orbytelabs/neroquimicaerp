@@ -16,5 +16,6 @@ class DatabaseSeeder extends Seeder
     {
         // \App\Models\User::factory(10)->create();
         $this->call(SetupSeeder::class);
+        $this->call(TaxSeeder::class);
     }
 }
