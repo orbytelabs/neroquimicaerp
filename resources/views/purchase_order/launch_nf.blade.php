@@ -89,45 +89,45 @@
                             <!-- Informações da cotação -->
                             <div class="tab-pane show active" id="tab-1">
                                 <h5 class="mb-3"><b>EMITENTE</b></h5>
-
+                                <input type="hidden" name="id_provider" value="{{$provider->id_provider}}">
                                 <div class="row mb-3">
                                     <div class="col-md-8">
                                         <label>Nome/Razão Social</label>
-                                        <input type="text" value="{{$provider->provider_corporate_name}}" name="purchase_invoice_sender_name" class="form-control">
+                                        <input type="text" disabled value="{{$provider->provider_corporate_name}}" class="form-control">
                                     </div>
                                     <div class="col-md-4">
                                         <label>CNPJ/CNPF</label>
-                                        <input type="text" name="purchase_invoice_sender_document" class="form-control cnpj-inputmask">
+                                        <input type="text" disabled value="{{$provider->provider_cnpj}}" class="form-control cnpj-inputmask">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-6">
                                         <label>Endereço</label>
-                                        <input type="text" value="{{$provider->provider_address_street.' '.$provider->provider_address_number}}" name="purchase_invoice_sender_address" class="form-control">
+                                        <input type="text" disabled value="{{$provider->provider_address_street.', '.$provider->provider_address_number}}" class="form-control">
                                     </div>
                                     <div class="col-md-3">
                                         <label>Bairro</label>
-                                        <input type="text" value="{{$provider->provider_address_district}}" name="purchase_invoice_sender_district" class="form-control">
+                                        <input type="text" disabled value="{{$provider->provider_address_district}}" class="form-control">
                                     </div>
                                     <div class="col-md-3">
                                         <label>CEP</label>
-                                        <input type="text" value="{{$provider->provider_cep}}" name="purchase_invoice_sender_cep" class="form-control cep-inputmask">
+                                        <input type="text" disabled value="{{$provider->provider_cep}}" class="form-control cep-inputmask">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-4">
                                         <label>Municipio</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="text" disabled value="{{$provider->provider_address_city}}" class="form-control">
                                     </div>
                                     <div class="col-md-2">
                                         <label>UF</label>
-                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
+                                        <input type="text" disabled value="{{$provider->provider_address_state}}" class="form-control">
                                     </div>
                                     <div class="col-md-3">
                                         <label>IE</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <input type="text" disabled value="{{$provider->provider_ie}}" class="form-control">
                                     </div>
                                 </div>
 
@@ -138,41 +138,22 @@
                                 <div class="row mb-3">
                                     <div class="col-md-8">
                                         <label>Nome/Razão Social</label>
-                                        <input type="text" value="{{$provider->provider_corporate_name}}" name="purchase_invoice_sender_name" class="form-control">
+                                        <input type="text" disabled value="{{$company->company_name}}" class="form-control">
                                     </div>
                                     <div class="col-md-4">
                                         <label>CNPJ/CNPF</label>
-                                        <input type="text" name="purchase_invoice_sender_document" class="form-control cnpj-inputmask">
+                                        <input type="text" disabled value="{{$company->company_cnpj}}" class="form-control cnpj-inputmask">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
-                                    <div class="col-md-6">
-                                        <label>Endereço</label>
-                                        <input type="text" value="{{$provider->provider_address_street.' '.$provider->provider_address_number}}" name="purchase_invoice_sender_address" class="form-control">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label>Bairro</label>
-                                        <input type="text" value="{{$provider->provider_address_district}}" name="purchase_invoice_sender_district" class="form-control">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label>CEP</label>
-                                        <input type="text" value="{{$provider->provider_cep}}" name="purchase_invoice_sender_cep" class="form-control cep-inputmask">
-                                    </div>
-                                </div>
-
-                                <div class="row mb-3">
-                                    <div class="col-md-4">
-                                        <label>Municipio</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
-                                    </div>
-                                    <div class="col-md-2">
-                                        <label>UF</label>
-                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
-                                    </div>
                                     <div class="col-md-3">
                                         <label>IE</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <input type="text" disabled value="{{$company->company_ie}}" class="form-control">
+                                    </div>
+                                    <div class="col-md-9">
+                                        <label>Endereço</label>
+                                        <input type="text" disabled value="{{$company->company_address}}" class="form-control">
                                     </div>
                                 </div>
 
@@ -189,46 +170,46 @@
                                 <div class="row mb-3">
                                     <div class="col-md-3">
                                         <label>Nª NF</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="text" required value="" name="purchase_invoice_number" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     
                                     <div class="col-md-1">
                                         <label>Serie</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="text" required value="" name="purchase_invoice_serie" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
 
                                     <div class="col-md-8">
                                         <label>Chave de Acesso</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="text" required value="" name="purchase_invoice_access_key" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-9">
                                         <label>Protocolo de Autorização de uso</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="text" required value="" name="purchase_invoice_auth_protocol" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     
                                     <div class="col-md-3">
                                         <label>Natureza da Operação</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="text" required value="" name="purchase_invoice_nature" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-3">
                                         <label>Data da Emissão</label>
-                                        <input type="date" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="date" required value="" name="purchase_invoice_emission_date" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
 
                                     <div class="col-md-3">
                                         <label>Data da Saida</label>
-                                        <input type="date" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="date" required value="" name="purchase_invoice_exit_date" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     
                                     <div class="col-md-2">
                                         <label>Hora de Saida</label>
-                                        <input type="time" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="time" required value="" name="purchase_invoice_exit_hour" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
 
@@ -268,44 +249,81 @@
                                 </div>
                             </div>
                             <div class="tab-pane" id="tab-3">
+                                <input type="hidden" name="id_shipping" value="{{$shipping->id_shipping}}">
                                 <div class="row mb-3">
                                     <div class="col-md-8">
                                         <label>Nome/Razão Social</label>
-                                        <input type="text" value="{{$provider->provider_corporate_name}}" name="purchase_invoice_sender_name" class="form-control">
+                                        <input type="text" disabled value="{{$shipping->shipping_corporate_name}}" class="form-control">
                                     </div>
                                     <div class="col-md-4">
                                         <label>CNPJ/CNPF</label>
-                                        <input type="text" name="purchase_invoice_sender_document" class="form-control cnpj-inputmask">
+                                        <input type="text" disabled value="{{$shipping->shipping_cnpj}}" class="form-control cnpj-inputmask">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-6">
                                         <label>Endereço</label>
-                                        <input type="text" value="{{$provider->provider_address_street.' '.$provider->provider_address_number}}" name="purchase_invoice_sender_address" class="form-control">
+                                        <input type="text" disabled value="{{$shipping->shipping_address_street.', '.$shipping->shipping_address_number}}" class="form-control">
                                     </div>
                                     <div class="col-md-3">
                                         <label>Bairro</label>
-                                        <input type="text" value="{{$provider->provider_address_district}}" name="purchase_invoice_sender_district" class="form-control">
+                                        <input type="text" disabled value="{{$shipping->shipping_address_district}}" class="form-control">
                                     </div>
                                     <div class="col-md-3">
                                         <label>CEP</label>
-                                        <input type="text" value="{{$provider->provider_cep}}" name="purchase_invoice_sender_cep" class="form-control cep-inputmask">
+                                        <input type="text" disabled value="{{$shipping->shipping_cep}}" class="form-control cep-inputmask">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-4">
                                         <label>Municipio</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input type="text" disabled value="{{$shipping->shipping_address_city}}" class="form-control">
                                     </div>
                                     <div class="col-md-2">
                                         <label>UF</label>
-                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
+                                        <input type="text" disabled value="{{$shipping->shipping_address_state}}" class="form-control">
                                     </div>
                                     <div class="col-md-3">
                                         <label>IE</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <input type="text" disabled value="{{$shipping->shipping_ie}}" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-3">
+                                        <label>Frete por Conta</label>
+                                        <select class="form-control select2" required name="purchase_invoice_type_shipping" id="purchase_invoice_type_shipping" data-validation-required-message="Esse campo é obrigatório">
+                                            <option value="0-Rem (CIF)">0-Rem (CIF)</option>
+                                            <option value="1-Dest (FOP)">1-Dest (FOP)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Codigo ANTT</label>
+                                        <input type="text" class="form-control" name="purchase_invoice_antt" id="purchase_invoice_antt">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Placa do Veículo</label>
+                                        <input type="text" class="form-control" name="purchase_invoice_vehicle_plate" id="purchase_invoice_vehicle_plate">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Volumes</label>
+                                        <input type="number" step="0" required class="form-control" name="purchase_invoice_volume" id="purchase_invoice_volume" data-validation-required-message="Esse campo é obrigatório">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-3">
+                                        <label>Especie</label>
+                                        <input type="text" class="form-control" name="purchase_invoice_species" id="purchase_invoice_species">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Peso Bruto(KG)</label>
+                                        <input type="number" required step="0.01" class="form-control" name="purchase_invoice_gross_weight" id="purchase_invoice_gross_weight" data-validation-required-message="Esse campo é obrigatório">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label>Peso Líquido(KG)</label>
+                                        <input type="number" required step="0.01" class="form-control" name="purchase_invoice_liquid_weight" id="purchase_invoice_liquid_weight" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
 
@@ -324,52 +342,63 @@
                                     <div class="accordion-item">
                                         <h2 class="accordion-header" id="heading-{{$i}}">
                                             <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{$i}}" aria-expanded="{{$i == 0 ? 'true' : 'false'}}" aria-controls="collapseOne">
-                                                {{$product['product_sku'].' - '.$product['product_name']}} | Qtd: {{$product['quantity']}}{{$product['product_unit']}} | Total: R${{$product['total_price']}}
+                                                {{$product['product_sku'].' - '.$product['product_name']}} | Qtd: {{$product['quantity']}}{{$product['product_unit']}} | Val UN: R${{$product['price']}} | Total: R${{$product['total_price']}}
                                             </button>
                                         </h2>
                                         <div id="collapse-{{$i}}" class="accordion-collapse collapse {{$i == 0 ? 'show' : ''}}" aria-labelledby="heading-{{$i}}" data-bs-parent="#accordionExample">
                                             <div class="accordion-body">
                                                 <div class="row mb-2">
+                                                    <input type="hidden" class="product-total" value="{{$product['total_price']}}" id="product-total_price-{{$i}}" name="purchase_invoice_product_total[]">
+                                                    <input type="hidden" value="{{$product['quantity']}}" name="purchase_invoice_product_qty[]">
+                                                    <input type="hidden" value="{{$product['price']}}" name="purchase_invoice_product_price[]">
                                                     <input type="hidden" value="{{$product['id_product']}}" name="id_product[]" class="form-control">
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">NCM/SH</label>
-                                                        <input type="text" value="{{$product['product_ncm']}}" name="purchase_invoice_product_ncmsh[]" class="form-control">
+                                                        <input type="text" value="{{$product['product_ncm']}}" readonly name="purchase_invoice_product_ncmsh[]" class="form-control">
                                                     </div>
                                                     <div class="col-md-3 mb-3">
-                                                        <label class="control-label">CSOSN</label>
-                                                        <input type="text" value="" name="purchase_invoice_product_cson[]" class="form-control">
+                                                        <label class="control-label">CST</label>
+                                                        <input type="text" required value="" name="purchase_invoice_product_cst[]" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                                     </div>
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">CFOP</label>
-                                                        <input type="text" value="" name="purchase_invoice_product_cfop[]" class="form-control">
-                                                    </div>
-                                                    <div class="col-md-3 mb-3">
-                                                        <label class="control-label">Val. UN.</label>
-                                                        <input type="text" value="{{$product['price']}}" name="purchase_invoice_product_val_un[]" class="form-control">
-                                                    </div>
-                                                    <div class="col-md-3 mb-3">
-                                                        <label class="control-label">BCICMS</label>
-                                                        <input type="text" value="" name="purchase_invoice_product_scims[]" class="form-control">
-                                                    </div>
-                                                    <div class="col-md-3 mb-3">
-                                                        <label class="control-label">Val ICMS</label>
-                                                        <input type="text" value="" name="purchase_invoice_product_val_icms[]" class="form-control">
-                                                    </div>
-                                                    <div class="col-md-3 mb-3">
-                                                        <label class="control-label">ALIQ ICMS</label>
-                                                        <input type="text" value="" name="purchase_invoice_product_alo_icms[]" class="form-control">
+                                                        <input type="text" required value="" name="purchase_invoice_product_cfop[]" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                                     </div>
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">ALIQ. IPI</label>
-                                                        <input type="text" value="" name="purchase_invoice_product_ipi[]" class="form-control">
+                                                        <input type="number" data-id="{{$i}}" onkeyup="calcIPI({{$i}})" required value="0" step="0.01" value="" id="purchase_invoice_product_alq_ipi-{{$i}}" name="purchase_invoice_product_alq_ipi[]" class="form-control aliqipi" data-validation-required-message="Esse campo é obrigatório">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">BC ICMS</label>
+                                                        <input type="number" required value="0" step="0.000001" onkeyup="calcProductICMS({{$i}})" value="0" name="purchase_invoice_product_bcicms[]" id="purchase_invoice_product_bcicms-{{$i}}" class="form-control bcicms" data-validation-required-message="Esse campo é obrigatório">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">ALIQ ICMS</label>
+                                                        <input type="number" required step="0.01" onkeyup="calcProductICMS({{$i}})" value="0" name="purchase_invoice_product_alq_icms[]" id="purchase_invoice_product_alq_icms-{{$i}}" class="form-control aliqicms" data-validation-required-message="Esse campo é obrigatório">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label class="control-label">Val ICMS</label>
+                                                        <input type="number" step="0.000001" readonly value="0" name="purchase_invoice_product_val_icms[]" id="purchase_invoice_product_val_icms-{{$i}}" class="form-control valicms">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label>BC ICMS/ST</label>
+                                                        <input type="number" required step="0.000001" value="0" onkeyup="calcProductICMSST({{$i}})" name="purchase_invoice_product_bcicms_st[]" id="purchase_invoice_product_bcicms_st-{{$i}}" class="form-control bcicmsst" data-validation-required-message="Esse campo é obrigatório">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label>ALIQ. ICMS/ST</label>
+                                                        <input type="number" required step="0.01" value="0" onkeyup="calcProductICMSST({{$i}})" name="purchase_invoice_product_alq_icms_st[]" id="purchase_invoice_product_alq_icms_st-{{$i}}" class="form-control aliqicmsst" data-validation-required-message="Esse campo é obrigatório">
+                                                    </div>
+                                                    <div class="col-md-3 mb-3">
+                                                        <label>Val do ICMS/ST</label>
+                                                        <input type="number" readonly step="0.000001" value="0" onkeyup="calcProductICMSST({{$i}})" name="purchase_invoice_product_val_icms_st[]" id="purchase_invoice_product_val_icms_st-{{$i}}" class="form-control valicmsst">
                                                     </div>
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">Lote</label>
-                                                        <input type="text" value="" name="product_batch_name[]" class="form-control">
+                                                        <input type="text" required value="{{'NQLT-'.strtoupper(substr(md5(date('Y-m-d H:i:s')), 0, 4)).$i}}" name="product_batch_name[]" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                                     </div>
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">Validade</label>
-                                                        <input type="date" value="" name="product_bacth_validity[]" class="form-control">
+                                                        <input type="date" required value="" name="product_batch_validity[]" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                                     </div>
                                                 </div>
                                             </div>
@@ -390,57 +419,57 @@
                                 <div class="row mb-3">
                                     <div class="col-md-2">
                                         <label>BC ICMS</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <input required readonly type="number" value="0" step="0.000001" name="purchase_invoice_bc_icms" id="purchase_invoice_bc_icms" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     <div class="col-md-2">
-                                        <label>Valor do ICMS</label>
-                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
+                                        <label>Val do ICMS</label>
+                                        <input required readonly type="number" value="0" step="0.000001" name="purchase_invoice_val_icms" id="purchase_invoice_val_icms" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     <div class="col-md-2">
-                                        <label>BC ICMS Sub</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <label>BC ICMS/ST</label>
+                                        <input required readonly type="number" value="0" step="0.000001" name="purchase_invoice_bc_icms_st" id="purchase_invoice_bc_icms_st" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
 
                                     <div class="col-md-2">
-                                        <label>Valor do ICMS Sub</label>
-                                        <input type="text" value="{{$provider->provider_address_city}}" name="purchase_invoice_sender_city" class="form-control">
+                                        <label>Val do ICMS/ST</label>
+                                        <input required readonly type="number" value="0" step="0.000001" name="purchase_invoice_val_icms_st" id="purchase_invoice_val_icms_st" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
 
                                     <div class="col-md-4">
-                                        <label>Valor Total dos Produtos</label>
-                                        <input type="text" value="{{$provider->provider_address_state}}" name="purchase_invoice_sender_uf" class="form-control">
+                                        <label>Val Total dos Produtos</label>
+                                        <input required type="number" value="0" readonly step="0.000001" value="{{$PurchaseOrder->budget_product_total}}" name="purchase_invoice_total_products" id="purchase_invoice_total_products" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-2">
-                                        <label>Valor do Frete</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <label>Val do Frete</label>
+                                        <input required type="number" step="0.000001" value="{{$PurchaseOrder->purchase_budget_shippingprice}}" name="purchase_invoice_shipping_price" id="purchase_invoice_shipping_price" class="form-control calcTotalInvoice" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     <div class="col-md-2">
-                                        <label>Valor do Seguro</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <label>Val do Seguro</label>
+                                        <input required type="number" step="0.000001" value="0" name="purchase_invoice_security_price" id="purchase_invoice_security_price" class="form-control calcTotalInvoice" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     <div class="col-md-2">
                                         <label>Desconto</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <input required type="number" value="0" step="0.000001" value="{{$PurchaseOrder->purchase_order_discount}}" name="purchase_invoice_discount" id="purchase_invoice_discount" class="form-control calcTotalInvoice" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
 
                                     <div class="col-md-2">
-                                        <label>Valor do IPI</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <label>Val do IPI</label>
+                                        <input required type="number" readonly step="0.000001" value="0" name="purchase_invoice_val_ipi" id="purchase_invoice_val_ipi" class="form-control calcTotalInvoice" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
 
                                     <div class="col-md-4">
-                                        <label>Valor Total da Nota</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <label>Val Total da Nota</label>
+                                        <input required type="number" readonly step="0.000001" value="0" name="purchase_invoice_total" id="purchase_invoice_total" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-2">
                                         <label>Outras Despesas</label>
-                                        <input type="text" value="{{$provider->provider_ie}}" name="purchase_invoice_sender_ie" class="form-control">
+                                        <input required type="number" step="0.000001" value="0" name="purchase_invoice_expenses" id="purchase_invoice_expenses" class="form-control calcTotalInvoice" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
 
@@ -741,8 +770,90 @@
         })(window, document, jQuery);
 
         $(function(){
+            $(".select2").select2();
             tab = 1;
+            var t_products = 0
+
+            $(".calcTotalInvoice").on('keyup', function(){
+                calcTotalInvoice();
+            });
+
+            $("#purchase_invoice_total_products").on('change', function(){
+                calcTotalInvoice();
+            });
+
+            $.each($(".product-total"), function(index, value){
+                t_products += parseFloat($(value).val());
+            })
+
+            $("#purchase_invoice_total_products").val(t_products.toFixed(6)).change();
         })
+
+        function calcIPI($index){
+            var product = parseFloat($("#product-total_price-"+$index).val());
+            var total = 0;
+
+            $.each($(".aliqipi"), function(index, value){
+                $id = $(value).data('id');
+                total += (parseFloat($(value).val()) / 100) * parseFloat($("#product-total_price-"+$id).val());
+            })
+
+            $("#purchase_invoice_val_ipi").val(total.toFixed(6));
+        }
+
+        function calcTotalInvoice(){
+            var frete = parseFloat($("#purchase_invoice_shipping_price").val());
+            var seguro = parseFloat($("#purchase_invoice_security_price").val());
+            var desconto = parseFloat($("#purchase_invoice_discount").val());
+            var despesas = parseFloat($("#purchase_invoice_expenses").val());
+
+            var total = frete+seguro-desconto+despesas
+            total += parseFloat($("#purchase_invoice_total_products").val());
+
+            $("#purchase_invoice_total").val(total.toFixed(6)).change();
+        }
+
+        function calcProductICMS($index){
+            var bcicms = $("#purchase_invoice_product_bcicms-"+$index).val()
+            var aliq = $("#purchase_invoice_product_alq_icms-"+$index).val()
+            var icms = (aliq / 100) * bcicms; //calcular o valor do icms
+
+            $("#purchase_invoice_product_val_icms-"+$index).val(icms.toFixed(6))
+
+            var t_bcicms = 0, t_valicms = 0;
+
+            $.each($(".bcicms"), function(index, value){ // pegar a soma de todos os bcimcs
+                t_bcicms += parseFloat($(value).val());
+            });
+
+            $.each($(".valicms"), function(index, value){ // pegar a soma de todos os val icms
+                t_valicms += parseFloat($(value).val());
+            });
+            
+            $("#purchase_invoice_bc_icms").val(t_bcicms.toFixed(6));
+            $("#purchase_invoice_val_icms").val(t_valicms.toFixed(6));
+        }
+
+        function calcProductICMSST($index){
+            var bcicms = $("#purchase_invoice_product_bcicms_st-"+$index).val()
+            var aliq = $("#purchase_invoice_product_alq_icms_st-"+$index).val()
+            var icms = (aliq / 100) * bcicms; // calcular valor do icms st
+
+            $("#purchase_invoice_product_val_icms_st-"+$index).val(icms.toFixed(6))
+
+            var t_bcicms = 0, t_valicms = 0; 
+
+            $.each($(".bcicmsst"), function(index, value){ // pegar a soma de todos os bcimcs st
+                t_bcicms += parseFloat($(value).val());
+            });
+
+            $.each($(".valicmsst"), function(index, value){ // pegar a soma de todos os val icms st
+                t_valicms += parseFloat($(value).val());
+            });
+
+            $("#purchase_invoice_bc_icms_st").val(t_bcicms.toFixed(6));
+            $("#purchase_invoice_val_icms_st").val(t_valicms.toFixed(6));
+        }
 
         function changeMenu(number){
             $("#tab-"+tab).removeClass("show").removeClass("active");
