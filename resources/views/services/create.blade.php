@@ -65,8 +65,6 @@
                                                 <button type="submit" class="btn btn-info rounded-pill px-4">
                                                     Salvar
                                                 </button>
-                                                    <label style="margin-top: 5px;margin-left: 783px;margin-right: 15px;color: black;background-color: white; width: 240px; " >Valor total :<span class="text-danger"></span></label>
-                                                    <input type="text" id="value_total" name="service_total" value="R$ 0,00" class="btn btn-info border border-dark px-4" style="margin-top: 5px;margin-left: -53px;margin-right: 15px;color: black;background-color: white; width: 240px; " readonly>
                                             </div>  
                                             
                                         
@@ -246,7 +244,7 @@
                     
                         placeholder: 'Escolha um produto',
                         ajax: {
-                        url: "/services/getServiceFeedstock",
+                        url: '/products/getFeedstock/',
                         type: 'get',
                         dataType: 'json',
                         data:{'_token': "{{csrf_token()}}"},
@@ -270,19 +268,19 @@
       var html = "";
                 html +=  '<tr id="tr-service-'+order+'">' 
                                 +'<td class= "col-sm-3">'
-                                    +'<input type="text" class="form-control qtd qtd-'+order+'" aria-label="Nome do serviço" id="service-'+order+'" name="services[]" aria-describedby="basic-addon1">'
+                                    +'<input type="text" class="form-control qtd qtd-'+order+'" aria-label="Nome do serviço" id="service-'+order+'" name="service_expense_name[]" aria-describedby="basic-addon1">'
                                 +'</td>'
                                 +'<td class= "col-sm-1">'
-                                    +'<input type="number" class="form-control qtd qtd-'+order+' qtd-service" aria-label="Quantidade" id="service_qty-'+order+'" name="services_qty[]"  data-ordem="'+order+'" aria-describedby="basic-addon1">'
+                                    +'<input type="number" class="form-control qtd qtd-'+order+' qtd-service" aria-label="Quantidade" id="service_qty-'+order+'" name="service_expense_qty[]"  data-ordem="'+order+'" aria-describedby="basic-addon1">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="text"  class="form-control unit-service"  name="unit_service[]"  id="unit-service-'+order+'">'
+                                    +'<input type="text"  class="form-control unit-service"  name="service_expense_unit[]"  id="unit-service-'+order+'">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="number"  class="form-control service_value" name="service_value[]" id="service_value-'+order+'" data-ordem="'+order+'">'
+                                    +'<input type="number"  class="form-control service_value" name="service_expense_medium[]" id="service_value-'+order+'" data-ordem="'+order+'">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="text"  class="form-control-plaintext subtotal "  id="subtotal-service'+order+'" disabled>'
+                                    +'<input type="text"  class="form-control-plaintext subtotal "  id="subtotal-service'+order+'" name="service_expense_total[]">'
                                 +'</td>'
                                 +'<td>'
                                     +'<a href="javascript:void(0)" onclick="openModalDeleteService('+order+')" class="text-danger delete ">'
@@ -339,26 +337,11 @@
         let ordem = $(ele).data("ordem");
         var preco= $("#service_value-"+ordem).val();
         var qtd= $("#service_qty-"+ordem).val();
+        
 
-        $("#subtotal-service" +ordem).val(Moeda(preco * qtd));
-        calcularTotal();
+       $("#subtotal-service" +ordem).val(removeCifrao(Moeda(preco * qtd)));
     }
-    function calcularTotal(){
-        var total= 0;
-        var lucro= $("#service_percentage").val();
-
-            $("input.subtotal").each(function( index ) {
-                var subtotal= removeCifrao($(this).val());
-                //console.log("SUBTOTAL:" + subtotal); 
-                total= parseFloat(total) + parseFloat(subtotal);
-                total += parseFloat(total)* parseFloat(lucro) / 100;
-            });
-            $("#value_total").val(Moeda(total));
-
-
-
-    }
-
+    
     function Moeda(val=0,cifrao=true){
         //val= parseFloat(val).toFixed(2);
        // val= parseFloat(val);

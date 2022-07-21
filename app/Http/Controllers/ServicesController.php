@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Products;
 use App\Models\Service;
+use App\Models\ServiceExpense;
 
 class ServicesController extends Controller
 {
@@ -26,21 +27,37 @@ class ServicesController extends Controller
     function store(Request $request){
         
         $services =  $request->all();
-        dd($services);
             try{
                 $service = Service::create($services);
 
-                ServiceExpense::create([
-                    
-                    'id_product' => $sevice->id_product,
-                    'service_product_qty' => $service->stock_requisition_product_qty,
-                    'service_manual' => $service->services,
-                    'service_manual_qty'    => $service->services_qty,
-                    'service_manual_value'  =>  $service->service_value,
-                    'service_manual_unit'   => $service->unit_service,
-                    'service_total'  => $service->service_total,  
-    
-                ]);
+                if(isset($services['service_expense_name'])){
+                
+                    foreach($services['service_expense_name'] as $index => $data){
+                
+                            ServiceExpense::create([
+                                'id_service' => $service->id_service,
+                                'service_expense_name' => $services['service_expense_name'][$index],
+                                'service_expense_total' => $services['service_expense_total'][$index],
+                                'service_expense_qty' => $services['service_expense_qty'][$index],
+                                'service_expense_medium' =>  $services['service_expense_medium'][$index],
+                                'service_expense_unit' =>  $services['service_expense_unit'][$index],
+
+                            ]);
+                    }
+                } else if (isset($services['id_product'])){
+                        
+                    ServiceExpense::create([
+                        'id_service' => $service->id_service,
+                        'id_product' => $services['id_product'][$index],
+                        'service_expense_total' => $services['service_expense_total'][$index],
+                        'service_expense_qty' => $services['service_expense_qty'][$index],
+                        'service_expense_medium' =>  $services['service_expense_medium'][$index],
+                        'service_expense_unit' =>  $services['service_expense_unit'][$index],
+
+                    ]);
+                }
+
+           
             }
             catch(Exception $e){
                 DB::rollback();
@@ -68,21 +85,5 @@ class ServicesController extends Controller
 
         return $table;
     }
-    
 
-
-    public function getServiceFeedstock(Request $request){ // pegar produtos que possuam composição
-        $data = [];
-        $search = $request->has('q') ? $request->q : '';
-        
-        $data = Products::selectRaw('sys_products.*, sum(sys_product_batches.product_batch_act_qty) AS quantity, AVG(sys_product_batches.product_batch_price) AS medium')
-                        ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
-                        ->join('sys_product_batches', 'sys_product_batches.id_product', '=', 'sys_products.id_product')
-                        ->where('sys_product_types.product_type_composition', 0)
-                        ->where('sys_product_types.product_type_packing', 0)
-                        ->where('sys_product_types.product_patrimony', 0)
-                        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
-
-        return response()->json($data);
-    }
 }

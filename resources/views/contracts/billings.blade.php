@@ -185,7 +185,7 @@
                     
                         placeholder: 'Escolha um produto',
                         ajax: {
-                        url: "/services/getServiceFeedstock",
+                        url: '/products/getFeedstock/',
                         type: 'get',
                         dataType: 'json',
                         data:{'_token': "{{csrf_token()}}"},

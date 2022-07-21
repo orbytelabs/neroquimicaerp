@@ -24,12 +24,11 @@ class ServiceExpense extends Model
     protected $fillable = [
         'id_service',
         'id_product',
-        'service_product_qty',
-        'service_total',
-        'service_manual',
-        'service_manual_qty',
-        'service_manual_value',
-        'service_manual_unit'
+        'service_expense_name',
+        'service_expense_total',
+        'service_expense_qty',
+        'service_expense_medium',
+        'service_expense_unit',
     ];
 
     /**
@@ -40,12 +39,11 @@ class ServiceExpense extends Model
     protected $casts = [
         'id_service' => 'integer',
         'id_product' => 'integer',
-        'service_product_qty' => 'integer',
-        'service_manual' => 'string',
-        'service_manual_qty'    => 'integer',
-        'service_total'  => 'integer',  
-        'service_manual_value'  => 'float',
-        'service_manual_unit'   => 'integer',
+        'service_expense_name' => 'string',
+        'service_expense_total'=> 'float',
+        'service_expense_qty'=> 'integer',
+        'service_expense_medium'=> 'integer',
+        'service_expense_unit' => 'string',
     ];
 
     public function Expense()

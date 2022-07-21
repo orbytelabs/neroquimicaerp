@@ -17,14 +17,13 @@ return new class extends Migration
 
             $table->increments('id_service_expense');
 
-            $table->integer('id_product')->unsigned()->nullable();
             $table->integer('id_service')->unsigned()->nullable();
-            $table->integer('service_product_qty')->nullable();
-            $table->string('service_manual')->nullable();
-            $table->integer('service_manual_qty')->nullable();
-            $table->integer('service_total')->nullable();
-            $table->float('service_manual_value')->nullable();
-            $table->integer('service_manual_unit')->nullable();
+            $table->integer('id_product')->unsigned()->nullable();
+            $table->string('service_expense_name')->nullable();
+            $table->integer('service_expense_qty');
+            $table->integer('service_expense_medium');
+            $table->float('service_expense_total');
+            $table->string('service_expense_unit')->nullable();
 
             $table->foreign('id_product')->references('id_product')->on('sys_products');
             $table->foreign('id_service')->references('id_service')->on('sys_services');
