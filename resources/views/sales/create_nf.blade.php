@@ -199,12 +199,13 @@
                 </div>
                 
                 <div class="text-xs-right mt-4">
-                    <button type="submit" class="btn btn-info rounded-pill px-4">Gerar NF</button>
                     <a href="{{route('sales.index')}}">
                         <button type="button" class="btn btn-secondary rounded-pill px-4">
                             Voltar
                         </button>
                     </a>
+                    <a href="{{route('sales.mirrorNF')}}" onclick="mirrorNF()" class="btn btn-info rounded-pill px-4">Ver espelho da NF</a>
+                    <button type="submit" id="generateNF" class="btn btn-info rounded-pill px-4">Gerar NF</button>
                 </div>
             </form>
         </div>

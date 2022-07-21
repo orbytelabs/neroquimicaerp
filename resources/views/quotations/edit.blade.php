@@ -305,74 +305,76 @@
                                         </div>
 
                                         <hr>
+                                    <div class="col-md-12" style="overflow-y: auto"> 
 
-                                        <table class="table table-bordered nowrap display">
-                                            <thead>
-                                                <tr>
-                                                    <th>Produto</th>
-                                                    <th>Lote</th>
-                                                    <th>CEST</th>
-                                                    <th>CFOP</th>
-                                                    <th>GTIN</th>
-                                                    <th>CSOSN</th>
-                                                    <th>Quantidade</th>
-                                                    <th>Compra</th>
-                                                    <th>Diluição</th>
-                                                    <th>Impostos</th>
-                                                    <th>ICMS</th>
-                                                    <th>IPI</th>
-                                                    <th>Comissão</th>
-                                                    <th>Taxa Adm</th>
-                                                    <th>Embalagem</th>
-                                                    <th>Despesas</th>
-                                                    <th>Frete</th>
-                                                    <th>Custo Total</th>
-                                                    <th>Lucro (%)</th>
-                                                    <th>Lucro</th>
-                                                    <th>Venda</th>
-                                                    <th>Total</th>
-                                                    <th></th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="table-products">
-                                                @foreach($products as $index => $data)
-                                                    <tr id="tr-'value['id_quotation_product']'">
-                                                        <td>{{$data['products']['product_name']}}</td>
-                                                        <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
-                                                        <td>{{$data['quotation_product_cest']}}</td>
-                                                        <td>{{$data['quotation_product_cfop']}}</td>
-                                                        <td>{{$data['quotation_product_gtin']}}</td>
-                                                        <td>{{$data['quotation_product_csosn']}}</td>
-                                                        <td>{{$data['quotation_product_quantity']}}</td>
-                                                        <td>{{$data['quotation_product_purchase_price']}}</td>
-                                                        <td>{{$data['quotation_product_dilution']}}</td>
-                                                        <td>{{$data['quotation_product_tax']}}</td>
-                                                        <td>{{$data['quotation_product_icms']}}</td>
-                                                        <td>{{$data['quotation_product_ipi']}}</td>
-                                                        <td>{{$data['quotation_product_seller_commission']}}</td>
-                                                        <td>{{$data['quotation_product_admin_tax']}}</td>
-                                                        <td>{{$data['quotation_product_packing_price']}}</td>
-                                                        <td>{{$data['quotation_product_expenses']}}</td>
-                                                        <td>{{$data['quotation_product_shipping_price']}}</td>
-                                                        <td>{{$data['quotation_product_total_price']}}</td>
-                                                        <td>{{$data['quotation_product_profit_percentage']}}'</td>
-                                                        <td>{{$data['quotation_product_profit']}}</td>
-                                                        <td>{{$data['quotation_product_sale_price']}}</td>
-                                                        <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
-                                                        <td>
-                                                            <div class="action-btn" style="float: right; font-size: 22px;">
-                                                                <a href="javascript:void(0);" onclick="editProduct({{$data['id_quotation_product']}})" class="text-primary edit">
-                                                                    <i class="mdi mdi-eye"></i>
-                                                                </a>
-                                                                <a href="javascript:void(0);" onclick="openModalDeleteProduct({{$data['id_quotation_product']}})" class="text-danger delete ms-2">
-                                                                    <i class="mdi mdi-delete"></i>
-                                                                </a>
-                                                            </div>
-                                                        </td>
+                                            <table class="table table-bordered nowrap display">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Produto</th>
+                                                        <th>Lote</th>
+                                                        <th>CEST</th>
+                                                        <th>CFOP</th>
+                                                        <th>GTIN</th>
+                                                        <th>CSOSN</th>
+                                                        <th>Quantidade</th>
+                                                        <th>Compra</th>
+                                                        <th>Diluição</th>
+                                                        <th>Impostos</th>
+                                                        <th>ICMS</th>
+                                                        <th>IPI</th>
+                                                        <th>Comissão</th>
+                                                        <th>Taxa Adm</th>
+                                                        <th>Embalagem</th>
+                                                        <th>Despesas</th>
+                                                        <th>Frete</th>
+                                                        <th>Custo Total</th>
+                                                        <th>Lucro (%)</th>
+                                                        <th>Lucro</th>
+                                                        <th>Venda</th>
+                                                        <th>Total</th>
+                                                        <th></th>
                                                     </tr>
-                                                @endforeach
-                                            </tbody>
-                                        </table>
+                                                </thead>
+                                                <tbody id="table-products">
+                                                    @foreach($products as $index => $data)
+                                                        <tr id="tr-'value['id_quotation_product']'">
+                                                            <td>{{$data['products']['product_name']}}</td>
+                                                            <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
+                                                            <td>{{$data['quotation_product_cest']}}</td>
+                                                            <td>{{$data['quotation_product_cfop']}}</td>
+                                                            <td>{{$data['quotation_product_gtin']}}</td>
+                                                            <td>{{$data['quotation_product_csosn']}}</td>
+                                                            <td>{{$data['quotation_product_quantity']}}</td>
+                                                            <td>{{$data['quotation_product_purchase_price']}}</td>
+                                                            <td>{{$data['quotation_product_dilution']}}</td>
+                                                            <td>{{$data['quotation_product_tax']}}</td>
+                                                            <td>{{$data['quotation_product_icms']}}</td>
+                                                            <td>{{$data['quotation_product_ipi']}}</td>
+                                                            <td>{{$data['quotation_product_seller_commission']}}</td>
+                                                            <td>{{$data['quotation_product_admin_tax']}}</td>
+                                                            <td>{{$data['quotation_product_packing_price']}}</td>
+                                                            <td>{{$data['quotation_product_expenses']}}</td>
+                                                            <td>{{$data['quotation_product_shipping_price']}}</td>
+                                                            <td>{{$data['quotation_product_total_price']}}</td>
+                                                            <td>{{$data['quotation_product_profit_percentage']}}'</td>
+                                                            <td>{{$data['quotation_product_profit']}}</td>
+                                                            <td>{{$data['quotation_product_sale_price']}}</td>
+                                                            <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
+                                                            <td>
+                                                                <div class="action-btn" style="float: right; font-size: 22px;">
+                                                                    <a href="javascript:void(0);" onclick="editProduct({{$data['id_quotation_product']}})" class="text-primary edit">
+                                                                        <i class="mdi mdi-eye"></i>
+                                                                    </a>
+                                                                    <a href="javascript:void(0);" onclick="openModalDeleteProduct({{$data['id_quotation_product']}})" class="text-danger delete ms-2">
+                                                                        <i class="mdi mdi-delete"></i>
+                                                                    </a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="tab-6">
@@ -465,61 +467,64 @@
                                         </div>
                                     </div>
                                     <hr>
-                                    <table class="table table-bordered nowrap display">
-                                        <thead>
-                                            <tr>
-                                                <th>Produto</th>
-                                                <th>Lote</th>
-                                                <th>CEST</th>
-                                                <th>CFOP</th>
-                                                <th>CSOSN</th>
-                                                <th>Quantidade</th>
-                                                <th>Compra</th>
-                                                <th>Diluição</th>
-                                                <th>Impostos</th>
-                                                <th>ICMS</th>
-                                                <th>IPI</th>
-                                                <th>Comissão</th>
-                                                <th>Taxa Adm</th>
-                                                <th>Embalagem</th>
-                                                <th>Despesas</th>
-                                                <th>Frete</th>
-                                                <th>Custo Total</th>
-                                                <th>Lucro (%)</th>
-                                                <th>Lucro</th>
-                                                <th>Venda</th>
-                                                <th>Total</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="table-products-view">
-                                            @foreach($products as $index => $data)
-                                                <tr id="tr-'value['id_quotation_product']'">
-                                                    <td>{{$data['products']['product_name']}}</td>
-                                                    <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
-                                                    <td>{{$data['quotation_product_cest']}}</td>
-                                                    <td>{{$data['quotation_product_cfop']}}</td>
-                                                    <td>{{$data['quotation_product_gtin']}}</td>
-                                                    <td>{{$data['quotation_product_csosn']}}</td>
-                                                    <td>{{$data['quotation_product_quantity']}}</td>
-                                                    <td>{{$data['quotation_product_purchase_price']}}</td>
-                                                    <td>{{$data['quotation_product_dilution']}}</td>
-                                                    <td>{{$data['quotation_product_tax']}}</td>
-                                                    <td>{{$data['quotation_product_icms']}}</td>
-                                                    <td>{{$data['quotation_product_ipi']}}</td>
-                                                    <td>{{$data['quotation_product_seller_commission']}}</td>
-                                                    <td>{{$data['quotation_product_admin_tax']}}</td>
-                                                    <td>{{$data['quotation_product_packing_price']}}</td>
-                                                    <td>{{$data['quotation_product_expenses']}}</td>
-                                                    <td>{{$data['quotation_product_shipping_price']}}</td>
-                                                    <td>{{$data['quotation_product_total_price']}}</td>
-                                                    <td>{{$data['quotation_product_profit_percentage']}}'</td>
-                                                    <td>{{$data['quotation_product_profit']}}</td>
-                                                    <td>{{$data['quotation_product_sale_price']}}</td>
-                                                    <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
+                                    
+                                    <div class="col-md-12" style="overflow-y: auto"> 
+                                        <table class="table table-bordered nowrap display">
+                                            <thead>
+                                                <tr>
+                                                    <th>Produto</th>
+                                                    <th>Lote</th>
+                                                    <th>CEST</th>
+                                                    <th>CFOP</th>
+                                                    <th>CSOSN</th>
+                                                    <th>Quantidade</th>
+                                                    <th>Compra</th>
+                                                    <th>Diluição</th>
+                                                    <th>Impostos</th>
+                                                    <th>ICMS</th>
+                                                    <th>IPI</th>
+                                                    <th>Comissão</th>
+                                                    <th>Taxa Adm</th>
+                                                    <th>Embalagem</th>
+                                                    <th>Despesas</th>
+                                                    <th>Frete</th>
+                                                    <th>Custo Total</th>
+                                                    <th>Lucro (%)</th>
+                                                    <th>Lucro</th>
+                                                    <th>Venda</th>
+                                                    <th>Total</th>
                                                 </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
+                                            </thead>
+                                            <tbody id="table-products-view">
+                                                @foreach($products as $index => $data)
+                                                    <tr id="tr-'value['id_quotation_product']'">
+                                                        <td>{{$data['products']['product_name']}}</td>
+                                                        <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
+                                                        <td>{{$data['quotation_product_cest']}}</td>
+                                                        <td>{{$data['quotation_product_cfop']}}</td>
+                                                        <td>{{$data['quotation_product_gtin']}}</td>
+                                                        <td>{{$data['quotation_product_csosn']}}</td>
+                                                        <td>{{$data['quotation_product_quantity']}}</td>
+                                                        <td>{{$data['quotation_product_purchase_price']}}</td>
+                                                        <td>{{$data['quotation_product_dilution']}}</td>
+                                                        <td>{{$data['quotation_product_tax']}}</td>
+                                                        <td>{{$data['quotation_product_icms']}}</td>
+                                                        <td>{{$data['quotation_product_ipi']}}</td>
+                                                        <td>{{$data['quotation_product_seller_commission']}}</td>
+                                                        <td>{{$data['quotation_product_admin_tax']}}</td>
+                                                        <td>{{$data['quotation_product_packing_price']}}</td>
+                                                        <td>{{$data['quotation_product_expenses']}}</td>
+                                                        <td>{{$data['quotation_product_shipping_price']}}</td>
+                                                        <td>{{$data['quotation_product_total_price']}}</td>
+                                                        <td>{{$data['quotation_product_profit_percentage']}}'</td>
+                                                        <td>{{$data['quotation_product_profit']}}</td>
+                                                        <td>{{$data['quotation_product_sale_price']}}</td>
+                                                        <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </div>
                             <div class="text-xs-right mt-2">

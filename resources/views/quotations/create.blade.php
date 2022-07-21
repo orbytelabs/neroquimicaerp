@@ -299,39 +299,42 @@
                                         </div>
 
                                         <hr>
+                                        <div class="col-md-12" style="overflow-y: auto"> 
 
-                                        <table class="table table-bordered nowrap display">
-                                            <thead>
-                                                <tr>
-                                                    <th>Produto</th>
-                                                    <th>Lote</th>
-                                                    <th>CEST</th>
-                                                    <th>CFOP</th>
-                                                    <th>GTIN</th>
-                                                    <th>CSOSN</th>
-                                                    <th>Quantidade</th>
-                                                    <th>Compra</th>
-                                                    <th>Diluição</th>
-                                                    <th>Impostos</th>
-                                                    <th>ICMS</th>
-                                                    <th>IPI</th>
-                                                    <th>Comissão</th>
-                                                    <th>Taxa Adm</th>
-                                                    <th>Embalagem</th>
-                                                    <th>Despesas</th>
-                                                    <th>Frete</th>
-                                                    <th>Custo Total</th>
-                                                    <th>Lucro (%)</th>
-                                                    <th>Lucro</th>
-                                                    <th>Venda</th>
-                                                    <th>Total</th>
-                                                    <th></th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="table-products">
+                                            <table class="table table-bordered nowrap display">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Produto</th>
+                                                        <th>Lote</th>
+                                                        <th>CEST</th>
+                                                        <th>CFOP</th>
+                                                        <th>GTIN</th>
+                                                        <th>CSOSN</th>
+                                                        <th>Quantidade</th>
+                                                        <th>Compra</th>
+                                                        <th>Diluição</th>
+                                                        <th>Impostos</th>
+                                                        <th>ICMS</th>
+                                                        <th>IPI</th>
+                                                        <th>Comissão</th>
+                                                        <th>Taxa Adm</th>
+                                                        <th>Embalagem</th>
+                                                        <th>Despesas</th>
+                                                        <th>Frete</th>
+                                                        <th>Custo Total</th>
+                                                        <th>Lucro (%)</th>
+                                                        <th>Lucro</th>
+                                                        <th>Venda</th>
+                                                        <th>Total</th>
+                                                        <th></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="table-products">
 
-                                            </tbody>
-                                        </table>
+                                                </tbody>
+                                            </table>
+
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="tab-6">
@@ -424,37 +427,40 @@
                                         </div>
                                     </div>
                                     <hr>
-                                    <table class="table table-bordered nowrap display">
-                                        <thead>
-                                            <tr>
-                                                <th>Produto</th>
-                                                <th>Lote</th>
-                                                <th>CEST</th>
-                                                <th>CFOP</th>
-                                                <th>GTIN</th>
-                                                <th>CSOSN</th>
-                                                <th>Quantidade</th>
-                                                <th>Compra</th>
-                                                <th>Diluição</th>
-                                                <th>Impostos</th>
-                                                <th>ICMS</th>
-                                                <th>IPI</th>
-                                                <th>Comissão</th>
-                                                <th>Taxa Adm</th>
-                                                <th>Embalagem</th>
-                                                <th>Despesas</th>
-                                                <th>Frete</th>
-                                                <th>Custo Total</th>
-                                                <th>Lucro (%)</th>
-                                                <th>Lucro</th>
-                                                <th>Venda</th>
-                                                <th>Total</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="table-products-view">
+                                    <div class="col-md-12" style="overflow-y: auto"> 
 
-                                        </tbody>
-                                    </table>
+                                        <table class="table table-bordered nowrap display">
+                                            <thead>
+                                                <tr>
+                                                    <th>Produto</th>
+                                                    <th>Lote</th>
+                                                    <th>CEST</th>
+                                                    <th>CFOP</th>
+                                                    <th>GTIN</th>
+                                                    <th>CSOSN</th>
+                                                    <th>Quantidade</th>
+                                                    <th>Compra</th>
+                                                    <th>Diluição</th>
+                                                    <th>Impostos</th>
+                                                    <th>ICMS</th>
+                                                    <th>IPI</th>
+                                                    <th>Comissão</th>
+                                                    <th>Taxa Adm</th>
+                                                    <th>Embalagem</th>
+                                                    <th>Despesas</th>
+                                                    <th>Frete</th>
+                                                    <th>Custo Total</th>
+                                                    <th>Lucro (%)</th>
+                                                    <th>Lucro</th>
+                                                    <th>Venda</th>
+                                                    <th>Total</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="table-products-view">
+
+                                            </tbody>
+                                        </table>
+
                                 </div>
                             </div>
                             <div class="text-xs-right mt-2">

@@ -463,6 +463,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/",                                            ["as" => "sales.index",   "uses" => "SalesController@index", "middleware" => ["hasPermission"]]);
         Route::get("/list",                                            ["as" => "sales.list",   "uses" => "SalesController@list", "middleware" => ["hasPermission"]]);
         Route::get("/{id}/createNF",                                            ["as" => "sales.createNF",   "uses" => "SalesController@createNF", "middleware" => ["hasPermission"]]);
+        Route::post("/{id}/mirrorNF",                                            ["as" => "sales.mirrorNF",   "uses" => "SalesController@mirrorNF", "middleware" => ["hasPermission"]]);
         Route::post("/{id}/generateNF",                                            ["as" => "sales.generateNF",   "uses" => "SalesController@generateNF", "middleware" => ["hasPermission"]]);
         Route::delete("/{id}/cancelNF",                                            ["as" => "sales.cancelNF",   "uses" => "SalesController@cancelNF", "middleware" => ["hasPermission"]]);
         Route::post("/{id}/startShipping",                                            ["as" => "sales.startShipping",   "uses" => "SalesController@startShipping", "middleware" => ["hasPermission"]]);

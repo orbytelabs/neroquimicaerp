@@ -120,6 +120,22 @@ class SalesController extends Controller
         $Invoice->save();
     }
 
+    public function mirrorNF(){
+
+        $sale = Sales::selectRaw('sys_sales.*, c.*, client_contact_phone')
+        ->join('sys_clients as c', 'c.id_client', '=', 'sys_sales.id_client')
+        ->leftJoin('sys_client_contacts as cc', 'c.id_client', '=', 'cc.id_client')
+        ->where('id_sale', $id)->first();
+
+        $products = SaleProducts::selectRaw('sys_sale_products.*, product_name, product_ncm, product_batch_name')
+        ->join('sys_product_batches as pb', 'sys_sale_products.id_product_batch', '=', 'pb.id_product_batch')
+        ->join('sys_products as p', 'sys_sale_products.id_product', '=', 'p.id_product')
+        ->where('id_sale', $id)->get()->toArray();
+
+        
+        return view('sales.mirror_nf', compact('sale', 'products'));
+    }
+
     public function generateNF(Request $request, $id){
         $client = new \GuzzleHttp\Client();
 
