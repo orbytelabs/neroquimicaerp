@@ -73,8 +73,9 @@ class ServicesController extends Controller
     }
 
     public function list(Request $request){
-        $services = Service::selectRaw('sys_services.id, sys_services.service_name, sys_services.service_description, sys_services.service_percentage')
-                    ->get()->toArray();
+        $services = Service::selectRaw('sys_services.id_service,sys_services.service_name, sys_services.service_percentage, sys_services.service_description')
+                            ->get()
+                            ->toArray();
         
         $table = [
             "draw" => $request->input('draw'),

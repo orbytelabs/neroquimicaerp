@@ -21,17 +21,17 @@
               </a>
         </div>
         <div>
-            <table id="list-services" class="table table-bordered nowrap display">
+            <table id="list-services" class="table table-bordered nowrap display text-center">
                 <thead>
                   <tr>
                     <th>#</th>
                     <th>Serviço</th>
-                    <th>Lucro (%)</th>
                     <th>Descrição</th>
-                    <th></th>
+                    <th>Lucro (%)</th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody class="text-center">
 
 
                 </tbody>
@@ -130,16 +130,16 @@
                 dataSrc: 'data'
               },
               columns: [
-                  { data: 'id' },
+                  { data: 'id_service' },
                   { data: 'service_name' },
-                  { data: 'service_percentage' },
                   { data: 'service_description' },
+                  { data: 'service_percentage' },
                   { data: null, render: function(data, idx, tp){
-                    return '<div class="action-btn" style="float: right; font-size: 22px;">'
+                    return '<div class="action-btn" style=" font-size: 22px;">'
                               +'<a href="'+data.id+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteService('+data.id_service+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteService('+data.id_service+')" class="text-danger delete">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

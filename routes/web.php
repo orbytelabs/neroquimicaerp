@@ -413,19 +413,19 @@ Route::group(["middleware" => "auth"], function () {
     // Serviços
 
     Route::group(["prefix" => "services"], function(){
+        Route::get("/",                                ["as" => "services.index", "uses" => "ServicesController@index", "middleware" => ["hasPermission"]]);
         Route::get("/create",                               ["as" => "services.create", "uses" => "ServicesController@create", "middleware" => ["hasPermission"]]); 
         Route::post("/store",                                ["as" => "services.store", "uses" => "ServicesController@store", "middleware" => ["hasPermission"]]); 
         Route::get("/getServiceFeedstock",                  ["as" => "services.getServiceFeedstock", "uses" => "ServicesController@getServiceFeedstock", "middleware" => ["hasPermission"]]);
         Route::get("/list",                                 ["as" => "services.list", "uses" => "ServicesController@list", "middleware"   =>  ['hasPermission']]);   
-        Route::get("/index",                                ["as" => "services.index", "uses" => "ServicesController@index", "middleware" => ["hasPermission"]]);
         Route::get("{id_service}/edit",                     ["as" => "services.edit", "uses" => "ServicesController@edit", "middleware" => ["hasPermission"]]); 
     });
 
     // Contratos
     Route::group(["prefix" => "contracts"], function(){
+        Route::get("/",                                ["as" => "contracts.index", "uses" => "ContractsController@index", 'middleware' => ["hasPermission"]]);
         Route::get("/create",                               ["as" => "contracts.create", "uses" => "ContractsController@create", 'middleware' => ["hasPermission"]]);
         Route::post("/store",                               ["as" => "contracts.store", "uses" => "ContractsController@store", 'middleware' => ["hasPermission"]]); 
-        Route::get("/index",                                ["as" => "contracts.index", "uses" => "ContractsController@index", 'middleware' => ["hasPermission"]]);
         Route::get("/list",                                 ["as" => "contracts.list", "uses" => "ContractsController@list", 'middleware' => ["hasPermission"]]);
         Route::get("{id}/close",                            ["as" => "contracts.close", "uses" => "ContractsController@closeContract", 'middleware' => ["hasPermission"]]);
         Route::delete("{id}/closeDocument",                 ["as" => "contracts.closeDocument", "uses" => "ContractsController@closeDocument", 'middleware' => ["hasPermission"]]);
