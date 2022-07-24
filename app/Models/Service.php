@@ -25,6 +25,8 @@ class Service extends Model
         'service_name',
         'service_description',
         'service_percentage',
+        'service_taxes',
+        'service_inss',
     ];
 
     /**
@@ -36,6 +38,8 @@ class Service extends Model
         'service_name' => 'string',
         'service_description' => 'string',
         'service_percentage' => 'integer',
+        'service_taxes' => 'float',
+        'service_inss' => 'float',
     ];
 
     public function Expense(){

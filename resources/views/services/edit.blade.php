@@ -25,6 +25,18 @@
                                                     <input type="text" id="service_percentage" class="form-control" value="{{$services->service_percentage}}" name= "service_percentage">
                                                 </div>
                                             </div>
+                                            <div class="col-md-3">
+                                                <div class="mb-2 form-group">
+                                                    <label for="disabledTextInput">Imposto</label>
+                                                    <input type="text" id="service_taxes" class="form-control" value="{{$services->service_taxes}}" name= "service_taxes">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="mb-2 form-group">
+                                                    <label for="disabledTextInput">INSS</label>
+                                                    <input type="text" id="service_inss" class="form-control" value="{{$services->service_inss}}" name= "service_inss">
+                                                </div>
+                                            </div>
                                       </div>
                                      <div class="mb-3 row">
                                             <div class="col-md-12 form-group">
@@ -38,49 +50,14 @@
                                                         name="service_description"
                                                         class="form-control "
                                                         rows="4"
-                                                    ></textarea>
+                                                    >{{$services->service_description}}</textarea>
                                                 </div>
                                             </div>
                                      </div>
-                                        <table id="list-products" class="table table-bordered nowrap display">
+                                            <table id="list-service_expenses" class="table table-bordered nowrap display">
                                             <thead>
                                                 <tr>
-                                                    <th class= "col-sm-3">Produto</th>
-                                                    <th class= "col-sm-1">Quantidade</th>
-                                                    <th class= "col-sm-2">UN</th>
-                                                    <th class= "col-sm-2">Preço medio</th>
-                                                    <th class= "col-sm-2">Total</th>
-                                                    <th><button type="button" id="buttonPlus" class="btn btn-outline-dark addProductlist" onclick="AddsProduct();">+</button></th>
-                                                </tr>
-                                            </thead>
-                                            <tbody id="table-body">
-                                                @foreach($serviceProducts as $index => $serviceProduct)
-                                                        <tr id="tr-service-product-{{$index}}">
-                                                            <td> 
-                                                            <input type="text"  id="product-{{$index}}" name="products[]" value="{{$serviceProduct[$index]['id_product']}}" class="form-control select-products">
-                                                            </td>
-                                                            <td> 
-                                                                <input type="number"  id="quantidade-{{$index}}"  value="{{$serviceProduct['stock_service_product_qty']}}" class="form-control select-products" >
-                                                            </td>
-                                                            <td>
-                                                                <input type="number" class="form-control" id="unit-{{$index}}"aria-label="Unidade" value="{{$serviceProduct['product_unit']}}" aria-describedby="basic-addon1" >
-                                                            </td>
-                                                            <td>
-                                                                <input type="number" class="form-control" id="medium-{{$index}}"aria-label="Media" value="{{$serviceProduct['medium']}}" aria-describedby="basic-addon1" >
-                                                            </td>
-                                                            <td >
-                                                                <input type="number" class="form-control" aria-label="Total" id="totalProduct-{{$index}}" name="service_total_products[]" value="{{$serviceProduct['service_total_products']}}" aria-describedby="basic-addon1" >
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
-
-                                            </tbody>
-                                            </table>
-
-                                            <table id="list-service" class="table table-bordered nowrap display">
-                                            <thead>
-                                                <tr>
-                                                    <th class= "col-sm-3">Serviço</th>
+                                                    <th class= "col-sm-3">Despesas</th>
                                                     <th class= "col-sm-1">Quantidade</th>
                                                     <th class= "col-sm-2">UN</th>
                                                     <th class= "col-sm-2">Preço</th>
@@ -89,21 +66,25 @@
                                                 </tr>
                                             </thead>
                                             <tbody id="table-body-service">
-                                                @foreach($services as $index => $servicesManual)
+                                                @foreach($expenses as $index => $data)
 
-                                                        <tr id="tr-services-manual-{{$index}}">
-                                                            <td> 
-                                                            <input type="text"  id="service-{{$index}}" name="services_manual[]" value="{{$serviceProduct['products']}}" class="form-control select-products">
-                                                            </td>
-                                                            <td> 
-                                                                <input type="number"  id="quantidade-{{$index}}"  value="{{$servicesManual['service_manual_qty']}}" name="service_manual_qty[]"class="form-control select-products" >
-                                                            </td>
-                                                            <td>
-                                                                <input type="number" class="form-control" id="unit-{{$index}}"aria-label="Unidade" value="{{$servicesManual['product_unit']}}" aria-describedby="basic-addon1" >
-                                                            </td>
-                                                            <td >
-                                                                <input type="number" class="form-control" aria-label="Total" id="totalManual-{{$index}}" name="service_manual_total[]" value="{{$servicesManual['service_manual_total']}}" aria-describedby="basic-addon1" >
-                                                            </td>
+                                                        <tr id="tr-services-expense-{{$index}}">
+                                                            
+                                                                    <td>
+                                                                        <input type="text"  id="service-{{$index}}" name="service_expense_name[]" value="{{$data['service_expense_name']}}" class="form-control select-products">
+                                                                    </td>
+                                                                    <td> 
+                                                                        <input type="number"  id="quantidade-{{$index}}"  value="{{$data['service_expense_qty']}}" name="service_expense_qty[]"class="form-control select-products" >
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="number" class="form-control" id="unit-{{$index}}"aria-label="Unidade" name ="service_expense_unit[]" value="{{$data['service_expense_unit']}}" aria-describedby="basic-addon1" >
+                                                                    </td>
+                                                                    <td >
+                                                                        <input type="number" class="form-control" aria-label="Preco media" id="totalMedium-{{$index}}" name="service_expense_medium[]" value="{{$data['service_expense_medium']}}" aria-describedby="basic-addon1" >
+                                                                    </td>
+                                                                    <td >
+                                                                        <input type="number" class="form-control" aria-label="Total" id="totalManual-{{$index}}" name="service_expense_total[]" value="{{$data['service_expense_total']}}" aria-describedby="basic-addon1" >
+                                                                    </td>
                                                         </tr>
                                                     @endforeach
 
@@ -228,6 +209,24 @@
     }
     $(function(){
         order = 0;
+
+        $(".select-products").select2({
+        placeholder: 'Escolha um produto',
+        ajax: {
+          url: '/products/getFeedstock/',
+          type: 'get',
+          dataType: 'json',
+          delay: 250,
+          processResults: function (data) {
+            return {
+              results: $.map(data, function(obj) {
+                return { id: obj.id, text: obj.name };
+              })
+            };
+          },
+          cache: true
+        }
+      });
     });
 
     function AddsProduct(){

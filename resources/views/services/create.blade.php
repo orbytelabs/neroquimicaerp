@@ -22,7 +22,19 @@
                                             <div class="col-md-3">
                                                 <div class="mb-2 form-group">
                                                     <label for="disabledTextInput">Lucro (%)</label>
-                                                    <input type="text" id="service_percentage" class="form-control" name= "service_percentage">
+                                                    <input type="number" id="service_percentage" class="form-control" name= "service_percentage">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="mb-2 form-group">
+                                                    <label for="disabledTextInput">Imposto</label>
+                                                    <input type="number" id="service_taxes" class="form-control" name= "service_taxes">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="mb-2 form-group">
+                                                    <label for="disabledTextInput">INSS</label>
+                                                    <input type="number" id="service_inss" class="form-control" name= "service_inss">
                                                 </div>
                                             </div>
                                       </div>

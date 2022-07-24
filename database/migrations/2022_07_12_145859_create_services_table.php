@@ -20,6 +20,9 @@ return new class extends Migration
             $table->string('service_name');
             $table->string('service_description');
             $table->integer('service_percentage');
+            $table->float('service_taxes');
+            $table->float('service_inss');
+
            
             $table->softDeletes();
             $table->timestamps();

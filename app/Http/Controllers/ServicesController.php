@@ -18,10 +18,11 @@ class ServicesController extends Controller
     public function edit($id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         $services = Service::find($id);
-        $serviceProducts = Service::selectRaw('sys_services.id_product, sys_services.stock_service_product_qty, sys_services.service_total_products')
-        ->get()->toArray();
+        $expenses = ServiceExpense::selectRaw('sys_service_expenses.* , sys_products.product_name as products')
+                                    ->join('sys_products', 'sys_service_expenses.id_product', '=', 'sys_products.id_product')
+                                    ->get()->toArray();
 
-        return view("services.edit", compact('services, serviceProduct'));
+        return view("services.edit", compact('services', 'expenses'));
     }
     
     function store(Request $request){
@@ -73,7 +74,10 @@ class ServicesController extends Controller
     }
 
     public function list(Request $request){
-        $services = Service::selectRaw('sys_services.id_service,sys_services.service_name, sys_services.service_percentage, (SELECT SUM(service_expense_total) as coust  FROM sys_service_expenses WHERE sys_service_expenses.id_service = sys_services.id_service) as coust sys_services.service_description')
+        $services = Service::selectRaw('sys_services.id_service,sys_services.service_name, sum(se.service_expense_total) as total_coust, sys_services.service_inss, sys_services.service_taxes, sys_services.service_percentage, sys_services.service_description')
+                            ->selectRaw('sum(service_expense_total * service_percentage) as suggested_price')
+                            ->leftJoin('sys_service_expenses as se', 'sys_services.id_service', '=', 'se.id_service')
+                            ->groupBy('sys_services.id_service', 'se.id_service')
                             ->get()
                             ->toArray();
         

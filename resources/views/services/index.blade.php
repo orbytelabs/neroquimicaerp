@@ -28,6 +28,10 @@
                     <th>Serviço</th>
                     <th>Descrição</th>
                     <th>Lucro (%)</th>
+                    <th>Imposto</th>
+                    <th>INSS</th>
+                    <th>Custo</th>
+                    <th>Preço sugerido</th>
                     <th>Ações</th>
                   </tr>
                 </thead>
@@ -134,9 +138,13 @@
                   { data: 'service_name' },
                   { data: 'service_description' },
                   { data: 'service_percentage' },
+                  { data: 'service_taxes'},
+                  { data: 'service_inss' },
+                  { data: 'total_coust' },
+                  { data: 'suggested_price' },
                   { data: null, render: function(data, idx, tp){
                     return '<div class="action-btn" style=" font-size: 22px;">'
-                              +'<a href="'+data.id+'/edit" class="text-primary edit">'
+                              +'<a href="services/'+data.id_service+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
                               +'<a href="javascript:void(0)" onclick="openModalDeleteService('+data.id_service+')" class="text-danger delete">'
