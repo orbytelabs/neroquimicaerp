@@ -130,8 +130,12 @@
                 // chamar loading.
             }
             })
-            .done(function(msg){
+            .done(function(data){
                 // chamar função de acerto.
+                var link = document.createElement('a');
+                link.href = 'data:text/plain;charset=UTF-8,' + escape(data['text']);
+                link.download = data['txt_name'];
+                link.click();
                 successmsg("Sped gerado com sucesso");
             })
             .fail(function(jqXHR, textStatus, msg){

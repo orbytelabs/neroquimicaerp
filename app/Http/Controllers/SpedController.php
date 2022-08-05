@@ -411,7 +411,7 @@ class SpedController extends Controller
         $txt_name = 'sped_'.$data_inicial.'.txt';
         File::put(public_path('/uploads/speds/'.$txt_name), $text);
 
-        return Response::download(public_path('/uploads/speds/'.$txt_name));
+        return ['txt_name' => $txt_name, 'text' => $text];
     }
 
     private function getNature($mes){
