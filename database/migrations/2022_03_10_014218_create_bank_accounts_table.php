@@ -22,6 +22,8 @@ return new class extends Migration
             $table->float('bank_account_transfertax', 5, 2);
             $table->float('bank_account_withdrawtax', 5, 2);
             $table->float('bank_account_maintenance', 5, 2);
+            $table->string('bank_account_code');
+            $table->string('bank_account_wallet')->nullable();
 
             $table->timestamps();
             $table->softDeletes();

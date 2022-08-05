@@ -25,14 +25,14 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('sys_quotation_billet', function (Blueprint $table) {
-            $table->increments('id_quotation_billet');
-            $table->string('quotation_billet_number');
-            $table->float('quotation_billet_value', 21, 4)->nullable();
-            $table->datetime('quotation_billet_maxdate')->nullable();
+        Schema::create('sys_sale_billet', function (Blueprint $table) {
+            $table->increments('id_sale_billet');
+            $table->string('sale_billet_number');
+            $table->float('sale_billet_value', 21, 4)->nullable();
+            $table->datetime('sale_billet_maxdate')->nullable();
 
-            $table->integer('id_quotation')->unsigned();
-            $table->foreign('id_quotation')->references('id_quotation')->on('sys_quotations');
+            $table->integer('id_sale')->unsigned();
+            $table->foreign('id_sale')->references('id_sale')->on('sys_sales');
 
             $table->timestamps();
         });
@@ -46,6 +46,6 @@ return new class extends Migration
     public function down()
     {
         Schema::dropIfExists('sys_quotation_check');
-        Schema::dropIfExists('sys_quotation_billet');
+        Schema::dropIfExists('sys_sale_billet');
     }
 };

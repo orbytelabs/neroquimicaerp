@@ -49,8 +49,8 @@ class StockRequisitionsController extends Controller
         try{
             $StockRequisition = StockRequisitions::find($input['id_stock_requisition']);
             $StockRequisition->stock_requisition_status = 2;
-            $quantity = []; // variavel para armazenar a quantidade de produtos que o componente consegue fabricar.
-
+            $quantity = 0; // variavel para armazenar a quantidade de produtos que o componente consegue fabricar.
+            
             foreach($input['id_product_batch'] as $index => $data){
                 //Consultar lotes do produto
                 $batches = ProductBatches::find($data);
@@ -60,7 +60,7 @@ class StockRequisitionsController extends Controller
                 $StockRequisitionProducts->stock_requisition_approved_qty = $input['qtyNew'][$index];
 
                 // condição se produto nao estiver no lote
-                if($input['qtyNew'][$index] < $batches->product_batch_act_qty){
+                if($input['qtyNew'][$index] <= $batches->product_batch_act_qty){
                     $batches->product_batch_act_qty = $batches->product_batch_act_qty - $input['qtyNew'][$index];
                     $batches->updated_at = date('Y-m-d H:i:s');
                 }else{
@@ -88,28 +88,27 @@ class StockRequisitionsController extends Controller
                     ->where('sys_production_compositions.id_stock_requisition', $input['id_stock_requisition'])
                     ->where('sys_production_compositions.id_product', $input['id_product'][$index])
                     ->where('pc.id_composition', $input['id_product'][$index])
+                    ->where('sys_production_compositions.id_product_batch', $data)
                     ->get()->first();
 
-                    $quantity[$input['id_product'][$index]] = floor($input['qtyNew'][$index] / $composition->qty); // verificar quanto do produto consegue ser produzido com essa quantidade
+                    $quantity = floor($input['qtyNew'][$index] / $composition->qty); // verificar quanto do produto consegue ser produzido com essa quantidade
 
                     $productionComposition = ProductionComposition::find($composition->id_production_composition);
                     $productionComposition->id_new_product_batch = $NewBatches->id_product_batch;
                     $productionComposition->production_composition_approved_qty = $input['qtyNew'][$index];
                     $productionComposition->save();
+
+                    $ProductionProducts = ProductionProducts::find($composition->id_production_product);
+                    $ProductionProducts->production_product_remaining_qty -= $quantity;
+                    $ProductionProducts->save();
+    
+                    $NewBatches->product_batch_name = $ProductionProducts->production_product_batch.$NewBatches->id_product_batch;
+                    $NewBatches->product_batch_price = $NewBatches->product_batch_price * (1-($batches->product_batch_icms/100));
+                    $NewBatches->save();
                 }
                 
                 $StockRequisitionProducts->save();
                 $batches->save();
-            }
-
-            if($StockRequisition->is_production == 1){
-                $menor = min($quantity);
-                $ProductionProducts = ProductionProducts::find($composition->id_production_product);
-                $ProductionProducts->production_product_remaining_qty -= $menor;
-                $ProductionProducts->save();
-
-                $NewBatches->product_batch_name = $ProductionProducts->production_product_batch;
-                $NewBatches->save();
             }
 
             $StockRequisition->save();

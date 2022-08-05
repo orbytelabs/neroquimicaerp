@@ -9,7 +9,7 @@
                 <h4 class="card-title mb-0">Novo produto</h4>
               </div>
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-create-products">
+                <form autocomplete="off" class="mt-4" id="form-create-products">
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-6 form-group">
@@ -18,11 +18,9 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="product_name"
                           value="{{$product->product_name}}"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
+                          disabled
                         />
                       </div>
                     </div>
@@ -36,11 +34,9 @@
                               autocomplete="off"
                               type="text"
                               maxlength="8"
-                              name="product_ncm"
+                              disabled
                               value="{{$product->product_ncm}}"
                               class="form-control"
-                              required
-                              data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
@@ -51,11 +47,9 @@
                           autocomplete="off"
                           type="text"
                           maxlength="7"
-                          name="product_cest"
+                          disabled
                           value="{{$product->product_cest}}"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>
@@ -65,11 +59,9 @@
                         <input
                           autocomplete="off"
                           type="text"
-                          name="product_sku"
                           value="{{$product->product_sku}}"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
+                          disabled
                         />
                         </div>
                     </div>
@@ -79,7 +71,7 @@
                     <div class="col-md-4 form-group">
                         <label>Unidade<span class="text-danger">*</span></label>
                         <div class="controls">
-                          <select autocomplete="off" id="product_unit" name="product_unit" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
+                          <select autocomplete="off" id="product_unit" disabled class="form-control">
                             </option>
                             <option {{$product->product_unit == "AMPOLA" ? 'selected' : ''}} value="AMPOLA">AMPOLA
                             <option {{$product->product_unit == "BALDE" ? 'selected' : ''}} value="BALDE">BALDE
@@ -175,6 +167,37 @@
                         />
                       </div>
                     </div>
+                    <div class="col-md-4 mt-4 form-group">
+                      <label>PIS/COFINS<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_pis"
+                          value="{{$product->product_pis}}"
+                          class="form-control"
+                          maxlength="2"
+                          step="0"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4 form-group mt-4">
+                      <label>CFOP<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_cfop"
+                          value="{{$product->product_cfop}}"
+                          class="form-control"
+                          step="0"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
                   </div>
                 
                 <div class="col-md-12 form-group mb-3">
@@ -183,10 +206,8 @@
                         <textarea
                           autocomplete="off"
                           type="text"
-                          name="product_description"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
+                          disabled
                           rows="3"
                         >{{$product->product_description}}</textarea>
                         </div>

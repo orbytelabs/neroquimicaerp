@@ -74,4 +74,20 @@ class BankAccountsController extends Controller
 
         //return view('banks_accounts.delete');
     }
+
+    public function getBank(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = BankAccounts::selectRaw('id_bank_account as id, bank_account_name as name')
+        ->whereRaw('bank_account_name like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
+    }
+
+    public function show($id){
+        return BankAccounts::find($id);
+    }
 }

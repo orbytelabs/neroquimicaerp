@@ -261,20 +261,27 @@ class SetupSeeder extends Seeder
         DB::table('notification_types')->insert($notification_type);
 
         $company = [[
-            'company_name' => 'teste',
-            'company_phone' => '1111',
-            'company_address' => 'teste',
+            'company_name' => 'Nero Química Produtos e Serviços',
+            'company_phone' => '3135351880',
+            'company_address' => 'R. Oito, 197 - Londrina, Mateus Leme - MG, 35670-000',
             'company_smtp_port' => '587', //465
             'company_smtp_host' => 'smtp.gmail.com',
             'company_email' => 'teste',
             'company_email_password' => 'teste',
-            'company_cnpj' => 1,
+            'company_cnpj' => '21.959.857/0001-03',
             'company_ie' => 1,
             'company_service_charge' => 1,
             'company_pis' => 1,
             'company_irpj' => 1,
             'company_csll' => 1,
             'company_cofins' => 1,
+            'company_cep' => '35670-000',
+            'company_street' => 'R. Oito',
+            'company_city' => 'Mateus Leme',
+            'company_number' => 197,
+            'company_district' => 'Londrina',
+            'company_state' => 'MG',
+            'company_country' => 'Brasil',
             "created_at" => $currentTimestamp,
             "updated_at" => $currentTimestamp,
         ]];

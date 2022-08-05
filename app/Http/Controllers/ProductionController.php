@@ -110,7 +110,7 @@ class ProductionController extends Controller
                 $products[$index]['solicitation'][$value['id_stock_requisition']]['requisition_status'] = $value['stock_requisition_status'];
                 
                 $products[$index]['solicitation'][$value['id_stock_requisition']]['product_composition'] = 
-                ProductionComposition::selectRaw('CONCAT("(", product.product_sku, ") ", product.product_name) as composition_name, batch.product_batch_name, product.product_unit')
+                ProductionComposition::selectRaw('DISTINCT(id_production_composition), CONCAT("(", product.product_sku, ") ", product.product_name) as composition_name, batch.product_batch_name, product.product_unit')
                 ->selectRaw('production_composition_qty, srp.stock_requisition_approved_qty as approved_quantity, stock_requisition_status')
                 ->join('sys_stock_requisitions as str', 'sys_production_compositions.id_stock_requisition', '=', 'str.id_stock_requisition')
                 ->join('sys_stock_requisition_products as srp', 'srp.id_stock_requisition', '=', 'str.id_stock_requisition')
@@ -254,10 +254,6 @@ class ProductionController extends Controller
 
     public function endProduction($id){
         try{
-            $ProductionCompositions = ProductionComposition::where('id_stock_requisition', $id)->update([
-                'production_composition_status' => 3,
-            ]);
-
             $ProductionCompositions = ProductionComposition::where('id_stock_requisition', $id)->get();
             
             foreach($ProductionCompositions as $index => $data){
@@ -267,11 +263,16 @@ class ProductionController extends Controller
                 ->where('sys_production_compositions.id_product', $data->id_product)
                 ->where('sys_production_compositions.id_stock_requisition', $id)
                 ->where('pc.id_composition', $data->id_product)
+                ->where('id_production_composition', $data->id_production_composition)
                 ->get()->first();
-                
-                $quantity[$data->id_product] = floor($composition->production_composition_approved_qty / $composition->qty); // verificar quanto do produto consegue ser produzido com essa quantidade
-            }
 
+                // verificar quanto do produto consegue ser produzido com essa quantidade
+                if(isset($quantity[$data->id_product]))
+                    $quantity[$data->id_product] += floor($composition->production_composition_approved_qty / $composition->qty); 
+                else
+                    $quantity[$data->id_product] = floor($composition->production_composition_approved_qty / $composition->qty); 
+            }
+            
             $lower_quantity = min($quantity);
 
             $ProductionProducts = ProductionProducts::find($composition->id_production_product);
@@ -344,6 +345,10 @@ class ProductionController extends Controller
                     $Quotation->save();
                 }
             }
+
+            $ProductionCompositions = ProductionComposition::where('id_stock_requisition', $id)->update([
+                'production_composition_status' => 3,
+            ]);
         } catch(Exception $e){
             DB::rollback();
             return false;
@@ -354,5 +359,21 @@ class ProductionController extends Controller
         $Production = Production::find($id);
         $Production->production_status = 4; // status de cancelado
         $Production->save();
+
+        $compositions = ProductionComposition::where('id_production', $id)->get()->toArray();
+
+        foreach($compositions as $index => $data){
+            $new_b = ProductBatches::find($data['id_product_batch']);
+            $b = ProductBatches::find($data['id_new_product_batch']);
+
+            $b->product_batch_act_qty += $new_b->product_batch_qty;
+            $b->save();
+
+            $composition = ProductionComposition::find($data['id_production_composition']);
+            $composition->id_new_product_batch = null;
+            $composition->save();
+
+            $new_b->delete();
+        }
     }
 }

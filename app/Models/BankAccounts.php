@@ -23,6 +23,8 @@ class BankAccounts extends Model
         'bank_account_number',
         'bank_account_agency',
         'bank_account_desc',
+        'bank_account_code',
+        'bank_account_wallet',
         'bank_account_name',
         'bank_account_transfertax',
         'bank_account_withdrawtax',
@@ -42,5 +44,7 @@ class BankAccounts extends Model
         'bank_account_transfertax' => 'float',
         'bank_account_withdrawtax' => 'float',
         'bank_account_maintenance' => 'float',
+        'bank_account_code' => 'string',
+        'bank_account_wallet' => 'string',
     ];
 }

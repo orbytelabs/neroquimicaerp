@@ -56,10 +56,11 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/",                                            ["as" => "bank_accounts.index",   "uses" => "BankAccountsController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/create",                                      ["as" => "bank_accounts.create",  "uses" => "BankAccountsController@create", 'middleware'  =>  ['hasPermission']]);
         Route::post("/",                                           ["as" => "bank_accounts.store",   "uses" => "BankAccountsController@store", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/{account_id}",                                   ["as" => "bank_accounts.show",    "uses" => "BankAccountsController@show", 'middleware'    =>  ['hasPermission']]);
+        Route::get("/{account_id}/show",                                   ["as" => "bank_accounts.show",    "uses" => "BankAccountsController@show", 'middleware'    =>  ['hasPermission']]);
         Route::match(["put", "patch"], "/{account_id}",               ["as" => "bank_accounts.update",  "uses" => "BankAccountsController@update", 'middleware'  =>  ['hasPermission']]);
         Route::delete("/{account_id}",                                ["as" => "bank_accounts.destroy", "uses" => "BankAccountsController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{account_id}/edit",                              ["as" => "bank_accounts.edit",    "uses" => "BankAccountsController@edit", 'middleware'    =>  ['hasPermission']]);        
+        Route::get("/getBank",                              ["as" => "bank_accounts.getBank",    "uses" => "BankAccountsController@getBank"]);    
     });
 
     // Cost Center
@@ -463,10 +464,20 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/",                                            ["as" => "sales.index",   "uses" => "SalesController@index", "middleware" => ["hasPermission"]]);
         Route::get("/list",                                            ["as" => "sales.list",   "uses" => "SalesController@list", "middleware" => ["hasPermission"]]);
         Route::get("/{id}/createNF",                                            ["as" => "sales.createNF",   "uses" => "SalesController@createNF", "middleware" => ["hasPermission"]]);
-        Route::post("/{id}/mirrorNF",                                            ["as" => "sales.mirrorNF",   "uses" => "SalesController@mirrorNF", "middleware" => ["hasPermission"]]);
+        Route::get("/{id}/mirrorNF",                                            ["as" => "sales.mirrorNF",   "uses" => "SalesController@mirrorNF", "middleware" => ["hasPermission"]]);
         Route::post("/{id}/generateNF",                                            ["as" => "sales.generateNF",   "uses" => "SalesController@generateNF", "middleware" => ["hasPermission"]]);
         Route::delete("/{id}/cancelNF",                                            ["as" => "sales.cancelNF",   "uses" => "SalesController@cancelNF", "middleware" => ["hasPermission"]]);
         Route::post("/{id}/startShipping",                                            ["as" => "sales.startShipping",   "uses" => "SalesController@startShipping", "middleware" => ["hasPermission"]]);
         Route::post("/{id}/finalizeShipping",                                            ["as" => "sales.finalizeShipping",   "uses" => "SalesController@finalizeShipping", "middleware" => ["hasPermission"]]);
+        Route::get("/{id}/editNF",                                            ["as" => "sales.editNF",   "uses" => "SalesController@editNF", "middleware" => ["hasPermission"]]);
+        Route::post("/{id}/correctionNF",                                            ["as" => "sales.correctionNF",   "uses" => "SalesController@correctionNF", "middleware" => ["hasPermission"]]);
+        Route::get("/{id}/consultCorrectionNF",                                            ["as" => "sales.consultCorrectionNF",   "uses" => "SalesController@consultCorrectionNF", "middleware" => ["hasPermission"]]);
+        Route::get("/{id}/consultXMLCorrectionNF",                                            ["as" => "sales.consultXMLCorrectionNF",   "uses" => "SalesController@consultXMLCorrectionNF", "middleware" => ["hasPermission"]]);
+    });
+
+    // sped
+    Route::group(["prefix" => "sped"], function () {
+        Route::get("/create",                                            ["as" => "sped.create",   "uses" => "SpedController@create", "middleware" => ["hasPermission"]]);
+        Route::post("/",                                            ["as" => "sped.generateSped",   "uses" => "SpedController@generateSped", "middleware" => ["hasPermission"]]);
     });
 });

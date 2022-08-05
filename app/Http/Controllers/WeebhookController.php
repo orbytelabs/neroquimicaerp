@@ -30,7 +30,10 @@ class WeebhookController extends Controller
                 $invoice->sale_invoice_pdf = $input['nfeLinkDanfe'];
                 $invoice->sale_invoice_xml = $input['nfeLinkXml'];
 
-                $sale->sale_status = 'Aguardando inicio do transporte';
+                if($sale->sale_payment_method == 3)
+                    $sale->sale_status = 'Aguardando Emissão Boleto';
+                else
+                    $sale->sale_status = 'Aguardando inicio do transporte';
 
                 $saleProduct = SaleProducts::where('id_sale', $sale->id_sale);
 

@@ -100,7 +100,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6 mb-3 form-group">
+                        <!-- <div class="col-md-6 mb-3 form-group">
                             <label>Endereço <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <input
@@ -109,6 +109,114 @@
                                 name="company_address"
                                 class="form-control"
                                 value="{{$company->company_address}}"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                />
+                            </div>
+                        </div> -->
+
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>CEP <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="text"
+                                name="company_cep"
+                                id="company_cep"
+                                class="form-control"
+                                value="{{$company->company_cep}}"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Rua <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="text"
+                                name="company_street"
+                                class="form-control"
+                                value="{{$company->company_street}}"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Numero <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="text"
+                                name="company_number"
+                                class="form-control"
+                                value="{{$company->company_number}}"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Bairro <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="text"
+                                name="company_district"
+                                class="form-control"
+                                value="{{$company->company_district}}"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Cidade <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="text"
+                                name="company_city"
+                                class="form-control"
+                                value="{{$company->company_city}}"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Estado <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="text"
+                                name="company_state"
+                                maxlength="2"
+                                style="text-transform:uppercase"
+                                class="form-control"
+                                value="{{$company->company_state}}"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Páis <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="text"
+                                name="company_country"
+                                class="form-control"
+                                value="{{$company->company_country}}"
                                 required
                                 data-validation-required-message="Esse campo é obrigatório"
                                 />
@@ -302,6 +410,19 @@
             $("#company_cnpj").on('change', function(){
                 consultCNPJ($(this).val());
             })
+
+            $('#company_cep').on('change', function(){
+                if($.trim($("#company_cep").val()) != ""){
+                    $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#company_cep").val(), function(){
+                        if(resultadoCEP["resultado"]){
+                            $("#company_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
+                            $("#company_district").val(unescape(resultadoCEP["bairro"]));
+                            $("#company_city").val(unescape(resultadoCEP["cidade"]));
+                            $("#company_state").val(unescape(resultadoCEP["uf"]));
+                        }
+                    });				
+                }
+            });
         })
 
         function consultCNPJ(cnpj){

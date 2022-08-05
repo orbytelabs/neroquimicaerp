@@ -9,7 +9,7 @@
                 <h4 class="card-title mb-0">Novo produto</h4>
               </div>
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-create-products">
+                <form autocomplete="off" class="mt-4" id="form-create-products">
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-6 form-group">
@@ -87,68 +87,67 @@
                         /> -->
 
                         <select autocomplete="off" id="product_unit" name="product_unit" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
-                          </option>
-                          <option value="AMPOLA">AMPOLA
-                          <option value="BALDE">BALDE
-                          <option value="BANDEJ">BANDEJA (BANDEJ)
-                          <option value="BARRA">BARRA
-                          <option value="BISNAG">BISNAGA (BISNAG)
-                          <option value="BLOCO">BLOCO
-                          <option value="BOBINA">BOBINA
-                          <option value="BOMB">BOMBONA (BOMB)
-                          <option value="CAPS">CAPSULA (CAPS)
-                          <option value="CART">CARTELA (CART)
-                          <option value="CENTO">CENTO
-                          <option value="CJ">CONJUNTO (CJ)
-                          <option value="CM">CENTIMETRO (CM)
-                          <option value="CM2">CENTIMETRO QUADRADO (CM2)
-                          <option value="CX">CAIXA (CX)
-                          <option value="CX2">CAIXA COM 2 UNIDADES (CX2)
-                          <option value="CX3">CAIXA COM 3 UNIDADES (CX3)
-                          <option value="CX5">CAIXA COM 5 UNIDADES (CX5)
-                          <option value="CX10">CAIXA COM 10 UNIDADES (CX10)
-                          <option value="CX15">CAIXA COM 15 UNIDADES (CX15)
-                          <option value="CX20">CAIXA COM 20 UNIDADES (CX20)
-                          <option value="CX25">CAIXA COM 25 UNIDADES (CX25)
-                          <option value="CX50">CAIXA COM 50 UNIDADES (CX50)
-                          <option value="CX100">CAIXA COM 100 UNIDADES (CX100)
-                          <option value="DISP">DISPLAY (DISP)
-                          <option value="DUZIA">DUZIA
-                          <option value="EMBAL">EMBALAGEM (EMBAL)
-                          <option value="FARDO">FARDO
-                          <option value="FOLHA">FOLHA
-                          <option value="FRASCO">FRASCO
-                          <option value="GALAO">GALÃO
-                          <option value="GF">GARRAFA (GF)
-                          <option value="GRAMAS">GRAMAS
-                          <option value="JOGO">JOGO
-                          <option value="KG">QUILOGRAMA (KG)
-                          <option value="KIT">KIT
-                          <option value="LATA">LATA
-                          <option value="LITRO">LITRO
-                          <option value="M">METRO (M)
-                          <option value="M2">METRO QUADRADO (M2)
-                          <option value="M3">METRO CÚBICO (M3)
-                          <option value="MILHEI">MILHEIRO (MILHEI)
-                          <option value="ML">MILILITRO (ML)
-                          <option value="MWH">MEGAWATT HORA (MWH)
-                          <option value="PACOTE">PACOTE
-                          <option value="PALETE">PALETE
-                          <option value="PARES">PARES
-                          <option value="PC">PEÇA (PC)
-                          <option value="POTE">POTE
-                          <option value="K">QUILATE (K)
-                          <option value="RESMA">RESMA (RESMA)
-                          <option value="ROLO">ROLO
-                          <option value="SACO">SACO
-                          <option value="SACOLA">SACOLA
-                          <option value="TAMBOR">TAMBOR
-                          <option value="TANQUE">TANQUE
-                          <option value="TON">TONELADA (TON)
-                          <option value="TUBO">TUBO
-                          <option value="UNID">UNIDADE (UNID)
-                          <option value="VASIL">VASILHAME (VASIL)
-                          <option value="VIDRO">VIDRO
+                          <option value="AMPOLA">AMPOLA</option>
+                          <option value="BALDE">BALDE</option>
+                          <option value="BANDEJ">BANDEJA (BANDEJ)</option>
+                          <option value="BARRA">BARRA</option>
+                          <option value="BISNAG">BISNAGA (BISNAG)</option>
+                          <option value="BLOCO">BLOCO</option>
+                          <option value="BOBINA">BOBINA</option>
+                          <option value="BOMB">BOMBONA (BOMB)</option>
+                          <option value="CAPS">CAPSULA (CAPS)</option>
+                          <option value="CART">CARTELA (CART)</option>
+                          <option value="CENTO">CENTO</option>
+                          <option value="CJ">CONJUNTO (CJ)</option>
+                          <option value="CM">CENTIMETRO (CM)</option>
+                          <option value="CM2">CENTIMETRO QUADRADO (CM2)</option>
+                          <option value="CX">CAIXA (CX)</option>
+                          <option value="CX2">CAIXA COM 2 UNIDADES (CX2)</option>
+                          <option value="CX3">CAIXA COM 3 UNIDADES (CX3)</option>
+                          <option value="CX5">CAIXA COM 5 UNIDADES (CX5)</option>
+                          <option value="CX10">CAIXA COM 10 UNIDADES (CX10)</option>
+                          <option value="CX15">CAIXA COM 15 UNIDADES (CX15)</option>
+                          <option value="CX20">CAIXA COM 20 UNIDADES (CX20)</option>
+                          <option value="CX25">CAIXA COM 25 UNIDADES (CX25)</option>
+                          <option value="CX50">CAIXA COM 50 UNIDADES (CX50)</option>
+                          <option value="CX100">CAIXA COM 100 UNIDADES (CX100)</option>
+                          <option value="DISP">DISPLAY (DISP)</option>
+                          <option value="DUZIA">DUZIA</option>
+                          <option value="EMBAL">EMBALAGEM (EMBAL)</option>
+                          <option value="FARDO">FARDO</option>
+                          <option value="FOLHA">FOLHA</option>
+                          <option value="FRASCO">FRASCO</option>
+                          <option value="GALAO">GALÃO</option>
+                          <option value="GF">GARRAFA (GF)</option>
+                          <option value="GRAMAS">GRAMAS</option>
+                          <option value="JOGO">JOGO</option>
+                          <option value="KG">QUILOGRAMA (KG)</option>
+                          <option value="KIT">KIT</option>
+                          <option value="LATA">LATA</option>
+                          <option value="LITRO">LITRO</option>
+                          <option value="M">METRO (M)</option>
+                          <option value="M2">METRO QUADRADO (M2)</option>
+                          <option value="M3">METRO CÚBICO (M3)</option>
+                          <option value="MILHEI">MILHEIRO (MILHEI)</option>
+                          <option value="ML">MILILITRO (ML)</option>
+                          <option value="MWH">MEGAWATT HORA (MWH)</option>
+                          <option value="PACOTE">PACOTE</option>
+                          <option value="PALETE">PALETE</option>
+                          <option value="PARES">PARES</option>
+                          <option value="PC">PEÇA (PC)</option>
+                          <option value="POTE">POTE</option>
+                          <option value="K">QUILATE (K)</option>
+                          <option value="RESMA">RESMA (RESMA)</option>
+                          <option value="ROLO">ROLO</option>
+                          <option value="SACO">SACO</option>
+                          <option value="SACOLA">SACOLA</option>
+                          <option value="TAMBOR">TAMBOR</option>
+                          <option value="TANQUE">TANQUE</option>
+                          <option value="TON">TONELADA (TON)</option>
+                          <option value="TUBO">TUBO</option>
+                          <option value="UNID">UNIDADE (UNID)</option>
+                          <option value="VASIL">VASILHAME (VASIL)</option>
+                          <option value="VIDRO">VIDRO</option>
                         </select>
                       </div>
                     </div>
@@ -176,6 +175,36 @@
                           class="form-control"
                           maxlength="6"
                           step="0.01"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4 mt-4 form-group">
+                      <label>PIS/COFINS<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_pis"
+                          class="form-control"
+                          maxlength="2"
+                          step="0"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4 form-group mt-4">
+                      <label>CFOP<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_cfop"
+                          class="form-control"
+                          maxlength="2"
+                          step="0"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
@@ -237,29 +266,6 @@
                               class="form-control select2">
                           </select>
                       </div>
-                  </div>
-
-                </div>
-
-                <div class="row mt-4">
-                  <h5>Imposto ICMS</h5>
-                  <div class="col-md-12">
-                    <table class="table table-striped table-bordered no-wrap">
-                      <thead>
-                        <tr>
-                          <th class="col-md-6">Estado</th>
-                          <th class="col-md-6">Aliquota</th>
-                          <th>
-                            <a href="javascript:void(0)" onclick="newProductTax();" class="btn btn-sm btn-outline-secondary delete ms-2">
-                              <i class="mdi mdi-plus"></i>
-                            </a>
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody id="table-body">
-
-                      </tbody>
-                    </table>
                   </div>
                 </div>
 
@@ -363,7 +369,7 @@
           cache: true
         }
       });
-      $("#product_unit").select2({})
+      $("#product_unit").select2();
       $("#id_stock").select2({
         placeholder: 'Escolha um estoque',
         ajax: {

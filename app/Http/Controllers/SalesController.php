@@ -10,11 +10,16 @@ use App\Models\QuotationProducts;
 use App\Models\Production;
 use App\Models\ProductionProducts;
 use App\Models\SaleInvoice;
+use App\Models\SaleInvoiceCorrections;
 use App\Models\Users;
 use App\Models\Clients;
 use App\Models\Shippings;
 use App\Models\ProductBatches;
 use App\Models\QuotationCheck;
+use App\Models\Company;
+use App\Models\BankAccounts;
+use App\Models\SaleBillet;
+
 use Auth;
 
 class SalesController extends Controller
@@ -32,19 +37,15 @@ class SalesController extends Controller
         $input = $request->all();
         $search = $request->input('search')['value'];
 
-        $data = Sales::selectRaw('sale_code, sale_shipping_code, sale_status, sys_sales.id_sale, client_name, client_contact_phone, DATE_FORMAT(sale_date, "%d/%m/%Y") as c_sale_date')
+        $data = Sales::selectRaw('sale_code, sale_shipping_code, sale_status, sys_sales.id_sale, client_name, DATE_FORMAT(sale_date, "%d/%m/%Y") as c_sale_date')
                             ->selectRaw('sum(sale_product_quantity * sale_product_sale_price) as total_selling')
-                            ->selectRaw('id_sale_invoice, sale_invoice_code, DATE_FORMAT(si.created_at, "%d/%m/%Y") as sale_invoice_date')
+                            ->selectRaw('si.id_sale_invoice, sale_invoice_code, DATE_FORMAT(si.created_at, "%d/%m/%Y") as sale_invoice_date')
+                            ->selectRaw('JSON_ARRAYAGG(JSON_OBJECT("id", id_sale_invoice_correction, "number", sale_invoice_correction_number)) as invoice_correction')
                             ->join('sys_clients as c', 'c.id_client', '=', 'sys_sales.id_client')
-                            ->leftJoin('sys_client_contacts as cc', 'c.id_client', '=', 'cc.id_client')
                             ->join('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
                             ->leftJoin('sys_sale_invoice as si', 'sys_sales.id_sale', '=', 'si.id_sale')
-                            ->where(function($query){
-                                $query->where('client_contact_main', 1)
-                                    ->orWhereNull('id_client_contact');
-                            })
-                            ->groupBy('sys_sales.id_sale', 'cc.id_client_contact', 'id_sale_invoice')
-                            ->orderBy('client_contact_main', 'desc');
+                            ->leftJoin('sys_sale_invoice_correction as sic', 'si.id_sale_invoice', '=', 'sic.id_sale_invoice')
+                            ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
     
         if($search != ""){
             $data = $data->where(function($query) use($input, $search){
@@ -120,7 +121,7 @@ class SalesController extends Controller
         $Invoice->save();
     }
 
-    public function mirrorNF(){
+    public function mirrorNF($id){
 
         $sale = Sales::selectRaw('sys_sales.*, c.*, client_contact_phone')
         ->join('sys_clients as c', 'c.id_client', '=', 'sys_sales.id_client')
@@ -148,7 +149,7 @@ class SalesController extends Controller
         $Client = Clients::find($Sale->id_client);
         $Shipping = Shippings::find($Sale->id_shipping);
         
-        $total = SaleProducts::selectRaw('sum(sale_product_quantity * sale_product_sale_price) as total')
+        $total = SaleProducts::selectRaw('sum(sale_product_quantity * sale_product_sale_price) as total, sum(id_sale_product) as total_quantity')
         ->where('id_sale', $id)->first();
 
         foreach($input['id_product'] as $index => $data){
@@ -168,8 +169,8 @@ class SalesController extends Controller
         }
 
         $array_json = [];
-
-        $pagamento = [1 => 'Dinheiro', 2 => 'Cartao', 3 => 'Boleto', 4 => 'Cheque'];
+        //CartaoDeDebito
+        $pagamento = [1 => 'Dinheiro', 2 => 'CartaoDeCredito', 3 => 'BoletoBancario', 4 => 'Outros'];
         $tipo_frete = [1 => 'FOP', 2 => 'CIF'];
         $products = SaleProducts::where('id_sale', $id)
         ->join('sys_products as p', 'sys_sale_products.id_product', '=', 'p.id_product')
@@ -198,7 +199,7 @@ class SalesController extends Controller
                     "formas": [
                         {
                             "tipo": "'.$pagamento[$Sale->sale_payment_method].'",
-                            "valor": "'.$total->total.'"
+                            "valor": "'.($total->total-$Sale->sale_payment_discount).'"
                         }
                     ]
                 }
@@ -212,28 +213,33 @@ class SalesController extends Controller
                     "valorOriginal": '.$total->total.'
                 },
                 "parcelas": [';
+                    $method = explode("/", $input['sale_payment_terms']);
+                    $parcelas = count($method);
+
                     if($Sale->sale_payment_method == 4){ // se o metodo escolhido for cheque
                         $checks = QuotationCheck::selectRaw('quotation_check_value, DATE_FORMAT(quotation_check_maxdate, "%d/%m/%Y") as maxdate')
                         ->where('id_quotation', $Quotation->id_quotation)->get()->toArray();
 
+                        $desc = $Sale->sale_payment_discount / $parcelas;
+
                         foreach($checks as $index => $data){
                             $json .= '{
                                 "numero": "00'.($index+1).'",
-                                "valor": '.$data['quotation_check_value'].',
-                                "vencimento": "'.$data['maxdate'].'"
+                                "valor": '.$data['quotation_check_value']-$desc.',
+                                "vencimento": "'.$data['maxdate'].'T23:59:00"
                             },';
                         }
                     }
                     else{ // se o metodo for diferente de cheque
-                        $method = explode("/", $input['sale_payment_terms']);
-                        $parcelas = count($method);
+                        $desc = $Sale->sale_payment_discount / $parcelas;
                         $valor = $total->total / $parcelas;
+                        $valor -= $desc;
 
                         for($i = 0; $i < $parcelas; $i++){
                             $json .= '{
                                 "numero": "00'.($i+1).'",
                                 "valor": '.$valor.',
-                                "vencimento": "'.date('d/m/Y', strtotime(date('Y-m-d'). ' + '.$parcelas[$i].' days')).'"
+                                "vencimento": "'.date('d/m/Y', strtotime(date('Y-m-d'). ' + '.$method[$i].' days')).'T23:59:00"
                             },';
                         }
                     }
@@ -304,29 +310,6 @@ class SalesController extends Controller
                 foreach($products as $index => $data){
                     $link = 'https://apidoni.ibpt.org.br/api/v1/produtos';
 
-                    /*$imposto = $client->request('POST', $link, [
-                        'headers' => [
-                          'Accept' => 'application/json',
-                          'Authorization' => 'Basic',
-                          'Content-Type' => 'application/json',
-                        ],
-                        'body' => '{
-                            "token": "",
-                            "cnpj": "",
-                            "codigo": "'.$data['product_ncm'].'",
-                            "uf": "'.$Client->client_address_state.'",
-                            "ex": 0,
-                            "descricao": "'.$data['product_name'].'",
-                            "unidadeMedida": "'.$data['product_unit'].'",
-                            "valor": "'.$data['sale_product_purchase_price'].'",
-                            "gtin": "'.$data['sale_product_gtin'].'",
-                        }'
-                    ]);
-                    "percentualFederal": '.$imposto['Nacional'].',
-                    "percentualEstadual": '.$imposto['Estadual'].',
-                    "percentualMunicipal": '.$imposto['Municipal'].'
-                    */
-
                     $json .= '{
                         "cfop": "'.$data['sale_product_cfop'].'",
                         "codigo": "'.$data['product_sku'].'",
@@ -337,6 +320,7 @@ class SalesController extends Controller
                         "quantidade": '.$data['sale_product_quantity'].',
                         "unidadeMedida": "'.$data['product_unit'].'",
                         "valorUnitario": '.$data['sale_product_sale_price'].',
+                        "descontos":  '.(($Sale->sale_payment_discount / $total->total_quantity) / $data['sale_product_quantity']).',
                         "frete": '.$data['sale_product_shipping_price'].',
                         "impostos": {
                             "percentualAproximadoTributos": {
@@ -348,26 +332,23 @@ class SalesController extends Controller
                                 "fonte": "De Olho no Imposto"
                             },
                             "icms": {
-                                "situacaoTributaria": "'.$input['icms_situation'].'",
-                                "origem": "0",
+                                "situacaoTributaria": "'.$data['sale_product_csosn'][1].$data['sale_product_csosn'][2].'",
+                                "origem": '.$data['sale_product_csosn'][0].',
                                 "aliquota": '.$data['sale_product_icms'].',
                             },
                             "pis": {
-                                "situacaoTributaria": "07",
-                                "aliquota": 0,
+                                "situacaoTributaria": "'.$data['product_pis'].'",
                             },
                             "cofins": {
-                                "situacaoTributaria": "07",
-                                "aliquota": 0,
+                                "situacaoTributaria": "'.$data['product_pis'].'",
                             },
                             "ipi": {
-                                "situacaoTributaria": "'.$input['ipi_situation'].'",
-                                "aliquota": '.$data['sale_product_ipi'].',
+                                "aliquota": 0,
                             }
                         },
                     },';
 
-                    $batch = ProductBatches::where('id_product_batch', $data['id_product_batch']);
+                    $batch = ProductBatches::where('id_product_batch', $data['id_product_batch'])->first();
                     $batch->product_batch_act_qty -= $data['sale_product_quantity'];
 
                     $new_batch = ProductBatches::create([
@@ -416,11 +397,12 @@ class SalesController extends Controller
         ]);
 
         SaleInvoice::create([
-            'sale_invoice_code' => 'NFE_S-'.$count+1,
+            'sale_invoice_code' => $Sale->sale_code,
             'sale_invoice_description' => $input['description'],
             'sale_invoice_nature' => $input['nature'],
             'sale_invoice_expenses' => $input['expenses'],
             'sale_invoice_weight' => $input['weight'],
+            'sale_invoice_liquid_weight' => $input['liquid_weight'],
             'sale_invoice_nfe_key' => $input['nfe_key'],
             'sale_invoice_volume' => $input['volume'],
             'sale_invoice_delivery_time' => $input['sale_delivery_time'],
@@ -432,6 +414,112 @@ class SalesController extends Controller
         ]);
     }
 
+    public function editNF($id){
+        $invoice = SaleInvoice::selectRaw('sys_sale_invoice.*, sys_sales.*, c.*, client_contact_phone')
+        ->join('sys_sales', 'sys_sales.id_sale', '=', 'sys_sale_invoice.id_sale')
+        ->join('sys_clients as c', 'c.id_client', '=', 'sys_sales.id_client')
+        ->leftJoin('sys_client_contacts as cc', 'c.id_client', '=', 'cc.id_client')
+        ->where('sys_sale_invoice.id_sale', $id)->whereNull('sale_invoice_cancel_code')
+        ->first();
+        
+        $products = SaleProducts::selectRaw('sys_sale_products.*, product_name, product_ncm, product_batch_name')
+        ->join('sys_product_batches as pb', 'sys_sale_products.id_product_batch', '=', 'pb.id_product_batch')
+        ->join('sys_products as p', 'sys_sale_products.id_product', '=', 'p.id_product')
+        ->where('id_sale', $id)->get()->toArray();
+
+        return view('sales.edit_nf', compact('invoice', 'products'));
+    }
+
+    public function correctionNF(Request $request, $id){
+        $client = new \GuzzleHttp\Client();
+        $text = '';
+        $invoice = SaleInvoice::where('sys_sale_invoice.id_sale', $id)->first();
+        
+        if($input['sale_invoice_delivery_time'] != $invoice->sale_invoice_delivery_time){
+            if($text != '')
+                $text .= ', ';
+
+            $text .= 'prazo de entrega alterado para: '.$input['sale_invoice_delivery_time'];
+        }
+
+        if($input['sale_invoice_volume'] != $invoice->sale_invoice_volume){
+            if($text != '')
+                $text .= ', ';
+
+            $text .= 'volume alterado para: '.$input['sale_invoice_volume'];
+        }
+
+        if($input['sale_invoice_weight'] != $invoice->sale_invoice_weight){
+            if($text != '')
+                $text .= ', ';
+
+            $text .= 'peso bruto alterado para: '.$input['sale_invoice_weight'];
+        }
+
+        if($input['sale_invoice_liquid_weight'] != $invoice->sale_invoice_liquid_weight){
+            if($text != '')
+                $text .= ', ';
+
+            $text .= 'peso liquido alterado para: '.$input['sale_invoice_liquid_weight'];
+        }
+
+        if($input['sale_invoice_nature'] != $invoice->sale_invoice_nature){
+            if($text != '')
+                $text .= ', ';
+
+            $text .= 'natureza da operação alterada para: '.$input['sale_invoice_nature'];
+        }
+
+        if($input['expenses'] != $invoice->expenses){
+            if($text != '')
+                $text .= ', ';
+
+            $text .= 'outras despesas alterada para: '.$input['expenses'];
+        }
+
+        foreach($input['id_product'] as $index => $data){
+            $product = SaleProducts::where('id_product', $data)
+            ->where('id_sale', $id)->first();
+
+            if($product->product_cfop != $input['product_cfop'][$index]){
+                if($text != '')
+                    $text .= ', ';
+
+                $text .= 'cfop do produto '.$product->product_name.' alterado para: '.$input['product_cfop'][$index];
+            }
+        }
+
+        $count = SaleInvoiceCorrections::where('id_sale_invoice', $invoice->id_sale_invoice)->count();
+
+        $json = '{
+            "id": "correc-nfe'.$invoice->id_sale_invoice.'-'.($count+1).'",
+            "ambienteEmissao": "Homologacao",
+            "numero": '.($count+1).',
+            "correcao": "'.$text.'",
+            "nfe": {
+              "id": "'.$invoice->sale_invoice_code.'"
+            }
+        }';
+
+        $json = (str_replace("\n", "", $json));
+
+        $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/cartaCorrecao', [
+            'headers' => [
+              'Accept' => 'application/json',
+              'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+              'Content-Type' => 'application/json',
+            ],
+            'body' => $json
+        ]);
+
+        SaleInvoiceCorrections::create([
+            'sale_invoice_correction_code' => 'correc-nfe'.$invoice->id_sale_invoice.'-'.($count+1),
+            'sale_invoice_correction_number' => ($count+1),
+            'sale_invoice_correction_description' => $text,
+            'id_sale_invoice' => $invoice->id_sale_invoice,
+        ]);
+    }
+
     public function limpaCPF_CNPJ($valor){
         $valor = trim($valor);
         $valor = str_replace(".", "", $valor);
@@ -439,5 +527,204 @@ class SalesController extends Controller
         $valor = str_replace("-", "", $valor);
         $valor = str_replace("/", "", $valor);
         return $valor;
+    }
+
+    public function consultCorrectionNF($id){
+        $client = new \GuzzleHttp\Client();
+        $correction = SaleInvoiceCorrections::find($id);
+        $code = $correction->sale_invoice_correction_code;
+
+        try{
+            $response = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/cartaCorrecao/'.$code, [
+                'headers' => [
+                'Accept' => 'application/json',
+                'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+                'Content-Type' => 'application/json',
+                ],
+            ]);
+        }
+        catch(Exception $e){
+            dd("teste");
+        }
+
+        return $response->getBody();
+    }
+
+    public function consultXMLCorrectionNF($id){
+        $client = new \GuzzleHttp\Client();
+        $correction = SaleInvoiceCorrections::find($id);
+        $code = $correction->sale_invoice_correction_code;
+
+        $response = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/cartaCorrecao/'.$code.'/xml', [
+            'headers' => [
+              'Accept' => 'application/json',
+              'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+              'Content-Type' => 'application/json',
+            ],
+        ]);
+
+        return $response->getBody();
+    }
+
+    public function generateBillet(Request $request, $id){
+        $input = $request->all();
+
+        $company = Company::find(1);
+        $sale = Sales::find($id);
+        $bank = BankAccounts::find($input['bank_id']);
+        $count = SaleBillet::all()->count();
+        $client = Client::find($sale->id_client);
+
+        $terms = explode("/", $sale->sale_payment_terms);
+        $parcels = count($terms); 
+
+        $total = SaleProducts::selectRaw('sum(sale_product_quantity * sale_product_sale_price) as total, sum(id_sale_product) as total_quantity')
+        ->where('id_sale', $id)->first();
+
+        $resto = $total->total - $Sale->sale_payment_discount;
+
+        for($i = 1; $i <= $parcels; $i++){
+            $valor = round($resto / ($parcelas-($i-1)), 2);
+            $resto -= $valor;
+            #Dados do boleto
+            $fields = array(
+                'boleto.conta.banco'=> $bank->bank_account_code,
+                'boleto.conta.agencia'=> $bank->bank_account_agency,
+                'boleto.conta.numero'=> $bank->bank_account_number,
+                'boleto.conta.carteira'=> $bank->bank_account_wallet,
+                'boleto.beneficiario.nome'=> $company->company_name,
+                'boleto.beneficiario.cprf'=> $company->company_cnpj,
+                'boleto.beneficiario.endereco.cep'=> $company->company_cep,
+                'boleto.beneficiario.endereco.uf'=> $company->company_state,
+                'boleto.beneficiario.endereco.localidade'=> $company->company_city,
+                'boleto.beneficiario.endereco.bairro'=> $company->company_district,
+                'boleto.beneficiario.endereco.logradouro'=> $company->company_street,
+                'boleto.beneficiario.endereco.numero'=> $company->company_number,
+                'boleto.emissao'=> date('Y-m-d'),
+                'boleto.vencimento'=> date('Y-m-d', strtotime(date('Y-m-d'). ' +'.$terms[$i-1].' days')),
+                'boleto.documento'=> $Sale->sale_code.'-'.($count+$i),
+                'boleto.sequencial' => ($count+$i),
+                'boleto.titulo'=> $input['title'], // trazer do front
+                'boleto.valor'=> $valor,
+                'boleto.pagador.nome'=> $client->client_name,
+                'boleto.pagador.cprf'=> $client->client_cnpj,
+                'boleto.pagador.endereco.cep'=> $client->client_cep,
+                'boleto.pagador.endereco.uf'=> $client->client_state,
+                'boleto.pagador.endereco.localidade'=> $client->client_city,
+                'boleto.pagador.endereco.bairro'=> $client->client_district,
+                'boleto.pagador.endereco.logradouro'=> $client->client_street,
+                'boleto.pagador.endereco.numero'=> $client->client_number,
+                'boleto.instrucao'=> 
+                    array(
+                        'Atenção! NÃO RECEBER ESTE BOLETO.',
+                        'Este é apenas um teste utilizando a API Boleto Cloud',
+                        'Mais info em http://boleto.cloud/app/dev/api'
+                    )
+            );
+            
+            #Aplicando formato de formulário
+            
+            $fields_string = '';
+            
+            foreach($fields as $key=>$value) {
+                if(is_array($value)){
+                    foreach($value as $v){
+                        $fields_string .= urlencode($key).'='.urlencode($v).'&';
+                    }
+                }else{
+                    $fields_string .= urlencode($key).'='.urlencode($value).'&';	
+                }
+            }
+            
+            $data = rtrim($fields_string, '&');
+            
+            #Definindo conteúdo da requisição e tipos de respostas aceitas
+            
+            #Pode responder com o boleto ou mensagem de erro
+            $accept_header = 'Accept: application/pdf, application/json';
+            
+            #Estou enviando esse formato de dados
+            $content_type_header = 'Content-Type: application/x-www-form-urlencoded; charset=utf-8';
+            
+            $headers = array($accept_header, $content_type_header);
+            
+            #Configurações do envio
+            
+            $url = 'https://sandbox.boletocloud.com/api/v1/boletos';
+            
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_POST, true); 
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+            curl_setopt($ch, CURLOPT_USERPWD, "api-key_vJxqRj_8ZIu7850rCC3R-lDRcedJ40l4KuMlLH-Kjxs=:token"); #API TOKEN
+            curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);# Basic Authorization
+            curl_setopt($ch, CURLOPT_HEADER, true);#Define que os headers estarão na resposta
+            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false); #Para uso com https
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false); #Para uso com https
+            
+            #Envio
+            
+            $response = curl_exec($ch);
+            
+            #Principais meta-dados da resposta
+            
+            $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE); 
+            $header_size = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
+            
+            #Fechar processo de comunicação
+            curl_close($ch);
+            
+            #Processando a resposta
+            
+            $created = 201; #Constante que indica recurso criado (Boleto Criado)
+            
+            #Separando header e body na resposta
+            
+            $header = substr($response, 0, $header_size);
+            $body = substr($response, $header_size);
+            $header_array = explode("\r\n", $header);
+            
+            #Principais headers
+            $boleto_cloud_version = '';
+            $boleto_cloud_token = '';
+            $location = '';
+            
+            foreach($header_array as $h) {
+                if(preg_match('/X-BoletoCloud-Version:/i', $h)) {
+                    $boleto_cloud_version = $h;
+                }
+                if(preg_match('/X-BoletoCloud-Token:/i', $h)) {
+                    $boleto_cloud_token = $h;
+                }
+                if(preg_match('/Location:/i', $h)) {
+                    $location = $h;
+                }
+            }
+            
+            #Processando sucesso ou falha
+            
+            if($http_code == $created){
+                #Versão da plataforma: $boleto_cloud_version 
+                #Token do boleto disponibilizado: $boleto_cloud_token
+                #Localização do boleto na plataforma: $location
+                #Enviando boleto como resposta:
+                header('Content-type: application/pdf');
+                header('Content-Disposition: inline; filename=arquivo-api-boleto-post-teste.pdf');
+                echo $body; #Visualização no navegador
+            }else{
+                #Versão da plataforma: $boleto_cloud_version 
+                #Códgio de erro HTTP: $http_code
+                #Enviando erro como resposta:
+                header('Content-Type: application/json; charset=utf-8');
+                echo $body; #Visualização no navegador
+            }
+            
+            /*
+            * Para saber mais sobre tratamento de erros veja a seção Status & Erros 
+            **/
+        }
     }
 }

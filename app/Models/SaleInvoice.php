@@ -25,6 +25,7 @@ class SaleInvoice extends Model
         'sale_invoice_nature',
         'sale_invoice_expenses',
         'sale_invoice_weight',
+        'sale_invoice_liquid_weight',
         'sale_invoice_nfe_key',
         'sale_invoice_volume',
         'sale_invoice_delivery_time',
@@ -61,6 +62,7 @@ class SaleInvoice extends Model
         'sale_invoice_nature' => 'string',
         'sale_invoice_expenses' => 'float',
         'sale_invoice_weight' => 'float',
+        'sale_invoice_liquid_weight' => 'float',
         'sale_invoice_nfe_key' => 'string',
         'sale_invoice_volume' => 'float',
         'sale_invoice_delivery_time' => 'integer',
@@ -72,7 +74,6 @@ class SaleInvoice extends Model
         'sale_invoice_correction_number' => 'integer',
         'sale_invoice_correction_description' => 'string',
         'sale_invoice_disablement_code' => 'string',
-        'id_sale' => 'integer',
         'sale_invoice_status_desc' => 'string',
         'sale_invoice_pdf' => 'string',
         'sale_invoice_xml' => 'string',
@@ -84,5 +85,6 @@ class SaleInvoice extends Model
         'sale_invoice_cancel_date' => 'datetime',
         'sale_invoice_cst_icms' => 'integer',
         'sale_invoice_cst_ipi' => 'integer',
+        'id_sale' => 'integer',
     ];
 }
