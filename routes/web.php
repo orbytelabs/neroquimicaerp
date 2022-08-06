@@ -480,4 +480,9 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/create",                                            ["as" => "sped.create",   "uses" => "SpedController@create", "middleware" => ["hasPermission"]]);
         Route::post("/",                                            ["as" => "sped.generateSped",   "uses" => "SpedController@generateSped", "middleware" => ["hasPermission"]]);
     });
+
+    //Menu
+    Route::group(["prefix" => "menu"], function(){
+        Route::get("/",                                                 ["as" => "menu.generateMenu","uses" => "RoutesController@generateMenu", 'middleware'   =>  ['hasPermission']]);
+    });       
 });

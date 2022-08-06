@@ -37,8 +37,8 @@ class UsersAccess extends Model
     protected $casts = [
         'id_user' => 'integer',
         'id_route' => 'integer',
-        'created_at' => 'timestamps',
-        'updated_at' => 'timestamps',
+        // 'created_at' => 'timestamps',
+        // 'updated_at' => 'timestamps',
         'deleted_at' => 'datetime',
     ];
 

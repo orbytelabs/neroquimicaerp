@@ -24,7 +24,10 @@ class Routes extends Model
         'route',
         'route_method',
         'group',
-        'route_name',
+        'route_menu',
+        'route_menu_class',
+        'route_menu_group',
+        'route_menu_icon',
     ];
 
     /**
@@ -37,6 +40,9 @@ class Routes extends Model
         'route_method' => 'string',
         'route_group' => 'string',
         'route_name' => 'string',
+        'route_menu_class' => 'string',
+        'route_menu_group' => 'string',
+        'route_menu_icon' => 'string',
     ];
 
     public function users()

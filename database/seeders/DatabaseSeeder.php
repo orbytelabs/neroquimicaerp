@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         // \App\Models\User::factory(10)->create();
+        $this->call(mailSeeder::class);
+        $this->call(routeSeeder::class);
         $this->call(SetupSeeder::class);
         $this->call(TaxSeeder::class);
     }

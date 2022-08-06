@@ -298,6 +298,7 @@
       });
 
       function createUsers(){
+        $('.preloader').show()
         var $form = document.getElementById("form-create-users")
         $form = new FormData($form)
         $.ajax({
@@ -310,6 +311,7 @@
         })
         .done(function(msg){
           // chamar função de acerto.
+          $('.preloader').hide()
           successmsg("Usuário cadastrado com sucesso!!!");
           setTimeout(() => {
             window.location.replace("{{route('users.index')}}")
@@ -317,6 +319,7 @@
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
+          $('.preloader').hide()
           errormsg();
         });
       }

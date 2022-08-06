@@ -100,7 +100,7 @@ class UserController extends Controller
             ];
             
             NotificationsController::generateNotifications($notification, $users);
-            MailModelsController::sendEmail($user->id_user, 1);
+            MailModelsController::sendEmail($user->id_user, 1, $data = array(''));
         }
         catch(Exception $e){
             DB::rollback();
@@ -247,7 +247,7 @@ class UserController extends Controller
 
         if($input['password'] === $input['co_password']){
             $input['password'] = bcrypt($input['password']);
-            
+                       
             try{
                 $user->update($input);
             }

@@ -27,6 +27,9 @@
                                 @error('email')
                                     <div class="alert alert-danger" role="alert">{{$message}}</div>
                                 @enderror
+                                @error('success')
+                                    <div class="alert alert-success" role="alert">{{$message}}</div>
+                                @enderror
                                 @error('login')
                                     <div class="alert alert-danger" role="alert">{{$message}}</div>
                                 @enderror
@@ -70,12 +73,12 @@
                                 
                                 <div class="mt-4 pt-4">
                                     <!-- Form -->
-                                    <form id="form-forgot-password" method="post" action="#">
+                                    <form id="form-forgot-password" method="post" action="{{route('forgotPassword')}}">
                                         <!-- email -->
                                         @csrf
                                         <div class="mb-4 pb-2 content-recover">
                                             <div class="form-floating remove">
-                                                <input class="form-control form-input-bg" name="email" type="email" required="" id="recovery-email" placeholder="Email address">
+                                                <input class="form-control form-input-bg" name="email" type="email" required id="recovery-email" placeholder="Email address">
                                                 <label for="tb-email">Email</label>
                                             </div>
                                             <div class="spinner-border position-absolute bottom-40 end-50 text-info" id="loading" role="status">
@@ -83,7 +86,7 @@
                                             </div>
                                         </div>
                                         <div class="d-flex align-items-stretch button-group">
-                                            <button class="btn btn-info" id="recover-btn" type="button">
+                                            <button class="btn btn-info" id="recover-btn" type="submit">
                                                 <span class="spinner-border spinner-border-sm visually-hidden" role="status" aria-hidden="true"></span>
                                                 Enviar
                                             </button>
@@ -117,31 +120,39 @@
             $("#loading").hide();
         });
 
-        $('#recover-btn').on("click", function() {
-            $('.spinner-border').toggleClass('visually-hidden');
-            $('#recover-btn').toggleClass('disabled');
-            $('#to-login').hide();
-            $.ajax({
-            method: "POST",
-            url: "{{route('forgotPassword')}}",
-            data: $("#form-forgot-password").serialize(),
-            })
-            .done(function( msg ) {
-                $('.content-recover').html('<div class="alert alert-success" role="alert">E-mail de recuperação de senha enviado.</div>')
-                $('#recover-btn').toggleClass('visually-hidden');
-            })
-            .fail(function ( err ){
-                $('#recover-btn').toggleClass('visually-hidden');
-                $('.content-recover').html('<div class="alert alert-danger" role="alert">'+(err.message ? err.message : 'Ocorreu um erro!')+'</div>')
-            })
-            setTimeout(function(){ 
-            }, 3000);
+        // $('#recover-btn').on("click", function() {
+        //     $('.spinner-border').toggleClass('visually-hidden');
+        //     $('#recover-btn').toggleClass('disabled');
+        //     $('#to-login').hide();
 
-        })
+            
+
+        //     $.ajax({
+        //         method: "POST",
+        //         url: "{{route('forgotPassword')}}",
+        //         data: "form-forgot-password").serialize(),
+        //         contentType: false
+        //     })
+        //     .done(function( msg ) {
+        //         $('.content-recover').html('<div class="alert alert-success" role="alert">E-mail de recuperação de senha enviado.</div>')
+        //         $('#recover-btn').toggleClass('visually-hidden');
+        //         $('#to-login').fadeIn();
+        //         $('#to-login').html('Voltar');
+
+        //     })
+        //     .fail(function ( err ){
+        //         $('#recover-btn').toggleClass('visually-hidden');
+        //         $('.content-recover').html('<div class="alert alert-danger" role="alert">'+(err.message ? err.message : 'Ocorreu um erro!')+'</div>')
+                
+        //     })
+            
+
+        // })
 
         $('#to-login').on("click", function() {
-            $("#loginform").fadeIn();
-            $("#recoverform").hide();
+            // $("#loginform").fadeIn();
+            // $("#recoverform").hide();
+            location.reload();
         });
 
 

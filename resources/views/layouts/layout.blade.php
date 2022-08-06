@@ -402,6 +402,7 @@
                             <li class="nav-small-cap">
                                 <i class="mdi mdi-dots-horizontal"></i>
                                 <span class="hide-menu">Apps</span>
+                            </li>
                            
 
                             <li class="nav-small-cap">
@@ -711,5 +712,30 @@
         <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
         <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
         <script src="{{url('/js/notification-toast.js')}}"></script>
+        <script>
+                $.ajax({
+                    url : "{{route('menu.generateMenu')}}",
+                    type : 'get',
+                    contentType: false,
+                    // cache: false,
+                    processData: false,
+                })
+                .done(function(msg){
+                    // chamar função de acerto.
+                    // successmsg("Menu carregado com sucesso!!!");
+                    console.log(msg['full']);
+                    if (typeof msg['full'] === 'undefined') {
+                        $('#sidebarnav').html(msg);
+                        item = document.getElementById(window.location.href.toString())
+                        item.classList.add("selected");
+                    }
+                })
+                .fail(function(jqXHR, textStatus, msg){
+                    // chamar função de erro
+                    $('.preloader').hide()
+                    errormsg();
+                });
+            
+        </script>
     </body>
 </html>

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->increments('id_company');
             $table->string('company_name', 45);
             $table->string('company_phone');
-            $table->string('company_address', 45);
+            $table->string('company_address', 255);
             $table->integer('company_smtp_port');
             $table->string('company_smtp_host', 45);
             $table->string('company_email', 180);
