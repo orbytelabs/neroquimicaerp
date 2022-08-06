@@ -77,46 +77,6 @@ class SetupSeeder extends Seeder
 
         DB::table('sys_users_access')->insert($user_permission);
 
-        $mail_model = [
-            [
-                'mail_model_subject' => 'Confirmação de cadastro',
-                'mail_model_body' => 'Email de confirmação de cadastro teste.',
-                'mail_model_type' => 1,
-                "created_at"        => $currentTimestamp,
-                "updated_at"        => $currentTimestamp,
-            ],
-            [
-                'mail_model_subject' => 'Recuperação de senha',
-                'mail_model_body' => 'Email de recuperação de senha, seu token é: **--user_toke--** <br /> acesse o link para desbloquear: http://127.0.0.1/resetPassword/**--user_toke--**',
-                'mail_model_type' => 2,
-                "created_at"        => $currentTimestamp,
-                "updated_at"        => $currentTimestamp,
-            ],
-            [
-                'mail_model_subject' => 'Cotação Neroquimica',
-                'mail_model_body' => 'Email de confirmação da cotação.',
-                'mail_model_type' => 3,
-                "created_at"        => $currentTimestamp,
-                "updated_at"        => $currentTimestamp,
-            ],
-            [
-                'mail_model_subject' => 'Cópia de venda Neroquimica',
-                'mail_model_body' => 'Email de cópia da venda.',
-                'mail_model_type' => 4,
-                "created_at"        => $currentTimestamp,
-                "updated_at"        => $currentTimestamp,
-            ],
-            [
-                'mail_model_subject' => 'Conta Bloqueada',
-                'mail_model_body' => 'Olá! **--user_fname--** por segurança bloqueamos sua conta após 5 tentativa invalidas e esse de recuperação de senha foi gerado automaticamente. <br /> seu token é: **--user_toke--** <br /> acesse o link para desbloquear: http://127.0.0.1/resetPassword/**--user_toke--**',
-                'mail_model_type' => 5,
-                "created_at"        => $currentTimestamp,
-                "updated_at"        => $currentTimestamp,
-            ]
-        ];
-
-        DB::table('sys_mail_models')->insert($mail_model);
-
         $shipping = [[
             'shipping_name' => 'teste',
             'shipping_corporate_name' => 'teste',
