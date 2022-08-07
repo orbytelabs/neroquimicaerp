@@ -170,7 +170,7 @@ class SalesController extends Controller
 
         $array_json = [];
         //CartaoDeDebito
-        $pagamento = [1 => 'Dinheiro', 2 => 'CartaoDeCredito', 3 => 'BoletoBancario', 4 => 'Outros'];
+        $pagamento = [1 => 'CartaoDeCredito', 2 => 'BoletoBancario', 3 => 'Dinheiro', 4 => 'Outros', 5 => 'Outros', 6 => 'Outros'];
         $tipo_frete = [1 => 'FOP', 2 => 'CIF'];
         $products = SaleProducts::where('id_sale', $id)
         ->join('sys_products as p', 'sys_sale_products.id_product', '=', 'p.id_product')
@@ -216,7 +216,7 @@ class SalesController extends Controller
                     $method = explode("/", $input['sale_payment_terms']);
                     $parcelas = count($method);
 
-                    if($Sale->sale_payment_method == 4){ // se o metodo escolhido for cheque
+                    if($Sale->sale_payment_method == 6){ // se o metodo escolhido for cheque
                         $checks = QuotationCheck::selectRaw('quotation_check_value, DATE_FORMAT(quotation_check_maxdate, "%d/%m/%Y") as maxdate')
                         ->where('id_quotation', $Quotation->id_quotation)->get()->toArray();
 

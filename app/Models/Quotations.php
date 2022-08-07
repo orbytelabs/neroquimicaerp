@@ -66,10 +66,6 @@ class Quotations extends Model
         return $this->hasMany(QuotationCheck::class, 'id_quotation', 'id_quotation');
     }
 
-    public function billets(){
-        return $this->hasMany(QuotationBillet::class, 'id_quotation', 'id_quotation');
-    }
-
     public function products(){
         return $this->belongsToMany(Products::class, 'sys_quotation_products', 'id_quotation', 'id_product')->withPivot('id_quotation_product');
     }

@@ -3,7 +3,7 @@
         <!-- -------------------------------------------------------------- -->
         <!-- Login box.scss -->
         <!-- -------------------------------------------------------------- -->
-        <div class="row auth-wrapper gx-0">
+        <div class="row auth-wrapper">
             <div class="col-lg-4 col-xl-3 bg-info auth-box-2 on-sidebar">
                 <div class="h-100 d-flex align-items-center justify-content-center">
                     <div class="row justify-content-center text-center">

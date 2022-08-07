@@ -17,7 +17,7 @@ class BankAccountTransationsController extends Controller
     public function index($bank_account_id){
         // puxar os dados necessarios para retornar junta da tela de contas bancarias (possivelmente um datatable)
         // $accounts = BankAccountTransations::all();
-        return view("transations.index", compact('bank_account_id')); // retornar para a index de BanckAccounts
+        return view("transations.index", compact('bank_account_id')); // retornar para a index de BankAccounts
     }
 
     public function list(Request $request, $bank_account_id){

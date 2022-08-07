@@ -190,10 +190,12 @@
                                         <div class="col-md-4 mb-3 form-group">
                                             <label>Metodo de pagamento</label>
                                             <select class="form-control select2" id="quotation_payment_method" value="{{$quotation->quotation_payment_method}}" name="quotation_payment_method">
-                                                <option {{$quotation->quotation_payment_method == 1 ? 'selected' : ''}} value="1">Dinheiro</option>
-                                                <option {{$quotation->quotation_payment_method == 2 ? 'selected' : ''}} value="2">Cartao</option>
-                                                <option {{$quotation->quotation_payment_method == 3 ? 'selected' : ''}} value="3">Boleto</option>
-                                                <option {{$quotation->quotation_payment_method == 4 ? 'selected' : ''}} value="4">Cheque</option>
+                                                <option {{$quotation->quotation_payment_method == 1 ? 'selected' : ''}} value="1">Cartão</option>
+                                                <option {{$quotation->quotation_payment_method == 2 ? 'selected' : ''}} value="2">Boleto</option>
+                                                <option {{$quotation->quotation_payment_method == 3 ? 'selected' : ''}} value="3">Dinheiro</option>
+                                                <option {{$quotation->quotation_payment_method == 4 ? 'selected' : ''}} value="4">PIX</option>
+                                                <option {{$quotation->quotation_payment_method == 5 ? 'selected' : ''}} value="5">TED</option>
+                                                <option {{$quotation->quotation_payment_method == 6 ? 'selected' : ''}} value="6">Cheque</option>
                                             </select>
                                         </div>
                                         <div class="col-md-4 mb-3 form-group">
@@ -455,10 +457,12 @@
                                         <div class="col-md-3 mb-3 form-group">
                                             <label>Metodo de pagamento</label>
                                             <select class="form-control select2" id="quotation_payment_method_view" disabled>
-                                                <option value="1">Dinheiro</option>
-                                                <option value="2">Cartao</option>
-                                                <option value="3">Boleto</option>
-                                                <option value="4">Cheque</option>
+                                                <option value="1">Cartão</option>
+                                                <option value="2">Boleto</option>
+                                                <option value="3">Dinheiro</option>
+                                                <option value="4">PIX</option>
+                                                <option value="5">TED</option>
+                                                <option value="6">Cheque</option>
                                             </select>
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
@@ -816,15 +820,15 @@
             });
         })
 
-        $("#quotation_payment_method").on('change', function(){
-            var $select = this;
+        // $("#quotation_payment_method").on('change', function(){
+        //     var $select = this;
 
-            if($($select).val() == 4){
-                var terms = $("#quotation_payment_terms").val();
-                terms = terms.split('/');
-                generateCheque(terms.length)
-            }
-        });
+        //     if($($select).val() == 6){
+        //         var terms = $("#quotation_payment_terms").val();
+        //         terms = terms.split('/');
+        //         generateCheque(terms.length)
+        //     }
+        // });
 
         $("#id_product").select2({
             placeholder: 'Escolha um produto',
@@ -935,7 +939,7 @@
         for(i = 0; i < quantity; i++){
             html += "<div class='row mb-2'>"
                         +"<h5>Cheque #"+(i+1)+"</h5>"
-                        +"<div class='col-md-4 form-group'>"
+                         +"<div class='col-md-4 form-group'>"
                             +"<label>Numero</label>"
                             +"<input type='text' class='form-control' name='check[]' placeholder='Insira o numero do cheque'>"
                         +"</div>"
@@ -944,7 +948,7 @@
                             +"<input type='number' class='form-control' name='check_value[]' placeholder='Insira o valor do cheque'>"
                         +"</div>"
                         +"<div class='col-md-4 form-group'>"
-                            +"<label>Data</label>"
+                            +"<label>Data estimada</label>"
                             +"<input type='date' class='form-control' name='check_date[]' placeholder='Insira a data do cheque'>"
                         +"</div>"
                     +"</div>"

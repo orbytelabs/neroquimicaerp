@@ -484,5 +484,12 @@ Route::group(["middleware" => "auth"], function () {
     //Menu
     Route::group(["prefix" => "menu"], function(){
         Route::get("/",                                                 ["as" => "menu.generateMenu","uses" => "RoutesController@generateMenu", 'middleware'   =>  ['hasPermission']]);
-    });       
+    }); 
+    
+    //financial
+    Route::group(["prefix"=> "financial"], function(){
+        Route::get("/",                                                 ["as" => "financial.index","uses" => "FinancialController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/getEvents",                                                 ["as" => "financial.getEvents","uses" => "FinancialController@getEvents", 'middleware'   =>  ['hasPermission']]);
+
+    });
 });

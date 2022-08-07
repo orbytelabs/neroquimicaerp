@@ -15,6 +15,9 @@ use App\Models\Shippings;
 use App\Models\PurchaseInvoice;
 use App\Models\PurchaseInvoiceProducts;
 use App\Models\PurchaseOrderPayments;
+use App\Models\Cashbooks;
+use App\Models\Billets;
+use App\Models\Checks;
 use Auth;
 use DB;
 
@@ -110,6 +113,11 @@ class PurchaseOrderController extends Controller
         $PurchaseOrder = PurchaseOrder::find($id);
         $PurchaseBudget = PurchaseBudgets::find($PurchaseOrder->id_purchase_budget);
         $PurchaseRequest = PurchaseRequest::find($PurchaseOrder->id_purchase_request);
+        $Provider = Providers::find($PurchaseBudget->id_provider);
+        $Cashbooks = Cashbooks::where('id_purchase_order', $PurchaseOrder->id_purchase_order)->get();
+        $Billets = Billets::where('id_purchase_order', $PurchaseOrder->id_purchase_order)->get();
+        $Checks = Checks::where('id_purchase_order', $PurchaseOrder->id_purchase_order)->get();
+        $Company = Company::find(1);
 
         try{
             if($input['purchase_budget_paymentterm'] == "0")
@@ -129,6 +137,7 @@ class PurchaseOrderController extends Controller
             $PurchaseBudget->update([
                 'purchase_budget_paymentterm' => $input['purchase_budget_paymentterm'],
                 'purchase_budget_paymentmethod' => $input['purchase_budget_paymentmethod'],
+                'purchase_budget_pix_key' => isset($input['purchase_budget_pix_key']) ? $input['purchase_budget_pix_key'] : null,
                 'purchase_budget_paymentbank' => isset($input['purchase_budget_paymentbank']) ? $input['purchase_budget_paymentbank'] : null,
                 'purchase_budget_paymentagency' => isset($input['purchase_budget_paymentagency']) ? $input['purchase_budget_paymentagency'] : null,
                 'purchase_budget_paymentaccount' => isset($input['purchase_budget_paymentaccount']) ? $input['purchase_budget_paymentaccount'] : null,
@@ -153,6 +162,65 @@ class PurchaseOrderController extends Controller
                         'purchase_order_payment_date' => $custom_date,
                     ]
                 );
+                //Cria registro de pagamento em aberto
+                $NewCashbook = Cashbooks::updateOrCreate(
+                    [
+                        'id_cashbook' => isset($Cashbooks['id_cashbook']) && isset($Cashbooks['id_cashbook'][$index]) ? $Cashbooks['id_cashbook'][$index] : null,
+                    ],
+                    [
+                        'id_purchase_order' => $id,
+                        'cashbook_title' => '-R$ '.number_format($data,2,',','.').' / OC:'.$id,
+                        'cashbook_description' => 'PAGAMENTO DA ORDEM DE COMPRA '.$id. ' DESTINADO AO FORNECEDOR '.$Provider->provider_name,
+                        'cashbook_type' => 1,
+                        'cashbook_date' => $custom_date,
+                        'cashbook_value' => $data,
+                        'cashbook_recurrence' => 0,
+                        'cashbook_paymentinfo' => 1,
+                        'cashbook_paymentinfotype' => $input['purchase_budget_paymentmethod'],
+                        'cashbook_pixkey' => isset($input['purchase_budget_pix_key']) ? $input['purchase_budget_pix_key'] : null,
+                        'cashbook_pibank' => isset($input['purchase_budget_paymentbank']) ? $input['purchase_budget_paymentbank'] : null,
+                        'cashbook_piagency' => isset($input['purchase_budget_paymentagency']) ? $input['purchase_budget_paymentagency'] : null,
+                        'cashbook_piaccount' => isset($input['purchase_budget_paymentaccount']) ? $input['purchase_budget_paymentaccount'] : null,
+
+                        ]
+                );
+                if($input['purchase_budget_paymentmethod'] == 2){
+                    //Cria Boletos
+                    Billets::updateOrCreate(
+                        [
+                            'id_billet' => isset($Billets['id_billet']) && isset($Billets['id_billet'][$index]) ? $Billet['billet'][$index] : null,
+                        ],
+                        [
+                            'billet_number' => isset($input['number'][$index]) && $input['number'][$index] ? $input['number'][$index] : null,
+                            'billet_recipient' => $Provider->provider_name,
+                            'billet_payer' => $Company->company_name,
+                            'billet_number_barcode' => '0',
+                            'billet_value' => $data,
+                            'billet_maxdate' => $custom_date,
+                            'billet_status' => 0,
+                            'id_purchase_order' => $id,
+                            'id_cashbook' => $NewCashbook->id_cashbook
+                        ]
+                    );
+                }
+                if($input['purchase_budget_paymentmethod'] == 6){
+                    //Cria Cheques
+                    Checks::updateOrCreate(
+                        [
+                            'id_checks' => isset($Checks['id_billet']) && isset($Checks['id_billet'][$index]) ? $Checks['billet'][$index] : null,
+                        ],
+                        [
+                            'check_number' => isset($input['number'][$index]) && $input['number'][$index] ? $input['number'][$index] : null,
+                            'check_value' => $data,
+                            'check_crossed' => 0,
+                            'check_nominal' => 0,
+                            'check_maxdate' => $custom_date,
+                            'check_status' => 0,
+                            'id_purchase_order' => $id,
+                            'id_cashbook' => $NewCashbook->id_cashbook
+                        ]
+                    );
+                }
             }
         } catch(Exception $e){
             DB::rollback();
