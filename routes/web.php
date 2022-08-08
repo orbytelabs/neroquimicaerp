@@ -490,10 +490,14 @@ Route::group(["middleware" => "auth"], function () {
     Route::group(["prefix"=> "financial"], function(){
         Route::get("/",                                                 ["as" => "financial.index","uses" => "FinancialController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/calendar",                                                 ["as" => "financial.calendar","uses" => "FinancialController@calendar", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                                 ["as" => "financial.create","uses" => "FinancialController@create", 'middleware'   =>  ['hasPermission']]);
         Route::get("/getEvents",                                                 ["as" => "financial.getEvents","uses" => "FinancialController@getEvents", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list",                                                 ["as" => "financial.list","uses" => "FinancialController@list", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/checks",                                                 ["as" => "financial.Checks","uses" => "FinancialController@Checks", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/listChecks",                                                 ["as" => "financial.listChecks","uses" => "FinancialController@listChecks", 'middleware'   =>  ['hasPermission']]);
+        Route::get("cashbooks/{id}/edit",                                                 ["as" => "financial.editCashbook","uses" => "FinancialController@editCashbook", 'middleware'   =>  ['hasPermission']]);
         Route::post("/getCashbook",                                                 ["as" => "financial.getCashbook","uses" => "FinancialController@getCashbook", 'middleware'   =>  ['hasPermission']]);
-        Route::delete("/{id}/removeCashbook",                                                 ["as" => "financial.removeCashbook","uses" => "FinancialController@removeCashbook", 'middleware'   =>  ['hasPermission']]);
         Route::post("/storeCashbook",                                                 ["as" => "financial.storeCashbook","uses" => "FinancialController@storeCashbook", 'middleware'   =>  ['hasPermission']]);
-
+        Route::delete("/{id}/removeCashbook",                                                 ["as" => "financial.removeCashbook","uses" => "FinancialController@removeCashbook", 'middleware'   =>  ['hasPermission']]);
     });
 });

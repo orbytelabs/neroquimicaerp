@@ -70,20 +70,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-5 mb-3 form-group">
-                            <label>Email <span class="text-danger">*</span></label>
-                            <div class="controls">
-                                <input
-                                autocomplete="off"
-                                type="text"
-                                name="company_email"
-                                class="form-control email-inputmask"
-                                value="{{$company->company_email}}"
-                                required
-                                data-validation-required-message="Esse campo é obrigatório"
-                                />
-                            </div>
-                        </div>
+                        
 
                         <div class="col-md-3 mb-3 form-group">
                             <label>Telefone <span class="text-danger">*</span></label>
@@ -252,7 +239,34 @@
                                 />
                             </div>
                         </div>
-
+                        <div class="col-md-5 mb-3 form-group">
+                            <label>Email <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="text"
+                                name="company_email"
+                                class="form-control email-inputmask"
+                                value="{{$company->company_email}}"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                />
+                            </div>
+                        </div>
+                         <div class="col-md-5 mb-3 form-group">
+                            <label>Password <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="password"
+                                name="company_email_password"
+                                class="form-control"
+                                value="{{$company->company_email_password}}"
+                                required
+                                data-validation-required-message="Esse campo é obrigatório"
+                                />
+                            </div>
+                        </div>
                         <div class="col-md-3 mb-3 form-group">
                             <label>IE <span class="text-danger">*</span></label>
                             <div class="controls">

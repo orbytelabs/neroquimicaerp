@@ -27,6 +27,54 @@ class FinancialController extends Controller
         return view("financial.calendar"); // retornar para a index de users
     }
 
+    public function editCashbook(){
+        return true; // retornar para a index de users
+    }
+
+    public function checks(Request $request){
+        return view("financial.checks"); // retornar para a index de users
+    }
+
+    public function list(Request $request){
+        $cashbooks = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.created_at, "%d/%m/%Y") as date_format_create')->get()->toArray();
+
+        $table = [
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($cashbooks),
+            "recordsFiltered" => count($cashbooks),
+            'data' => $cashbooks,
+        ];
+
+        return $table; // retornar para a list
+    }
+
+
+    public function listChecks(Request $request){
+        $checks = Checks::selectRaw('sys_checks.*, DATE_FORMAT(sys_checks.check_maxdate, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_checks.created_at, "%d/%m/%Y") as date_format_create, DATE_FORMAT(sys_checks.updated_at, "%d/%m/%Y") as date_format_updated')->get()->toArray();
+
+        $table = [
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($checks),
+            "recordsFiltered" => count($checks),
+            'data' => $checks,
+        ];
+
+        return $table; // retornar para a list
+    }
+
+    public function listBillets(Request $request){
+        $cashbooks = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format_create')->get()->toArray();
+
+        $table = [
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($cashbooks),
+            "recordsFiltered" => count($cashbooks),
+            'data' => $cashbooks,
+        ];
+
+        return $table; // retornar para a list
+    }
+
     public function getEvents(Request $request){
         $Cashbooks = Cashbooks::all();
         $Events = [];
@@ -37,7 +85,7 @@ class FinancialController extends Controller
                 'title' => $cashbook->cashbook_title,
                 'start' => date('c', strtotime($cashbook->cashbook_date)),
                 'url' => $cashbook->id_cashbook,
-                'className' => $cashbook->cashbook_type == 0 ? 'bg-succes' : 'bg-danger'
+                'className' => $cashbook->cashbook_type == 0 ? 'bg-info' : 'bg-danger'
             );  
 
             //Pega pagamentos
