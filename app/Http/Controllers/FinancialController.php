@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Cashbooks;
+use App\Models\Billets;
+use App\Models\Checks;
 use App\Models\CashbookRegisters;
 use Auth;
+use URL;
 use DB;
 
 class FinancialController extends Controller
@@ -18,6 +20,10 @@ class FinancialController extends Controller
     }
 
     public function index(){
+        return view("financial.index"); // retornar para a index de users
+    }
+
+    public function calendar(){
         return view("financial.calendar"); // retornar para a index de users
     }
 
@@ -30,6 +36,7 @@ class FinancialController extends Controller
             $event = array(
                 'title' => $cashbook->cashbook_title,
                 'start' => date('c', strtotime($cashbook->cashbook_date)),
+                'url' => $cashbook->id_cashbook,
                 'className' => $cashbook->cashbook_type == 0 ? 'bg-succes' : 'bg-danger'
             );  
 
@@ -50,4 +57,51 @@ class FinancialController extends Controller
         
         return $Events;
     }
+
+    public function storeCashbook(Request $request){
+        $input = $request->all();
+
+        if(isset($input['cashbook_recurrencetime']) ){
+            $input['cashbook_recurrence'] = 1;
+        }else{
+            $input['cashbook_recurrence'] = 0;
+
+        }
+        if(isset($input['cashbook_paymentinfotype']) ){
+            $input['cashbook_paymentinfo'] = 1;
+        }else{
+            $input['cashbook_paymentinfo'] = 0;
+
+        }
+
+        if(isset($input['cashbook_type_r']) ){
+            $input['cashbook_type'] = 0;
+            $input['cashbook_title'] = 'R$ '.number_format($input['cashbook_value'],2,',','.'). ' MANUAL';
+        }else{
+            $input['cashbook_type'] = 1;
+            $input['cashbook_title'] = '-R$ '.number_format($input['cashbook_value'],2,',','.'). ' MANUAL';
+        }
+        
+        return Cashbooks::create($input);
+    }
+
+    public function getCashbook(Request $request){
+        $input = $request->all();
+
+        $cashbook = Cashbooks::find($input['id_cashbook'])->toArray();
+        $cashbook['cashbook_date'] = date('Y-m-d', strtotime($cashbook['cashbook_date']));
+        return $cashbook;
+    }
+
+    public function removeCashbook(Request $request, $id){
+        $input = $request->all();
+
+        Cashbooks::find($id)->delete();
+        Checks::where('id_cashbook',$id)->delete();
+        Billets::where('id_cashbook',$id)->delete();
+        CashbookRegisters::where('id_cashbook',$id)->delete();
+
+        return true;
+    }
+
 }

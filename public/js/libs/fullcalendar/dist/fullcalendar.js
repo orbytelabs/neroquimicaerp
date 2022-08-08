@@ -14470,12 +14470,12 @@ var DayGridEventRenderer = /** @class */ (function (_super) {
             }
         }
         titleHtml =
-            '<span class="fc-title">' +
+            '<span class="fc-time">' +
                 (util_1.htmlEscape(eventDef.title || '') || '&nbsp;') + // we always want one line of height
                 '</span>';
         return '<a class="' + classes.join(' ') + '"' +
             (eventDef.url ?
-                ' href="' + util_1.htmlEscape(eventDef.url) + '"' :
+                ' onclick=viewCashbook(' + util_1.htmlEscape(eventDef.url) + ')' :
                 '') +
             (skinCss ?
                 ' style="' + skinCss + '"' :

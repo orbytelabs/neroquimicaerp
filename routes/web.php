@@ -489,7 +489,11 @@ Route::group(["middleware" => "auth"], function () {
     //financial
     Route::group(["prefix"=> "financial"], function(){
         Route::get("/",                                                 ["as" => "financial.index","uses" => "FinancialController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/calendar",                                                 ["as" => "financial.calendar","uses" => "FinancialController@calendar", 'middleware'   =>  ['hasPermission']]);
         Route::get("/getEvents",                                                 ["as" => "financial.getEvents","uses" => "FinancialController@getEvents", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/getCashbook",                                                 ["as" => "financial.getCashbook","uses" => "FinancialController@getCashbook", 'middleware'   =>  ['hasPermission']]);
+        Route::delete("/{id}/removeCashbook",                                                 ["as" => "financial.removeCashbook","uses" => "FinancialController@removeCashbook", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/storeCashbook",                                                 ["as" => "financial.storeCashbook","uses" => "FinancialController@storeCashbook", 'middleware'   =>  ['hasPermission']]);
 
     });
 });

@@ -12,6 +12,8 @@ class Billets extends Model
     use HasFactory, SoftDeletes;
 
     public $table = 'sys_billets';
+    
+    protected $primaryKey = 'id_billet';
 
     protected $fillable = [
         'billet_number',

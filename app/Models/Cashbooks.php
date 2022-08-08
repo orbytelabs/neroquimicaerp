@@ -12,6 +12,8 @@ class Cashbooks extends Model
     use HasFactory, SoftDeletes;
 
     public $table = 'sys_cashbooks';
+    
+    protected $primaryKey = 'id_cashbook';
 
     protected $fillable = [
         'id_cashbook',

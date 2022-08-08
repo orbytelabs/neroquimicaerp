@@ -12,6 +12,8 @@ class Checks extends Model
     use HasFactory, SoftDeletes;
     
     public $table = 'sys_checks';
+    
+    protected $primaryKey = 'id_checks';
 
 
     protected $fillable = [

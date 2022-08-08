@@ -11,43 +11,36 @@
                         <div class="card">
                             <div class="">
                                 <div class="row">
-                                    <div class="col-lg-3 border-end pe-0">
-                                        <div class="card-body border-bottom">
-                                            <h4 class="card-title mt-2">Drag & Drop Event</h4>
-                                        </div>
+                                    <div class="col-lg-12 border-end pe-0">
                                         <div class="card-body">
                                             <div class="row">
-                                                <div class="col-md-12">
-                                                    <div id="calendar-events" class="">
-                                                        <div class="calendar-events mb-3" data-class="bg-info"><i
-                                                                class="fa fa-circle text-info me-2"></i>Event One</div>
-                                                        <div class="calendar-events mb-3" data-class="bg-success"><i
-                                                                class="fa fa-circle text-success me-2"></i> Event Two
-                                                        </div>
-                                                        <div class="calendar-events mb-3" data-class="bg-danger"><i
-                                                                class="fa fa-circle text-danger me-2"></i>Event Three
-                                                        </div>
-                                                        <div class="calendar-events mb-3" data-class="bg-warning"><i
-                                                                class="fa fa-circle text-warning me-2"></i>Event Four
-                                                        </div>
+                                                   
+                                                    <div class="form-inline col-sm-12 col-md-6 col-lg-2">
+                                                        <a href="#" data-bs-toggle="modal"
+                                                            data-bs-target="#add-new-event"
+                                                            class="btn  mt-3 btn-info d-block w-100 waves-effect waves-light">
+                                                            <i class="ti-plus"></i> Registro
+                                                        </a>
                                                     </div>
-                                                    <!-- checkbox -->
-                                                    <div class="form-check">
-                                                        <input type="checkbox" class="form-check-input"
-                                                            id="drop-remove">
-                                                        <label class="form-check-label" for="drop-remove">Remove
-                                                            after drop</label>
+                                                    <div class="form-inline  col-sm-12 col-md-6 col-lg-2">
+                                                        <a href="#" data-bs-toggle="modal"
+                                                            data-bs-target="#add-new-event"
+                                                            class="btn  mt-3 btn-info d-block w-100 waves-effect waves-light">
+                                                            <i class="ti-plus"></i> Chueque
+                                                        </a>
                                                     </div>
-                                                    <a href="#" data-bs-toggle="modal"
-                                                        data-bs-target="#add-new-event"
-                                                        class="btn mt-3 btn-info d-block w-100 waves-effect waves-light">
-                                                        <i class="ti-plus"></i> Add New Event
-                                                    </a>
-                                                </div>
+                                                    <div class="form-inline col-sm-12 col-md-6 col-lg-2">
+                                                        <a href="#" data-bs-toggle="modal"
+                                                            data-bs-target="#add-new-event"
+                                                            class="btn  mt-3 btn-info d-block w-100 waves-effect waves-light">
+                                                            <i class="ti-plus"></i> Boleto
+                                                        </a>
+                                                    </div>
+                                                    
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-lg-9">
+                                    <div class="col-lg-12">
                                         <div class="card-body calender-sidebar">
                                             <div id="calendar"></div>
                                         </div>
@@ -58,19 +51,22 @@
                     </div>
                 </div>
                 <!-- Modal View and Add -->
-                <div class="modal none-border" id="add-new-event">
+                <div class="modal none-border" id="add-new-event" >
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header d-flex align-items-center">
                                 <h4 class="modal-title" id="title-modal"><strong>Registrar</strong> nova movimentação</h4>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="hideModal()"></button>
                             </div>
                             <div class="modal-body">
                                 <form>
+                                    @csrf
                                     <div class="row">
                                         <div class="col-8 mt-4">
-                                            <label class="control-label">Titulo</label>
-                                            <input class="form-control form-white"  type="text" id="cashbook_title" />
+                                            <label class="control-label">Descrição</label>
+                                            <input class="form-control form-white"  type="text"id="cashbook_description"  />
+                                            <input class="form-control form-white"  type="hidden"id="id_cashbook"  />
+                                            
                                         </div>
                                         <div class="col-4 mt-4">
                                             <label class="control-label">Data</label>
@@ -81,17 +77,12 @@
                                             <input class="form-control form-white"  type="text"id="cashbook_value"  />
                                             
                                         </div>
-                                        <div class="col-12 mt-4">
-                                            <label class="control-label">Descrição</label>
-                                            <input class="form-control form-white"  type="text"id="cashbook_description"  />
-                                            
-                                        </div>
 
-                                        <div class="col-12 mt-4">
+                                        <div class="col-12 mt-4"  id="tipo">
                                             <label class="control-label col-12 ">Tipo</label>
-                                                <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_r" checked onchange="showElement('#paymenteToggle')">
-                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                            <div class="form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_r" onchange="showElement('#paymenteToggle')">
+                                                    <label class="form-check-label" for="flexRadioDefault2">
                                                         Receita
                                                     </label>
                                                 </div>
@@ -133,7 +124,7 @@
                                             <div class="col-12 mt-4"  >
                                                     <label class="control-label">Metodo</label>
                                                     <select class="form-control form-white" onchange="showPaymentsInfo(this)" id="cashbook_paymentinfotype">
-                                                        <option >Selecione</option>
+                                                        <option ></option>
                                                         <option value="1">Cartão</option>
                                                         <option value="2">Boleto</option>
                                                         <option value="3">Dinheiro</option>
@@ -145,33 +136,28 @@
 
                                             <div class="col-12 mt-4" style="display:none" id="pixKey">
                                                 <label class="control-label">Chave Pix</label>
-                                                <input class="form-control form-white"   type="number"
-                                                    name="recurrence_number" />
+                                                <input class="form-control form-white"   type="text"
+                                                    id="cashbook_pixkey" />
                                             </div>
                                             <div class="row col-12" style="display:none" id="bancInfo">
                                                 <div class="col-8 mt-4" >
                                                     <label class="control-label">Banco</label>
                                                     <input class="form-control form-white"   type="text"
-                                                        name="recurrence_number" />
+                                                        id="cashbook_pibank" />
                                                 </div>
                                                 
                                                 <div class="col-4 mt-4" >
                                                     <label class="control-label">Agência</label>
                                                     <input class="form-control form-white"   type="text"
-                                                        name="recurrence_number" />
+                                                        id="cashbook_piagency" />
                                                 </div>
 
                                                 <div class="col-8 mt-4" >
                                                     <label class="control-label">Conta</label>
                                                     <input class="form-control form-white"   type="text"
-                                                        name="recurrence_number" />
+                                                        id="cashbook_piaccount" />
                                                 </div>
 
-                                                <div class="col-4 mt-4" >
-                                                    <label class="control-label">Operação</label>
-                                                    <input class="form-control form-white"   type="text"
-                                                        name="recurrence_number" />
-                                                </div>
                                             </div>
 
                                         </div>
@@ -180,10 +166,18 @@
                                 </form>
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-danger waves-effect waves-light save-category"
-                                    data-bs-dismiss="modal">Save</button>
+                                <button type="button"  id="salvar" class="btn btn-danger waves-effect waves-light " 
+                                    onclick="storeCashbook()">Save
+                                </button>
+                                <button type="button" id="editar"  class="btn btn-danger waves-effect waves-light " 
+                                    onclick="updateCashbook()">Editar
+                                </button>
+                                <button type="button" id="apagar"  class="btn btn-danger waves-effect waves-light " 
+                                    onclick="removeCashbook()">Apagar
+                                </button>
                                 <button type="button" class="btn btn-secondary waves-effect"
-                                    data-bs-dismiss="modal">Close</button>
+                                    data-bs-dismiss="modal" onclick="hideModal()">Close
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -260,12 +254,31 @@
 
         },
         /* on click on event */
-        CalendarApp.prototype.onEventClick = function(calEvent, jsEvent, view) {
+        // CalendarApp.prototype.onEventClick = function(calEvent, jsEvent, view) {
 
-            var $this = this;
-            successmsg('Você clicou em um item do calendário')  
+        //     var $this = this;
+        //     // successmsg()
+        //     console.log(calEvent)
+        //     $.ajax({
+        //         url : "{{route('financial.getCashbook')}}",
+        //         type : 'post',
+        //         data : {'_token': "{{csrf_token()}}", id_cashbook: $(calEvent).data('id')},
+        //         beforeSend : function(){
+        //             // chamar loading.
+        //             // $('#preloader').show()
+        //         }
+        //         })
+        //     .done(function(data){
+        //         $('#preloader').hide()
+        //         successmsg("Registro salvo com sucesso!");
+                
+        //     })
+        //     .fail(function(jqXHR, textStatus, msg){
+        //         // chamar função de erro
+        //         errormsg("Não foi possivel inserir o registro!");
+        //     });
 
-        },
+        // },
         /* Clicar em uma data do calendário */
         CalendarApp.prototype.onSelect = function(start, end, allDay) {
             
@@ -327,7 +340,7 @@
             droppable: true, // this allows things to be dropped onto the calendar !!!
             eventLimit: true, // allow "more" link when too many events
             selectable: true,
-            drop: function(date) {$this.onDrop($(this), date); console.log('adas')},
+            drop: function(date) {$this.onDrop($(this), date);},
             select: function(start, end, allDay) { $this.onSelect(start, end, allDay); },
             eventClick: function(calEvent, jsEvent, view) { $this.onEventClick(calEvent, jsEvent, view); }
 
@@ -362,6 +375,10 @@ $('.fc-draggable').on('drop', function() {
 
 });
 $( document ).ready(function() {
+    $('#editar').hide();
+    $('#apagar').hide();
+    $('#cashbook_type_r').attr('checked', 'checked')
+
     $.ajax({
         url : "{{route('financial.getEvents')}}",
         type : 'get',
@@ -372,7 +389,6 @@ $( document ).ready(function() {
         }
     })
     .done(function(data){
-        successmsg("Dados encontrados!");
         
         defaultEvents = data
         $.CalendarApp.init()
@@ -390,19 +406,165 @@ function showElement($this){
 }
 
 function showPaymentsInfo($this){
-    if($($this).val() == 1){
-        $('#pixKey').slideDown();
-        $('#bancInfo').slideUp();
+    
+
+    if($($this).val() == 4){
+        $('#pixKey').show(300);
+        $('#bancInfo').hide(300);
         
     }
-    if($($this).val() == 2){
-        $('#pixKey').slideUp();
-        $('#bancInfo').slideDown();
+    if($($this).val() == 5){
+        $('#bancInfo').show(300);
+        $('#pixKey').hide(300);
     }
-    if($($this).val() != 2 && $($this).val() != 1){
-        $('#bancInfo').slideUp();
-        $('#pixKey').slideUp();
-    }
+        
+}
+
+function storeCashbook(){
+    $.ajax({
+        url : "{{route('financial.storeCashbook')}}",
+        type : 'post',
+        data : {
+            '_token': "{{csrf_token()}}",
+            'cashbook_description' : $('#cashbook_description').val(),
+            'cashbook_type' : $('#cashbook_type').val(),
+            'cashbook_date' : $('#cashbook_date').val(),
+            'cashbook_value' : $('#cashbook_value').val(),
+            'cashbook_recurrence' : $('#cashbook_recurrence').val(),
+            'cashbook_recurrencetime' : $('#cashbook_recurrencetime').val(),
+            'cashbook_paymentinfo' : $('#cashbook_paymentinfo').val(),
+            'cashbook_paymentinfotype' : $('#cashbook_paymentinfotype').val(),
+            'cashbook_pixkey' : $('#cashbook_pixkey').val(),
+            'cashbook_pibank' : $('#cashbook_pibank').val(),
+            'cashbook_piagency' : $('#cashbook_piagency').val(),
+            'cashbook_piaccount' : $('#cashbook_piaccount').val(),
+        },
+        beforeSend : function(){
+        // chamar loading.
+            $('#preloader').show()
+        }
+    })
+    .done(function(data){
+        $('#preloader').hide()
+        successmsg("Registro salvo com sucesso!");
+        setTimeout(() => {
+            window.location.replace("{{route('financial.calendar')}}")
+        }, 1500);
+    })
+    .fail(function(jqXHR, textStatus, msg){
+        // chamar função de erro
+        errormsg("Não foi possivel inserir o registro!");
+    });
+}
+
+function viewCashbook(id){
+    $.ajax({
+        url : "{{route('financial.getCashbook')}}",
+        type : 'post',
+        data : {'_token': "{{csrf_token()}}", id_cashbook:id},
+        beforeSend : function(){
+            // chamar loading.
+            // $('#preloader').show()
+        }
+        })
+    .done(function(data){
+        $('#add-new-event').show()       
+        $('#title-modal').html('Visualizar Registro')    
+        
+        $('#cashbook_description').val(data.cashbook_description)
+        if(data.cashbook_type == 1){
+            $('#cashbook_type_d').attr('checked', 'checked')
+            showElement('#paymenteToggle')
+        }
+        $('#cashbook_date').val(data.cashbook_date)
+        $('#cashbook_value').val(data.cashbook_value)
+        if(data.cashbook_recurrence == 1){
+            $('#cashbook_recurrence').attr('checked', 'checked')
+            showElement('#recurrence_number')
+        }
+        $('#cashbook_recurrencetime').val(data.cashbook_recurrencetime)
+        if(data.cashbook_paymentinfo == 1){
+            $('#cashbook_paymentinfo').attr('checked', 'checked')
+            showElement('#paymentInformation')
+        }
+        $('#cashbook_paymentinfotype').val(data.cashbook_paymentinfotype).change()
+        $('#cashbook_pixkey').val(data.cashbook_pixkey)
+        $('#cashbook_pibank').val(data.cashbook_pibank)
+        $('#cashbook_piagency').val(data.cashbook_piagency)
+        $('#cashbook_piaccount').val(data.cashbook_piaccount)   
+        $('#id_cashbook').val(data.id_cashbook)  
+        console.log(data.cashbook_date); 
+        $('#editar').show();
+        $('#apagar').show();
+        $('#salvar').hide();
+    })
+    .fail(function(jqXHR, textStatus, msg){
+        // chamar função de erro
+        errormsg("Não foi possivel inserir o registro!");
+    });
+}
+function removeCashbook(){
+    var id = $('#id_cashbook').val();
+    console.log(id)
+    $.ajax({
+        url : '/financial/'+id+'/removeCashbook',
+        type : 'delete',
+        data : {'_token': "{{csrf_token()}}"},
+        beforeSend : function(){
+            // chamar loading.
+            // $('#preloader').show()
+        }
+        })
+    .done(function(data){
+        successmsg('Registro apagado!!')
+        setTimeout(() => {
+            window.location.replace("{{route('financial.calendar')}}")
+        }, 1500);
+    })
+    .fail(function(jqXHR, textStatus, msg){
+        // chamar função de erro
+        errormsg("Não foi possivel apagar o registro!");
+    });
+}
+function hideModal(){
+    $('#editar').hide();
+    $('#apagar').hide();
+    $('#salvar').show();
+    $('#tipo').html('')
+    $('#tipo').html('<label class="control-label col-12 ">Tipo</label>'+
+                    '<div class="form-check-inline">'+
+                            '<input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_r" checked="checked" onchange="showElement("#paymenteToggle")">'+
+                            '<label class="form-check-label" for="flexRadioDefault2">'+
+                                'Receita'+
+                            '</label>'+
+                        '</div>'+
+                        '<div class="form-check-inline">'+
+                            '<input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_d" onchange="showElement("#paymenteToggle")">'+
+                            '<label class="form-check-label" for="flexRadioDefault2">'+
+                                'Despesa'+
+                            '</label>'+
+                        '</div>'
+        )
+    $('#cashbook_paymentinfo').removeAttr('checked')
+    $('#cashbook_recurrence').removeAttr('checked')
+ 
+    $('#cashbook_paymentinfotype').val('').change()
+    $('#cashbook_recurrencetime').val('')
+    $('#cashbook_value').val('')
+    $('#cashbook_date').val('')
+    $('#cashbook_pixkey').val('')
+    $('#cashbook_pibank').val('')
+    $('#cashbook_piagency').val('')
+    $('#cashbook_piaccount').val('') 
+    $('#cashbook_description').val('')
+    $('#id_cashbook').val('') 
+    $('#pixKey').hide(300);
+    $('#bancInfo').hide(300);
+    $('#paymentInformation').hide(300);
+    $('#paymenteToggle').hide(300);
+    $('#recurrence_number').hide(300);
+    $('#add-new-event').hide();
+    
 }
 </script>
 @endpush
