@@ -60,18 +60,11 @@ class FinancialController extends Controller
 
     public function storeCashbook(Request $request){
         $input = $request->all();
-
-        if(isset($input['cashbook_recurrencetime']) ){
-            $input['cashbook_recurrence'] = 1;
-        }else{
-            $input['cashbook_recurrence'] = 0;
-
-        }
+        
         if(isset($input['cashbook_paymentinfotype']) ){
             $input['cashbook_paymentinfo'] = 1;
         }else{
             $input['cashbook_paymentinfo'] = 0;
-
         }
 
         if(isset($input['cashbook_type_r']) ){
@@ -81,8 +74,25 @@ class FinancialController extends Controller
             $input['cashbook_type'] = 1;
             $input['cashbook_title'] = '-R$ '.number_format($input['cashbook_value'],2,',','.'). ' MANUAL';
         }
+
+        if(isset($input['cashbook_recurrencetime']) ){
+            $input['cashbook_recurrence'] = 1;
+            $rest = $input['cashbook_recurrencetime']-1;
+            $count = $input['cashbook_recurrencetime'];
+            $date = $input['cashbook_date'];
+            
+            for($a = 0; $a < $count; $a++){
+                $input['cashbook_date'] = date('Y-m-d H:i:s', strtotime($date.' + '.$rest.' months'));
+                $rest = $rest - 1;
+
+                Cashbooks::create($input) ;
+            }
+        }else{
+            $input['cashbook_recurrence'] = 0;
+            Cashbooks::create($input) ;
+        }
         
-        return Cashbooks::create($input);
+        return true;
     }
 
     public function getCashbook(Request $request){

@@ -265,11 +265,9 @@
         //         data : {'_token': "{{csrf_token()}}", id_cashbook: $(calEvent).data('id')},
         //         beforeSend : function(){
         //             // chamar loading.
-        //             // $('#preloader').show()
         //         }
         //         })
         //     .done(function(data){
-        //         $('#preloader').hide()
         //         successmsg("Registro salvo com sucesso!");
                 
         //     })
@@ -368,6 +366,7 @@
 //initializing CalendarApp
 $(window).on('load', function() {
     const defaultEvents = [];
+
 });
 $('.fc-draggable').on('drop', function() {
     $('.fc-time').hide();
@@ -375,6 +374,7 @@ $('.fc-draggable').on('drop', function() {
 
 });
 $( document ).ready(function() {
+
     $('#editar').hide();
     $('#apagar').hide();
     $('#cashbook_type_r').attr('checked', 'checked')
@@ -385,14 +385,14 @@ $( document ).ready(function() {
         data : {'_token': "{{csrf_token()}}"},
         beforeSend : function(){
         // chamar loading.
-            $('#preloader').show()
+        $('.preloader').show()
         }
     })
     .done(function(data){
         
         defaultEvents = data
         $.CalendarApp.init()
-        $('#preloader').hide()
+        $('.preloader').hide()
         
     })
     .fail(function(jqXHR, textStatus, msg){
@@ -421,13 +421,15 @@ function showPaymentsInfo($this){
 }
 
 function storeCashbook(){
+
     $.ajax({
         url : "{{route('financial.storeCashbook')}}",
         type : 'post',
         data : {
             '_token': "{{csrf_token()}}",
             'cashbook_description' : $('#cashbook_description').val(),
-            'cashbook_type' : $('#cashbook_type').val(),
+            'cashbook_type_r' : $('#cashbook_type_r').val(),
+            'cashbook_type_d' : $('#cashbook_type_d').val(),
             'cashbook_date' : $('#cashbook_date').val(),
             'cashbook_value' : $('#cashbook_value').val(),
             'cashbook_recurrence' : $('#cashbook_recurrence').val(),
@@ -441,11 +443,12 @@ function storeCashbook(){
         },
         beforeSend : function(){
         // chamar loading.
-            $('#preloader').show()
+        $('.preloader').show()
+
         }
     })
     .done(function(data){
-        $('#preloader').hide()
+        $('.preloader').hide()
         successmsg("Registro salvo com sucesso!");
         setTimeout(() => {
             window.location.replace("{{route('financial.calendar')}}")
@@ -464,10 +467,11 @@ function viewCashbook(id){
         data : {'_token': "{{csrf_token()}}", id_cashbook:id},
         beforeSend : function(){
             // chamar loading.
-            // $('#preloader').show()
+            $('.preloader').show()
         }
         })
     .done(function(data){
+        $('.preloader').hide()
         $('#add-new-event').show()       
         $('#title-modal').html('Visualizar Registro')    
         
@@ -512,7 +516,6 @@ function removeCashbook(){
         data : {'_token': "{{csrf_token()}}"},
         beforeSend : function(){
             // chamar loading.
-            // $('#preloader').show()
         }
         })
     .done(function(data){
@@ -533,13 +536,13 @@ function hideModal(){
     $('#tipo').html('')
     $('#tipo').html('<label class="control-label col-12 ">Tipo</label>'+
                     '<div class="form-check-inline">'+
-                            '<input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_r" checked="checked" onchange="showElement("#paymenteToggle")">'+
+                            '<input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_r" checked="checked" onchange="showElement(`#paymenteToggle`)">'+
                             '<label class="form-check-label" for="flexRadioDefault2">'+
                                 'Receita'+
                             '</label>'+
                         '</div>'+
                         '<div class="form-check-inline">'+
-                            '<input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_d" onchange="showElement("#paymenteToggle")">'+
+                            '<input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_d" onchange="showElement(`#paymenteToggle`)">'+
                             '<label class="form-check-label" for="flexRadioDefault2">'+
                                 'Despesa'+
                             '</label>'+
