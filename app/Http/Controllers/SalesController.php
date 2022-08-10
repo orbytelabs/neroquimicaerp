@@ -33,6 +33,14 @@ class SalesController extends Controller
         return view('sales.index');
     }
 
+    public function indexNFServices(Request $request){
+        return view('sales.nf_services');
+    }
+
+    public function indexNFSingle(Request $request){
+        return view('sales.nf_single');
+    }
+
     public function list(Request $request){
         $input = $request->all();
         $search = $request->input('search')['value'];
@@ -45,17 +53,64 @@ class SalesController extends Controller
                             ->join('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
                             ->leftJoin('sys_sale_invoice as si', 'sys_sales.id_sale', '=', 'si.id_sale')
                             ->leftJoin('sys_sale_invoice_correction as sic', 'si.id_sale_invoice', '=', 'sic.id_sale_invoice')
+                            ->where('si.sale_invoice_type', 0)
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
-    
-        if($search != ""){
-            $data = $data->where(function($query) use($input, $search){
-                foreach($input['columns'] as $index => $value){
-                    if($value['name'] != null && $value['data'] != null){
-                        $query = $query->orWhereRaw($value["name"].' like "%'.$search.'%"');
-                    }
-                }
-            });
-        }
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($input['start'])->limit(10)->get()->toArray();
+
+        $table = [
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
+        ];
+
+        return $table;
+    }
+
+    public function listNFSingle(Request $request){
+        $input = $request->all();
+        $search = $request->input('search')['value'];
+
+        $data = Sales::selectRaw('sale_code, sale_shipping_code, sale_status, sys_sales.id_sale, client_name, DATE_FORMAT(sale_date, "%d/%m/%Y") as c_sale_date')
+                            ->selectRaw('sum(sale_product_quantity * sale_product_sale_price) as total_selling')
+                            ->selectRaw('si.id_sale_invoice, sale_invoice_code, DATE_FORMAT(si.created_at, "%d/%m/%Y") as sale_invoice_date')
+                            ->selectRaw('JSON_ARRAYAGG(JSON_OBJECT("id", id_sale_invoice_correction, "number", sale_invoice_correction_number)) as invoice_correction')
+                            ->join('sys_clients as c', 'c.id_client', '=', 'sys_sales.id_client')
+                            ->join('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
+                            ->leftJoin('sys_sale_invoice as si', 'sys_sales.id_sale', '=', 'si.id_sale')
+                            ->leftJoin('sys_sale_invoice_correction as sic', 'si.id_sale_invoice', '=', 'sic.id_sale_invoice')
+                            ->where('si.sale_invoice_type', 2)
+                            ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($input['start'])->limit(10)->get()->toArray();
+
+        $table = [
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
+        ];
+
+        return $table;
+    }
+
+    public function listNFServices(Request $request){
+        $input = $request->all();
+        $search = $request->input('search')['value'];
+
+        $data = Sales::selectRaw('sale_code, sale_shipping_code, sale_status, sys_sales.id_sale, client_name, DATE_FORMAT(sale_date, "%d/%m/%Y") as c_sale_date')
+                            ->selectRaw('sum(sale_product_quantity * sale_product_sale_price) as total_selling')
+                            ->selectRaw('si.id_sale_invoice, sale_invoice_code, DATE_FORMAT(si.created_at, "%d/%m/%Y") as sale_invoice_date')
+                            ->selectRaw('JSON_ARRAYAGG(JSON_OBJECT("id", id_sale_invoice_correction, "number", sale_invoice_correction_number)) as invoice_correction')
+                            ->join('sys_clients as c', 'c.id_client', '=', 'sys_sales.id_client')
+                            ->join('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
+                            ->leftJoin('sys_sale_invoice as si', 'sys_sales.id_sale', '=', 'si.id_sale')
+                            ->leftJoin('sys_sale_invoice_correction as sic', 'si.id_sale_invoice', '=', 'sic.id_sale_invoice')
+                            ->where('si.sale_invoice_type', 1)
+                            ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();
         $data = $data->offset($input['start'])->limit(10)->get()->toArray();
@@ -586,6 +641,17 @@ class SalesController extends Controller
         for($i = 1; $i <= $parcels; $i++){
             $valor = round($resto / ($parcelas-($i-1)), 2);
             $resto -= $valor;
+
+            SaleBillet::create([
+                'sale_billet_number' => $Sale->sale_code.'-'.($count+$i),
+                'sale_billet_recipient' => $client->client_name,
+                'sale_billet_payer' => $company->company_name,
+                'sale_billet_number_barcode' => 0,
+                'sale_billet_value' => $valor,
+                'sale_billet_maxdate' => date('Y-m-d', strtotime(date('Y-m-d'). ' +'.$terms[$i-1].' days')),
+                'id_sale' => $id,
+            ]);
+
             #Dados do boleto
             $fields = array(
                 'boleto.conta.banco'=> $bank->bank_account_code,

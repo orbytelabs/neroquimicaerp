@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\Cashbooks;
 use App\Models\Billets;
 use App\Models\Checks;
+use App\Models\Sales;
+use App\Models\PurchaseOrder;
 use App\Models\CashbookRegisters;
 use Auth;
 use URL;
@@ -27,8 +29,35 @@ class FinancialController extends Controller
         return view("financial.calendar"); // retornar para a index de users
     }
 
-    public function editCashbook(){
-        return true; // retornar para a index de users
+    public function editCashbook($id){
+        $financial = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as cashbook_date_f')
+        ->where('id_cashbook', $id)->first();
+
+        if($financial->id_sale){
+            $sales = Sales::selectRaw('client_name, sale_code')
+            ->join('sys_clients as c', 'sys_sales.id_client', '=', 'c.id_client')
+            ->where('id_sale', $financial->id_sale)->first();
+
+            $financial->client_name = $purchase->client_name;
+            $financial->sale_code = $purchase->sale_code;
+        }
+        else if($financial->id_purchase_order){
+            $purchase = PurchaseOrder::selectRaw('provider_name')
+            ->join('sys_purchase_budgets as pb', 'sys_purchase_orders.id_purchase_budget', '=', 'pb.id_purchase_budget')
+            ->join('sys_providers as p', 'pb.id_provider', '=', 'p.id_provider')
+            ->where('id_purchase_order', $financial->id_purchase_order)
+            ->first();
+
+            $financial->provider_name = $purchase->provider_name;
+        }
+
+        $checks = Checks::selectRaw('sys_checks.*, DATE_FORMAT(check_maxdate, "%d/%m/%Y") as check_maxdate_f')
+        ->where('id_cashbook', $id)->get()->toArray();
+
+        $billets = Billets::selectRaw('sys_billets.*, DATE_FORMAT(billet_maxdate, "%d/%m/%Y") as billet_maxdate_f')
+        ->where('id_cashbook', $id)->get()->toArray();
+
+        return view('financial.edit', compact('financial', 'checks', 'billets'));
     }
 
     public function checks(Request $request){
@@ -149,6 +178,18 @@ class FinancialController extends Controller
         $cashbook = Cashbooks::find($input['id_cashbook'])->toArray();
         $cashbook['cashbook_date'] = date('Y-m-d', strtotime($cashbook['cashbook_date']));
         return $cashbook;
+    }
+
+    public function getAllCashbook(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+    
+        $data = Cashbooks::selectRaw('id_cashbook as id, cashbook_title as name')
+        ->whereRaw('cashbook_title like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
     }
 
     public function removeCashbook(Request $request, $id){

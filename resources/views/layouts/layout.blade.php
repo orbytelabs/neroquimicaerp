@@ -551,6 +551,20 @@
                                 </a>
                             </li>
 
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sales.indexNFSingle')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Nota Fiscal Avulsa</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sales.indexNFServices')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Nota Fiscal de Serviço</span>
+                                </a>
+                            </li>
+
                             <!-- 
                             <li class="sidebar-item">
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_request.index')}}" aria-expanded="false">

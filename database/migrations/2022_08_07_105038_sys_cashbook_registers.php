@@ -19,7 +19,6 @@ return new class extends Migration
             $table->datetime('cashbook_register_paymentday');
             $table->float('cashbook_register_value', 21, 4);
 
-
             $table->integer('id_cashbook')->unsigned();
             $table->foreign('id_cashbook')->references('id_cashbook')->on('sys_cashbooks');
 

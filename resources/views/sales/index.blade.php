@@ -358,10 +358,11 @@
 
         function openModalBoleto(id){
           $("#modal-generate-billet").modal('show');
-          $("#modal-generate-billet-id_sale").val($id); 
+          $("#modal-generate-billet-id_sale").val(id); 
         }
 
         function generateBillet(){
+          var $id = $("#modal-generate-billet-id_sale").val();
           $.ajax({
             url : "/sales/"+$id+"/generateBillet",
             type : 'post',

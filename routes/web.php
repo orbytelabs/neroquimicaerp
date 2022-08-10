@@ -274,7 +274,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::post("/{id}",                                                           ["as" => "system_config.update",   "uses" => "CompanyController@update", 'middleware'   =>  ['hasPermission']]);
     });
 
-    // Configurações do sistema
+    // Perfil do Usuario
     Route::group(["prefix" => "user_profile"], function () {
         Route::get("/",                                                                ["as" => "user_profile.index",   "uses" => "UserController@userProfileIndex"]);
         Route::post("/",                                                               ["as" => "user_profile.update",   "uses" => "UserController@userProfileUpdate"]);
@@ -462,7 +462,11 @@ Route::group(["middleware" => "auth"], function () {
     // venda
     Route::group(["prefix" => "sales"], function () {
         Route::get("/",                                                                 ["as" => "sales.index",   "uses" => "SalesController@index", "middleware" => ["hasPermission"]]);
-        Route::get("/list",                                                             ["as" => "sales.list",   "uses" => "SalesController@list", "middleware" => ["hasPermission"]]);
+        Route::get("/list",                                                             ["as" => "sales.list",   "uses" => "SalesController@list"]);
+        Route::get("/indexNFServices",                                                  ["as" => "sales.indexNFServices",   "uses" => "SalesController@indexNFServices", "middleware" => ["hasPermission"]]);
+        Route::get("/listNFServices",                                                   ["as" => "sales.listNFServices",   "uses" => "SalesController@listNFServices"]);
+        Route::get("/indexNFSingle",                                                    ["as" => "sales.indexNFSingle",   "uses" => "SalesController@indexNFSingle", "middleware" => ["hasPermission"]]);
+        Route::get("/listNFSingle",                                                     ["as" => "sales.listNFSingle",   "uses" => "SalesController@listNFSingle", "middleware" => ["hasPermission"]]);
         Route::get("/{id}/createNF",                                                    ["as" => "sales.createNF",   "uses" => "SalesController@createNF", "middleware" => ["hasPermission"]]);
         Route::get("/{id}/mirrorNF",                                                    ["as" => "sales.mirrorNF",   "uses" => "SalesController@mirrorNF", "middleware" => ["hasPermission"]]);
         Route::post("/{id}/generateNF",                                                 ["as" => "sales.generateNF",   "uses" => "SalesController@generateNF", "middleware" => ["hasPermission"]]);
@@ -473,6 +477,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::post("/{id}/correctionNF",                                               ["as" => "sales.correctionNF",   "uses" => "SalesController@correctionNF", "middleware" => ["hasPermission"]]);
         Route::get("/{id}/consultCorrectionNF",                                         ["as" => "sales.consultCorrectionNF",   "uses" => "SalesController@consultCorrectionNF", "middleware" => ["hasPermission"]]);
         Route::get("/{id}/consultXMLCorrectionNF",                                      ["as" => "sales.consultXMLCorrectionNF",   "uses" => "SalesController@consultXMLCorrectionNF", "middleware" => ["hasPermission"]]);
+        Route::post("/{id}/generateBillet",                                             ["as" => "sales.generateBillet",   "uses" => "SalesController@generateBillet"]);
     });
 
     // sped
@@ -499,5 +504,15 @@ Route::group(["middleware" => "auth"], function () {
         Route::post("/getCashbook",                                                     ["as" => "financial.getCashbook","uses" => "FinancialController@getCashbook", 'middleware'   =>  ['hasPermission']]);
         Route::post("/storeCashbook",                                                   ["as" => "financial.storeCashbook","uses" => "FinancialController@storeCashbook", 'middleware'   =>  ['hasPermission']]);
         Route::delete("/{id}/removeCashbook",                                           ["as" => "financial.removeCashbook","uses" => "FinancialController@removeCashbook", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/getAllCashbook",                                                   ["as" => "financial.getAllCashbook","uses" => "FinancialController@getAllCashbook"]);
+    });
+
+    // Cashbook Registers
+    Route::group(["prefix"=> "cashbook_register"], function(){
+        Route::get("/",                                                                 ["as" => "cashbook_register.index","uses" => "CashbookRegisterController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list/{id}",                                                        ["as" => "cashbook_register.list","uses" => "CashbookRegisterController@list"]);
+        Route::get("/create",                                                           ["as" => "cashbook_register.create","uses" => "CashbookRegisterController@create", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/store",                                                           ["as" => "cashbook_register.store","uses" => "CashbookRegisterController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::delete("/{id}/destroy",                                                  ["as" => "cashbook_register.destroy","uses" => "CashbookRegisterController@destroy", 'middleware'   =>  ['hasPermission']]);
     });
 });

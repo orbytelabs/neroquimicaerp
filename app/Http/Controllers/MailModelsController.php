@@ -155,9 +155,7 @@ class MailModelsController extends Controller
         $mail->SMTPAuth = true;
         $mail->SMTPSecure = 'tls';
         $mail->Username = $Company->company_email;
-        // $mail->Username = 'bhhenriquefma@gmail.com';
         $mail->Password = $Company->company_email_password;
-        // $mail->Password = 'de252577';
         $mail->Port = $Company->company_smtp_port;
 
         $mail->setFrom($Company->company_email);
