@@ -107,7 +107,9 @@
                   { data: 'id_bank_account_transation' },
                   { data: 'custom_date' },
                   { data: 'bank_account_transation_description' },
-                  { data: 'bank_account_transation_value' },
+                  { data: 'bank_account_transation_value' , render: function(data){
+                    return data.toLocaleString("pt-BR", { style: "currency" , currency:"BRL"});
+                  }},
                   { data: 'bank_account_transation_type', render: function(data){
                     return data == 1 ? "Entrada" : "Saída";
                   }},

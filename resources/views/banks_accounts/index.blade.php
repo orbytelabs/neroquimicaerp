@@ -57,8 +57,8 @@
               <h5 class="card-title text-white">{{$account['bank_account_number']}}</h4>
             </div>
             <div class="ms-auto">
+              <i onclick="window.location.replace('{{route('transations.index', $account['id_bank_account'])}}')" class="transactions-list fa-1x mdi mdi-view-list"></i>
               @if($account['id_bank_account'] != 1)
-                <i onclick="window.location.replace('{{route('transations.index', $account['id_bank_account'])}}')" class="transactions-list fa-1x mdi mdi-view-list"></i>
                 <i onclick="openModalBankAccount({{$account['id_bank_account']}})" class="delete-bank fa-1x mdi mdi-delete"></i>
               @endif
             </div>
