@@ -26,7 +26,7 @@
                                                         <a href="#" data-bs-toggle="modal"
                                                             data-bs-target="#add-new-event"
                                                             class="btn  mt-3 btn-info d-block w-100 waves-effect waves-light">
-                                                            <i class="ti-plus"></i> Chueque
+                                                            <i class="ti-plus"></i> Cheque
                                                         </a>
                                                     </div>
                                                     <div class="form-inline col-sm-12 col-md-6 col-lg-2">

@@ -13,7 +13,7 @@ class CashbookRegisters extends Model
 
     public $table = 'sys_cashbook_registers';
     
-    protected $primaryKey = 'id_cashbook_registers';
+    protected $primaryKey = 'id_cashbook_register';
 
     protected $fillable = [
         'id_cashbook_register',

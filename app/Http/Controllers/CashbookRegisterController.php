@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\CashbookRegisters;
-
+use App\Models\Cashbooks;
+use App\Models\Billets;
+use App\Models\Checks;
+use App\Models\BankAccountTransations;
 
 class CashbookRegisterController extends Controller
 {
@@ -41,11 +44,55 @@ class CashbookRegisterController extends Controller
         return view("cashbook_register.create");
     }
 
-    public function store(Request $request){
+    public function store(Request $request, $id){
         $input = $request->all();
+        $input['id_cashbook'] = $id;
+
+        $total = CashbookRegisters::selectRaw('sum(cashbook_register_value) as total')
+        ->where('id_cashbook', $id)->first();
+
+        $Cashbooks = Cashbooks::find($id);
+        $rest = $Cashbooks->cashbook_value;
+        
+        if($input['type'] == 'check'){
+            $input['id_check'] = $input['id_document'];
+            $check = Checks::find($input['id_document']);
+            $check->check_status = 1;
+
+            $input['cashbook_register_value'] = $check->check_value;
+        }
+        else if($input['type'] == 'billet'){
+            $input['id_billet'] = $input['id_document'];
+            $billet = Billets::find($input['id_document']);
+            $billet->billet_status = 1;
+
+            $input['cashbook_register_value'] = $billet->billet_value;
+        }
+        else{
+            if($total->total != null)
+                $rest -= $total->total;
+
+            if($rest < $input['cashbook_register_value'])
+                $input['cashbook_register_value'] = $rest;
+        }
         
         try{
-            $register = CashbookRegisters::create($input);
+            if($input['cashbook_register_value'] > 0){
+                $register = CashbookRegisters::create($input);
+
+                BankAccountTransations::create([
+                    'bank_account_transation_description' => 'Transação realizada no lançamento: '.$Cashbooks->cashbook_title,
+                    'bank_account_transation_date' => $input['cashbook_register_paymentday'],
+                    'bank_account_transation_value' => ($Cashbooks->cashbook_type == 1 ? $input['cashbook_register_value'] : ($input['cashbook_register_value'] * -1)),
+                    'bank_account_transation_type' => $Cashbooks->cashbook_type,
+                    'id_bank_account' => $input['id_bank_account'],
+                ]);
+
+                if($input['type'] == 'check')
+                    $check->save();
+                else if($input['type'] == 'billet')
+                    $billet->save();
+            }
         }
         catch(Exception $e){
             return false;

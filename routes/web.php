@@ -512,7 +512,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/",                                                                 ["as" => "cashbook_register.index","uses" => "CashbookRegisterController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list/{id}",                                                        ["as" => "cashbook_register.list","uses" => "CashbookRegisterController@list"]);
         Route::get("/create",                                                           ["as" => "cashbook_register.create","uses" => "CashbookRegisterController@create", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/store",                                                           ["as" => "cashbook_register.store","uses" => "CashbookRegisterController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/store/{id}",                                                           ["as" => "cashbook_register.store","uses" => "CashbookRegisterController@store", 'middleware'   =>  ['hasPermission']]);
         Route::delete("/{id}/destroy",                                                  ["as" => "cashbook_register.destroy","uses" => "CashbookRegisterController@destroy", 'middleware'   =>  ['hasPermission']]);
     });
 });

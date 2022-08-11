@@ -50,12 +50,18 @@ class FinancialController extends Controller
 
             $financial->provider_name = $purchase->provider_name;
         }
-
+        
         $checks = Checks::selectRaw('sys_checks.*, DATE_FORMAT(check_maxdate, "%d/%m/%Y") as check_maxdate_f')
         ->where('id_cashbook', $id)->get()->toArray();
 
         $billets = Billets::selectRaw('sys_billets.*, DATE_FORMAT(billet_maxdate, "%d/%m/%Y") as billet_maxdate_f')
         ->where('id_cashbook', $id)->get()->toArray();
+
+        $total = CashbookRegisters::selectRaw('sum(cashbook_register_value) as total')
+        ->where('id_cashbook', $id)->first();
+
+        if($total->total != null)
+            $financial->cashbook_value -= $total->total;
 
         return view('financial.edit', compact('financial', 'checks', 'billets'));
     }

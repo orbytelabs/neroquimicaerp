@@ -295,5 +295,19 @@ class SetupSeeder extends Seeder
         ];
 
         DB::table('sys_stock')->insert($stock);
+
+        $bank_account = [
+            'bank_account_number' => 0,
+            'bank_account_agency' => 0,
+            'bank_account_desc' => 'Conta destinada ao dinheiro fisico',
+            'bank_account_code' => 'dinheiro',
+            'bank_account_wallet' => '',
+            'bank_account_name' => 'Dinheiro',
+            'bank_account_transfertax' => 0,
+            'bank_account_withdrawtax' => 0,
+            'bank_account_maintenance' => 0,
+        ];
+
+        DB::table('sys_bank_accounts')->insert($bank_account);
     }
 }

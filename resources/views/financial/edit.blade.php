@@ -174,7 +174,7 @@
                         @endif
 
                         <div class="col-md-3 mb-3 form-group">
-                            <label>Valor <span class="text-danger">*</span></label>
+                            <label>Valor Restante<span class="text-danger">*</span></label>
                             <div class="controls">
                                 <input
                                 autocomplete="off"
@@ -215,7 +215,13 @@
                                                 <td>{{$data['check_number']}}</td>
                                                 <td>{{$data['check_value']}}</td>
                                                 <td>{{$data['check_maxdate_f']}}</td>
-                                                <td></td>
+                                                <td>
+                                                    <div class="action-btn" style="float: right; font-size: 22px;">
+                                                        <a href="javascript:void(0)" onclick="openModalNewRegister('check', {{$data['id_check']}})" class="text-info ms-2">
+                                                            <i class="mdi mdi-text-box"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -239,7 +245,13 @@
                                                 <td>{{$data['billet_number']}}</td>
                                                 <td>{{$data['billet_value']}}</td>
                                                 <td>{{$data['billet_maxdate_f']}}</td>
-                                                <td></td>
+                                                <td>
+                                                    <div class="action-btn" style="float: right; font-size: 22px;">
+                                                        <a href="javascript:void(0)" onclick="openModalNewRegister('billet', {{$data['id_billet']}})" class="text-info ms-2">
+                                                            <i class="mdi mdi-text-box"></i>
+                                                        </a>
+                                                    </div>
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </tbody>
@@ -258,7 +270,9 @@
                                         <th>Conta</th>
                                         <th>Tipo</th>
                                         <th>
-                                            <button class="btn btn-sm btn-outline-primary">Novo</button>
+                                            @if($financial->cashbook_value > 0)
+                                                <button onclick="openModalNewRegister('manual')" class="btn btn-sm btn-outline-primary">Novo</button>
+                                            @endif
                                         </th>
                                     </tr>
                                 </thead>
@@ -280,6 +294,103 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal delete user -->
+    <div id="modal-delete-payment" class="modal fade" tabindex="-1"
+        aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header modal-colored-header bg-danger text-white">
+                    <h4 class="modal-title" id="danger-header-modalLabel">Deletar Pagamento
+                    </h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h5 class="mt-0">Cuidado</h5>
+                    <p>Ao deletar um pagamento, todos os dados atrelados a ele serão apagados junto.
+                    </p>
+                    <p>Realmente deseja seguir com essa ação?.
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn text-secondary btn-light-secondary"
+                        data-bs-dismiss="modal">VOLTAR</button>
+                    <button type="button" onclick="deletePayment()" class="btn btn-danger font-medium">SIM</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
+
+    <!-- Modal add register -->
+    <div id="modal-add-register" class="modal fade" tabindex="-1"
+        aria-labelledby="primary-header-modalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header modal-colored-header bg-primary text-white">
+                    <h4 class="modal-title" id="primary-header-modalLabel">Adicionar Pagamento
+                    </h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="form-new-register">
+                        @csrf
+                        <input id="cashbook_register_type" name="type" type="hidden">
+                        <input id="cashbook_register_id_document" name="id_document" type="hidden">
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label>Conta Bancaria</label>
+                                <select class="form-control select2" id="id_bank_account" name="id_bank_account">
+                                    
+                                </select>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label>Dia de pagamento <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    autocomplete="off"
+                                    type="date"
+                                    name="cashbook_register_paymentday"
+                                    id="cashbook_register_paymentday"
+                                    class="form-control"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 mt-3 form-group">
+                                <label>Valor <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    autocomplete="off"
+                                    type="number"
+                                    name="cashbook_register_value"
+                                    id="cashbook_register_value"
+                                    class="form-control"
+                                    step="0.01"
+                                    required
+                                    data-validation-required-message="Esse campo é obrigatório"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn text-secondary btn-light-secondary"
+                        data-bs-dismiss="modal">VOLTAR</button>
+                    <button type="button" onclick="createRegister()" class="btn btn-primary font-medium">SIM</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
 @endsection
 @push('scripts')
 
@@ -322,23 +433,56 @@
     <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
     <script>
-      !(function (window, document, $) {
-        "use strict";
-        $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
-          preventSubmit: true,
-          submitSuccess: function($form, event){
-            event.preventDefault();
-            createRegister();
-          }
+        !(function (window, document, $) {
+            "use strict";
+            $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
+            preventSubmit: true,
+            submitSuccess: function($form, event){
+                event.preventDefault();
+                
+            }
+            });
+        })(window, document, jQuery);
+
+        $(function(){
+            $(".select2").select2();
+
+            $("#id_bank_account").select2({
+                placeholder: 'Escolha uma conta bancaria',
+                ajax: {
+                url: '{{route("bank_accounts.getBank")}}',
+                type: 'get',
+                dataType: 'json',
+                delay: 250,
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function(obj) {
+                            return { id: obj.id, text: obj.name };
+                        })
+                    };
+                },
+                cache: true
+                }
+            });
+            
+            listPayments();
         });
-      })(window, document, jQuery);
 
-      $(function(){
-        $(".select2").select2();
-        listPayments();
-      });
+        function openModalNewRegister(type, id = null){
+            $("#modal-add-register").modal('show');
+            $("#cashbook_register_type").val(type).change()
+            $("#cashbook_register_id_document").val(id).change()
+            $("#id_bank_account").val("").change()
+            $("#cashbook_register_paymentday").val("").change()
+            $("#cashbook_register_value").val("").change()
 
-      function listPayments(){
+            if(type == 'check' || type == 'billet')
+                $("#cashbook_register_value").hide();
+            else
+                $("#cashbook_register_value").show();
+        }
+
+        function listPayments(){
           $('#list-payments').DataTable( {
               processing: true,
               //serverSide: true,
@@ -379,7 +523,7 @@
                   }},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="javascript:void(0)" onclick="openModalDeletePayment('+data.id_client+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeletePayment('+data.id_cashbook_register+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
@@ -388,27 +532,57 @@
           });
         }
 
-      function createRegister(){
-        $.ajax({
-          url : "{{route('cashbook_register.store')}}",
-          type : 'post',
-          data : $("#form-create-register").serialize(),
-          beforeSend : function(){
-            // chamar loading.
-          }
-        })
-        .done(function(data){
-          // chamar função de acerto.
-          successmsg("Pagamento cadastrado com sucesso!!!");
-          setTimeout(() => {
-            window.location.replace("{{route('cashbook_register.index')}}");
-          }, 1500);
-        })
-        .fail(function(jqXHR, textStatus, msg){
-          // chamar função de erro
-          errormsg();
-        });
-      }
+        function createRegister(){
+            $.ajax({
+                url : "{{route('cashbook_register.store', $financial->id_cashbook)}}",
+                type : 'post',
+                data : $("#form-new-register").serialize(),
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#modal-add-register").modal('hide');
+                successmsg("Pagamento cadastrado com sucesso!!!");
+                
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        }
+
+        function openModalDeletePayment($id){
+            id = $id;
+            $("#modal-delete-payment").modal('show');
+        }
+
+        function deletePayment(){
+            $.ajax({
+            url : "/cashbook_register/"+id+"/destroy",
+            type : 'delete',
+            data : {'_token': "{{csrf_token()}}"},
+            beforeSend : function(){
+                // chamar loading.
+            }
+            })
+            .done(function(msg){
+                $("#modal-delete-payment").modal('hide');
+                successmsg("Pagamento deletado com sucesso!!!");
+                
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg("Não foi possivel deletar o pagamento");
+            });
+        }
 
     </script>
 @endpush
