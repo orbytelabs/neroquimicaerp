@@ -13,7 +13,7 @@
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-contracts">
                   @csrf
                   <div class="mb-3 row">
-                      <div class="col-md-6 form-group">
+                      <div class="col-md-3 form-group">
                         <label>Cliente: <span class="text-danger">*</span></label>
                         <div class="controls">
                           <input  type="hidden" name="id_status" value="1" class="form-control"/>
@@ -37,12 +37,25 @@
                         </div>
                       </div>
                       <div class="col-md-3 form-group">
-                        <label>Vencimento <span class="text-danger">*</span></label>
+                        <label>Números de Meses<span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
                               autocomplete="off"
-                              type="date"
+                              type="number"
                               name="contract_expiration"
+                              class="form-control"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório"
+                            />
+                        </div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>Dia Vencimento<span class="text-danger">*</span></label>
+                        <div class="controls">
+                            <input
+                              autocomplete="off"
+                              type="number"
+                              name="contract_expiration_day"
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"

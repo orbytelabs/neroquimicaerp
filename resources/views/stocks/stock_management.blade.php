@@ -27,7 +27,7 @@
                         <h4 class="card-title">Gerencia de estoque</h4>
                     </div>
                 <form autocomplete="off" class="mt-4" novalidate id="form-product_stock">
-                  @csrf
+                @csrf
                     <div class="row mb-3">   
                         <div class="col-md-4 form-group">
                             <label>Estoque<span class="text-danger"></span></label>
@@ -44,7 +44,7 @@
                         </div>
                     </div>
                     </form>
-                        <table id="list-show-product" class="table table-bordered nowrap display">
+                        <table id="list-show-product" class="table table-striped" style="width:100%">
                             <thead>
                             <tr id="tr-stock-product">
                                 <th>#</th>
@@ -146,97 +146,63 @@
           }
         });
 
-        $("#select-id_stock").on('change', function(){
-
-            var $id = $(this).val();
-            $.ajax({
-              url : "/stock_product/listShowProduct",
-                type : 'post',
-                data : $("#form-product_stock").serialize(),
-                beforeSend : function(){
-                  // chamar loading.
-              }
-            })
-            .done(function(data){
-              console.log(data);
-              listStocks(data);
-            })
-            .fail(function(jqXHR, textStatus, msg){
-                // chamar função de erro
-                errormsg();
-            });
-        });
 
       });
-
-      function listStocks(data){
-
-          $("#div-new-stock_product").html("");
-          var html = "";
-          $("#table-body").html(html);
-          count = 0;
-          $("#list-show-product").DataTable( {
-            processing: true,
-            serverSide: true,
-            autoWidth: true,
-            "dom": '<"pull-right"f><"pull-left"l>tip',
-            "language": {
-                "lengthMenu": "Exibindo _MENU_ registros por página",
-                "zeroRecords": "Nenhum registro",
-                "info": "Exibindo a página _PAGE_ de _PAGES_",
-                "infoEmpty": "Nenhum registro",
-                "infoFiltered": "(Exibindo _MAX_ resultados)",
-                "sSearch":       	"Pesquisar",
-                "oPaginate": {
-                    "sFirst":    	"Primeira",
-                    "sPrevious": 	"<",
-                    "sNext":     	">",
-                    "sLast":     	"Ult  ima"
-                },
-            }
-
-          $.each(data, function(idx, value){
-            console.log(value);
-            var classe= (value['quantity'] == 0) ? 'stock-zero' : ( (value['quantity'] <= value['product_stock_low']) ? 'stock-low' : '');
-            var title= (value['quantity'] == 0) ? 'Sem estoque' : ( (value['quantity'] <= value['product_stock_low']) ? 'Estoque crítico' : '');
-            var quantity= (value['quantity'] == 0) ? 'Sem estoque' : ( (value['quantity'] <= value['product_stock_low']) ? 'Estoque crítico' : value['quantity']);
-
-            html += '<tr id="tr-stock-product-'+count+'">'
-
-                        +'<td class="col-md-1">'
-                            +'<input data-id="'+count+'" id="id_product-'+count+'" class="form-control" value="'+value['id_product']+'" disabled>'
-                        +'</td>'
-                        +'<td class="col-md-1">'
-                            +'<input data-id="'+count+'" id="sku_id-'+count+'"  class="form-control" value="'+value['product_sku']+'" disabled>'
-                        +'</td>'
-                        +'<td class="col-md-2">'
-                            +'<input data-id="'+count+'" id="product_name_id-'+count+'"  class="form-control" value="'+value['product_name']+'" title="'+value['product_name']+'" disabled>'
-                        +'</td>'
-                        +'<td class="col-md-2">'
-                            +'<input data-id="'+count+'" id="type_id-'+count+'"  class="form-control" value="'+value['product_type_name']+'" disabled>'
-                        +'</td>'
-                        +'<td class="col-md-2">'
-                            +'<input data-id="'+count+'" id="category_id-'+count+'"  class="form-control" value="'+value['product_category_name']+'" disabled>'
-                        +'</td>'
-                        +'<td class="col-md-2">'
-                            +'<input data-id="'+count+'" id="description-'+count+'" class="form-control" value="'+value['product_description']+'"  title="'+value['product_description']+'"  disabled>'
-                        +'</td>'
-                        +'<td class="col-md-1">'
-                            +'<input data-id="'+count+'" id="quantity-'+count+'" class="form-control '+ classe +'" value="'+quantity+'" title="'+title+'" disabled>'
-                        +'</td>'
-                        +'<td class="col-md-1">'
-                            +'<input data-id="'+count+'" id="active-'+count+'" class="form-control" value="'+(value['product_active']==1 ? 'Ativo' : 'Inativo' )+'" disabled>'
-                        +'</td>'
-                        
-                    +'</tr>'; 
-            count++;
-              
-          $("#table-body").append(html);
-              
+      
+      $("#select-id_stock").change(function(){
+          let ids= $(this).val();
+            if(ids.length> 0){
+              $('#list-show-product').DataTable().destroy();
+              setTimeout(() => {
+                    $('#list-show-product').DataTable( {
+                    processing: true,
+                    //serverSide: true,
+                    autoWidth: true,
+                    "dom": '<"pull-right"f><"pull-left"l>tip',
+                    "language": {
+                          "lengthMenu": "Exibindo _MENU_ registros por página",
+                          "zeroRecords": "Nenhum registro",
+                          "info": "Exibindo a página _PAGE_ de _PAGES_",
+                          "infoEmpty": "Nenhum registro",
+                          "infoFiltered": "(Exibindo _MAX_ resultados)",
+                          "sSearch":       	"Pesquisar",
+                          "oPaginate": {
+                              "sFirst":    	"Primeira",
+                              "sPrevious": 	"<",
+                              "sNext":     	">",
+                              "sLast":     	"Ultima"
+                          },
+                    },
+                      ajax: {
+                        url: "{{route('stock_product.listShowProduct')}}",
+                        dataSrc: 'data',
+                        type : 'post',
+                        data: {
+                          ids_stock: ids,
+                          _token: '{{csrf_token()}}',
+                        }
+                    },
+                      columns: [
+                          { data: 'id_product' },
+                          { data: 'product_sku' },
+                          { data: 'product_name' },
+                          { data: 'product_type_name' },
+                          { data: 'product_category_name' },
+                          { data: 'product_description' },
+                          { data: 'quantity' },
+                          { data: 'product_active', render: function(data){
+                            return (data == 0 ? "Inativo" : "Ativo");
+                          }},
+                      ]
+                });
+              },500);
+      
+          }
+          
         });
-      });
 
-      }
+
+      
         function openModalDeleteRequest(id_request_product){
           $("#modal-delete-request_product").modal('show');
           $("#modal-delete-request-product-id_request_product").val(id_request_product);

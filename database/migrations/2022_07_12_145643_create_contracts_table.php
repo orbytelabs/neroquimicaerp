@@ -18,7 +18,8 @@ return new class extends Migration
             
             $table->increments('id_contract');
             $table->datetime('contract_expiration');
-            $table->float('value_month_contract');
+            $table->integer('contract_expiration_day');
+            $table->float('value_month_contract')->nullable();
             $table->integer('id_status');
             $table->integer('id_client')->unsigned();
             

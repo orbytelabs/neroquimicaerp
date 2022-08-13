@@ -15,7 +15,6 @@
                 </a>
             </div>
           </div>
-         @csrf
          <table id="list-contracts" class="table table-striped table-responsive table-bordered nowrap display">
             <thead>
                <tr>
@@ -47,7 +46,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <form autocomplete="off" class="mt-4" novalidate id="form-renew-contract">
+              <form autocomplete="off" class="mt-4" method="post" enctype="multipart/form-data" novalidate id="form-renew-contract">
                   @csrf
                     <div class="mb-3 row">
                       <div class="col-md-5 form-group">
@@ -62,11 +61,11 @@
                         </div>
                       </div>
                       <div class="col-md-5 form-group">
-                        <label>Vencimento <span class="text-danger">*</span></label>
+                        <label>Números de Meses <span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
                               autocomplete="off"
-                              type="date"
+                              type="number"
                               name="contract_expiration"
                               class="form-control"
                               required
@@ -74,12 +73,12 @@
                             />
                       </div>
                     </div>
-                    <div class="row">
-                      <div class="col-md-8 mt-5 ml-auto"> 
-                        <label>Contrato PDF<span class="text-danger">*</span></label>
-                        <input id="renew-contract_file" type="file" name="contract_file" class="form-control"/>
+                      <div class="row">
+                        <div class="col-md-8 mt-5 ml-auto"> 
+                          <label>Contrato PDF<span class="text-danger">*</span></label>
+                          <input id="contract_file" type="file" name="contract_file" class="form-control"/>
+                        </div>
                       </div>
-                    </div>
                     </div>
             </div>
             <div class="modal-footer">
@@ -207,7 +206,9 @@
                   { data: 'name'},
                   { data: 'value_month_contract'},
                   { data: 'expiration_date'},
-                  { data: 'id_status'},
+                  { data: 'id_status', render: function(data){
+                    return data == 1 ? "Ativo" : "Inativo";
+                  }},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="/contracts/'+data.id_contract+'/edit" class="text-primary edit" title="Editar Contrato">'
@@ -232,42 +233,20 @@
           $("#modal-renew-contracts").modal('show');
           $("#modal-renew-contracts-id_contract").val(id_contract);
         }
-      
-      $("#renew-contract_file").change(function(){
-      
-      var id = $("#modal-renew-contracts-id_contract").val();
-      var arquivo= this.value;
-      var string='C:\\fakepath\\';
-      arquivo = arquivo.toString().replace(string,"");
-
-      var $form = document.getElementById("form-renew-contract")
-      $form = new FormData($form)
-
-      $.ajax({ // adicionar arquivo no banco de dados
-        url : "/contracts/newFile/"+id+"",
-        type : 'post',
-        data : $form,
-        contentType: false,
-        // cache: false,
-        processData: false,
-      })
-      .done(function(data){
-        // chamar função de acerto.
-        successmsg("Arquivo adicionado com sucesso!!!");
-      })
-      .fail(function(jqXHR, textStatus, msg){
-        // chamar função de erro
-        errormsg();
-      });
-    });
 
         function RenewContracts(){
+
           var id = $("#modal-renew-contracts-id_contract").val();
+          var $form = document.getElementById("form-renew-contract")
+          $form = new FormData($form)
 
           $.ajax({
             url : "/contracts/renew/"+id+"",
-            type : 'put',
-            data : $("#form-renew-contract").serialize(),
+            type : 'post',
+            data : $form,
+            contentType: false,
+            // cache: false,
+            processData: false,
             beforeSend : function(){
               // chamar loading.
             }

@@ -11,9 +11,66 @@
         </div>
          <div class="card-body">
                 <form autocomplete="off" class="mt-4" novalidate id="form-contract-expenses">
-                                     @csrf
-                                    <div class="mb-3 row">
-                                        <table id="list-expenses" class="table table-bordered nowrap display">
+                @csrf
+                <div class="mb-5 row">
+                    <div class="col-md-4 form-group">
+                      <label>Cliente <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                            autocomplete="off"
+                            type="text"
+                            name="id_client"
+                            id="id_client"
+                            class="form-control"
+                            value="{{$contracts->name}}"
+                            required
+                            data-validation-required-message="Esse campo é obrigatório"
+                            disabled
+                          />
+                      </div>
+                    </div>
+                    <div class="col-md-4 form-group">
+                      <label>Valor Mensal <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="value_month_contract"
+                          id="value_month_contract"
+                          class="form-control"
+                          value="{{$contracts->value_month_contract}}"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>Vencimento <span class="text-danger">*</span></label>
+                        <div class="controls">
+                            <input
+                              autocomplete="off"
+                              type="date"
+                              name="contract_expiration"
+                              value="{{date_format($contracts->contract_expiration, 'Y-m-d')}}"
+                              class="form-control"
+                              required
+                              data-validation-required-message="Esse campo é obrigatório"
+                              readonly
+                            />
+                        </div>
+                    </div>
+                </div>
+                    <div class="accordion" id="accordionExample">
+                        @for($i=1 ; $i <= $qty_months; $i++)
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading-">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{$i}}" aria-expanded="" aria-controls="collapseOne-{{$i}}">
+                                {{$i}}
+                                </button>
+                            </h2>
+                            <div id="collapse-{{$i}}" class="accordion-collapse collapse " aria-labelledby="heading-{{$i}}" data-bs-parent="#accordionExample-{{$i}}">
+                                <div class="accordion-body">
+                                            <table id="list-expenses-{{$i}}" class="table table-bordered nowrap display">
                                             <thead>
                                                     <tr>
                                                         <th class= "col-sm-3">Despesas</th>
@@ -21,28 +78,48 @@
                                                         <th class= "col-sm-2">Data</th>
                                                         <th class= "col-sm-2">Valor</th>
                                                         <th>
-                                                            <button type="button" id="buttonPlus" class="addProductlist" onclick="AddsProduct();"><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-clipboard-check'></i></button>
-                                                            <button type="button" id="buttonPlus" class="addProductlist" onclick="AddService();"><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-clipboard-account'></i></button>
+                                                            <button type="button" id="buttonPlus" class="addProductlist" onclick="AddsProduct({{$i}});"><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-clipboard-check'></i></button>
+                                                            <button type="button" id="buttonPlus" class="addProductlist" onclick="AddService({{$i}});"><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-clipboard-account'></i></button>
                                                         </th>
                                                     
                                                     </tr>
                                             </thead>
-                                            <tbody id="table-body">
-                                                    
+                                            <tbody id="table-body-{{$i}}">
+                                                @foreach($expenses as $expense)
+                                                    @if($expense['contract_expense_order'] == $i)
+                                                        @if($expense['id_product'])
+                                             <script>
+                                                    document.addEventListener("DOMContentLoaded", function(event) {
+                                                        AddsProduct("{{$i}}", "{{$expense['id_product']}}");
+                                                    });
+                                            </script>
+                                                        @else
+                                            <script>
+                                                    document.addEventListener("DOMContentLoaded", function(event) {
+                                                        AddService("{{$i}}","{{$expense['name_expense_service']}}");
+                                                    });
+                                            </script>
+                                                        @endif 
+                                                    @endif  
+                                                @endforeach
+                                           
 
                                             </tbody>
                                         </table>
-                                            <div class="text-xs-right mt-6">
-                                                <button type="submit" class="btn btn-info rounded-pill px-4">
-                                                    Salvar
-                                                </button>
-                                            </div>  
-                                            
-                                        
+                                </div>
+                            </div>
+                        </div>
+                    @endfor
+                    <div class="text-xs-right mt-5">
+                        <button type="submit" class="btn btn-info rounded-pill px-4">
+                            Salvar
+                        </button>
+                    </div>  
+               </div>
         </div>
-        
     </div>
 </div>
+
 </form>
 
 <!-- Modal delete Tipo de produto -->
@@ -149,87 +226,101 @@
           errormsg(msg);
     });
     }
-    $(function(){
-        order = 0;
-    });
+   // $(function(){
+       var order = 0;
+    //});
 
-    function AddsProduct(){
-      var html = "";
-                html +=  '<tr id="tr-service-product-'+order+'">' 
-                                +'<td class= "col-sm-3">' 
-                                    +'<select id="select-product-'+order+'" name="name_expense[]" class="form-control select-products" data-order="'+order+'" >'
-                                        +'<option selected>Selecionar</option>'
-                                    +'</select>'
-                                +' </td>'
-                                +'<td class= "col-sm-2"> '
-                                    +' <select id="select-batch-'+order+'" name="batch_expense[]" class="form-control select-batches batch-'+order+'" data-order="'+order+'" onchange="qtyBatch('+order+')">'
-                                        +'<option selected>Selecionar</option>'
-                                    +'</select>'
-                                +' </td>'
-                                +'<td class= "col-sm-1">'
-                                    +'<input type="text" readonly class="form-control-plaintext">'
-                                +'</td>'
-                                +'<td class= "col-sm-1">'
-                                    +'<input type="text" readonly class="form-control-plaintext">'
-                                +'</td>'
-                                +'<td>'
-                                    +'<a href="javascript:void(0)" onclick="openModalDeleteProductService('+order+')" class="text-danger delete ">'
-                                        +"<i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i>"
-                                    +'</a>'
-                                +'</td>'
-                            +' </tr>';
+    function AddsProduct(i=null, value=null){
 
-                $("#table-body").append(html);
+        if(i)
+        {
+            order++;
+                var html = "";
+                    html +=  '<tr id="tr-service-product-'+order+'">' 
+                                    +'<td class= "col-sm-3">' 
+                                        +'<select id="select-product-'+order+'" name="name_expense[]" class="form-control select-products" data-order="'+order+'" >'
+                                            +'<option>Selecionar</option>'
+                                        +'</select>'
+                                    +' </td>'
+                                    +'<td class= "col-sm-2"> '
+                                        +' <select id="select-batch-'+order+'" name="batch_expense[]" class="form-control select-batches batch-'+order+'" data-order="'+order+'" onchange="qtyBatch('+order+')">'
+                                            +'<option selected>Selecionar</option>'
+                                        +'</select>'
+                                    +' </td>'
+                                    +'<td class= "col-sm-1">'
+                                        +'<input type="text" readonly class="form-control-plaintext">'
+                                    +'</td>'
+                                    +'<td class= "col-sm-1">'
+                                        +'<input type="text" readonly class="form-control-plaintext">'
+                                    +'</td>'
+                                    +'<td>'
+                                        +'<a href="javascript:void(0)" onclick="openModalDeleteProductService('+order+')" class="text-danger delete ">'
+                                            +"<i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i>"
+                                        +'</a>'
+                                    +'</td>'
+                                +' </tr>';
 
-                $("#select-product-"+order).select2({
+                    $("#table-body-"+i).append(html);
+
+                    $("#select-product-"+order).select2({
+                        
+                            placeholder: 'Escolha um produto',
+                            ajax: {
+                            url: '/products/getFeedstock/',
+                            type: 'get',
+                            dataType: 'json',
+                            data:{'_token': "{{csrf_token()}}"},
+                            delay: 250,
+                            processResults: function (data) {
+                                return {
+                                results: $.map(data, function(obj) {
+                                    return { id: obj.id, text: obj.name };
+                                })
+                                };
+                            },
+                            cache: true
+                            }
+                    });
+                    if(value){
+                        setTimeout(() => {
+                            $("#select-product-"+order).val(value).trigger('change');
+                        }, 500);
+                    }
                     
-                        placeholder: 'Escolha um produto',
-                        ajax: {
-                        url: '/products/getFeedstock/',
-                        type: 'get',
-                        dataType: 'json',
-                        data:{'_token': "{{csrf_token()}}"},
-                        delay: 250,
-                        processResults: function (data) {
-                            return {
-                            results: $.map(data, function(obj) {
-                                return { id: obj.id, text: obj.name };
-                            })
-                            };
-                        },
-                        cache: true
-                        }
-                });
+                    $("#select-product-"+order).on('change', function(){
+                    $("#select-batch-"+order).select2();
 
-                $("#select-product-"+order).on('change', function(){
+                        $.ajax({
 
-                    $.ajax({
-
-                        url : "/services/getServiceFeedstock",
-                        type: 'get',
-                        data: {'_token': "{{csrf_token()}}"},
-                        beforeSend : function(){
-                            // chamar loading.
-                        }
-                    })
-                        .done(function(data){
-                            $("#medium-"+order).val(data['medium']).change();
-                            $("#unit-"+order).val(data['product_unit']).change();
+                            url : "/products/getFeedstock/",
+                            type: 'get',
+                            data: {'_token': "{{csrf_token()}}"},
+                            beforeSend : function(){
+                                // chamar loading.
+                            }
                         })
-                        .fail(function(jqXHR, textStatus, msg){
-                            // chamar função de erro
-                            errormsg();
-                        });
-        });
-      order++;
-      load_eventos();
+                            .done(function(data){
+                                $("#medium-"+order).val(data['medium']).change();
+                                $("#unit-"+order).val(data['product_unit']).change();
+                            })
+                            .fail(function(jqXHR, textStatus, msg){
+                                // chamar função de erro
+                                errormsg();
+                            });
+            });
+            load_eventos();
+        }
+ 
     }
 
-    function AddService(){
-      var html = "";
+    function AddService(i=null,servico=''){
+        if(i)
+        {
+            order++;
+            var html = "";
                 html +=  '<tr id="tr-service-'+order+'">' 
                                 +'<td class= "col-sm-3">'
-                                    +'<input type="text" class="form-control qtd qtd-'+order+'" aria-label="Nome do serviço" id="service-'+order+'" name="name_expense_service[]" aria-describedby="basic-addon1">'
+                                    +'<input type="text" value="'+servico+'" class="form-control qtd qtd-'+order+'" aria-label="Nome do serviço" id="service-'+order+'" name="name_expense_service[]" aria-describedby="basic-addon1">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
                                     +'<input type="text" readonly class="form-control-plaintext">'
@@ -247,10 +338,10 @@
                                 +'</td>'
                             +' </tr>';
 
-                $("#table-body").append(html);
+                $("#table-body-"+i).append(html);
 
-      order++;
-      load_eventos();
+                load_eventos(); 
+        }      
     }
 
 

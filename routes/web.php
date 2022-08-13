@@ -434,7 +434,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::match(["put", "patch"],"/{id_contract}",     ["as" => "contracts.update",   "uses" => "ContractsController@update", 'middleware'   =>  ['hasPermission']]);
         Route::get("{id}/billings",                         ["as" => "contracts.billings", "uses" => "ContractsController@billings", 'middleware'    =>  ['hasPermission']]);
         Route::post("/newFile/{id}",                        ["as" => "contracts.newFile", "uses" => "ContractsController@newFile"]); 
-        Route::put("/renew/{id}",                           ["as" => "contracts.renew", "uses" => "ContractsController@renewContract"]); 
+        Route::post("/renew/{id}",                           ["as" => "contracts.renew", "uses" => "ContractsController@renewContract"]); 
         Route::post("/billingsStore/{id}",                  ["as" => "contracts.billingsStore", "uses" => "ContractsController@billingsStore"]); 
         Route::put("/changeMainFile/{id}",                  ["as" => "contracts.changeMainFile", "uses" => "ContractsController@changeMainFile"]); 
     });

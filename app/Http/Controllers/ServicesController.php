@@ -18,10 +18,11 @@ class ServicesController extends Controller
     public function edit($id){
         // puxar os dados necessarios para retornar junta da tela de cadastro
         $services = Service::find($id);
-        $expenses = ServiceExpense::selectRaw('sys_service_expenses.* , sys_products.product_name as products')
-                                    ->join('sys_products', 'sys_service_expenses.id_product', '=', 'sys_products.id_product')
-                                    ->get()->toArray();
 
+        $expenses = ServiceExpense::selectRaw('sys_service_expenses.* , sys_products.product_name as products')
+                                    ->leftJoin('sys_products', 'sys_service_expenses.id_product', '=', 'sys_products.id_product')
+                                    ->where('id_service', $services->id_service)
+                                    ->get()->toArray();
         return view("services.edit", compact('services', 'expenses'));
     }
     
@@ -75,11 +76,14 @@ class ServicesController extends Controller
 
     public function list(Request $request){
         $services = Service::selectRaw('sys_services.id_service,sys_services.service_name, sum(se.service_expense_total) as total_coust, sys_services.service_inss, sys_services.service_taxes, sys_services.service_percentage, sys_services.service_description')
-                            ->selectRaw('sum(service_expense_total * service_percentage) as suggested_price')
+                            ->selectRaw('sum(
+                                    service_expense_total * service_percentage
+                                ) as suggested_price')
                             ->leftJoin('sys_service_expenses as se', 'sys_services.id_service', '=', 'se.id_service')
                             ->groupBy('sys_services.id_service', 'se.id_service')
                             ->get()
                             ->toArray();
+
         
         $table = [
             "draw" => $request->input('draw'),

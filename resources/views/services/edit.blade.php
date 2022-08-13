@@ -62,30 +62,54 @@
                                                     <th class= "col-sm-2">UN</th>
                                                     <th class= "col-sm-2">Preço</th>
                                                     <th class= "col-sm-2">Total</th>
-                                                    <th><button type="button" id="buttonPlus" class="btn btn-outline-dark addProductlist" onclick="AddService();">+</button></th>
+                                                    <th>
+                                                        <button type="button" id="buttonPlus" class="addProductlist" onclick="AddProduct();"><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-clipboard-check'></i></button>
+                                                        <button type="button" id="buttonPlus" class="addProductlist" onclick="AddService();"><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-clipboard-account'></i></button>
+                                                    </th>
                                                 </tr>
                                             </thead>
                                             <tbody id="table-body-service">
                                                 @foreach($expenses as $index => $data)
-
+                                                        @if (!$data['service_expense_name'] == "")  
                                                         <tr id="tr-services-expense-{{$index}}">
-                                                            
                                                                     <td>
-                                                                        <input type="text"  id="service-{{$index}}" name="service_expense_name[]" value="{{$data['service_expense_name']}}" class="form-control select-products">
+                                                                        <input type="text"  id="service-{{$index}}" name="service_expense_name[]" value="{{$data['service_expense_name']}}" class="form-control">
                                                                     </td>
                                                                     <td> 
-                                                                        <input type="number"  id="quantidade-{{$index}}"  value="{{$data['service_expense_qty']}}" name="service_expense_qty[]"class="form-control select-products" >
+                                                                        <input type="number"  id="quantidade-{{$index}}"  value="{{$data['service_expense_qty']}}" name="service_expense_qty[]"class="form-control" >
                                                                     </td>
                                                                     <td>
-                                                                        <input type="number" class="form-control" id="unit-{{$index}}"aria-label="Unidade" name ="service_expense_unit[]" value="{{$data['service_expense_unit']}}" aria-describedby="basic-addon1" >
+                                                                        <input type="text" class="form-control" id="unit-{{$index}}"aria-label="Unidade" name ="service_expense_unit[]" value="{{$data['service_expense_unit']}}" aria-describedby="basic-addon1" >
                                                                     </td>
                                                                     <td >
                                                                         <input type="number" class="form-control" aria-label="Preco media" id="totalMedium-{{$index}}" name="service_expense_medium[]" value="{{$data['service_expense_medium']}}" aria-describedby="basic-addon1" >
                                                                     </td>
                                                                     <td >
-                                                                        <input type="number" class="form-control" aria-label="Total" id="totalManual-{{$index}}" name="service_expense_total[]" value="{{$data['service_expense_total']}}" aria-describedby="basic-addon1" >
+                                                                        <input type="number" class="form-control" aria-label="Total" id="subtotal-{{$index}}" name="service_expense_total[]" value="{{$data['service_expense_total']}}" aria-describedby="basic-addon1" readonly>
                                                                     </td>
                                                         </tr>
+                                                        @elseif(!$data['products'] == "")
+                                                        <tr id="tr-services-products-{{$index}}">
+                                                            <td>
+                                                                <select id="select-products-{{$index}}" name="products[]" class="form-control select-products" multiple>
+                                                                        <option selected value="{{$data['id_product']}}">{{$data['products_name']}}</option>
+                                                                </select>
+                                                            </td>
+                                                            <td> 
+                                                                <input type="number"  id="quantidade-{{$index}}"  value="{{$data['service_expense_qty']}}" name="service_expense_qty[]"class="form-control" >
+                                                            </td>
+                                                            <td>
+                                                                <input type="text" class="form-control" id="unit-{{$index}}"aria-label="Unidade" name ="service_expense_unit[]" value="{{$data['service_expense_unit']}}" aria-describedby="basic-addon1" >
+                                                            </td>
+                                                            <td >
+                                                                <input type="number" class="form-control" aria-label="Preco media" id="totalMedium-{{$index}}" name="service_expense_medium[]" value="{{$data['service_expense_medium']}}" aria-describedby="basic-addon1" >
+                                                            </td>
+                                                            <td >
+                                                                <input type="number" class="form-control" aria-label="Total" id="subtotal-{{$index}}" name="service_expense_total[]" value="{{$data['service_expense_total']}}" aria-describedby="basic-addon1" readonly>
+                                                            </td>
+                                                        </tr>
+
+                                                        @endif
                                                     @endforeach
 
                                             </tbody>
@@ -122,7 +146,35 @@
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="deleteRow()" class="btn btn-danger font-medium">SIM</button>
+                <button type="button" onclick="deleteProductRow()" class="btn btn-danger font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<!-- Modal delete Serviços -->
+<div id="modal-delete-service" class="modal fade" tabindex="-1"
+    aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-delete-service-product-id_service">
+            <div class="modal-header modal-colored-header bg-danger text-white">
+                <h4 class="modal-title" id="danger-header-modalLabel">Deseja excluir o serviço da lista ?
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0">Cuidado</h5>
+                <p>Realmente deseja seguir com essa ação?.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="deleteServiceRow()" class="btn btn-danger font-medium">SIM</button>
             </div>
         </div>
         <!-- /.modal-content -->
@@ -208,7 +260,8 @@
     });
     }
     $(function(){
-        order = 0;
+
+        order = {{count($expenses)}};
 
         $(".select-products").select2({
         placeholder: 'Escolha um produto',
@@ -229,17 +282,18 @@
       });
     });
 
-    function AddsProduct(){
+
+
+    function AddProduct(){
       var html = "";
-            html = "";
                 html +=  '<tr id="tr-service-product-'+order+'">' 
                                 +'<td class= "col-sm-3">' 
-                                    +'<select id="select-product-'+order+'" name="products[]" class="form-control select-products" data-order="'+order+'" >'
+                                    +'<select id="select-product-'+order+'" name="products[]" class="form-control" data-order="'+order+'" >'
                                         +'<option selected>Selecionar</option>'
                                     +'</select>'
                                 +' </td>'
                                 +'<td class= "col-sm-1">'
-                                    +'<input type="number" class="form-control qtd qtd-'+order+'" aria-label="Quantidade" id="quantidade-'+order+'" name="stock_service_product_qty[]" aria-describedby="basic-addon1">'
+                                    +'<input type="number" class="form-control qtd qtd-'+order+'" aria-label="Quantidade" id="quantidade-'+order+'" name="stock_requisition_product_qty[]" aria-describedby="basic-addon1">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
                                     +'<input type="text" readonly class="form-control-plaintext unit"  value=""  id="unit-'+order+' value="" disabled>'
@@ -248,7 +302,7 @@
                                     +'<input type="number" readonly class="form-control-plaintext medium " value="" id="medium-'+order+'" disabled>'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="number" readonly class="form-control-plaintext total "  id="total-'+order+'" name="service_total_products[]" disabled>'
+                                    +'<input type="number" readonly class="form-control-plaintext subtotal"  id="subtotal-'+order+'" disabled>'
                                 +'</td>'
                                 +'<td>'
                                     +'<a href="javascript:void(0)" onclick="openModalDeleteProductService('+order+')" class="text-danger delete ">'
@@ -257,49 +311,31 @@
                                 +'</td>'
                             +' </tr>';
 
-                $("#table-body").append(html);
-
+                $("#table-body-service").append(html);
+                
                 $("#select-product-"+order).select2({
                     
-                        placeholder: 'Escolha um produto',
-                        ajax: {
-                        url: "/services/getServiceFeedstock",
-                        type: 'get',
-                        dataType: 'json',
-                        data:{'_token': "{{csrf_token()}}"},
-                        delay: 250,
-                        processResults: function (data) {
-                            return {
+                    placeholder: 'Escolha um produto',
+                    ajax: {
+                    url: '/products/getFeedstock/',
+                    type: 'get',
+                    dataType: 'json',
+                    data:{'_token': "{{csrf_token()}}"},
+                    delay: 250,
+                    processResults: function (data) {
+                        return {
                             results: $.map(data, function(obj) {
-                                return { id: obj.id, text: obj.name };
-                            })
-                            };
-                        },
-                        cache: true
-                        }
-                });
+                                        return { id: obj.id_product, text: obj.product_name };
+                                    })
+                        };
+                    },
+                    cache: true
+                    }
+            });
 
-                $("#select-product-"+order).on('change', function(){
 
-                    $.ajax({
-
-                        url : "/services/getServiceFeedstock",
-                        type: 'get',
-                        data: {'_token': "{{csrf_token()}}"},
-                        beforeSend : function(){
-                            // chamar loading.
-                        }
-                    })
-                        .done(function(data){
-                            $("#medium-"+order).val(data['medium']).change();
-                            $("#unit-"+order).val(data['product_unit']).change();
-                        })
-                        .fail(function(jqXHR, textStatus, msg){
-                            // chamar função de erro
-                            errormsg();
-                        });
-        });
       order++;
+      load_eventos();
     }
 
     function AddService(){
@@ -307,32 +343,40 @@
             html = "";
                 html +=  '<tr id="tr-service-'+order+'">' 
                                 +'<td class= "col-sm-3">'
-                                    +'<input type="text" class="form-control qtd qtd-'+order+'" aria-label="Nome do serviço" id="service-'+order+'" name="service_manual[]" aria-describedby="basic-addon1">'
+                                    +'<input type="text" class="form-control" aria-label="Nome do serviço" id="service-'+order+'" name="service_manual[]" aria-describedby="basic-addon1">'
                                 +'</td>'
                                 +'<td class= "col-sm-1">'
-                                    +'<input type="number" class="form-control qtd qtd-'+order+'" aria-label="Quantidade" id="service_qty-'+order+'" name="service_manual_qty[]" aria-describedby="basic-addon1">'
+                                    +'<input type="number" class="form-control qtd-service qtd-'+order+'" aria-label="Quantidade" id="service_qty-'+order+'" name="service_manual_qty[]" aria-describedby="basic-addon1">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
                                     +'<input type="text"  class="form-control unit-service"  name="unit_service_manual[]"  id="unit-service-'+order+'">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="number"  class="form-control" name="service_manual_value[]" id="service_value-'+order+'">'
+                                    +'<input type="number"  class="form-control service_value" name="service_manual_value[]" id="service_value-'+order+'">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="number"  class="form-control-plaintext total "  id="total-service'+order+'" name="service_manual_total[]" disabled>'
+                                    +'<input type="number"  class="form-control-plaintext total "  id="subtotal-'+order+'" name="service_manual_total[]" disabled>'
                                 +'</td>'
                                 +'<td>'
-                                    +'<a href="javascript:void(0)" onclick="openModalDeleteProduct-service('+order+')" class="text-danger delete ">'
+                                    +'<a href="javascript:void(0)" onclick="openModalDeleteservice('+order+')" class="text-danger delete ">'
                                         +"<i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i>"
                                     +'</a>'
                                 +'</td>'
                             +' </tr>';
 
                 $("#table-body-service").append(html);
+                
 
       order++;
+      load_eventos();
+
     }
 
+    function load_eventos(){
+        $(".service_value, .qtd-service").on("keyup change",function(e){
+            calcularSubtotal(this);
+        });
+    }
 
 
     function openModalDeleteProductService(id_service_product){
@@ -340,7 +384,7 @@
           $("#modal-delete-service-product-id_service_product").val(id_service_product);
         }
 
-    function deleteRow(){
+    function deleteProductRow(){
 
        id = $("#modal-delete-service-product-id_service_product").val();
         $("#modal-delete-service_product").modal('hide');
@@ -349,6 +393,41 @@
       
     }
 
+    function openModalDeleteservice(id_service){
+          $("#modal-delete-service").modal('show');
+          $("#modal-delete-service-product-id_service").val(id_service);
+        }
+
+    function deleteServiceRow(){
+
+        id = $("#modal-delete-service-product-id_service").val();
+        $("#modal-delete-service").modal('hide');
+
+        $("#tr-service-"+id).remove();
+
+    }
+    function removeCifrao(val='R$ 0,00'){
+        return val.toString().replace('R$','').replace(',','.').replace(' ','');
+    }
+    function calcularSubtotal(ele){
+        let ordem = $(ele).data("ordem");
+        var preco= $("#service_value-"+ordem).val();
+        var qtd= $("#service_qty-"+ordem).val();
+        
+
+       $("#subtotal-"+ordem).val(removeCifrao(Moeda(preco * qtd)));
+    }
+    
+    function Moeda(val=0,cifrao=true){
+        //val= parseFloat(val).toFixed(2);
+       // val= parseFloat(val);
+        if(cifrao){
+            return val.toLocaleString('pt-br',{style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2});
+        }else{
+            //sem R$
+            return val.toLocaleString('pt-br', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        } 
+    }
 </script>
 
 @endpush

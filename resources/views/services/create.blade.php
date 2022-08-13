@@ -227,7 +227,7 @@
       var html = "";
                 html +=  '<tr id="tr-service-product-'+order+'">' 
                                 +'<td class= "col-sm-3">' 
-                                    +'<select id="select-product-'+order+'" name="products[]" class="form-control select-products" data-order="'+order+'" >'
+                                    +'<select id="select-product-'+order+'" name="products[]" class="form-control" data-order="'+order+'" >'
                                         +'<option selected>Selecionar</option>'
                                     +'</select>'
                                 +' </td>'

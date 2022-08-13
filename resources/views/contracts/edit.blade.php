@@ -55,6 +55,7 @@
                               class="form-control"
                               required
                               data-validation-required-message="Esse campo é obrigatório"
+                              readonly
                             />
                         </div>
                     </div>

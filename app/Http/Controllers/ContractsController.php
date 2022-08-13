@@ -9,6 +9,7 @@ use App\Models\Contract;
 use App\Models\ContractFile;
 use App\Models\ContractExpense;
 use App\Models\Clients;
+use DateTime;
 
 class ContractsController extends Controller
 {
@@ -21,13 +22,20 @@ class ContractsController extends Controller
     {
         return view('contracts.index');
     }
-    public function billings($id_contact)
+    public function billings($id_contract)
     {
         $contracts = Contract::selectRaw('sys_contracts.id_contract,sys_contracts.value_month_contract,sys_contracts.contract_expiration, sys_clients.client_name as name')
         ->join('sys_clients', 'sys_clients.id_client', '=', 'sys_contracts.id_client')
-        ->where('id_contract', $id_contact)->first();
+        ->where('id_contract', $id_contract)->first();
 
-        return view('contracts.billings',  compact('contracts'));
+
+        $input = DateTime::createFromFormat('Y-m-d H:i:s', $contracts->contract_expiration);
+        $out = new DateTime();
+        $qty_months = $input->diff($out)->m;
+
+        $expenses = ContractExpense::where('id_contract', $contracts->id_contract)->get()->toArray();
+
+        return view('contracts.billings',  compact('contracts', 'qty_months', 'expenses'));
 
     }
     public function edit($id_contract){
@@ -90,11 +98,12 @@ class ContractsController extends Controller
     public function store(Request $request){
 
         $contracts = $request->all();
-
         //verificar se prencheu os campos
         $client = Clients::find($contracts['id_client']);
+         //Data de contrato
+         $contracts['contract_expiration'] = date('Y-m-d H:i:s', strtotime("+".$contracts['contract_expiration']." months",strtotime(date('Y-m-d H:i:s'))));
          // subir contrato
-        if($request->hasFile('contract_file')){
+         if($request->hasFile('contract_file')){
             $file = $request->file('contract_file');
             $new_name = $client['id_client'].'-'. $this->removeCaracterEspecial($client['client_name']).'-'.$contracts['contract_expiration'].'-'.substr(md5(date('Y-m-d H:i:s')), 0, 5).'.pdf';
             $destinationPath = public_path().'/uploads/contracts';
@@ -122,13 +131,12 @@ class ContractsController extends Controller
         $contracts = $request->all();
         $contract = Contract::find($id_contract);
         
-        try{
-            //q$contract_file->update($arquivos);
-            $contract->update($contracts);
-        }
-        catch(Exception $e){
-            return false;
-        }
+            try{
+                $contract->update($contracts);
+             }
+            catch(Exception $e){
+                return false;
+            }
 
         return view("contracts.index");
     }
@@ -137,20 +145,39 @@ class ContractsController extends Controller
 
         $contracts = $request->all();
         $contract = Contract::find($id_contract);
+        $client  = Clients::find($contract->id_client);
         $mouth_value = $contract->value_month_contract;
 
-        try{
-            if(!$contracts['value_month_contract']){
 
-                $contracts['value_month_contract'] = $mouth_value;
+
+        if($request->hasFile('contract_file')){
+            $file = $request->file('contract_file');
+            $new_name = $client['id_client'].'-'. $this->removeCaracterEspecial($client['client_name']).'-'.$contracts['contract_expiration'].'-'.substr(md5(date('Y-m-d H:i:s')), 0, 5).'.pdf';
+            $destinationPath = public_path().'/uploads/contracts';
+            $file->move($destinationPath, $new_name);
+        }
+            try{
+
+                if($request->hasFile('contract_file')){
+                    ContractFile::create([
+                        'id_contract' => $contract->id_contract,
+                        'contract_file' => $new_name,
+                        'status' => 1,
+                    ]);
+                }
+                if($contracts['value_month_contract']){
+
+                    $contracts['value_month_contract'] = $mouth_value;
+                }
+                if($contracts['contract_expiration']){
+                    
+                    $contracts['contract_expiration'] = date('Y-m-d H:i:s', strtotime("+".$contracts['contract_expiration']." months",strtotime($contract->contract_expiration)));
+                }
+                $contract->update($contracts);
             }
-
-            $contract->update($contracts);
-
-        }
-        catch(Exception $e){
-            return false;
-        }
+            catch(Exception $e){
+                return false;
+            }
 
         return view("contracts.index");
     }
