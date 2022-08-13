@@ -14,7 +14,7 @@
     <div class="card mx-2">
       <div class="card-body">
         <div class="d-flex no-block align-items-center mb-4">
-          <h4 class="card-title">Solicitar Produção</h4>
+          <h4 class="card-title">Gerar NF</h4>
         </div>
         <div class="row">
             <form autocomplete="off" class="mt-4" novalidate id="form-generate_nf">
@@ -56,48 +56,6 @@
                         <select id="sale_delivery_method" name="sale_delivery_method" required data-validation-required-message="Esse campo é obrigatório" class="form-control select2" required data-validation-required-message="Esse campo é obrigatório">
                             <option {{$sale->sale_delivery_method == 1 ? 'selected' : ''}} value="1"> Frete FOP</option>
                             <option {{$sale->sale_delivery_method == 2 ? 'selected' : ''}} value="2">Frete CIF</option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-8 mb-2">
-                        <label>CST ICMS<span class="text-danger"></span></label>
-                        <select id="icms_situation" name="icms_situation" required data-validation-required-message="Esse campo é obrigatório" class="form-control select2" required data-validation-required-message="Esse campo é obrigatório">
-                            <option value="00">Tributada integralmente</option>
-                            <option value="01">Tributada pelo Simples Nacional sem permissão de crédito</option>
-                            <option value="10">Tributada com ICMS devido por substituição tributária, relativo às operações e prestações subsequentes</option>
-                            <option value="11">Tributada pelo Simples Nacional sem permissão de crédito e com ICMS devido por substituição tributária relativo às operações e prestações subsequentes</option>
-                            <option value="12">Tributada com ICMS devido por substituição tributária relativo às operações e prestações antecedentes</option>
-                            <option value="13">Tributada com ICMS devido por substituição tributária relativo às operações e prestações concomitantes</option>
-                            <option value="14">Tributada pelo Simples Nacional sem permissão de crédito e com ICMS devido por substituição tributária relativo às operações e prestações concomitantes</option>
-                            <option value="20">Tributada com redução de base de cálculo ou redução do imposto</option>
-                            <option value="21">Tributada pelo Simples Nacional com redução do imposto e sem permissão de crédito</option>
-                            <option value="30">Isenta ou não tributada com ICMS devido por substituição tributária</option>
-                            <option value="40">Isenta</option>
-                            <option value="41">Não tributada</option>
-                            <option value="50">Suspensão</option>
-                            <option value="51">Diferimento</option>
-                            <option value="52">Diferimento com ICMS devido por substituição tributária relativo às operações e prestações subsequentes</option>
-                            <option value="60">ICMS cobrado anteriormente por substituição tributária ou por antecipação com encerramento de tributação</option>
-                            <option value="70">Tributada com redução de base de cálculo ou redução do imposto e com ICMS devido por substituição tributária relativo às operações e prestações subsequentes</option>
-                            <option value="71">Tributada pelo Simples Nacional com redução do imposto, sem permissão de crédito e com ICMS devido por substituição tributária relativo às operações e prestações subsequentes</option>
-                            <option value="72">Tributada com redução de base de cálculo ou com redução do imposto e com ICMS devido por substituição tributária relativo às operações e prestações antecedentes</option>
-                            <option value="73">Tributada pelo Simples Nacional com redução do imposto, sem permissão de crédito e com ICMS devido por substituição tributária relativo às operações e prestações antecedentes</option>
-                            <option value="74">Tributada com redução de base de cálculo ou com redução do imposto e com ICMS devido por substituição tributária relativo às operações e prestações concomitantes</option>
-                            <option value="75">Tributada pelo Simples Nacional com redução do imposto, sem permissão de crédito e com ICMS devido por substituição tributária relativo às operações e prestações concomitantes</option>
-                            <option value="90">Outras</option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-4 mb-2">
-                        <label>IPI ICMS<span class="text-danger"></span></label>
-                        <select id="ipi_situation" name="ipi_situation" required data-validation-required-message="Esse campo é obrigatório" class="form-control select2" required data-validation-required-message="Esse campo é obrigatório">
-                            <option value="50">Saída Tributada</option>
-                            <option value="51">Saída Tributável com Alíquota Zero</option>
-                            <option value="52">Saída Isenta</option>
-                            <option value="53">Saída Não-Tributada</option>
-                            <option value="54">Saída Imune</option>
-                            <option value="55">Saída com Suspensão</option>
-                            <option value="99">Outras Saídas</option>
                         </select>
                     </div>
 
@@ -204,7 +162,7 @@
                             Voltar
                         </button>
                     </a>
-                    <a href="{{route('sales.mirrorNF')}}" onclick="mirrorNF()" class="btn btn-info rounded-pill px-4">Ver espelho da NF</a>
+                    <a href="{{route('sales.mirrorNF', $sale->id_sale)}}" target="_blank" onclick="mirrorNF()" class="btn btn-info rounded-pill px-4">Ver espelho da NF</a>
                     <button type="submit" id="generateNF" class="btn btn-info rounded-pill px-4">Gerar NF</button>
                 </div>
             </form>

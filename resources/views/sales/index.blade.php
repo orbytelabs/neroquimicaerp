@@ -21,7 +21,6 @@
                                     <th>Nª da ordem</th>
                                     <th>Nª da NF</th>
                                     <th>Cliente</th>
-                                    <th>Telefone</th>
                                     <th>Data Venda</th>
                                     <th>Data NF</th>
                                     <th>Valor Total</th>
@@ -107,6 +106,44 @@
 </div>
 <!-- /.modal -->
 
+<!-- modal gerar boleto -->
+<div id="modal-generate-billet" class="modal fade" tabindex="-1" aria-labelledby="info-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+          <form id="form-generate-billet">
+            @csrf
+            <input type="hidden" id="modal-generate-billet-id_sale">
+            <div class="modal-header modal-colored-header bg-info text-white">
+              <h4 class="modal-title" id="info-header-modalLabel">Gerar Boleto</h4>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0">Atenção</h5>
+                <p>Por favor escolha a conta bancaria e o titulo do boleto.</p>
+                <div class="row">
+                  <div class="col-md-4">
+                    <label>Titulo</label>
+                    <input class="form-control" id="billet_title" name="title">
+                  </div>
+                  <div class="col-md-8">
+                    <label>Conta Bancaria</label>
+                    <select class="form-control select2" id="bank_id" name="bank_id">
+                      
+                    </select>
+                  </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn text-secondary btn-light-secondary" data-bs-dismiss="modal">VOLTAR</button>
+              <button type="button" onclick="generateBillet()" class="btn btn-info font-medium">SIM</button>
+            </div>
+          </form>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
 
 @endsection
 @push('scripts')
@@ -142,6 +179,42 @@
 <script>
         $(function(){
           listSales();  
+
+          $("#bank_id").select2({
+            placeholder: 'Escolha um conta bancaria',
+            ajax: {
+              url: '{{route("bank_accounts.getBank")}}',
+              type: 'get',
+              dataType: 'json',
+              delay: 250,
+              processResults: function (data) {
+                return {
+                  results: $.map(data, function(obj) {
+                    return { id: obj.id, text: obj.name };
+                  })
+                };
+              },
+              cache: true
+            }
+          });
+
+          $("#bank_id").on('change', function(){
+            var $id = $(this).val();
+
+            $.ajax({
+              url : "/bank_accounts/"+$id+"/show",
+              type : 'get',
+              data : $("#form-generate-billet").serialize(),
+            })
+            .done(function(data){
+              // chamar função de acerto.
+              console.log(data);
+            })
+            .fail(function(jqXHR, textStatus, msg){
+              // chamar função de erro
+              errormsg();
+            });
+          });
         });
 
         function listSales(){
@@ -172,7 +245,6 @@
                   { data: 'sale_code', name: 'sale_code'},
                   { data: 'sale_invoice_code', name: 'sale_invoice_code'},
                   { data: 'client_name', name: 'client_name'},
-                  { data: 'client_contact_phone', name: 'client_contact_phone'},
                   { data: 'c_sale_date', name: 'DATE_FORMAT(sale_date, "%d/%m/%Y")'},
                   { data: 'sale_invoice_date', name: 'DATE_FORMAT(si.created_at, "%d/%m/%Y")'},
                   { data: 'total_selling', name: 'sum(sale_product_quantity * sale_product_sale_price)', render: function(data){
@@ -218,6 +290,12 @@
                                     +'</a>';
                             }
 
+                            if(data.sale_status == 'Aguardando Emissão Boleto'){
+                              html += '<a href="javascript:void();" onclick="openModalBoleto('+data.id_sale+');" class="dropdown-item text-secondary">'
+                                      +'<i class="mdi mdi-file"></i> Gerar Boleto'
+                                    +'</a>';
+                            }
+
                             if(data.sale_invoice_pdf && !data.sale_invoice_cancel_code){
                               html += '<a href="'+data.sale_invoice_pdf+'" target="_blank" class="dropdown-item text-primary">'
                                       +'<i class="mdi mdi-magnify"></i> PDF Nota Fiscal'
@@ -234,7 +312,7 @@
                               html += '<a href="javascript:void();" onclick="cancelNF('+data.id_sale+')" class="dropdown-item text-danger">'
                                         +'<i class="mdi mdi-close-circle-outline"></i> Cancelar Nota Fiscal'
                                       +'</a>'
-                                      +'<a href="sales/'+data.id_sale+'/correctionNF" class="dropdown-item text-success">'
+                                      +'<a href="sales/'+data.id_sale+'/editNF" class="dropdown-item text-success">'
                                         +'<i class="mdi mdi-border-color"></i> Emitir Carta de Correção'
                                       +'</a>';
                             }
@@ -252,20 +330,52 @@
                               }
                             }
 
-                            /*if(data.sale_invoice_correction_code){
-                              html += '<a href="javascript:void();" onclick="openModalStartShipping('+data.id_sale+')" class="dropdown-item text-primary">'
-                                        +'<i class="mdi mdi-magnify"></i> Consultar Carta de Correção'
+                            var invoice_correction = $.parseJSON(data.invoice_correction);
+                            
+                            $.each(invoice_correction, function(index, value){
+                              if(value.id != null){
+                                html += '<a href="sales/'+value.id+'/consultCorrectionNF" class="dropdown-item text-primary">'
+                                        +'<i class="mdi mdi-magnify"></i> Carta de Correção '+pad(value.number, 3)
                                       +'</a>'
-                                      +'<a href="javascript:void();" onclick="openModalStartShipping('+data.id_sale+')" class="dropdown-item text-primary">'
-                                        +'<i class="mdi mdi-magnify"></i> Consultar XML da Carta de Correção'
+                                      +'<a href="sales/'+value.id+'/consultXMLCorrectionNF" class="dropdown-item text-primary">'
+                                        +'<i class="mdi mdi-magnify"></i> XML Carta de Correção '+pad(value.number, 3)
                                       +'</a>'
-                            }*/
+                              }
+                            });
                           }
                           html += '</div>'
                                 +'</div>'
                     return html;
                   }},
               ]
+          });
+        }
+
+        function pad (str, max) {
+          str = str.toString();
+          return str.length < max ? pad("0" + str, max) : str;
+        }
+
+        function openModalBoleto(id){
+          $("#modal-generate-billet").modal('show');
+          $("#modal-generate-billet-id_sale").val(id); 
+        }
+
+        function generateBillet(){
+          var $id = $("#modal-generate-billet-id_sale").val();
+          $.ajax({
+            url : "/sales/"+$id+"/generateBillet",
+            type : 'post',
+            data : $("#form-generate-billet").serialize(),
+          })
+          .done(function(msg){
+            // chamar função de acerto.
+            successmsg("Boleto gerado com sucesso");
+            $("#modal-generate-billet").modal('hide');
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
           });
         }
 

@@ -22,6 +22,8 @@ class CompanyController extends Controller
         $company = Company::find($id);
         $input = $request->all();
         //$input['client_cep'] =  str_replace("-", "", $input['client_cep']);
+        $input['company_address'] = $input['company_street'].', '.$input['company_number'].
+        ' - '.$input['company_district'].', '.$input['company_city'].' - '.$input['company_state'];
 
         
         try{

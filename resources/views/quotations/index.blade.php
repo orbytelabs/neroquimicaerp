@@ -49,7 +49,7 @@
         <div class="modal-content">
             <input type="hidden" id="modal-delete-quotation-id_quotation">
             <div class="modal-header modal-colored-header bg-danger text-white">
-                <h4 class="modal-title" id="danger-header-modalLabel">Deletar Usuario
+                <h4 class="modal-title" id="danger-header-modalLabel">Deletar Cotação
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -74,12 +74,12 @@
 
 
 <!-- Modal start order selling -->
-<div id="modal-start_order-quotation" class="modal fade" tabindex="-1" aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+<div id="modal-start_order-quotation" class="modal fade" tabindex="-1" aria-labelledby="warning-header-modalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
       
-      <div class="modal-header modal-colored-header bg-danger text-white">
-        <h4 class="modal-title" id="danger-header-modalLabel">Deletar Usuario</h4>
+      <div class="modal-header modal-colored-header bg-warning text-white">
+        <h4 class="modal-title" id="warning-header-modalLabel">Gerar Ordem de Venda</h4>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
@@ -113,7 +113,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn text-secondary btn-light-secondary" data-bs-dismiss="modal">VOLTAR</button>
-        <button type="button" onclick="startOrder()" class="btn btn-danger font-medium">SIM</button>
+        <button type="button" onclick="startOrder()" class="btn btn-warning font-medium">SIM</button>
       </div>
     </div>
     <!-- /.modal-content -->

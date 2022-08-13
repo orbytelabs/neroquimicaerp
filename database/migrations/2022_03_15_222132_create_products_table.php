@@ -26,6 +26,9 @@ return new class extends Migration
             $table->string('product_unit', 6);
             $table->integer('product_active');
             $table->float('product_ipi', 21, 2)->nullable();
+            
+            $table->integer('product_pis')->unsigned();
+            $table->integer('product_cfop')->unsigned();
 
             $table->foreign('id_product_type')->references('id_product_type')->on('sys_product_types')->onDelete('restrict')->onUpdate('restrict');
             $table->foreign('id_product_category')->references('id_product_category')->on('sys_product_categorys')->onDelete('restrict')->onUpdate('restrict');

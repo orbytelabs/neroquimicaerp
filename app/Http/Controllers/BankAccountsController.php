@@ -16,8 +16,12 @@ class BankAccountsController extends Controller
 
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de contas bancarias (possivelmente um datatable)
-        $accounts = BankAccounts::all();
-        return view("banks_accounts.index", compact('accounts')); // retornar para a index de BanckAccounts
+        $accounts = BankAccounts::selectRaw('sys_bank_accounts.*, sum(bt.bank_account_transation_value) as total')
+        ->leftJoin('bank_account_transations as bt', 'sys_bank_accounts.id_bank_account', '=', 'bt.id_bank_account')
+        ->groupBy('sys_bank_accounts.id_bank_account')
+        ->get()->toArray();
+        
+        return view("banks_accounts.index", compact('accounts')); // retornar para a index de BankAccounts
     }
 
     public function create(){
@@ -73,5 +77,21 @@ class BankAccountsController extends Controller
         }
 
         //return view('banks_accounts.delete');
+    }
+
+    public function getBank(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = BankAccounts::selectRaw('id_bank_account as id, bank_account_name as name')
+        ->whereRaw('bank_account_name like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
+    }
+
+    public function show($id){
+        return BankAccounts::find($id);
     }
 }

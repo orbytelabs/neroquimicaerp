@@ -2658,12 +2658,12 @@ function locale(localeCode, newFcOptions) {
 exports.locale = locale;
 // Returns moment's internal locale data. If doesn't exist, returns English.
 function getMomentLocaleData(localeCode) {
-    return moment.localeData(localeCode) || moment.localeData('en');
+    return moment.localeData(localeCode) || moment.localeData('pt');
 }
 exports.getMomentLocaleData = getMomentLocaleData;
 // Initialize English by forcing computation of moment-derived options.
 // Also, sets it as the default.
-locale('en', options_1.englishDefaults);
+locale('pt', options_1.englishDefaults);
 
 
 /***/ }),
@@ -2706,21 +2706,21 @@ exports.globalDefaults = {
     timezone: false,
     // allDayDefault: undefined,
     // locale
-    locale: null,
+    locale: 'pt',
     isRTL: false,
     buttonText: {
         prev: 'prev',
         next: 'next',
-        prevYear: 'prev year',
-        nextYear: 'next year',
-        year: 'year',
-        today: 'today',
-        month: 'month',
-        week: 'week',
-        day: 'day'
+        prevYear: 'Voltar ano',
+        nextYear: 'Avançar ano',
+        year: 'Ano',
+        today: 'Hoje',
+        month: 'Mês',
+        week: 'Semana',
+        day: 'Dia'
     },
     // buttonIcons: null,
-    allDayText: 'all-day',
+    allDayText: 'Dia Todo',
     // allows setting a min-height to the event segment to prevent short events overlapping each other
     agendaEventMinHeight: 0,
     // jquery-ui theming
@@ -2737,7 +2737,7 @@ exports.globalDefaults = {
     eventOrder: 'title',
     // eventRenderWait: null,
     eventLimit: false,
-    eventLimitText: 'more',
+    eventLimitText: 'Ver Mais',
     eventLimitClick: 'popover',
     dayPopoverFormat: 'LL',
     handleWindowResize: true,
@@ -3878,6 +3878,7 @@ var View = /** @class */ (function (_super) {
     /* Event Drag-n-Drop
     ------------------------------------------------------------------------------------------------------------------*/
     View.prototype.reportEventDrop = function (eventInstance, eventMutation, el, ev) {
+        successmsg('Você arrastou um item')  
         var eventManager = this.calendar.eventManager;
         var undoFunc = eventManager.mutateEventsWithId(eventInstance.def.id, eventMutation);
         var dateMutation = eventMutation.dateMutation;
@@ -4585,8 +4586,8 @@ moment_ext_1.newMomentProto.toISOString = function () {
     return moment_ext_1.oldMomentProto.toISOString.apply(this, arguments);
 };
 function englishMoment(mom) {
-    if (mom.locale() !== 'en') {
-        return mom.clone().locale('en');
+    if (mom.locale() !== 'pt') {
+        return mom.clone().locale('pt');
     }
     return mom;
 }
@@ -14465,16 +14466,16 @@ var DayGridEventRenderer = /** @class */ (function (_super) {
         if (seg.isStart) {
             timeText = this.getTimeText(seg.footprint);
             if (timeText) {
-                timeHtml = '<span class="fc-time">' + util_1.htmlEscape(timeText) + '</span>';
+                // timeHtml = '<span class="fc-time">' + util_1.htmlEscape(timeText) + '</span>';
             }
         }
         titleHtml =
-            '<span class="fc-title">' +
+            '<span class="fc-time">' +
                 (util_1.htmlEscape(eventDef.title || '') || '&nbsp;') + // we always want one line of height
                 '</span>';
         return '<a class="' + classes.join(' ') + '"' +
             (eventDef.url ?
-                ' href="' + util_1.htmlEscape(eventDef.url) + '"' :
+                ' onclick=viewCashbook(' + util_1.htmlEscape(eventDef.url) + ')' :
                 '') +
             (skinCss ?
                 ' style="' + skinCss + '"' :

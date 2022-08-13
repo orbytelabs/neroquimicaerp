@@ -11,6 +11,7 @@ use App\Http\Controllers\MailModelsController;
 use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Controller;
 use App\Models\NotificationTypesUsers;
+use App\Models\StockUserAccess;
 use Auth;
 use DB;
 
@@ -86,6 +87,8 @@ class UserController extends Controller
             if(isset($input['user_notifications'])){
                 $user->notificationTypes()->attach($input['user_notifications']);
             }
+            
+            $user->stockAccess()->attach([1,2,3], ['stock_user_access_permission' => 3]);
 
             $users = NotificationTypesUsers::select('id_user')->where('notification_type', 1)->get()->toArray();
 
@@ -99,8 +102,9 @@ class UserController extends Controller
                 'created_by' => Auth::user()->id_user,
             ];
             
-            NotificationsController::generateNotifications($notification, $users);
-            MailModelsController::sendEmail($user->id_user, 1);
+            $notification = NotificationsController::generateNotifications($notification, $users);
+            MailModelsController::sendEmail($user->id_user, 1, $data = array(''));
+            
         }
         catch(Exception $e){
             DB::rollback();
@@ -247,7 +251,7 @@ class UserController extends Controller
 
         if($input['password'] === $input['co_password']){
             $input['password'] = bcrypt($input['password']);
-            
+                       
             try{
                 $user->update($input);
             }

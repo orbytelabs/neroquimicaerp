@@ -21,6 +21,8 @@ return new class extends Migration
             $table->string('sale_invoice_nature')->nullable();
             $table->float('sale_invoice_expenses', 21, 6)->nullable();
             $table->float('sale_invoice_weight', 21, 6)->nullable();
+            $table->float('sale_invoice_liquid_weight', 21, 6)->nullable();
+            
             $table->string('sale_invoice_nfe_key')->nullable();
             $table->string('sale_invoice_delivery_method')->nullable();
             $table->float('sale_invoice_volume', 21, 6)->nullable();
@@ -40,6 +42,7 @@ return new class extends Migration
 
             $table->integer('sale_invoice_cst_icms')->nullable();
             $table->integer('sale_invoice_cst_ipi')->nullable();
+            $table->integer('sale_invoice_type')->default(0);
 
             $table->string('sale_invoice_cancel_code')->nullable();
 

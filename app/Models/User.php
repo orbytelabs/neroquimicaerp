@@ -100,12 +100,17 @@ class User extends Authenticatable
 
         $perm = Routes::
         join('sys_users_access as ua', 'sys_routes.id_route', '=', 'ua.id_route')
+        ->leftJoin('sys_sub_routes as sr', 'sys_routes.id_route', '=', 'sr.id_route')
         ->where('id_user', Auth::user()->id_user)
         ->where(function($query) use ($route){
-            $query->where('route', $route)->orWhere('route', 'all');
+            $query->where('sys_routes.route', $route)
+            ->orWhere('sys_routes.route', 'all')
+            ->orWhere('sr.route', $route);
         })
         ->where(function($query) use ($method){
-            $query->where('route_method', $method)->orWhere('route_method', 'all');
+            $query->where('sys_routes.route_method', $method)
+            ->orWhere('sys_routes.route_method', 'all')
+            ->orWhere('sr.route_method', $method);
         })->exists();
 
         return $perm;

@@ -402,6 +402,7 @@
                             <li class="nav-small-cap">
                                 <i class="mdi mdi-dots-horizontal"></i>
                                 <span class="hide-menu">Apps</span>
+                            </li>
                            
 
                             <li class="nav-small-cap">
@@ -550,6 +551,20 @@
                                 </a>
                             </li>
 
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sales.indexNFSingle')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Nota Fiscal Avulsa</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sales.indexNFServices')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Nota Fiscal de Serviço</span>
+                                </a>
+                            </li>
+
                             <!-- 
                             <li class="sidebar-item">
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_request.index')}}" aria-expanded="false">
@@ -612,6 +627,13 @@
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('product_patrimony.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-briefcase"></i>
                                     <span class="hide-menu">Produtos Patrimoniados</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sped.create')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Gerar SPED</span>
                                 </a>
                             </li>
 
@@ -704,5 +726,30 @@
         <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
         <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
         <script src="{{url('/js/notification-toast.js')}}"></script>
+        <script>
+                $.ajax({
+                    url : "{{route('menu.generateMenu')}}",
+                    type : 'get',
+                    contentType: false,
+                    // cache: false,
+                    processData: false,
+                })
+                .done(function(msg){
+                    // chamar função de acerto.
+                    // successmsg("Menu carregado com sucesso!!!");
+                    console.log(msg['full']);
+                    if (typeof msg['full'] === 'undefined') {
+                        $('#sidebarnav').html(msg);
+                        item = document.getElementById(window.location.href.toString())
+                        item.classList.add("selected");
+                    }
+                })
+                .fail(function(jqXHR, textStatus, msg){
+                    // chamar função de erro
+                    $('.preloader').hide()
+                    errormsg();
+                });
+            
+        </script>
     </body>
 </html>

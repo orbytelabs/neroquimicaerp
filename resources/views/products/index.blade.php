@@ -109,10 +109,10 @@
 
     <script>
         $(function(){
-            listproducts();
+          listProducts();
         });
 
-        function listproducts(){
+        function listProducts(){
           $('#list-products').DataTable( {
               processing: true,
               //serverSide: true,
@@ -153,9 +153,6 @@
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="products/'+data.id_product+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
-                              +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteProduct('+data.id_product+')" class="text-danger delete ms-2">'
-                                +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
                   }},

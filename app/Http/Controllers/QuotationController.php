@@ -11,7 +11,6 @@ use App\Models\Production;
 use App\Models\ProductionProducts;
 use App\Models\Users;
 use App\Models\QuotationCheck;
-use App\Models\QuotationBillet;
 use Auth;
 
 class QuotationController extends Controller
@@ -148,13 +147,9 @@ class QuotationController extends Controller
         $count_terms = count(explode('/', $input['quotation_payment_terms']));
 
         if($method != $input['quotation_payment_method'] || $count != $count_terms){
-            $Quotation->billets()->delete();
 
-            if($input['quotation_payment_method'] == 3){
-                // Gerar boletos pela api
-                $Quotation->checks()->delete();
-            }
-            else if($input['quotation_payment_method'] != 4){
+            
+            if($input['quotation_payment_method'] != 6){
                 $Quotation->checks()->delete();
             }
         }
@@ -319,8 +314,7 @@ class QuotationController extends Controller
         $new_quotation->save();
 
         $checks = QuotationCheck::where('id_quotation', $id)->get();
-        $billet = QuotationBillet::where('id_quotation', $id)->get();
-        
+
         // cheques
         foreach($checks as $index => $data){
             $new_check = $data->replicate();
@@ -398,13 +392,8 @@ class QuotationController extends Controller
         $count_terms = count(explode('/', $input['quotation_payment_terms']));
 
         if($method != $input['quotation_payment_method'] || $count != $count_terms){
-            $Quotation->billets()->delete();
 
-            if($input['quotation_payment_method'] == 3){
-                // Gerar boletos pela api
-                $Quotation->checks()->delete();
-            }
-            else if($input['quotation_payment_method'] != 4){
+            if($input['quotation_payment_method'] != 6){
                 $Quotation->checks()->delete();
             }
         }

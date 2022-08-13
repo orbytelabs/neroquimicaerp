@@ -28,7 +28,7 @@
                     </div>
                   </div>
                   <div class="mb-3 row">
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-2 form-group">
                         <label>Agência<span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
@@ -51,6 +51,30 @@
                           class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
+                        />
+                        </div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>Codigo Bancario<span class="text-danger">*</span></label>
+                        <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="bank_account_code"
+                          class="form-control"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                        </div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>Carteira<span class="text-danger"></span></label>
+                        <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="bank_account_wallet"
+                          class="form-control"
                         />
                         </div>
                     </div>

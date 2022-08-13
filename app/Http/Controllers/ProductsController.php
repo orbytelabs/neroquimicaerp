@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Products;
 use App\Models\ProductTaxes;
+use App\Models\TaxIcms;
 use App\Http\Controllers\Controller;
 
 class ProductsController extends Controller
@@ -41,6 +42,7 @@ class ProductsController extends Controller
 
     public function store(Request $request){
         $input = $request->all();
+        $icms = TaxIcms::all();
         $input['product_active'] = isset($input['product_active']) && $input['product_active'] == 'on' ? true : false;
 
         try{
@@ -56,15 +58,13 @@ class ProductsController extends Controller
             }
 
             $product->stock()->attach($input['id_stock']);
-                
-            if(isset($input['product_tax_state'])){
-                foreach($input['product_tax_state'] as $index => $data){
-                    ProductTaxes::create([
-                        'id_product' => $product->id_product,
-                        'product_tax_state' => $data,
-                        'product_tax_value' => ($input['product_tax_value'][$index] != '' ? $input['product_tax_value'][$index] : 0),
-                    ]);
-                }
+            
+            foreach($icms as $index => $data){
+                ProductTaxes::create([
+                    'id_product' => $product->id_product,
+                    'product_tax_state' => $data->tax_icms_state,
+                    'product_tax_value' => $data->tax_icms_aliquot,
+                ]);
             }
         }
         catch(Exception $e){

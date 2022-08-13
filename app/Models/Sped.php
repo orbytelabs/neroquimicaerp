@@ -6,13 +6,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class QuotationBillet extends Model
+class Sped extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
-    public $table = 'sys_quotation_billet';
+    public $table = 'sys_sped';
 
-    protected $primaryKey = 'id_quotation_billet';
+    protected $primaryKey = 'id_sped';
 
     /**
      * The attributes that are mass assignable.
@@ -20,10 +20,10 @@ class QuotationBillet extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'quotation_billet_number',
-        'quotation_billet_value',
-        'quotation_billet_maxdate',
-        'id_quotation',
+        'sped_name',
+        'sped_block_k',
+        'id_user',
+        'sped_reference_date',
         'created_at',
         'updated_at',
     ];
@@ -34,10 +34,10 @@ class QuotationBillet extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'quotation_billet_number' => 'string',
-        'quotation_billet_value' => 'float',
-        'quotation_billet_maxdate' => 'datetime',
-        'id_quotation' => 'integer',
+        'sped_name' => 'string',
+        'sped_block_k' => 'integer',
+        'id_user' => 'integer',
+        'sped_reference_date' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

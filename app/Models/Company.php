@@ -36,6 +36,13 @@ class Company extends Model
         'company_pis',
         'company_irpj',
         'company_csll',
+        'company_cep',
+        'company_street',
+        'company_number',
+        'company_district',
+        'company_city',
+        'company_state',
+        'company_country',
     ];
 
     /**
@@ -57,5 +64,12 @@ class Company extends Model
         'company_pis' => 'integer',
         'company_irpj' => 'integer',
         'company_csll' => 'integer',
+        'company_cep' => 'string',
+        'company_street' => 'string',
+        'company_number' => 'integer',
+        'company_district' => 'string',
+        'company_city' => 'string',
+        'company_state' => 'string',
+        'company_country' => 'string',
     ];
 }

@@ -1,0 +1,113 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\CashbookRegisters;
+use App\Models\Cashbooks;
+use App\Models\Billets;
+use App\Models\Checks;
+use App\Models\BankAccountTransations;
+
+class CashbookRegisterController extends Controller
+{
+    //
+
+    public function index(){
+        // puxar os dados necessarios para retornar junta da tela de centro de custo (possivelmente um datatable)
+        return view("cashbook_register.index"); // retornar para a index de users
+    }
+
+    public function list(Request $request, $id){
+        $data = CashbookRegisters::selectRaw("sys_cashbook_registers.*, DATE_FORMAT(cashbook_register_paymentday, '%d/%m/%Y') as paymentday")
+                                    ->selectRaw('cashbook_title, bank_account_name')
+                                    ->join('sys_bank_accounts as ba', 'sys_cashbook_registers.id_bank_account', '=', 'ba.id_bank_account')
+                                    ->join('sys_cashbooks as c', 'sys_cashbook_registers.id_cashbook', '=', 'c.id_cashbook')
+                                    ->where('c.id_cashbook', $id);
+
+        $pre_data = $data->get()->toArray();
+        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
+
+        $table = [
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $data,
+        ];
+
+        return $table;
+    }
+
+    public function create(){
+        // puxar os dados necessarios para retornar junta da tela de cadastro
+        // provavelmente serao dados necessarios nos selects
+        return view("cashbook_register.create");
+    }
+
+    public function store(Request $request, $id){
+        $input = $request->all();
+        $input['id_cashbook'] = $id;
+
+        $total = CashbookRegisters::selectRaw('sum(cashbook_register_value) as total')
+        ->where('id_cashbook', $id)->first();
+
+        $Cashbooks = Cashbooks::find($id);
+        $rest = $Cashbooks->cashbook_value;
+        
+        if($input['type'] == 'check'){
+            $input['id_check'] = $input['id_document'];
+            $check = Checks::find($input['id_document']);
+            $check->check_status = 1;
+
+            $input['cashbook_register_value'] = $check->check_value;
+        }
+        else if($input['type'] == 'billet'){
+            $input['id_billet'] = $input['id_document'];
+            $billet = Billets::find($input['id_document']);
+            $billet->billet_status = 1;
+
+            $input['cashbook_register_value'] = $billet->billet_value;
+        }
+        else{
+            if($total->total != null)
+                $rest -= $total->total;
+
+            if($rest < $input['cashbook_register_value'])
+                $input['cashbook_register_value'] = $rest;
+        }
+        
+        try{
+            if($input['cashbook_register_value'] > 0){
+                $register = CashbookRegisters::create($input);
+
+                BankAccountTransations::create([
+                    'bank_account_transation_description' => 'Transação realizada no lançamento: '.$Cashbooks->cashbook_title,
+                    'bank_account_transation_date' => $input['cashbook_register_paymentday'],
+                    'bank_account_transation_value' => ($Cashbooks->cashbook_type == 1 ? $input['cashbook_register_value'] : ($input['cashbook_register_value'] * -1)),
+                    'bank_account_transation_type' => $Cashbooks->cashbook_type,
+                    'id_bank_account' => $input['id_bank_account'],
+                ]);
+
+                if($input['type'] == 'check')
+                    $check->save();
+                else if($input['type'] == 'billet')
+                    $billet->save();
+            }
+        }
+        catch(Exception $e){
+            return false;
+        }
+    }
+
+    public function destroy($cost_center_id){
+        $register = CashbookRegisters::find($cost_center_id);
+
+        try{
+            $register->delete();
+        }
+        catch(Exception $e){
+            return false;
+        }
+    }
+
+}
