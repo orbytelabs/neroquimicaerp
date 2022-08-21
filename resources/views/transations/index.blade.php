@@ -35,7 +35,7 @@
 
                 </tbody>
             </table>
-            <a href="{{route('bank_accounts.edit', $bank_account_id)}}">
+            <a href="{{route('bank_accounts.index')}}">
               <button type="button" class="btn btn-secondary rounded-pill px-4">
                 Voltar
               </button>

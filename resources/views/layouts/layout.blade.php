@@ -721,35 +721,35 @@
         <!-- ============================================================== -->
         <div class="chat-windows"></div>
         @stack('scripts')
+        <script>
+            $.ajax({
+                url : "{{route('menu.generateMenu')}}",
+                type : 'get',
+                contentType: false,
+                // cache: false,
+                processData: false,
+                async: false,
+            })
+            .done(function(msg){
+                // chamar função de acerto.
+                // successmsg("Menu carregado com sucesso!!!");
+                console.log(msg['full']);
+                if (typeof msg['full'] === 'undefined') {
+                    $('#sidebarnav').html(msg);
+                    item = document.getElementById(window.location.href.toString())
+                    item.classList.add("selected");
+                }
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                $('.preloader').hide()
+                errormsg();
+            });            
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
         <script src="{{ asset('js/general.js') }}"></script>
         <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
         <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
         <script src="{{url('/js/notification-toast.js')}}"></script>
-        <script>
-                $.ajax({
-                    url : "{{route('menu.generateMenu')}}",
-                    type : 'get',
-                    contentType: false,
-                    // cache: false,
-                    processData: false,
-                })
-                .done(function(msg){
-                    // chamar função de acerto.
-                    // successmsg("Menu carregado com sucesso!!!");
-                    console.log(msg['full']);
-                    if (typeof msg['full'] === 'undefined') {
-                        $('#sidebarnav').html(msg);
-                        item = document.getElementById(window.location.href.toString())
-                        item.classList.add("selected");
-                    }
-                })
-                .fail(function(jqXHR, textStatus, msg){
-                    // chamar função de erro
-                    $('.preloader').hide()
-                    errormsg();
-                });
-            
-        </script>
     </body>
 </html>

@@ -32,8 +32,8 @@
                             <label>Tipo <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <select disabled id="cashbook_type" class="form-control select2" name="cashbook_type">
-                                    <option {{($financial->cashbook_type == 0 ? 'selected' : '')}} value='0'>Despesa</option>
-                                    <option {{($financial->cashbook_type == 1 ? 'selected' : '')}} value='1'>Receita</option>
+                                    <option {{($financial->cashbook_type == 0 ? 'selected' : '')}} value='0'>Receita</option>
+                                    <option {{($financial->cashbook_type == 1 ? 'selected' : '')}} value='1'>Despesa</option>
                                 </select>
                             </div>
                         </div>
@@ -142,7 +142,7 @@
                                     />
                                 </div>
                             </div>
-                        @elif($financial->id_sale)
+                        @elseif($financial->id_sale)
                             <div class="col-md-4 mb-3 form-group">
                                 <label>Codigo da Venda <span class="text-danger">*</span></label>
                                 <div class="controls">
@@ -216,17 +216,15 @@
                                                 <td>{{$data['check_value']}}</td>
                                                 <td>{{$data['check_maxdate_f']}}</td>
                                                 <td>
-                                                    <div class="action-btn" style="float: right; font-size: 22px;">
-                                                        <a href="javascript:void(0)" onclick="openModalNewRegister('check', {{$data['id_check']}})" class="text-info ms-2">
-                                                            <i class="mdi mdi-text-box"></i>
-                                                        </a>
-                                                    </div>
+                                                    @if($data['check_status'] == 0)
+                                                    <button onclick="openModalNewRegister('check', {{$data['id_billet']}})" class="btn btn-sm btn-outline-primary">Dar Baixa</button>
+                                                    @endif
                                                 </td>
                                             </tr>
                                         @endforeach
                                     </tbody>
                                 </table>
-                            @elif($billets != [])
+                            @elseif($billets != [])
                                 <h5 class="mb-2"><b>Boletos</b></h5>
                                 <table id="list-billets" class="table table-responsive table-striped table-bordered nowrap display">
                                     <thead>
@@ -246,11 +244,9 @@
                                                 <td>{{$data['billet_value']}}</td>
                                                 <td>{{$data['billet_maxdate_f']}}</td>
                                                 <td>
-                                                    <div class="action-btn" style="float: right; font-size: 22px;">
-                                                        <a href="javascript:void(0)" onclick="openModalNewRegister('billet', {{$data['id_billet']}})" class="text-info ms-2">
-                                                            <i class="mdi mdi-text-box"></i>
-                                                        </a>
-                                                    </div>
+                                                    @if($data['billet_status'] == 0)
+                                                    <button onclick="openModalNewRegister('billet', {{$data['id_billet']}})" class="btn btn-sm btn-outline-primary">Dar Baixa</button>
+                                                    @endif
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -362,7 +358,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-6 mt-3 form-group">
+                            <div class="col-md-6 mt-3 form-group" id="div-cashbook_register_value">
                                 <label>Valor <span class="text-danger">*</span></label>
                                 <div class="controls">
                                     <input
@@ -470,16 +466,17 @@
 
         function openModalNewRegister(type, id = null){
             $("#modal-add-register").modal('show');
-            $("#cashbook_register_type").val(type).change()
-            $("#cashbook_register_id_document").val(id).change()
-            $("#id_bank_account").val("").change()
-            $("#cashbook_register_paymentday").val("").change()
-            $("#cashbook_register_value").val("").change()
+            
+            $("#cashbook_register_type").val(type);
+            $("#cashbook_register_id_document").val(id);
+            $("#id_bank_account").val("");
+            $("#cashbook_register_paymentday").val("");
+            $("#cashbook_register_value").val("");
 
             if(type == 'check' || type == 'billet')
-                $("#cashbook_register_value").hide();
+                $("#div-cashbook_register_value").hide();
             else
-                $("#cashbook_register_value").show();
+                $("#div-cashbook_register_value").show();
         }
 
         function listPayments(){

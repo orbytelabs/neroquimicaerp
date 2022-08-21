@@ -25,6 +25,12 @@ class ServicesController extends Controller
                                     ->get()->toArray();
         return view("services.edit", compact('services', 'expenses'));
     }
+
+    public function show($id){
+        $services = Service::find($id);
+
+        return $services;
+    }
     
     function store(Request $request){
         
@@ -94,5 +100,23 @@ class ServicesController extends Controller
 
         return $table;
     }
+    
 
+    public function getServices(Request $request){
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = Service::selectRaw('service_name as name, id_service as id')
+        ->whereRaw('service_name like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
+
+    public function getProducts($id){
+        $products = ServiceExpense::selectRaw('product_name, sys_service_expenses.*')
+        ->leftJoin('sys_products as p', 'sys_service_expenses.id_product', '=', 'p.id_product')
+        ->where('id_service', $id)->get()->toArray();
+
+        return $products;
+    }
 }

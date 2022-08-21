@@ -120,7 +120,7 @@ class FinancialController extends Controller
                 'title' => $cashbook->cashbook_title,
                 'start' => date('c', strtotime($cashbook->cashbook_date)),
                 'url' => $cashbook->id_cashbook,
-                'className' => $cashbook->cashbook_type == 0 ? 'bg-info' : 'bg-danger'
+                'className' => $cashbook->cashbook_type == 0 ? 'bg-success' : 'bg-danger'
             );  
 
             //Pega pagamentos

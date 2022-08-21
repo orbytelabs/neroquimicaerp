@@ -74,7 +74,7 @@
                     </div>
 
                     
-                    <div class="col-md-4" id="pix_code" {{$order['purchase_budget_paymentmethod'] == 4 ? "" : "style='display: none;'"}}>
+                    <div class="col-md-4" style="display:none" id="pix_code" {{$order['purchase_budget_paymentmethod'] == 4 ? "" : "style='display: none;'"}}>
                         <label>Codigo PIX</label>
                         <input type="text" name="purchase_budget_pix_key" class="form-control" value="{{$order->purchase_budget_pix_key}}">
                     </div>

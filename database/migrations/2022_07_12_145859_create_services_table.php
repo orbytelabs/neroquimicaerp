@@ -27,6 +27,11 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
         });
+
+        Schema::table('sys_sales', function(Blueprint $table){
+            $table->integer('id_service')->unsigned()->nullable();
+            $table->foreign('id_service')->references('id_service')->on('sys_services');
+        });
     }
 
     /**

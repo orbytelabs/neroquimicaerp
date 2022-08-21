@@ -19,7 +19,8 @@ use App\Models\QuotationCheck;
 use App\Models\Company;
 use App\Models\BankAccounts;
 use App\Models\SaleBillet;
-
+use App\Models\Checks;
+use App\Models\SaleServiceExpenses;
 use Auth;
 
 class SalesController extends Controller
@@ -41,6 +42,200 @@ class SalesController extends Controller
         return view('sales.nf_single');
     }
 
+    public function storeService(Request $request){
+        $input = $request->all();
+        // dd($input);
+
+        //Convertendo datas para o padrão americano.
+        $date = str_replace('/', '-', $input['quotation_date']);
+        $input['quotation_date'] = date('Y-m-d H:i:s', strtotime($date));
+
+        $date = str_replace('/', '-', $input['quotation_validation_date']);
+        $input['quotation_validation_date'] = date('Y-m-d H:i:s', strtotime($date));
+        $method = null;
+        $count = 0;
+        //Fim
+        
+        if($input['id_quotation']){ // caso exista a cotação
+            $Sale = Sales::find($input['id_quotation']);
+            //$Sale = Sales::where('id_quotation', $input['id_quotation'])->first();
+
+            $method = $Sale->sale_payment_method;
+            $count = count(explode('/', $Sale->sale_payment_terms));
+
+            // atualizando cotação.
+            $Sale->update([
+                'sale_code' => $input['quotation_code'],
+                'sale_date' => $input['quotation_date'],
+                'sale_validation_date' => $input['quotation_validation_date'],
+                'id_seller' => $input['id_seller'],
+                'sale_financial_regime' => $input['quotation_financial_regime'],
+                'id_client' => isset($input['id_client']) ? $input['id_client'] : null,
+                'sale_delivery_method' => $input['quotation_delivery_method'],
+                'sale_delivery_time' => $input['quotation_delivery_time'],
+                'sale_delivery_price' => $input['quotation_delivery_price'],
+                'sale_payment_terms' => $input['quotation_payment_terms'],
+                'sale_payment_method' => $input['quotation_payment_method'],
+                'sale_payment_discount' => $input['quotation_payment_discount'],
+                'id_shipping' => isset($input['id_shipping']) ? $input['id_shipping'] : null,
+            ]);
+        }
+        else{ // caso nao exista a venda
+            // criando venda
+            $Sale = Sales::create([
+                'sale_code' => $input['quotation_code'],
+                'sale_date' => $input['quotation_date'],
+                'sale_validation_date' => $input['quotation_validation_date'],
+                'id_seller' => $input['id_seller'],
+                'sale_financial_regime' => $input['quotation_financial_regime'],
+                'id_client' => isset($input['id_client']) ? $input['id_client'] : null,
+                'sale_delivery_method' => $input['quotation_delivery_method'],
+                'sale_delivery_time' => $input['quotation_delivery_time'],
+                'sale_delivery_price' => $input['quotation_delivery_price'],
+                'sale_payment_terms' => $input['quotation_payment_terms'],
+                'sale_payment_method' => $input['quotation_payment_method'],
+                'sale_payment_discount' => $input['quotation_payment_discount'],
+                'sale_status' => 1,
+                'id_shipping' => isset($input['id_shipping']) ? $input['id_shipping'] : null,
+                'sale_type' => $input['quotation_type'],
+            ]);
+        }
+
+        $to_production = false;
+        if(isset($input['id_service_expense'])){
+            foreach($input['id_service_expense'] as $index => $data){
+                SaleServiceExpenses::create([
+                    'id_sale' => $Sale->id_sale,
+                    'sale_service_expense_quantity' => $input['sale_service_expense_quantity'][$index],
+                    'sale_service_expense_seller_commission' => $input['sale_service_expense_seller_commission'][$index],
+                    'sale_service_expense_admin_tax' => $input['sale_service_expense_admin_tax'][$index],
+                    'sale_service_expense_packing_price' => $input['sale_service_expense_packing_price'][$index],
+                    'sale_service_expense_expenses' => $input['sale_service_expense_expenses'][$index],
+                    'sale_service_expense_total_price' => $input['sale_service_expense_total_price'][$index],
+                    'id_product_batch' => (isset($input['sale_service_expense_id_batch'][$index]) && $input['sale_service_expense_id_batch'][$index] != 'Produzir' ? $input['service_expense_id_batch'][$index] : null),
+                    'id_service_expense' => $data,
+                ]);
+
+                if(isset($input['sale_service_expense_id_batch'][$index]) && $input['sale_service_expense_id_batch'][$index] == 'Produzir')
+                    $to_production = true;
+            }
+        }
+
+        $count_terms = count(explode('/', $input['quotation_payment_terms']));
+
+        if($method != $input['quotation_payment_method'] || $count != $count_terms){
+            if($input['quotation_payment_method'] != 6){
+                $Sale->checks()->delete();
+            }
+        }
+
+        // decidindo o status inicial da venda.
+        $sale_status = 'Aguardando inicio do transporte';
+        if($to_production)
+            $sale_status = 'Aguardando produção';
+        else if($input['quotation_payment_method'] == 2)
+            $sale_status = 'Aguardando Emissão Boleto';
+
+
+        $Sale->sale_status = $sale_status;
+        $Sale->save();
+
+        return $Sale->id_sale;
+    }
+
+    public function storeSingle(Request $request){
+        $input = $request->all();
+        //dd($input);
+
+        //Convertendo datas para o padrão americano.
+        $date = str_replace('/', '-', $input['quotation_date']);
+        $input['quotation_date'] = date('Y-m-d H:i:s', strtotime($date));
+
+        $date = str_replace('/', '-', $input['quotation_validation_date']);
+        $input['quotation_validation_date'] = date('Y-m-d H:i:s', strtotime($date));
+        $method = null;
+        $count = 0;
+        //Fim
+        
+        if($input['id_quotation']){ // caso exista a cotação
+            $Sale = Sales::find($input['id_quotation']);
+            //$Sale = Sales::where('id_quotation', $input['id_quotation'])->first();
+
+            $method = $Sale->sale_payment_method;
+            $count = count(explode('/', $Sale->sale_payment_terms));
+
+            // atualizando cotação.
+            $Sale->update([
+                'sale_code' => $input['quotation_code'],
+                'sale_date' => $input['quotation_date'],
+                'sale_validation_date' => $input['quotation_validation_date'],
+                'id_seller' => $input['id_seller'],
+                'sale_financial_regime' => $input['quotation_financial_regime'],
+                'id_client' => isset($input['id_client']) ? $input['id_client'] : null,
+                'sale_delivery_method' => $input['quotation_delivery_method'],
+                'sale_delivery_time' => $input['quotation_delivery_time'],
+                'sale_delivery_price' => $input['quotation_delivery_price'],
+                'sale_payment_terms' => $input['quotation_payment_terms'],
+                'sale_payment_method' => $input['quotation_payment_method'],
+                'sale_payment_discount' => $input['quotation_payment_discount'],
+                'id_shipping' => isset($input['id_shipping']) ? $input['id_shipping'] : null,
+            ]);
+        }
+        else{ // caso nao exista a venda
+            // criando venda
+            $Sale = Sales::create([
+                'sale_code' => $input['quotation_code'],
+                'sale_date' => $input['quotation_date'],
+                'sale_validation_date' => $input['quotation_validation_date'],
+                'id_seller' => $input['id_seller'],
+                'sale_financial_regime' => $input['quotation_financial_regime'],
+                'id_client' => isset($input['id_client']) ? $input['id_client'] : null,
+                'sale_delivery_method' => $input['quotation_delivery_method'],
+                'sale_delivery_time' => $input['quotation_delivery_time'],
+                'sale_delivery_price' => $input['quotation_delivery_price'],
+                'sale_payment_terms' => $input['quotation_payment_terms'],
+                'sale_payment_method' => $input['quotation_payment_method'],
+                'sale_payment_discount' => $input['quotation_payment_discount'],
+                'sale_status' => 1,
+                'id_shipping' => isset($input['id_shipping']) ? $input['id_shipping'] : null,
+                'sale_type' => $input['quotation_type'],
+            ]);
+        }
+
+        $count_terms = count(explode('/', $input['quotation_payment_terms']));
+
+        if($method != $input['quotation_payment_method'] || $count != $count_terms){
+
+            
+            if($input['quotation_payment_method'] != 6){
+                $Sale->checks()->delete();
+            }
+        }
+
+        return $Sale->id_sale;
+    }
+
+    public function storeCheck(Request $request, $id){
+        $Sale = Sales::find($id);
+        $input = $request->all();
+        $checks = [];
+
+        $Sale->checks()->delete();
+
+        foreach($input['check'] as $index => $data){
+            $date = str_replace('/', '-', $input['check_date'][$index]);
+            $input['check_date'][$index] = date('Y-m-d H:i:s', strtotime($date));
+
+            Checks::create([
+                'sale_check_number' => $data,
+                'sale_check_value' => $input['check_value'][$index],
+                'sale_check_maxdate' => $input['check_date'][$index],
+                'id_sale' => $id,
+            ]);
+        }
+    }
+
+
     public function list(Request $request){
         $input = $request->all();
         $search = $request->input('search')['value'];
@@ -53,7 +248,7 @@ class SalesController extends Controller
                             ->join('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
                             ->leftJoin('sys_sale_invoice as si', 'sys_sales.id_sale', '=', 'si.id_sale')
                             ->leftJoin('sys_sale_invoice_correction as sic', 'si.id_sale_invoice', '=', 'sic.id_sale_invoice')
-                            ->where('si.sale_invoice_type', 0)
+                            ->where('sys_sales.sale_type', 0)
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();
@@ -81,7 +276,7 @@ class SalesController extends Controller
                             ->join('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
                             ->leftJoin('sys_sale_invoice as si', 'sys_sales.id_sale', '=', 'si.id_sale')
                             ->leftJoin('sys_sale_invoice_correction as sic', 'si.id_sale_invoice', '=', 'sic.id_sale_invoice')
-                            ->where('si.sale_invoice_type', 2)
+                            ->where('sys_sales.sale_type', 2)
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();
@@ -109,7 +304,7 @@ class SalesController extends Controller
                             ->join('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
                             ->leftJoin('sys_sale_invoice as si', 'sys_sales.id_sale', '=', 'si.id_sale')
                             ->leftJoin('sys_sale_invoice_correction as sic', 'si.id_sale_invoice', '=', 'sic.id_sale_invoice')
-                            ->where('si.sale_invoice_type', 1)
+                            ->where('sys_sales.sale_type', 1)
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();

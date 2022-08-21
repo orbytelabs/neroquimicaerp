@@ -36,7 +36,6 @@ class PurchaseRequestController extends Controller
                             ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
                             ->leftJoin('sys_purchase_orders as spo', 'spo.id_purchase_request', '=', 'sys_purchase_requests.id_purchase_request')
                             ->where('ssua.id_user', Auth::user()->id_user)
-                            ->where('purchase_request_status', '!=', 6)
                             ->whereIn('ssua.stock_user_access_permission', [1,3]);
         
         $pre_data = $data->get()->toArray();
@@ -111,6 +110,7 @@ class PurchaseRequestController extends Controller
             ->orWhere('r.route', 'all');
         })
         ->where('sys_users.id_status', 2)
+        ->where('sys_users.id_user', '<>', 1)
         ->get();
         
         return view("purchase_request.create", compact('users'));

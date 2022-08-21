@@ -34,7 +34,11 @@
                             </li>
                             <li class="nav-item">
                                 <a id="menu-5" href="javascript:void(0);" data-toggle="tab" aria-expanded="false" class="nav-link">
-                                    <span class="d-none d-lg-block">Produtos</span>
+                                    @if($type != 1)
+                                        <span class="d-none d-lg-block">Produtos</span>
+                                    @else
+                                        <span class="d-none d-lg-block">Serviço</span>
+                                    @endif
                                 </a>
                             </li>
                             <li class="nav-item">
@@ -53,6 +57,7 @@
                                 <!-- Informações da cotação -->
                                 <div class="tab-pane show active" id="tab-1">
                                     <input type="hidden" id="id_quotation" name="id_quotation">
+                                    <input type="hidden" type="hidden" name="quotation_type" value="{{$type}}">
                                     <div class="row mt-2">
                                         <div class="col-md-4 mb-3 form-group">
                                             <label>Nª da cotação</label>
@@ -200,144 +205,187 @@
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="tab-5">
-                                    <div class="row">
-                                        <input type="hidden" id="id_quotation_product" value="">
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Produto</label>
-                                            <select class="form-control select2" id="id_product" name="id_product">
-                                                
-                                            </select>
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Lote</label>
-                                            <select class="form-control select2" id="id_product_batch" name="id_product_batch">
-                                            </select>
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>CEST</label>
-                                            <input class="form-control" id="quotation_product_cest" name="quotation_product_cest" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>CFOP</label>
-                                            <input class="form-control" id="quotation_product_cfop" name="quotation_product_cfop" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>GTIN</label>
-                                            <input class="form-control" id="quotation_product_gtin" name="quotation_product_gtin" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>CSOSN</label>
-                                            <input class="form-control" id="quotation_product_csosn" name="quotation_product_csosn" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Quantidade</label>
-                                            <input class="form-control" type="number" id="quotation_product_quantity" name="quotation_product_quantity" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Valor de compra</label>
-                                            <input class="form-control calculateTotal" type="number" id="quotation_product_purchase_price" name="quotation_product_purchase_price" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Diluição</label>
-                                            <input class="form-control calculateTotal" type="number" id="quotation_product_dilution" name="quotation_product_dilution" value="">
-                                        </div>
+                                    @if($type != 1)
+                                        <div class="row">
+                                            <input type="hidden" id="id_quotation_product" value="">
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Produto</label>
+                                                <select class="form-control select2" id="id_product" name="id_product">
+                                                    
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Lote</label>
+                                                <select class="form-control select2" id="id_product_batch" name="id_product_batch">
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>CEST</label>
+                                                <input class="form-control" id="quotation_product_cest" name="quotation_product_cest" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>CFOP</label>
+                                                <input class="form-control" id="quotation_product_cfop" name="quotation_product_cfop" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>GTIN</label>
+                                                <input class="form-control" id="quotation_product_gtin" name="quotation_product_gtin" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>CSOSN</label>
+                                                <input class="form-control" id="quotation_product_csosn" name="quotation_product_csosn" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Quantidade</label>
+                                                <input class="form-control" type="number" id="quotation_product_quantity" name="quotation_product_quantity" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Valor de compra</label>
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_purchase_price" name="quotation_product_purchase_price" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Diluição</label>
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_dilution" name="quotation_product_dilution" value="">
+                                            </div>
 
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Impostos (%)</label>
-                                            <input class="form-control calculateTotal" type="number" id="quotation_product_tax" name="quotation_product_tax" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>ALIQ ICMS</label>
-                                            <input class="form-control" type="number" id="quotation_product_icms" name="quotation_product_icms" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>ALIQ IPI</label>
-                                            <input class="form-control" type="number" id="quotation_product_ipi" name="quotation_product_ipi" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Comissão Vendedor</label>
-                                            <input class="form-control calculateTotal" type="number" id="quotation_product_seller_commission" name="quotation_product_seller_commission" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Taxa Administrativa (%)</label>
-                                            <input class="form-control calculateTotal" type="number" id="quotation_product_admin_tax" name="quotation_product_admin_tax" value="">
-                                        </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>ALIQ ICMS</label>
+                                                <input class="form-control" type="number" id="quotation_product_icms" name="quotation_product_icms" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>ALIQ IPI</label>
+                                                <input class="form-control" type="number" id="quotation_product_ipi" name="quotation_product_ipi" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Comissão Vendedor</label>
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_seller_commission" name="quotation_product_seller_commission" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Taxa Administrativa (%)</label>
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_admin_tax" name="quotation_product_admin_tax" value="">
+                                            </div>
 
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Embalagem</label>
-                                            <input class="form-control calculateTotal" type="number" id="quotation_product_packing_price" name="quotation_product_packing_price" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Despesas Extras</label>
-                                            <input class="form-control calculateTotal" type="number" id="quotation_product_expenses" name="quotation_product_expenses" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Frete</label>
-                                            <input class="form-control calculateTotal" type="number" id="quotation_product_shipping_price" name="quotation_product_shipping_price" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Custo Total</label>
-                                            <input class="form-control" type="number" disabled id="quotation_product_total_price_view" value="">
-                                            <input class="form-control" type="hidden" id="quotation_product_total_price" name="quotation_product_total_price" value="">
-                                        </div>
-                                        
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Lucro (%)</label>
-                                            <input class="form-control" disabled id="quotation_product_profit_percentage_view" value="">
-                                            <input class="form-control" type="hidden" id="quotation_product_profit_percentage" name="quotation_product_profit_percentage" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Lucro</label>
-                                            <input class="form-control" disabled id="quotation_product_profit_view" value="">
-                                            <input class="form-control" type="hidden" id="quotation_product_profit" name="quotation_product_profit" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Valor de Venda</label>
-                                            <input class="form-control calculateTotal" type="number" id="quotation_product_sale_price" name="quotation_product_sale_price" value="">
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <button type="button" id="btn-add-product" onclick="addProduct()" class="btn btn-info mt-4 rounded-pill px-4">Adicionar Produto</button>
-                                            <button style="display: none;" type="button" id="btn-update-product" onclick="updateProduct()" class="btn btn-info mt-4 rounded-pill px-4">Atualizar Produto</button>
-                                        </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Embalagem</label>
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_packing_price" name="quotation_product_packing_price" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Despesas Extras</label>
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_expenses" name="quotation_product_expenses" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Frete</label>
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_shipping_price" name="quotation_product_shipping_price" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Custo Total</label>
+                                                <input class="form-control" type="number" disabled id="quotation_product_total_price_view" value="">
+                                                <input class="form-control" type="hidden" id="quotation_product_total_price" name="quotation_product_total_price" value="">
+                                            </div>
+                                            
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Lucro (%)</label>
+                                                <input class="form-control" disabled id="quotation_product_profit_percentage_view" value="">
+                                                <input class="form-control" type="hidden" id="quotation_product_profit_percentage" name="quotation_product_profit_percentage" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Lucro</label>
+                                                <input class="form-control" disabled id="quotation_product_profit_view" value="">
+                                                <input class="form-control" type="hidden" id="quotation_product_profit" name="quotation_product_profit" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Valor de Venda</label>
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_sale_price" name="quotation_product_sale_price" value="">
+                                            </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <button type="button" id="btn-add-product" onclick="addProduct()" class="btn btn-info mt-4 rounded-pill px-4">Adicionar Produto</button>
+                                                <button style="display: none;" type="button" id="btn-update-product" onclick="updateProduct()" class="btn btn-info mt-4 rounded-pill px-4">Atualizar Produto</button>
+                                            </div>
 
-                                        <hr>
-                                        <div class="col-md-12" style="overflow-y: auto"> 
+                                            <hr>
+                                            <div class="col-md-12" style="overflow-y: auto"> 
 
-                                            <table class="table table-bordered nowrap display">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Produto</th>
-                                                        <th>Lote</th>
-                                                        <th>CEST</th>
-                                                        <th>CFOP</th>
-                                                        <th>GTIN</th>
-                                                        <th>CSOSN</th>
-                                                        <th>Quantidade</th>
-                                                        <th>Compra</th>
-                                                        <th>Diluição</th>
-                                                        <th>Impostos</th>
-                                                        <th>ICMS</th>
-                                                        <th>IPI</th>
-                                                        <th>Comissão</th>
-                                                        <th>Taxa Adm</th>
-                                                        <th>Embalagem</th>
-                                                        <th>Despesas</th>
-                                                        <th>Frete</th>
-                                                        <th>Custo Total</th>
-                                                        <th>Lucro (%)</th>
-                                                        <th>Lucro</th>
-                                                        <th>Venda</th>
-                                                        <th>Total</th>
-                                                        <th></th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody id="table-products">
+                                                <table class="table table-bordered nowrap display">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Produto</th>
+                                                            <th>Lote</th>
+                                                            <th>CEST</th>
+                                                            <th>CFOP</th>
+                                                            <th>GTIN</th>
+                                                            <th>CSOSN</th>
+                                                            <th>Quantidade</th>
+                                                            <th>Compra</th>
+                                                            <th>Diluição</th>
+                                                            <th>ICMS</th>
+                                                            <th>IPI</th>
+                                                            <th>Comissão</th>
+                                                            <th>Taxa Adm</th>
+                                                            <th>Embalagem</th>
+                                                            <th>Despesas</th>
+                                                            <th>Frete</th>
+                                                            <th>Custo Total</th>
+                                                            <th>Lucro (%)</th>
+                                                            <th>Lucro</th>
+                                                            <th>Venda</th>
+                                                            <th>Total</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="table-products">
 
-                                                </tbody>
-                                            </table>
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                        </div>
+                                    @else
+                                        <div class="row">
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Serviço</label>
+                                                <select class="form-control select2" id="id_service" name="id_service">
+                                                    
+                                                </select>
+                                            </div>
+
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Imposto</label>
+                                                <input type="text" readonly id="service_taxes" class="form-control">
+                                            </div>
+
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>INSS</label>
+                                                <input type="text" readonly id="service_inss" class="form-control">
+                                            </div>
+
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Custo Total</label>
+                                                <input type="text" readonly id="service_total_price" class="form-control">
+                                            </div>
+
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Lucro</label>
+                                                <input type="text" readonly id="service_profit" class="form-control">
+                                            </div>
+
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Lucro (%)</label>
+                                                <input type="text" readonly id="service_percentage" class="form-control">
+                                            </div>
+
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>Preço de Venda</label>
+                                                <input type="text" readonly id="selling_price" name="selling_price" class="form-control">
+                                            </div>
+
+                                            <div class="col-md-12">
+                                                <div class="row" id="div-service-products">
+
+                                                </div>
+                                            </div>
 
                                         </div>
-                                    </div>
+                                    @endif
                                 </div>
                                 <div class="tab-pane" id="tab-6">
                                     <div class="row">
@@ -445,7 +493,6 @@
                                                     <th>Quantidade</th>
                                                     <th>Compra</th>
                                                     <th>Diluição</th>
-                                                    <th>Impostos</th>
                                                     <th>ICMS</th>
                                                     <th>IPI</th>
                                                     <th>Comissão</th>
@@ -585,12 +632,20 @@
           preventSubmit: true,
           submitSuccess: function($form, event){
             event.preventDefault();
-            createQuotation();
+
+            if($type == 0)
+                createQuotation();
+            else if($type == 1)
+                createServiceSale();
+            else if($type == 2)
+                createSingleSale();
+            
           }
         });
     })(window, document, jQuery);
 
     $(function(){
+        $type = {{$type}}
         $(".select2").select2();
         tab = 1;
 
@@ -825,7 +880,221 @@
                 errormsg();
             });
         });
+
+        // if($type == 1){
+        $("#id_service").select2({
+            placeholder: 'Escolha um serviço',
+            ajax: {
+                url: '/services/getServices/',
+                type: 'get',
+                dataType: 'json',
+                delay: 250,
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function(obj) {
+                            return { id: obj.id, text: obj.name };
+                        })
+                    };
+                },
+                cache: true
+            }
+        });
+
+        $("#id_service").on('change', function(){
+            var input = this;
+
+            // pegar os dados do serviço.
+            $.ajax({
+                url : "/services/"+$(input).val()+"/show",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                $("#service_taxes").val(data['service_taxes']).change()
+                $("#service_inss").val(data['service_inss']).change()
+                $("#service_total_price").val(0).change()
+                $("#service_profit").val(0).change()
+                $("#service_percentage").val(data['service_percentage']).change()
+
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+
+            var html = "";
+            // pegar os produtos do serviço.
+            $.ajax({
+                url : "/services/"+$(input).val()+"/getProducts",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                $("#div-service-products").html("");
+
+                $.each(data, function(index, value){
+                    html = 
+                        '<hr>'
+                        +'<div class="col-md-12" id="div-product_serivce-'+index+'">'
+                            +'<div class="row">'
+                                +'<input type="hidden" name="id_service_expense[]" value="'+value['id_service_expense']+'">';
+
+                                if(value['id_product'] != null){
+                                    html+=
+                                    '<div class="col-md-3 mb-3 form-group">'
+                                        +'<label>Produto</label>'
+                                        +'<input type="text" readonly class="form-control" value="'+value['product_name']+'">'
+                                        +'<input type="hidden" value="'+value['id_product']+'" readonly name="id_product[]">'
+                                    +'</div>'
+                                    +'<div class="col-md-3 mb-3 form-group">'
+                                        +'<label>Lote</label>'
+                                        +'<select class="form-control" data-id="'+index+'" id="sale_service_expense_id_batch-'+index+'" name="sale_service_expense_id_batch['+index+']">'
+                                        +'</select>'
+                                    +'</div>'
+                                    +'<div class="col-md-2 mb-3 form-group">'
+                                        +'<label>Preço</label>'
+                                        +'<input class="form-control service_price" readonly type="number" data-id="'+index+'" id="sale_service_expense_purchase_price-'+index+'" name="sale_service_expense_purchase_price[]" value="0">'
+                                    +'</div>';
+                                }
+                                else{
+                                    html+=
+                                    '<div class="col-md-3 mb-3 form-group">'
+                                        +'<label>Nome</label>'
+                                        +'<input type="text" readonly class="form-control" value="'+value['service_expense_name']+'">'
+                                        +'<input type="hidden" value="'+value['id_product']+'" readonly name="id_product[]">'
+                                    +'</div>'
+                                    +'<div class="col-md-2 mb-3 form-group">'
+                                        +'<label>Preço</label>'
+                                        +'<input class="form-control service_price" readonly type="number" data-id="'+index+'" id="sale_service_expense_purchase_price-'+index+'" name="sale_service_expense_purchase_price[]" value="'+value['service_expense_medium']+'">'
+                                    +'</div>';
+                                }
+                                
+                                html+=
+                                '<div class="col-md-2 mb-3 form-group">'
+                                    +'<label>Qtd Necessaria.</label>'
+                                    +'<input class="form-control" readonly onKeyup="calcServicePrice('+index+');" type="number" data-id="'+index+'" id="sale_service_expense_quantity-'+index+'" name="sale_service_expense_quantity[]" value="'+value['service_expense_qty']+'">'
+                                +'</div>'
+                                +'<div class="col-md-2 mb-3 form-group">'
+                                    +'<label>Frete</label>'
+                                    +'<input class="form-control" onKeyup="calcServicePrice('+index+');" type="number" data-id="'+index+'" id="sale_service_expense_packing_price-'+index+'" name="sale_service_expense_packing_price[]" value="0">'
+                                +'</div>'
+                                +'<div class="col-md-3 mb-3 form-group">'
+                                    +'<label>Comissão Vendedor</label>'
+                                    +'<input class="form-control" onKeyup="calcServicePrice('+index+');" type="number" data-id="'+index+'" id="sale_service_expense_seller_commission-'+index+'" name="sale_service_expense_seller_commission[]" value="0">'
+                                +'</div>'
+                                +'<div class="col-md-3 mb-3 form-group">'
+                                    +'<label>Taxa Administrativa (%)</label>'
+                                    +'<input class="form-control" onKeyup="calcServicePrice('+index+');" type="number" data-id="'+index+'" id="sale_service_expense_admin_tax-'+index+'" name="sale_service_expense_admin_tax[]" value="0">'
+                                +'</div>'
+                                +'<div class="col-md-3 mb-3 form-group">'
+                                    +'<label>Despesas Extras</label>'
+                                    +'<input class="form-control" onKeyup="calcServicePrice('+index+');" type="number" data-id="'+index+'" id="sale_service_expense_expenses-'+index+'" name="sale_service_expense_expenses[]" value="0">'
+                                +'</div>'
+                                +'<div class="col-md-3 mb-3 form-group">'
+                                    +'<label>Custo Total</label>'
+                                    +'<input class="form-control" type="text" disabled data-id="'+index+'" id="sale_service_expense_total_price_view-'+index+'" value="">'
+                                    +'<input class="form-control" type="hidden" data-id="'+index+'" id="sale_service_expense_total_price-'+index+'" name="sale_service_expense_total_price[]" value="0">'
+                                +'</div>'
+                            +'</div>'
+                        +'</div>'
+
+                    $("#div-service-products").append(html);
+
+                    if(value['id_product'] != null){
+                        $('#sale_service_expense_id_batch-'+index).select2({
+                            placeholder: 'Escolha um lote',
+                            ajax: {
+                                url: '/product_batches/getProductBatchesToSelling/'+value['id_product'],
+                                type: 'get',
+                                dataType: 'json',
+                                delay: 250,
+                                processResults: function (data) {
+                                    return {
+                                        results: $.map(data, function(obj) {
+                                            return { id: obj.id, text: obj.name };
+                                        })
+                                    };
+                                },
+                                cache: true
+                            }
+                        });
+
+                        $('#sale_service_expense_id_batch-'+index).on('change', function(){
+                            var input = this;
+                            
+                            // pegar os dados do lote.
+                            $.ajax({
+                                url : "/product_batches/"+$(input).val()+"/getProductionValue",
+                                type : 'get',
+                                beforeSend : function(){
+                                    // chamar loading.
+                                }
+                            })
+                            .done(function(data){
+                                // chamar função de acerto.
+                                $('#sale_service_expense_purchase_price-'+index).val(data.production_value);
+
+                            })
+                            .fail(function(jqXHR, textStatus, msg){
+                                // chamar função de erro
+                                errormsg();
+                            });
+                        });
+                    }
+                });
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
+        // }
     });
+
+    function calcServicePrice(index){
+        var price = parseFloat(($("#sale_service_expense_purchase_price-"+index).val() == '' ? 0 : $("#sale_service_expense_purchase_price-"+index).val()));
+        var quantity = parseFloat(($("#sale_service_expense_quantity-"+index).val() == '' ? 0 : $("#sale_service_expense_quantity-"+index).val()));
+        var shipping = parseFloat(($("#sale_service_expense_packing_price-"+index).val() == '' ? 0 : $("#sale_service_expense_packing_price-"+index).val()));
+        var comission = parseFloat(($("#sale_service_expense_seller_commission-"+index).val() == '' ? 0 : $("#sale_service_expense_seller_commission-"+index).val()));
+        var tax = parseFloat(($("#sale_service_expense_admin_tax-"+index).val() == '' ? 0 : $("#sale_service_expense_admin_tax-"+index).val()));
+        var expenses = parseFloat(($("#sale_service_expense_expenses-"+index).val() == '' ? 0 : $("#sale_service_expense_expenses-"+index).val()));
+
+        service_price = price * quantity;
+        var total_price = service_price;
+        total_price += service_price * (tax / 100);
+        total_price += service_price * (comission / 100);
+        total_price += expenses + shipping;
+        var price_formated = total_price.toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
+
+        $("#sale_service_expense_total_price_view-"+index).val(price_formated);
+        $("#sale_service_expense_total_price-"+index).val(total_price);
+        calcTotalService();
+    }
+
+    function calcTotalService(){
+        total = 0;
+
+        $.each($(".service_price"), function(index, input){
+            var $id = $(input).data('id');
+            total += parseFloat($("#sale_service_expense_total_price-"+$id).val());
+        });
+
+        var percentage = $("#service_percentage").val();
+        var profit = total * (percentage / 100);
+        var selling = profit + total;
+
+        var formated_total = total.toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
+        var formated_profit = profit.toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
+        var formated_selling = selling.toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
+
+        $("#service_total_price").val(formated_total);
+        $("#service_profit").val(formated_profit);
+        $("#selling_price").val(formated_selling);
+    }
 
     function generateCheque(quantity){
         $("#modal-check").modal("show");
@@ -855,7 +1124,6 @@
     function calculateTotalProduct(){
         var v_compra = parseFloat($("#quotation_product_purchase_price").val() == '' ? 0 : $("#quotation_product_purchase_price").val()),
         diluicao = parseFloat($("#quotation_product_dilution").val() == '' ? 0 : $("#quotation_product_dilution").val()),
-        imposto = parseFloat($("#quotation_product_tax").val() == '' ? 0 : $("#quotation_product_tax").val()),
         comissao = parseFloat($("#quotation_product_seller_commission").val() == '' ? 0 : $("#quotation_product_seller_commission").val()),
         adm = parseFloat($("#quotation_product_admin_tax").val() == '' ? 0 : $("#quotation_product_admin_tax").val()),
         embalagem = parseFloat($("#quotation_product_packing_price").val() == '' ? 0 : $("#quotation_product_packing_price").val()),
@@ -865,10 +1133,9 @@
 
         var custo = 0;
         diluicao = parseFloat(v_compra * (diluicao / 100));
-        imposto = parseFloat(v_venda * (imposto / 100));
         comissao = parseFloat(v_venda * (comissao / 100));
         adm = parseFloat(v_venda * (adm / 100));
-        custo = parseFloat(embalagem + extra + frete - diluicao + imposto + comissao + adm + v_compra);
+        custo = parseFloat(embalagem + extra + frete - diluicao + comissao + adm + v_compra);
 
         var lucro = v_venda - custo;
         var p_lucro = (lucro / v_venda) * 100;
@@ -885,6 +1152,13 @@
 
     function storeCheck(){
         var $id = $("#id_quotation").val();
+        var $url = "";
+
+        if($type == 0)
+            $url = "/quotations/"+$id+"/storeCheck";
+        else
+            $url = "/sales/"+$id+"/storeCheck";
+
         $.ajax({
             url : "/quotations/"+$id+"/storeCheck",
             type : 'post',
@@ -942,7 +1216,6 @@
                     +'<td>'+value['quotation_product_quantity']+'</td>'
                     +'<td>'+value['quotation_product_purchase_price']+'</td>'
                     +'<td>'+value['quotation_product_dilution']+'</td>'
-                    +'<td>'+value['quotation_product_tax']+'</td>'
                     +'<td>'+value['quotation_product_icms']+'</td>'
                     +'<td>'+value['quotation_product_ipi']+'</td>'
                     +'<td>'+value['quotation_product_seller_commission']+'</td>'
@@ -977,7 +1250,6 @@
                             +'<td>'+value['quotation_product_quantity']+'</td>'
                             +'<td>'+value['quotation_product_purchase_price']+'</td>'
                             +'<td>'+value['quotation_product_dilution']+'</td>'
-                            +'<td>'+value['quotation_product_tax']+'</td>'
                             +'<td>'+value['quotation_product_icms']+'</td>'
                             +'<td>'+value['quotation_product_ipi']+'</td>'
                             +'<td>'+value['quotation_product_seller_commission']+'</td>'
@@ -1002,7 +1274,6 @@
         $("#quotation_product_quantity").val("")
         $("#quotation_product_purchase_price").val("")
         $("#quotation_product_dilution").val("")
-        $("#quotation_product_tax").val("")
         $("#quotation_product_icms").val("");
         $("#quotation_product_ipi").val("");
         $("#quotation_product_seller_commission").val("")
@@ -1055,7 +1326,6 @@
             $("#quotation_product_quantity").val(data.quotation_product_quantity)
             $("#quotation_product_purchase_price").val(data.quotation_product_purchase_price)
             $("#quotation_product_dilution").val(data.quotation_product_dilution)
-            $("#quotation_product_tax").val(data.quotation_product_tax)
             $("#quotation_product_icms").val(data.quotation_product_icms);
             $("#quotation_product_ipi").val(data.quotation_product_ipi);
             $("#quotation_product_seller_commission").val(data.quotation_product_seller_commission)
@@ -1196,6 +1466,49 @@
     function createQuotation(){
         $.ajax({
             url : "{{route('quotations.store')}}",
+            type : 'post',
+            data : $("#form-quotation").serialize(),
+            beforeSend : function(){
+                // chamar loading.
+            }
+        })
+        .done(function(data){
+            // chamar função de acerto.
+            $("#id_quotation").val(data);
+            nextTab();
+            successmsg("Salvo com sucesso!!!");
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
+        });
+    }
+
+    function createServiceSale(){
+        console.log("teste");
+        $.ajax({
+            url : "{{route('sales.storeService')}}",
+            type : 'post',
+            data : $("#form-quotation").serialize(),
+            beforeSend : function(){
+                // chamar loading.
+            }
+        })
+        .done(function(data){
+            // chamar função de acerto.
+            $("#id_quotation").val(data);
+            nextTab();
+            successmsg("Salvo com sucesso!!!");
+        })
+        .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg();
+        });
+    }
+
+    function createSingleSale(){
+        $.ajax({
+            url : "{{route('sales.storeSingle')}}",
             type : 'post',
             data : $("#form-quotation").serialize(),
             beforeSend : function(){

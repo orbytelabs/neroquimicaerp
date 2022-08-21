@@ -11,8 +11,11 @@
                 <div class="d-flex no-block align-items-center mb-4">
                     <h4 class="card-title">Notas Fiscais de Serviço</h4>
                     <div class="ms-auto">
-                        <div class="btn-group">
-                        </div>
+                      <div class="btn-group">
+                        <a href="{{route('quotations.create', 1)}}">
+                          <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo Venda de Serviço </button>
+                        </a>
+                      </div>
                     </div>
                     </div>
                         <table id="list-sales" class="table table-bordered nowrap display">

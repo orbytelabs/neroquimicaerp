@@ -31,7 +31,8 @@ class UserController extends Controller
     public function list(Request $request){
         $data = User::selectRaw('id_user, user_f_name, user_img, user_s_name, user_email, user_cpf, DATE_FORMAT(sys_users.created_at, "%d/%m/%Y") as created_at_format')
         ->selectRaw('status_description')
-        ->leftJoin('sys_status', 'sys_users.id_status', '=', 'sys_status.id_status');
+        ->leftJoin('sys_status', 'sys_users.id_status', '=', 'sys_status.id_status')
+        ->where('id_user', '<>', 1);
         
         $pre_data = $data->get()->toArray();
         $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
@@ -278,6 +279,7 @@ class UserController extends Controller
             $query->where('route', 'seller')
             ->orWhere('route', 'all');
         })
+        ->where('id_user', '<>', 1)
         ->get();
         
         return response()->json($data);

@@ -27,6 +27,7 @@ class DepartmentController extends Controller
 
         $data = Department::selectRaw('id_department as id, department_name as name')
         ->whereRaw('department_name like "%'.$search.'%"')
+        ->where('department_active', 1)
         ->get();
         
         return response()->json($data);
@@ -35,7 +36,8 @@ class DepartmentController extends Controller
     public function list(Request $request){
         $data = Department::selectRaw('id_department, department_name, department_description')
         ->selectRaw('cost_center_name, department_active')
-        ->leftJoin('sys_cost_center as scc', 'scc.id_cost_center', '=', 'sys_departments.id_cost_center');
+        ->leftJoin('sys_cost_center as scc', 'scc.id_cost_center', '=', 'sys_departments.id_cost_center')
+        ->where('id_department', '<>', 1);
 
         $pre_data = $data->get()->toArray();
         $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();

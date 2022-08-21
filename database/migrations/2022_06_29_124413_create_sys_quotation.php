@@ -26,6 +26,7 @@ return new class extends Migration
             $table->integer('quotation_payment_method')->nullable();
             $table->float('quotation_payment_discount', 7, 4)->nullable();
             $table->integer('quotation_status')->nullable();
+            $table->integer('quotation_type');
             
             $table->integer('id_shipping')->unsigned()->nullable();
             $table->foreign('id_shipping')->references('id_shipping')->on('sys_shippings');
@@ -51,7 +52,6 @@ return new class extends Migration
             $table->string('quotation_product_cfop');
             $table->float('quotation_product_purchase_price', 21, 5);
             $table->float('quotation_product_dilution', 6, 3);
-            $table->float('quotation_product_tax', 6, 3);
             $table->float('quotation_product_seller_commission', 6, 3);
             $table->float('quotation_product_admin_tax', 6, 3);
             $table->float('quotation_product_packing_price', 21, 5);

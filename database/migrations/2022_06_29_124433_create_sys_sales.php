@@ -27,6 +27,7 @@ return new class extends Migration
             $table->float('sale_payment_discount', 7, 4)->nullable();
             $table->string('sale_status')->nullable();
             $table->string('sale_shipping_code')->nullable();
+            $table->integer('sale_type');
 
             $table->integer('id_client')->unsigned()->nullable();
             $table->foreign('id_client')->references('id_client')->on('sys_clients');
@@ -34,7 +35,7 @@ return new class extends Migration
             $table->integer('id_shipping')->unsigned()->nullable();
             $table->foreign('id_shipping')->references('id_shipping')->on('sys_shippings');
 
-            $table->integer('id_quotation')->unsigned();
+            $table->integer('id_quotation')->unsigned()->nullable();
             $table->foreign('id_quotation')->references('id_quotation')->on('sys_quotations');
 
             $table->integer('id_seller')->unsigned()->nullable();
@@ -51,7 +52,6 @@ return new class extends Migration
             $table->string('sale_product_cfop');
             $table->float('sale_product_purchase_price', 21, 5);
             $table->float('sale_product_dilution', 6, 3);
-            $table->float('sale_product_tax', 6, 3);
             $table->float('sale_product_seller_commission', 6, 3);
             $table->float('sale_product_admin_tax', 6, 3);
             $table->float('sale_product_packing_price', 21, 5);

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\BankAccounts;
 use App\Http\Requests\StoreBankAccounts;
 use App\Http\Requests\UpdateBankAccounts;
+use App\Models\BankAccountTransations;
 
 class BankAccountsController extends Controller
 {
@@ -93,5 +94,30 @@ class BankAccountsController extends Controller
 
     public function show($id){
         return BankAccounts::find($id);
+    }
+
+    public function newTransfer(Request $request){
+        $input = $request->all();
+
+        $description = 'Transferencia entre contas';
+
+        if($input['transfer_description'])
+            $description = $input['transfer_description'];
+
+        BankAccountTransations::create([
+            'bank_account_transation_description' => $description,
+            'bank_account_transation_date' => date('Y-m-d H:i:s'),
+            'bank_account_transation_value' => (-1 * $input['transfer_value']),
+            'bank_account_transation_type' => 2,
+            'id_bank_account' => $input['transfer_origen'],
+        ]);
+
+        BankAccountTransations::create([
+            'bank_account_transation_description' => $description,
+            'bank_account_transation_date' => date('Y-m-d H:i:s'),
+            'bank_account_transation_value' => $input['transfer_value'],
+            'bank_account_transation_type' => 1,
+            'id_bank_account' => $input['transfer_destiny'],
+        ]);
     }
 }

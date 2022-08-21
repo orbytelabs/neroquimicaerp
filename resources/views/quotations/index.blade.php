@@ -12,7 +12,7 @@
                     <h4 class="card-title">Gerenciar Cotações</h4>
                     <div class="ms-auto">
                         <div class="btn-group">
-                            <a href="{{route('quotations.create')}}">
+                            <a href="{{route('quotations.create', 0)}}">
                                 <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo Cotação </button>
                             </a>
                         </div>

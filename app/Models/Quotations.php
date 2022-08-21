@@ -36,6 +36,7 @@ class Quotations extends Model
         'id_shipping',
         'created_at',
         'updated_at',
+        'quotation_type',
     ];
 
     /**
@@ -60,6 +61,7 @@ class Quotations extends Model
         'id_shipping' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'quotation_type' => 'integer',
     ];
 
     public function checks(){

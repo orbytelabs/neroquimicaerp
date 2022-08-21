@@ -190,9 +190,7 @@ class ProductsController extends Controller
         ->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_stocks.id_stock', $stock_id)
-        ->where('sys_product_types.product_type_composition', 0)
-        ->where('sys_product_types.product_type_packing', 0)
-        ->where('sys_product_types.product_patrimony', 0)
+        ->where('sys_product_types.product_type_composition', '<>', 1)
         ->where('product_active', 1)
         ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
 
@@ -220,8 +218,6 @@ class ProductsController extends Controller
         $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_types.product_type_composition', 1)
-        ->where('sys_product_types.product_type_packing', 0)
-        ->where('sys_product_types.product_patrimony', 0)
         ->where('product_active', 1)
         ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
 

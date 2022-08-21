@@ -24,13 +24,14 @@ class CostCenterController extends Controller
 
         $data = CostCenter::selectRaw('id_cost_center as id, cost_center_name as name')
         ->whereRaw('cost_center_name like "%'.$search.'%"')
+        ->where('cost_center_active', 1)
         ->get();
         
         return response()->json($data);
     }
 
     public function list(Request $request){
-        $data = costCenter::selectRaw("*");
+        $data = costCenter::selectRaw("*")->where('id_cost_center', '<>', 1);
 
         $pre_data = $data->get()->toArray();
         $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();

@@ -16,7 +16,7 @@
                  </a>
                 </div>
                 <div class="btn-group">
-                 <a href="{{route('transations.index', $account->id_bank_account)}}">
+                 <a href="javascript::void();" onClick="openModalNewTransfer()">
                   <button type="button" class="btn btn-light-success text-success font-weight-medium rounded-pill px-4"> Transferencia </button>
                  </a>
                 </div>
@@ -179,6 +179,48 @@
               </div>
             </div>
           </div>
+
+<!-- Modal delete user -->
+<div id="modal-new-transfer" class="modal fade" tabindex="-1" aria-labelledby="success-header-modalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header modal-colored-header bg-success text-white">
+        <h4 class="modal-title" id="success-header-modalLabel">Nova Transferencia</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-new-transfer">
+          @csrf
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label>Conta Origem</label>
+              <select class="form-control" name="transfer_origen" id="transfer_origen"></select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label>Conta Destino</label>
+              <select class="form-control" name="transfer_destiny" id="transfer_destiny"></select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label>Valor</label>
+              <input class="form-control" name="transfer_value" id="transfer_value" type="number" step="0.00">
+            </div>
+            <div class="col-md-12">
+              <label>Descrição</label>
+              <textarea id="transfer_description" name="transfer_description" class="form-control"></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn text-secondary btn-light-secondary" data-bs-dismiss="modal">VOLTAR</button>
+        <button type="button" onclick="newTransfer()" class="btn btn-success font-medium">Salvar</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
 @endsection
 @push('scripts')
 
@@ -219,8 +261,75 @@
         });
       })(window, document, jQuery);
 
+      $(function(){
+        $("#transfer_origen").select2({
+            placeholder: 'Escolha uma conta bancaria',
+            ajax: {
+            url: '{{route("bank_accounts.getBank")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
+        });
+
+        $("#transfer_destiny").select2({
+            placeholder: 'Escolha uma conta bancaria',
+            ajax: {
+            url: '{{route("bank_accounts.getBank")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
+        });
+      });
+
+      function openModalNewTransfer(){
+        $("#modal-new-transfer").modal('show');
+        $("#transfer_origen").val("");
+        $("#transfer_destiny").val("");
+        $("#transfer_value").val("").change();
+        $("#transfer_description").val("").change();
+      }
+
+      function newTransfer(){
+        $.ajax({
+          url : "{{route('bank_accounts.newTransfer')}}",
+          type : 'post',
+          data : $("#form-new-transfer").serialize(),
+          beforeSend : function(){
+            // chamar loading.
+          }
+        })
+        .done(function(msg){
+          // chamar função de acerto.
+          successmsg("Transferencia criada com sucesso!!!");
+          setTimeout(() => {
+            $("#modal-new-transfer").modal('hide');
+          }, 500);
+        })
+        .fail(function(jqXHR, textStatus, msg){
+          // chamar função de erro
+          errormsg();
+        });
+      }
+
       function updateAccounts(){
-        console.log("teste");
         $.ajax({
           url : "{{route('bank_accounts.update', $account->id_bank_account)}}",
           type : 'put',

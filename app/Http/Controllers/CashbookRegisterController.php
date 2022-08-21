@@ -83,7 +83,7 @@ class CashbookRegisterController extends Controller
                 BankAccountTransations::create([
                     'bank_account_transation_description' => 'Transação realizada no lançamento: '.$Cashbooks->cashbook_title,
                     'bank_account_transation_date' => $input['cashbook_register_paymentday'],
-                    'bank_account_transation_value' => ($Cashbooks->cashbook_type == 1 ? $input['cashbook_register_value'] : ($input['cashbook_register_value'] * -1)),
+                    'bank_account_transation_value' => ($Cashbooks->cashbook_type == 0 ? $input['cashbook_register_value'] : ($input['cashbook_register_value'] * -1)),
                     'bank_account_transation_type' => $Cashbooks->cashbook_type,
                     'id_bank_account' => $input['id_bank_account'],
                 ]);

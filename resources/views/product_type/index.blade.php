@@ -27,10 +27,12 @@
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Nome do tipo de produto</th>
-                    <th>Composição</th>
+                    <th>Nome</th>
+                    <th>Produto Final</th>
                     <th>Patrimônio</th>
                     <th>Embalagem</th>
+                    <th>Serviço</th>
+                    <th>Consumivel</th>
                     <th>Ativo</th>
                     <th>Ação</th>
                   </tr>
@@ -132,10 +134,24 @@
               columns: [
                   { data: 'id_product_type' },
                   { data: 'product_type_name' },
-                  { data: 'product_type_composition'},
-                  { data: 'product_patrimony'},
-                  { data: 'product_type_packing'},
-                  { data: 'product_type_active'},
+                  { data: 'product_type_composition', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'product_patrimony', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'product_type_packing', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'is_service', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'product_consumption', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'product_type_active', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="product_type/'+data.id_product_type+'/edit" class="text-primary edit">'

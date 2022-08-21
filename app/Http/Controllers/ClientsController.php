@@ -149,6 +149,7 @@ class ClientsController extends Controller
 
         $data = Clients::selectRaw('id_client as id, client_name as name')
         ->whereRaw('client_name like "%'.$search.'%"')
+        ->where('client_active', 1)
         ->get();
         
         return response()->json($data);

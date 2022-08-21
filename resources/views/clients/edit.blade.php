@@ -10,6 +10,13 @@
                 <h4 class="card-title mb-0">Editar cliente</h4>
               </div>
               <div class="card-body">
+                <div class="mt-2">
+                  <div class="btn-group">
+                  <a href="{{route('client_contacts.index', $client->id_client)}}">
+                    <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Contatos </button>
+                  </a>
+                  </div>
+                </div>
                 <form autocomplete="off" class="mt-4" novalidate id="form-update-clients">
                   @csrf
                   <div class="mb-3 row">

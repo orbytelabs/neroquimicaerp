@@ -59,7 +59,7 @@ class StockRequisitionProductsController extends Controller
                     'id_product' => $input['products'][$index],
                     'stock_requisition_product_qty' => $input['stock_requisition_product_qty'][$index],
                     'id_stock_requisition' => $description['id_stock_requisition'],
-                    'stock_requisition_approved_qty' => $input['stock_requisition_product_qty'][$index],
+                    'stock_requisition_approved_qty' => 0,
                     'id_product_batch' => $input['batches'][$index]
                 ]);
             }
@@ -124,7 +124,10 @@ class StockRequisitionProductsController extends Controller
 
         $stockProducts = ProductStocks::selectRaw('sys_product_stocks.id_product as id, sys_products.product_name as name')
         ->join('sys_products', 'sys_product_stocks.id_product', '=', 'sys_products.id_product')
+        ->join('sys_product_types as pt', 'sys_products.id_product_type', '=', 'pt.id_product_type')
         ->where('sys_product_stocks.id_stock', $stockProduct)
+        ->where('pt.is_service', 0)
+        ->where('pt.product_patrimony', 0)
         ->get();
 
         return $stockProducts;

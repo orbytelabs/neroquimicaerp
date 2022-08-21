@@ -1622,6 +1622,13 @@ class routeSeeder extends Seeder
                 "created_at"        => $currentTimestamp,
                 "updated_at"        => $currentTimestamp,
             ],
+            [
+                'route' => 'bank_accounts.newTransfer',
+                'id_route' => 5,
+                'route_method' => 'post',
+                "created_at"        => $currentTimestamp,
+                "updated_at"        => $currentTimestamp,
+            ],
         ];
 
         DB::table('sys_sub_routes')->insert($sub_routes);

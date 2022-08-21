@@ -12,6 +12,9 @@
                     <h4 class="card-title">Notas Fiscais Avulsas</h4>
                     <div class="ms-auto">
                         <div class="btn-group">
+                          <a href="{{route('quotations.create', 2)}}">
+                            <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo Venda Avulsa </button>
+                          </a>
                         </div>
                     </div>
                     </div>

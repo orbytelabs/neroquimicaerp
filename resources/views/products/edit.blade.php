@@ -176,9 +176,8 @@
                           name="product_pis"
                           value="{{$product->product_pis}}"
                           class="form-control"
-                          maxlength="2"
                           step="0"
-                          required
+                          readonly
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
@@ -193,7 +192,7 @@
                           value="{{$product->product_cfop}}"
                           class="form-control"
                           step="0"
-                          required
+                          readonly
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>

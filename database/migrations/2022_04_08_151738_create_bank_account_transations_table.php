@@ -17,7 +17,7 @@ return new class extends Migration
             $table->increments('id_bank_account_transation');
             $table->integer('bank_account_transation_type');
             $table->string('bank_account_transation_description');
-            $table->float('bank_account_transation_value', 5, 2);
+            $table->float('bank_account_transation_value', 26, 6);
             $table->datetime('bank_account_transation_date');
             $table->integer('id_bank_account')->unsigned();
             $table->foreign('id_bank_account')->references('id_bank_account')->on('sys_bank_accounts');

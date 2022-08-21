@@ -63,8 +63,8 @@ class QuotationController extends Controller
         return $table;
     }
 
-    public function create(Request $request){
-        return view('quotations.create');
+    public function create(Request $request, $type){
+        return view('quotations.create', compact('type'));
     }
 
     public function store(Request $request){
@@ -122,6 +122,7 @@ class QuotationController extends Controller
                 'quotation_payment_discount' => $input['quotation_payment_discount'],
                 'quotation_status' => 1,
                 'id_shipping' => isset($input['id_shipping']) ? $input['id_shipping'] : null,
+                'quotation_type' => $input['quotation_type'],
             ]);
 
             // criando venda
@@ -190,7 +191,6 @@ class QuotationController extends Controller
             'quotation_product_quantity' => $input['quotation_product_quantity'],
             'quotation_product_purchase_price' => $input['quotation_product_purchase_price'],
             'quotation_product_dilution' => $input['quotation_product_dilution'],
-            'quotation_product_tax' => $input['quotation_product_tax'],
             'quotation_product_seller_commission' => $input['quotation_product_seller_commission'],
             'quotation_product_admin_tax' => $input['quotation_product_admin_tax'],
             'quotation_product_packing_price' => $input['quotation_product_packing_price'],
@@ -214,7 +214,6 @@ class QuotationController extends Controller
             'sale_product_quantity' => $input['quotation_product_quantity'],
             'sale_product_purchase_price' => $input['quotation_product_purchase_price'],
             'sale_product_dilution' => $input['quotation_product_dilution'],
-            'sale_product_tax' => $input['quotation_product_tax'],
             'sale_product_seller_commission' => $input['quotation_product_seller_commission'],
             'sale_product_admin_tax' => $input['quotation_product_admin_tax'],
             'sale_product_packing_price' => $input['quotation_product_packing_price'],
@@ -245,7 +244,6 @@ class QuotationController extends Controller
             'quotation_product_quantity' => $input['quotation_product_quantity'],
             'quotation_product_purchase_price' => $input['quotation_product_purchase_price'],
             'quotation_product_dilution' => $input['quotation_product_dilution'],
-            'quotation_product_tax' => $input['quotation_product_tax'],
             'quotation_product_seller_commission' => $input['quotation_product_seller_commission'],
             'quotation_product_admin_tax' => $input['quotation_product_admin_tax'],
             'quotation_product_packing_price' => $input['quotation_product_packing_price'],
@@ -273,7 +271,6 @@ class QuotationController extends Controller
             'sale_product_quantity' => $input['quotation_product_quantity'],
             'sale_product_purchase_price' => $input['quotation_product_purchase_price'],
             'sale_product_dilution' => $input['quotation_product_dilution'],
-            'sale_product_tax' => $input['quotation_product_tax'],
             'sale_product_seller_commission' => $input['quotation_product_seller_commission'],
             'sale_product_admin_tax' => $input['quotation_product_admin_tax'],
             'sale_product_packing_price' => $input['quotation_product_packing_price'],
@@ -311,18 +308,8 @@ class QuotationController extends Controller
         $new_quotation->quotation_code = 'NQCV-'.strtoupper(substr(md5(date('Y-m-d H:i:s')), 0, 8));
         $new_quotation->created_at = date('Y-m-d H:i:s');
         $new_quotation->updated_at = date('Y-m-d H:i:s');
+        $new_quotation->quotation_status = 1;
         $new_quotation->save();
-
-        $checks = QuotationCheck::where('id_quotation', $id)->get();
-
-        // cheques
-        foreach($checks as $index => $data){
-            $new_check = $data->replicate();
-            $new_check->id_quotation = $new_quotation->id_quotation;
-            $new_check->created_at = date('Y-m-d H:i:s');
-            $new_check->updated_at = date('Y-m-d H:i:s');
-            $new_check->save();
-        }
         
         // produtos
         foreach($products as $index => $data){
@@ -332,17 +319,7 @@ class QuotationController extends Controller
             $new_product->updated_at = date('Y-m-d H:i:s');
             $new_product->save();
         }
-
-        //boletos
-        foreach($billet as $index => $data){
-            $new_billet = $data->replicate();
-            $new_billet->id_quotation = $new_quotation->id_quotation;
-            $new_billet->created_at = date('Y-m-d H:i:s');
-            $new_billet->updated_at = date('Y-m-d H:i:s');
-            $new_billet->save();
-        }
     
-        
         return redirect()->route('quotations.edit', $new_quotation->id_quotation);
     }
 
@@ -458,6 +435,7 @@ class QuotationController extends Controller
             'sale_payment_terms' => $Quotation->quotation_payment_terms,
             'sale_payment_method' => $Quotation->quotation_payment_method,
             'sale_payment_discount' => $Quotation->quotation_payment_discount,
+            'sale_type' => $Quotation->quotation_type,
             'sale_status' => $sale_status,
             'id_quotation' => $Quotation->id_quotation,
             'id_client' => $Quotation->id_client,
@@ -477,7 +455,6 @@ class QuotationController extends Controller
                 'sale_product_total_price' => $data->quotation_product_total_price,
                 'sale_product_purchase_price' => $data->quotation_product_purchase_price,
                 'sale_product_dilution' => $data->quotation_product_dilution,
-                'sale_product_tax' => $data->quotation_product_tax,
                 'sale_product_seller_commission' => $data->quotation_product_seller_commission,
                 'sale_product_admin_tax' => $data->quotation_product_admin_tax,
                 'sale_product_packing_price' => $data->quotation_product_packing_price,

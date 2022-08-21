@@ -48,33 +48,37 @@ class RoutesController extends Controller
                     $Menu .= '<li class="nav-small-cap">
                                     <i class="mdi mdi-dots-horizontal"></i>
                                     <span class="hide-menu">'.$Route->route_menu_class.'</span>
-                                </li>*--'.$Route->route_menu_class.'--* ';
+                                </li>
+                                --'.$Route->route_menu_class.'--';
                 }
             }
             
             //Pega grupos
             foreach($Routes->where('route_menu_group','<>','') as $index => $Route){
-                    $finder = '*--'.$Route->route_menu_class.'--*';
-                    $Menu = str_replace($finder,'<li class="sidebar-item">
-                                    <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
-                                        <i class="'.$Route->route_menu_icon.'"></i>
-                                        <span class="hide-menu">'.$Route->route_menu_group.'</span>
-                                    </a>
-                                    *--'.$Route->route_menu_group.'--* 
-                                </li> *--'.$Route->route_menu_class.'--*',$Menu); 
+                    $finder = '--'.$Route->route_menu_class.'--';
+                    $item = '<li class="sidebar-item">
+                                <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
+                                    <i class="'.$Route->route_menu_icon.'"></i>
+                                    <span class="hide-menu"> '.$Route->route_menu_group.' </span>
+                                </a>
+                                <ul aria-expanded="false" class="collapse first-level">
+                                    item-'.$Route->route_menu_group.'-item
+                                </ul>
+                            </li>
+                            --'.$Route->route_menu_group.'--';
+
+                    $Menu = str_replace($finder,$item,$Menu); 
             }
 
             //Desenha menu
             foreach($Routes as $index => $Route){
-                $item = '<ul aria-expanded="false" class="collapse first-level">
-                                <li class="sidebar-item">
-                                    <a href="'.route($Route->route).'" class="sidebar-link">
-                                        <i class="mdi mdi-adjust"></i>
-                                        <span class="hide-menu">'.$Route->route_name.'</span>
-                                    </a>
-                                </li>
-                            </ul>*--'.$Route->route_menu_group.'--*';
-                $finder = '*--'.$Route->route_menu_group.'--*';
+                $finder = 'item-'.$Route->route_menu_group.'-item';
+                $item = '<li class="sidebar-item">
+                            <a href="'.route($Route->route).'" class="sidebar-link">
+                                <span class="hide-menu"> '.$Route->route_name.' </span>
+                            </a>
+                        </li>
+                        item-'.$Route->route_menu_group.'-item';
 
                 $Menu = str_replace($finder,$item,$Menu);
             }
@@ -82,10 +86,12 @@ class RoutesController extends Controller
             //remove marcadores
             foreach($Routes as $index => $Route){
 
-                $finder = '*--'.$Route->route_menu_class.'--*';
-                $finder2 = '*--'.$Route->route_menu_group.'--*';
+                $finder = '--'.$Route->route_menu_class.'--';
+                $finder2 = '--'.$Route->route_menu_group.'--';
+                $finder3 = 'item-'.$Route->route_menu_group.'-item';
                 $Menu = str_replace($finder,' ',$Menu);
                 $Menu = str_replace($finder2,' ',$Menu);
+                $Menu = str_replace($finder3,' ',$Menu);
             }
             return $Menu;
 

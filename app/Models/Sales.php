@@ -38,6 +38,7 @@ class Sales extends Model
         'id_shipping',
         'created_at',
         'updated_at',
+        'sale_type',
     ];
 
     /**
@@ -64,10 +65,15 @@ class Sales extends Model
         'id_shipping' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'sale_type' => 'integer',
     ];
 
 
     public function saleProducts(){
         return $this->belongsToMany(Products::class, 'sys_sale_products', 'id_sale', 'id_product');
+    }
+
+    public function checks(){
+        return $this->hasMany(Checks::class, 'id_sale', 'id_sale');
     }
 }

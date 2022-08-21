@@ -188,7 +188,7 @@
                           type="text"
                           name="product_pis"
                           class="form-control"
-                          maxlength="2"
+                          
                           step="0"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
@@ -203,7 +203,7 @@
                           type="text"
                           name="product_cfop"
                           class="form-control"
-                          maxlength="2"
+                          maxlength="4"
                           step="0"
                           required
                           data-validation-required-message="Esse campo é obrigatório"

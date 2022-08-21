@@ -61,6 +61,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::delete("/{account_id}",                                            ["as" => "bank_accounts.destroy", "uses" => "BankAccountsController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{account_id}/edit",                                          ["as" => "bank_accounts.edit",    "uses" => "BankAccountsController@edit", 'middleware'    =>  ['hasPermission']]);        
         Route::get("/getBank",                                                    ["as" => "bank_accounts.getBank",    "uses" => "BankAccountsController@getBank"]);    
+        Route::post("/newTransfer",                                                          ["as" => "bank_accounts.newTransfer",   "uses" => "BankAccountsController@newTransfer", 'middleware'   =>  ['hasPermission']]);
     });
 
     // Cost Center
@@ -418,8 +419,11 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/create",                                                           ["as" => "services.create", "uses" => "ServicesController@create", "middleware" => ["hasPermission"]]); 
         Route::post("/store",                                                           ["as" => "services.store", "uses" => "ServicesController@store", "middleware" => ["hasPermission"]]); 
         Route::get("/getServiceFeedstock",                                              ["as" => "services.getServiceFeedstock", "uses" => "ServicesController@getServiceFeedstock", "middleware" => ["hasPermission"]]);
-        Route::get("/list",                                                             ["as" => "services.list", "uses" => "ServicesController@list", "middleware"   =>  ['hasPermission']]);   
+        Route::get("/list",                                                             ["as" => "services.list", "uses" => "ServicesController@list"]);   
         Route::get("{id_service}/edit",                                                 ["as" => "services.edit", "uses" => "ServicesController@edit", "middleware" => ["hasPermission"]]); 
+        Route::get("{id_service}/show",                                                 ["as" => "services.show", "uses" => "ServicesController@show", "middleware" => ["hasPermission"]]); 
+        Route::get("getServices",                                                 ["as" => "services.getServices", "uses" => "ServicesController@getServices"]); 
+        Route::get("{id}/getProducts",                                                 ["as" => "services.getProducts", "uses" => "ServicesController@getProducts"]); 
     });
 
     // Contratos
@@ -444,7 +448,7 @@ Route::group(["middleware" => "auth"], function () {
     Route::group(["prefix" => "quotations"], function () {
         Route::get("/",                                                                 ["as" => "quotations.index",   "uses" => "QuotationController@index", "middleware" => ["hasPermission"]]);
         Route::get("/list",                                                             ["as" => "quotations.list",   "uses" => "QuotationController@list"]);
-        Route::get("/create",                                                           ["as" => "quotations.create",   "uses" => "QuotationController@create", "middleware" => ["hasPermission"]]);
+        Route::get("/create/{type}",                                                           ["as" => "quotations.create",   "uses" => "QuotationController@create", "middleware" => ["hasPermission"]]);
         Route::get("{id}/edit",                                                         ["as" => "quotations.edit",   "uses" => "QuotationController@edit", "middleware" => ["hasPermission"]]);
         Route::get("{id}/copy",                                                         ["as" => "quotations.copy",   "uses" => "QuotationController@copy", "middleware" => ["hasPermission"]]);
         Route::post("{id}/update",                                                      ["as" => "quotations.update",   "uses" => "QuotationController@update", "middleware" => ["hasPermission"]]);
@@ -478,6 +482,9 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{id}/consultCorrectionNF",                                         ["as" => "sales.consultCorrectionNF",   "uses" => "SalesController@consultCorrectionNF", "middleware" => ["hasPermission"]]);
         Route::get("/{id}/consultXMLCorrectionNF",                                      ["as" => "sales.consultXMLCorrectionNF",   "uses" => "SalesController@consultXMLCorrectionNF", "middleware" => ["hasPermission"]]);
         Route::post("/{id}/generateBillet",                                             ["as" => "sales.generateBillet",   "uses" => "SalesController@generateBillet"]);
+        Route::post("/storeService",                                                             ["as" => "sales.storeService",   "uses" => "SalesController@storeService"]);
+        Route::post("/storeSingle",                                                             ["as" => "sales.storeSingle",   "uses" => "SalesController@storeSingle"]);
+        Route::post("{id}/storeCheck",                                                             ["as" => "sales.storeCheck",   "uses" => "SalesController@storeCheck"]);
     });
 
     // sped
