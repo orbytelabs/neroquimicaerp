@@ -110,6 +110,25 @@ class FinancialController extends Controller
 
     public function listChecks(Request $request){
         $checks = Checks::selectRaw('sys_checks.*, DATE_FORMAT(sys_checks.check_maxdate, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_checks.created_at, "%d/%m/%Y") as date_format_create, DATE_FORMAT(sys_checks.updated_at, "%d/%m/%Y") as date_format_updated')->get()->toArray();
+        
+        foreach($checks as $index => $c){
+            $checks[$index]['vinculos'] = null;
+            $registers = CashbookRegisters::selectRaw('DATE_FORMAT(cashbook_register_paymentday, "%d/%m/%Y") as data_baixa')->where('id_check', $c['id_check'])->first();
+            if(isset($registers)){
+                $registers->toArray();
+                $checks[$index]['data_baixa'] = $registers['data_baixa'];
+            }else{
+                $checks[$index]['data_baixa'] = null;
+            }
+
+            if(isset($c['id_purchase_order'])){
+                $checks[$index]['vinculos'] .= 'OC:'.$c['id_purchase_order'].' <br />';
+            }
+            if(isset($c['id_sale'])){
+                $checks[$index]['vinculos'] .= 'OC:'.$c['id_sale'].' <br />';
+            }
+            $checks[$index]['vinculos'] .= '<a href="/financial/cashbooks/'.$c['id_cashbook'].'/edit">Lançamento: '.$c['id_cashbook'].' </a><br />';
+        }
 
         $table = [
             "draw" => $request->input('draw'),
@@ -143,7 +162,7 @@ class FinancialController extends Controller
             $event = array(
                 'title' => $cashbook->cashbook_title,
                 'start' => date('c', strtotime($cashbook->cashbook_date)),
-                'url' => $cashbook->id_cashbook,
+                'url' => 'cashbooks/'.$cashbook->id_cashbook.'/edit',
                 'className' => $cashbook->cashbook_type == 0 ? 'bg-success' : 'bg-danger'
             );  
 
@@ -212,7 +231,7 @@ class FinancialController extends Controller
         
         $search = $request->has('q') ? $request->q : '';
     
-        $data = Cashbooks::selectRaw('id_cashbook as id, cashbook_title as name')
+        $data = Cashbooks::selectRaw('id_cashbook as id, cashbook_title as name, cashbook_description as description, cashbook_type as type')
         ->whereRaw('cashbook_title like "%'.$search.'%"')
         ->get();
         
@@ -228,6 +247,75 @@ class FinancialController extends Controller
         CashbookRegisters::where('id_cashbook',$id)->delete();
 
         return true;
+    }
+
+    public function removeChecks(Request $request, $id){
+        $input = $request->all();
+
+        $check = Checks::find($id);
+        $cashbookRegister = CashbookRegisters::where('id_check',$id)->get();
+        $cashbook = Cashbooks::where('id_cashbook', $check->id_cashbook)->get();
+        dd($cashbook);
+        if($cashbook->cashbook_type == 0){
+            BankAccountTransations::create([
+                'bank_account_transation_description' => 'Estorno referente ao cancelamento do cheque numero: '.$check->check_number,
+                'bank_account_transation_date' => date('Y-m-d H:i:s'),
+                'bank_account_transation_value' => $check->check_value,
+                'bank_account_transation_type' => 1,
+                'id_bank_account' => $cashbookRegister->id_bank_account,
+            ]);
+        }else{
+            BankAccountTransations::create([
+                'bank_account_transation_description' => 'Estorno referente ao cancelamento do cheque numero: '.$check->check_number,
+                'bank_account_transation_date' => date('Y-m-d H:i:s'),
+                'bank_account_transation_value' => (-1 * $check->check_value),
+                'bank_account_transation_type' => 2,
+                'id_bank_account' => $cashbookRegister->id_bank_account,
+            ]);
+        }
+
+        $cashbookRegister->delete();
+        $check->delete();
+
+        return true;
+    }
+
+    public function StoreCheck(Request $request){
+        $input = $request->all();
+        
+        $check = [
+            'check_number' => $input['check_number'],
+            'check_value' => $input['check_value'],
+            'check_crossed' => isset($input['check_crossed'])? $input['check_crossed'] : 0,
+            'check_nominal' => isset($input['check_nominal'])? $input['check_nominal'] : 0,
+            'check_person_name' => isset($input['check_person_name'])? $input['check_person_name'] : null,
+            'check_maxdate' => $input['check_maxdate'],
+            'check_status' =>  0,
+            'id_cashbook' => (int) $input['id_cashbook']
+        ];
+        
+        if(isset($input['check_status'])){
+            $check['check_status'] =  1;
+        }
+
+        if(!isset($input['id_cashbook'])){
+            $cashbook = [
+                'cashbook_title' => ($input['cashbook_type'] == 0)? 'R$ '. $input['check_value']. ' CHECK MANUAL': '-R$ '. $input['check_value']. ' CHECK MANUAL',
+                'cashbook_description' => 'Registro inserido através do cadastro do check de numero: '.$input['check_number'],
+                'cashbook_type' => $input['cashbook_type'],
+                'cashbook_date' => $input['check_maxdate'],
+                'cashbook_value' => $input['check_value'],
+                'cashbook_recurrence' => 0,
+                'cashbook_recurrencetime' => null,
+                'cashbook_paymentinfo' => 0,
+                'cashbook_paymentinfotype' => null,
+                'cashbook_pixkey' => null,
+                'cashbook_pibank' => null,
+            ];
+            $cashbookNew = Cashbooks::create($cashbook);
+            $check['id_cashbook'] = (int) $cashbookNew['id_cashbook'];
+        }
+        Checks::create($check);
     }
 
 }

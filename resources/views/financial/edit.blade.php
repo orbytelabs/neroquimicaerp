@@ -214,7 +214,7 @@
                                                 <td>{{$data['check_maxdate_f']}}</td>
                                                 <td>
                                                     @if($data['check_status'] == 0)
-                                                    <button onclick="openModalNewRegister('check', {{$data['id_billet']}})" class="btn btn-sm btn-outline-primary">Dar Baixa</button>
+                                                    <button onclick="openModalNewRegister('check', {{$data['id_check']}})" class="btn btn-sm btn-outline-primary">Dar Baixa</button>
                                                     @endif
                                                 </td>
                                             </tr>

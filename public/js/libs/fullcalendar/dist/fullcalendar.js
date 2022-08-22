@@ -14475,7 +14475,7 @@ var DayGridEventRenderer = /** @class */ (function (_super) {
                 '</span>';
         return '<a class="' + classes.join(' ') + '"' +
             (eventDef.url ?
-                ' onclick=viewCashbook(' + util_1.htmlEscape(eventDef.url) + ')' :
+                ' href='+ util_1.htmlEscape(eventDef.url) + '' :
                 '') +
             (skinCss ?
                 ' style="' + skinCss + '"' :

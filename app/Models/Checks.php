@@ -13,7 +13,7 @@ class Checks extends Model
     
     public $table = 'sys_checks';
     
-    protected $primaryKey = 'id_checks';
+    protected $primaryKey = 'id_check';
 
 
     protected $fillable = [

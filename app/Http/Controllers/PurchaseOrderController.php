@@ -207,7 +207,7 @@ class PurchaseOrderController extends Controller
                     //Cria Cheques
                     Checks::updateOrCreate(
                         [
-                            'id_checks' => isset($Checks['id_billet']) && isset($Checks['id_billet'][$index]) ? $Checks['billet'][$index] : null,
+                            'id_check' => isset($Checks['id_check']) && isset($Checks['id_check'][$index]) ? $Checks['check'][$index] : null,
                         ],
                         [
                             'check_number' => isset($input['number'][$index]) && $input['number'][$index] ? $input['number'][$index] : null,
