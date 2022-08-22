@@ -22,7 +22,7 @@
                                                             <i class="ti-plus"></i> Registro
                                                         </a>
                                                     </div>
-                                                    <div class="form-inline  col-sm-12 col-md-6 col-lg-2">
+                                                    <!-- <div class="form-inline  col-sm-12 col-md-6 col-lg-2">
                                                         <a href="#" data-bs-toggle="modal"
                                                             data-bs-target="#add-new-event"
                                                             class="btn  mt-3 btn-info d-block w-100 waves-effect waves-light">
@@ -35,7 +35,7 @@
                                                             class="btn  mt-3 btn-info d-block w-100 waves-effect waves-light">
                                                             <i class="ti-plus"></i> Boleto
                                                         </a>
-                                                    </div>
+                                                    </div> -->
                                                     
                                             </div>
                                         </div>
@@ -81,13 +81,13 @@
                                         <div class="col-12 mt-4"  id="tipo">
                                             <label class="control-label col-12 ">Tipo</label>
                                             <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_r" onchange="showElement('#paymenteToggle')">
+                                                    <input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_r" onchange="showElement('#paymenteToggle')" value="0">
                                                     <label class="form-check-label" for="flexRadioDefault2">
                                                         Receita
                                                     </label>
                                                 </div>
                                                 <div class="form-check-inline">
-                                                    <input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_d" onchange="showElement('#paymenteToggle')">
+                                                    <input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_d" onchange="showElement('#paymenteToggle')" value="1">
                                                     <label class="form-check-label" for="flexRadioDefault2">
                                                         Despesa
                                                     </label>
@@ -166,14 +166,8 @@
                                 </form>
                             </div>
                             <div class="modal-footer">
-                                <button type="button"  id="salvar" class="btn btn-danger waves-effect waves-light " 
+                                <button type="button"  id="salvar" class="btn btn-info waves-effect waves-light " 
                                     onclick="storeCashbook()">Save
-                                </button>
-                                <button type="button" id="editar"  class="btn btn-danger waves-effect waves-light " 
-                                    onclick="updateCashbook()">Editar
-                                </button>
-                                <button type="button" id="apagar"  class="btn btn-danger waves-effect waves-light " 
-                                    onclick="removeCashbook()">Apagar
                                 </button>
                                 <button type="button" class="btn btn-secondary waves-effect"
                                     data-bs-dismiss="modal" onclick="hideModal()">Close
@@ -428,8 +422,7 @@ function storeCashbook(){
         data : {
             '_token': "{{csrf_token()}}",
             'cashbook_description' : $('#cashbook_description').val(),
-            'cashbook_type_r' : $('#cashbook_type_r').val(),
-            'cashbook_type_d' : $('#cashbook_type_d').val(),
+            'cashbook_type' : $("[name='cashbook_type']:checked").val(),
             'cashbook_date' : $('#cashbook_date').val(),
             'cashbook_value' : $('#cashbook_value').val(),
             'cashbook_recurrence' : $('#cashbook_recurrence').val(),
@@ -442,9 +435,8 @@ function storeCashbook(){
             'cashbook_piaccount' : $('#cashbook_piaccount').val(),
         },
         beforeSend : function(){
-        // chamar loading.
-        $('.preloader').show()
-
+            // chamar loading.
+            $('.preloader').show()
         }
     })
     .done(function(data){
@@ -453,54 +445,6 @@ function storeCashbook(){
         setTimeout(() => {
             window.location.replace("{{route('financial.calendar')}}")
         }, 1500);
-    })
-    .fail(function(jqXHR, textStatus, msg){
-        // chamar função de erro
-        errormsg("Não foi possivel inserir o registro!");
-    });
-}
-
-function viewCashbook(id){
-    $.ajax({
-        url : "{{route('financial.getCashbook')}}",
-        type : 'post',
-        data : {'_token': "{{csrf_token()}}", id_cashbook:id},
-        beforeSend : function(){
-            // chamar loading.
-            $('.preloader').show()
-        }
-        })
-    .done(function(data){
-        $('.preloader').hide()
-        $('#add-new-event').show()       
-        $('#title-modal').html('Visualizar Registro')    
-        
-        $('#cashbook_description').val(data.cashbook_description)
-        if(data.cashbook_type == 1){
-            $('#cashbook_type_d').attr('checked', 'checked')
-            showElement('#paymenteToggle')
-        }
-        $('#cashbook_date').val(data.cashbook_date)
-        $('#cashbook_value').val(data.cashbook_value)
-        if(data.cashbook_recurrence == 1){
-            $('#cashbook_recurrence').attr('checked', 'checked')
-            showElement('#recurrence_number')
-        }
-        $('#cashbook_recurrencetime').val(data.cashbook_recurrencetime)
-        if(data.cashbook_paymentinfo == 1){
-            $('#cashbook_paymentinfo').attr('checked', 'checked')
-            showElement('#paymentInformation')
-        }
-        $('#cashbook_paymentinfotype').val(data.cashbook_paymentinfotype).change()
-        $('#cashbook_pixkey').val(data.cashbook_pixkey)
-        $('#cashbook_pibank').val(data.cashbook_pibank)
-        $('#cashbook_piagency').val(data.cashbook_piagency)
-        $('#cashbook_piaccount').val(data.cashbook_piaccount)   
-        $('#id_cashbook').val(data.id_cashbook)  
-        console.log(data.cashbook_date); 
-        $('#editar').show();
-        $('#apagar').show();
-        $('#salvar').hide();
     })
     .fail(function(jqXHR, textStatus, msg){
         // chamar função de erro

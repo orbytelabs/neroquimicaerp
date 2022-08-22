@@ -12,8 +12,13 @@
           <h4 class="card-title">Listagem de lançamentos</h4>
           <div class="ms-auto">
             <div class="btn-group">
-              <a href="{{route('financial.create')}}">
+              <a href="#" data-bs-toggle="modal" data-bs-target="#add-new-event">
                 <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo lançamento </button>
+              </a>
+            </div>
+            <div class="btn-group">
+              <a href="{{route('financial.calendar')}}">
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Calendário </button>
               </a>
             </div>
           </div>
@@ -71,6 +76,134 @@
     <!-- /.modal-dialog -->
 </div>
 <!-- /.modal -->
+
+<!-- Modal View and Add -->
+<div class="modal none-border" id="add-new-event" >
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex align-items-center">
+                <h4 class="modal-title" id="title-modal"><strong>Registrar</strong> nova movimentação</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="hideModal()"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    @csrf
+                    <div class="row">
+                        <div class="col-8 mt-4">
+                            <label class="control-label">Descrição</label>
+                            <input class="form-control form-white"  type="text"id="cashbook_description"  />
+                            <input class="form-control form-white"  type="hidden"id="id_cashbook"  />
+                            
+                        </div>
+                        <div class="col-4 mt-4">
+                            <label class="control-label">Data</label>
+                            <input class="form-control form-white"  type="date"id="cashbook_date"  />
+                        </div>
+                        <div class="col-12 mt-4">
+                            <label class="control-label">Valor</label>
+                            <input class="form-control form-white"  type="text"id="cashbook_value"  />
+                            
+                        </div>
+
+                        <div class="col-12 mt-4"  id="tipo">
+                            <label class="control-label col-12 ">Tipo</label>
+                            <div class="form-check-inline">
+                                    <input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_r" onchange="showElement('#paymenteToggle')" value="0">
+                                    <label class="form-check-label" for="flexRadioDefault2">
+                                        Receita
+                                    </label>
+                                </div>
+                                <div class="form-check-inline">
+                                    <input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_d" onchange="showElement('#paymenteToggle')" value="1">
+                                    <label class="form-check-label" for="flexRadioDefault2">
+                                        Despesa
+                                    </label>
+                                </div>
+                        </div>
+                        
+
+                        
+                        
+                        
+                        <div class="col-4 mt-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" onclick="showElement('#recurrence_number')" type="checkbox" id="cashbook_recurrence">
+                                <label class="form-check-label" for="flexSwitchCheckDefault">Recorrente?</label>
+                            </div>
+                            
+
+                        </div>
+                        <div class="col-6 mt-4" style="display:none" id="recurrence_number">
+                                <label class="control-label">Numero de repretições</label>
+                                <input class="form-control form-white"   type="number" id="cashbook_recurrencetime" />
+                        </div>
+
+                        <div class="col-12 mt-4" style="display:none" id="paymenteToggle">
+                            <label class="control-label "></label>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" onclick="showElement('#paymentInformation')" type="checkbox" id="cashbook_paymentinfo">
+                                <label class="form-check-label" for="flexSwitchCheckDefault">Informações de pagamento?</label>
+                            </div>
+                            
+
+                        </div>
+                        <div class="col-12" style="display:none" id="paymentInformation">
+                            <div class="col-12 mt-4"  >
+                                    <label class="control-label">Metodo</label>
+                                    <select class="form-control form-white" onchange="showPaymentsInfo(this)" id="cashbook_paymentinfotype">
+                                        <option ></option>
+                                        <option value="1">Cartão</option>
+                                        <option value="2">Boleto</option>
+                                        <option value="3">Dinheiro</option>
+                                        <option value="4">PIX</option>
+                                        <option value="5">TED</option>
+                                        <option value="6">Cheque</option>
+                                    </select>
+                            </div>
+
+                            <div class="col-12 mt-4" style="display:none" id="pixKey">
+                                <label class="control-label">Chave Pix</label>
+                                <input class="form-control form-white"   type="text"
+                                    id="cashbook_pixkey" />
+                            </div>
+                            <div class="row col-12" style="display:none" id="bancInfo">
+                                <div class="col-8 mt-4" >
+                                    <label class="control-label">Banco</label>
+                                    <input class="form-control form-white"   type="text"
+                                        id="cashbook_pibank" />
+                                </div>
+                                
+                                <div class="col-4 mt-4" >
+                                    <label class="control-label">Agência</label>
+                                    <input class="form-control form-white"   type="text"
+                                        id="cashbook_piagency" />
+                                </div>
+
+                                <div class="col-8 mt-4" >
+                                    <label class="control-label">Conta</label>
+                                    <input class="form-control form-white"   type="text"
+                                        id="cashbook_piaccount" />
+                                </div>
+
+                            </div>
+
+                        </div>
+                        
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button"  id="salvar" class="btn btn-info waves-effect waves-light " 
+                    onclick="storeCashbook()">Save
+                </button>
+                <button type="button" class="btn btn-secondary waves-effect"
+                    data-bs-dismiss="modal" onclick="hideModal()">Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END MODAL -->
 
 @endsection
 @push('scripts')
@@ -134,22 +267,49 @@
                   { data: 'id_cashbook' },
                   { data: 'cashbook_description' },
                   { data: 'date_format_create' },
-                  { data: 'date_format' },
+                  { data: null, render: function(data){
+                    if(data['status'] === 'Em abertoA'){
+                      return data['date_format']+' <span class="badge bg-warning"><i class="fas fa-exclamation"></i></span>'
+                    }
+                    else if(data['status'] === 'Quitação parcialA'){
+                      return data['date_format']+' <span class="badge bg-warning"><i class="fas fa-exclamation"></i></span>'
+                    }else{
+                      return data['date_format']
+                    }
+                  } },
                   { data: 'cashbook_value', render: function(data){
                       return data.toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
                   }},
                   { data: 'cashbook_type', render: function(data){
-                      if(data == 0){
+                      if(data == 1){
                         return '<span class="badge bg-danger">Despesa</span>'
                       }else{
                         return '<span class="badge bg-success">Receita</span>'
                       }
                   }},
                   { data: null, render: function(data){
-                    return 'Em aberto'
-                  } },
-                  { data:null, render: function(data){
-                    return ''
+                    if(data['status'] === 'Em aberto'){
+                      return '<span class="badge bg-danger">Em aberto</span>'
+                    }
+                    else if(data['status'] === 'Em abertoA'){
+                      return '<span class="badge bg-danger">Em aberto</span>'
+                    }
+                    else if(data['status'] === 'Quitação parcial'){
+                      return '<span class="badge bg-warning">Quitação parcial</span>'
+                    }
+                    else if(data['status'] === 'Quitação parcialA'){
+                      return '<span class="badge bg-warning">Quitação parcial</span>'
+                    }else{
+                      return '<span class="badge bg-info">Quitado</span>'
+                    }
+                     
+                  }},
+                  { data: 'data_quitacao', render: function(data){
+                    if (data !== null) {
+                      return data;
+                    }else{
+                      return '';
+                    }
                   }},
                   { data: null, render: function(data, idx, tp){
                     return '<div class="action-btn" style="float: right; font-size: 22px;">'
@@ -170,6 +330,7 @@
           $("#modal-delete-user").modal('show');
           $("#modal-delete-user-id_user").val(user_id);
         }
+
 
         function deleteCashbook(){
           $id = $("#modal-delete-user-id_user").val();
@@ -196,6 +357,108 @@
             errormsg("Não foi possivel deletar o usuario");
           });
         }
+        function storeCashbook(){
+
+$.ajax({
+    url : "{{route('financial.storeCashbook')}}",
+    type : 'post',
+    data : {
+        '_token': "{{csrf_token()}}",
+        'cashbook_description' : $('#cashbook_description').val(),
+        'cashbook_type' : $("[name='cashbook_type']:checked").val(),
+        'cashbook_date' : $('#cashbook_date').val(),
+        'cashbook_value' : $('#cashbook_value').val(),
+        'cashbook_recurrence' : $('#cashbook_recurrence').val(),
+        'cashbook_recurrencetime' : $('#cashbook_recurrencetime').val(),
+        'cashbook_paymentinfo' : $('#cashbook_paymentinfo').val(),
+        'cashbook_paymentinfotype' : $('#cashbook_paymentinfotype').val(),
+        'cashbook_pixkey' : $('#cashbook_pixkey').val(),
+        'cashbook_pibank' : $('#cashbook_pibank').val(),
+        'cashbook_piagency' : $('#cashbook_piagency').val(),
+        'cashbook_piaccount' : $('#cashbook_piaccount').val(),
+    },
+    beforeSend : function(){
+        // chamar loading.
+        $('.preloader').show()
+    }
+})
+.done(function(data){
+    $('.preloader').hide()
+    successmsg("Registro salvo com sucesso!");
+    setTimeout(() => {
+        window.location.replace("{{route('financial.index')}}")
+    }, 1500);
+})
+.fail(function(jqXHR, textStatus, msg){
+    // chamar função de erro
+    errormsg("Não foi possivel inserir o registro!");
+});
+}
+
+function showElement($this){
+    $($this).slideToggle();
+}
+
+function showPaymentsInfo($this){
+    
+
+    if($($this).val() == 4){
+        $('#pixKey').show(300);
+        $('#bancInfo').hide(300);
+        
+    }
+    if($($this).val() == 5){
+        $('#bancInfo').show(300);
+        $('#pixKey').hide(300);
+    }
+        
+}
+$( document ).ready(function() {
+  $('#editar').hide();
+  $('#apagar').hide();
+  $('#cashbook_type_r').attr('checked', 'checked')
+})
+
+function hideModal(){
+    $('#editar').hide();
+    $('#apagar').hide();
+    $('#salvar').show();
+    $('#tipo').html('')
+    $('#tipo').html('<label class="control-label col-12 ">Tipo</label>'+
+                    '<div class="form-check-inline">'+
+                            '<input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_r" checked="checked" onchange="showElement(`#paymenteToggle`)">'+
+                            '<label class="form-check-label" for="flexRadioDefault2">'+
+                                'Receita'+
+                            '</label>'+
+                        '</div>'+
+                        '<div class="form-check-inline">'+
+                            '<input class="form-check-input" type="radio" name="cashbook_type" id="cashbook_type_d" onchange="showElement(`#paymenteToggle`)">'+
+                            '<label class="form-check-label" for="flexRadioDefault2">'+
+                                'Despesa'+
+                            '</label>'+
+                        '</div>'
+        )
+    $('#cashbook_paymentinfo').removeAttr('checked')
+    $('#cashbook_recurrence').removeAttr('checked')
+ 
+    $('#cashbook_paymentinfotype').val('').change()
+    $('#cashbook_recurrencetime').val('')
+    $('#cashbook_value').val('')
+    $('#cashbook_date').val('')
+    $('#cashbook_pixkey').val('')
+    $('#cashbook_pibank').val('')
+    $('#cashbook_piagency').val('')
+    $('#cashbook_piaccount').val('') 
+    $('#cashbook_description').val('')
+    $('#id_cashbook').val('') 
+    $('#pixKey').hide(300);
+    $('#bancInfo').hide(300);
+    $('#paymentInformation').hide(300);
+    $('#paymenteToggle').hide(300);
+    $('#recurrence_number').hide(300);
+    $('#add-new-event').hide();
+    
+}
     </script>
 
 

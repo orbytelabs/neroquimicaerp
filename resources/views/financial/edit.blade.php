@@ -14,13 +14,13 @@
                     @csrf
                     <div class="mb-3 row">
                         <div class="col-md-3 mb-3 form-group">
-                            <label>Titulo <span class="text-danger">*</span></label>
+                            <label>Descrição <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <input
                                 autocomplete="off"
                                 type="text"
                                 name="cashbook_title"
-                                value="{{$financial->cashbook_title}}"
+                                value="{{$financial->cashbook_description}}"
                                 id="cashbook_title"
                                 disabled
                                 class="form-control"
@@ -83,7 +83,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-3 mb-3 form-group">
+                        <!-- <div class="col-md-3 mb-3 form-group">
                             <label>Info. Pagamento <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <input
@@ -96,9 +96,9 @@
                                 class="form-control"
                                 />
                             </div>
-                        </div>
+                        </div> -->
 
-                        <div class="col-md-3 mb-3 form-group">
+                        <!-- <div class="col-md-3 mb-3 form-group">
                             <label>Tipo de pagamento <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <input
@@ -111,7 +111,7 @@
                                 class="form-control"
                                 />
                             </div>
-                        </div>
+                        </div> -->
 
                         @if($financial->id_purchase_order)
                             <div class="col-md-4 mb-3 form-group">
@@ -188,10 +188,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-12 form-group">
-                            <label>Descrição</label>
-                            <textarea disabled class="form-control" id="cashbook_description" name="cashbook_description">{{$financial->cashbook_description}}</textarea>
-                        </div>
+                       
                     </div>
 
                     <div class="row">

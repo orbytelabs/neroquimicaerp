@@ -72,7 +72,31 @@ class FinancialController extends Controller
 
     public function list(Request $request){
         $cashbooks = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.created_at, "%d/%m/%Y") as date_format_create')->get()->toArray();
+        foreach($cashbooks as $index => $r){
+            $CashbookRegisters = CashbookRegisters::selectRaw('SUM(cashbook_register_value) as total')->where('id_cashbook', $r['id_cashbook'])->first();
+            if($CashbookRegisters->total >= $r['cashbook_value']){
+                $CashbookRegistersD = CashbookRegisters::selectRaw('DATE_FORMAT(cashbook_register_paymentday, "%d/%m/%Y") as paymentdate')->where('id_cashbook', $r['id_cashbook'])->orderBy('cashbook_register_paymentday', 'desc')->first()->toArray();
+                $cashbooks[$index]['data_quitacao'] = $CashbookRegistersD['paymentdate'];
+                $cashbooks[$index]['status'] = 'Quitado';
+            }
+            elseif($CashbookRegisters->total > 0 && $CashbookRegisters->total < $r['cashbook_value']){
+                $cashbooks[$index]['data_quitacao'] = null;
+                $cashbooks[$index]['status'] = 'Quitação parcial';
 
+                if(date('d/m/Y', strtotime($r['cashbook_date'])) < date('d/m/Y')){
+                    $cashbooks[$index]['status'] = 'Quitação parcialA';
+                }
+
+            }
+            else{
+                $cashbooks[$index]['data_quitacao'] = null;
+                $cashbooks[$index]['status'] = 'Em aberto';
+
+                if(date('d/m/Y', strtotime($r['cashbook_date'])) < date('d/m/Y')){
+                    $cashbooks[$index]['status'] = 'Em abertoA';
+                }
+            }
+       }
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($cashbooks),
@@ -143,18 +167,15 @@ class FinancialController extends Controller
 
     public function storeCashbook(Request $request){
         $input = $request->all();
-        
         if(isset($input['cashbook_paymentinfotype']) ){
             $input['cashbook_paymentinfo'] = 1;
         }else{
             $input['cashbook_paymentinfo'] = 0;
         }
 
-        if(isset($input['cashbook_type_r']) ){
-            $input['cashbook_type'] = 0;
+        if(isset($input['cashbook_type']) == 0 ){
             $input['cashbook_title'] = 'R$ '.number_format($input['cashbook_value'],2,',','.'). ' MANUAL';
         }else{
-            $input['cashbook_type'] = 1;
             $input['cashbook_title'] = '-R$ '.number_format($input['cashbook_value'],2,',','.'). ' MANUAL';
         }
 
