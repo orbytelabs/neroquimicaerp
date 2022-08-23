@@ -97,7 +97,7 @@ class PurchaseBudgetsController extends Controller
     }
 
     public function listToApproveBudget(Request $request){
-        $data = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
+        $data = PurchaseRequest::selectRaw('DISTINCT(sys_purchase_requests.id_purchase_request), spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
         ->join('sys_stock', 'sys_purchase_requests.id_stock', '=', 'sys_stock.id_stock')
         ->join('sys_purchase_reasons as spr', 'sys_purchase_requests.id_purchase_reason', '=', 'spr.id_purchase_reason')
         ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')

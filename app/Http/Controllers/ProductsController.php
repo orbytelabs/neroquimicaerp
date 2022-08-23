@@ -182,6 +182,16 @@ class ProductsController extends Controller
         return response()->json($data);
     }
 
+    public function getProductPurchaseRequest($purchase_id, $product_id){
+        $product = Products::selectRaw('purchase_request_product_qty')
+        ->leftJoin('sys_purchase_request_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
+        ->where('sys_products.id_product', $product_id)
+        ->where('id_purchase_request', $purchase_id)
+        ->first();
+
+        return $product;
+    }
+
     public function getByStockPermission(Request $request, $stock_id){ // pegar produtos que possuem permissao no estoque
         $data = [];
         $search = $request->has('q') ? $request->q : '';

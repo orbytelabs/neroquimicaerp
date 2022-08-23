@@ -80,10 +80,22 @@ class PurchaseRequestController extends Controller
                             ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
                             ->where('sys_purchase_requests.id_purchase_request', $id)->first();
 
-        $data['products'] = PurchaseRequestProducts::selectRaw('purchase_request_product_qty as quantity, product_name')
-                                                    ->join('sys_products', 'sys_purchase_request_products.id_product', '=', 'sys_products.id_product')
-                                                    ->where('id_purchase_request', $id)->get()->toArray();
-                                                    
+        $data['products'] = PurchaseRequestProducts::
+        selectRaw('purchase_request_product_qty as quantity, product_name, product_unit, ppb.provider_name, ppb.budget_product_price')
+        ->join('sys_products', 'sys_purchase_request_products.id_product', '=', 'sys_products.id_product')
+        ->leftJoin(
+            DB::raw('(select id_product, provider_name, budget_product_price from 
+            sys_purchase_budget_products as pbp
+            left join sys_purchase_budgets as pb on pbp.id_purchase_budget = pb.id_purchase_budget
+            left join sys_providers as pr on pb.id_provider = pr.id_provider
+            order by pb.created_at desc
+            limit 1) as ppb'),
+            function($query){
+                $query->on('sys_products.id_product', '=', 'ppb.id_product');
+            }
+        )
+        ->where('id_purchase_request', $id)->get()->toArray();
+        
         return $data;                                                    
     }
 

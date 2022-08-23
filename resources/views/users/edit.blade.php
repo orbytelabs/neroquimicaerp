@@ -118,16 +118,6 @@
                           </div>
                         </div>
                         <div class="mb-3 form-group">
-                          <label>Permissões <span class="text-danger">*</span></label>
-                          <div class="controls">
-                            <select id="select-user_routes" name="user_routes[]" class="form-control" multiple>
-                              @foreach($user_routes as $route)
-                                <option selected value="{{$route->id_route}}">{{$route->route_name}}</option>
-                              @endforeach
-                            </select>
-                          </div>
-                        </div>
-                        <div class="mb-3 form-group">
                           <label>Notificações <span class="text-danger">*</span></label>
                           <div class="controls">
                             <select id="select-user_notifications" name="user_notifications[]" class="form-control" multiple>
@@ -303,7 +293,7 @@
         
         $.ajax({
           url : "{{route('users.update', $user->id_user)}}",
-          type : 'post',
+          type : 'put',
           data : $form,
           contentType: false,
           // cache: false,

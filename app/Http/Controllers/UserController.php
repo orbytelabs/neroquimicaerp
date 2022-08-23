@@ -12,6 +12,7 @@ use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Controller;
 use App\Models\NotificationTypesUsers;
 use App\Models\StockUserAccess;
+use App\Models\UsersAccess;
 use App\Models\Routes;
 use Auth;
 use DB;
@@ -83,8 +84,8 @@ class UserController extends Controller
         try{
             $user = User::create($input);
 
-            if(isset($input['user_routes']))
-                $user->routes()->attach($input['user_routes']);
+            // if(isset($input['user_routes']))
+            //     $user->routes()->attach($input['user_routes']);
 
             if(isset($input['user_notifications'])){
                 $user->notificationTypes()->attach($input['user_notifications']);
@@ -113,7 +114,7 @@ class UserController extends Controller
             return redirect(route("users.create", $input));
         }
 
-        return view("users.create");
+        return $user->id_user;
     }
 
     public function edit($user_id){
@@ -149,10 +150,10 @@ class UserController extends Controller
 
         try{
             $user->update($input);
-            $user->routes()->detach();
+            // $user->routes()->detach();
 
-            if(isset($input['user_routes']))
-                $user->routes()->attach($input['user_routes']);
+            // if(isset($input['user_routes']))
+            //     $user->routes()->attach($input['user_routes']);
 
             $user->notificationTypes()->detach();
 
@@ -286,16 +287,14 @@ class UserController extends Controller
         return response()->json($data);
     }
 
-    public function functions(){
-        
-
-        return view("users.functions");
-
+    public function functions($user_id = null){
+        $users = User::where('id_user', '<>', 1)->get();
+        return view("users.functions", compact('users', 'user_id'));
     }
 
-    public function getBodyFunctions(Request $request){
+    public function getBodyFunctions(Request $request, $user_id){
         $rotas = Routes::all();
-      
+
         $body = '';
         foreach($rotas as $index => $Route){
             if(!str_contains($body,$Route->route_group)){
@@ -312,9 +311,11 @@ class UserController extends Controller
             }
         }
         foreach($rotas as $index => $Route){
+            $has = UsersAccess::where('id_user', $user_id)->where('id_route', $Route->id_route)->exists();
+            
             $finder = '--'.$Route->route_group.'--';
             $item = '<div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="'.$Route->route.'" value="'.$Route->id_route.'">
+                        <input class="form-check-input"'.($has ? "checked" : "").' type="checkbox" name="id_route[]" id="'.$Route->route.'" value="'.$Route->id_route.'">
                         <label class="form-check-label" for="'.$Route->route.'">'.$Route->route_name.'</label>
                     </div>--'.$Route->route_group.'--';
 
@@ -327,5 +328,14 @@ class UserController extends Controller
         }     
         
         return $body;
+    }
+
+    public function addFunctions(Request $request){
+        $input = $request->all();
+        $user_id = $input['id_user'];
+        $user = User::find($user_id);
+
+        $user->routes()->detach();
+        $user->routes()->attach($input['id_route']);
     }
 }

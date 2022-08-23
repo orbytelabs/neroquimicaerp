@@ -44,13 +44,15 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/list",                                                       ["as" => "users.list",   "uses" => "UserController@list", 'middleware'   =>  ['hasPermission']]);
         Route::get("/create",                                                     ["as" => "users.create",  "uses" => "UserController@create", 'middleware'  =>  ['hasPermission']]);
         Route::post("/",                                                          ["as" => "users.store",   "uses" => "UserController@store", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/{user_id}",                                                 ["as" => "users.update",  "uses" => "UserController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::put("/{user_id}",                                                 ["as" => "users.update",  "uses" => "UserController@update", 'middleware'  =>  ['hasPermission']]);
         Route::delete("/{user_id}",                                               ["as" => "users.destroy", "uses" => "UserController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{user_id}/edit",                                             ["as" => "users.edit",    "uses" => "UserController@edit", 'middleware'    =>  ['hasPermission']]);        
         Route::get('/hasPermission',                                              ["as" => "users.hasPermission", "uses" => "UserController@hasPermission"]);
         Route::get('/getSellers',                                                 ["as" => "users.getSellers", "uses" => "UserController@getSellers"]);
         Route::get('/functions',                                                  ["as" => "users.functions", "uses" => "UserController@functions", 'middleware'    =>  ['hasPermission']]); 
-        Route::get('/bodyFunctions',                                              ["as" => "users.bodyFunctions", "uses" => "UserController@getBodyFunctions", 'middleware'    =>  ['hasPermission']]); 
+        Route::get('/functions/{user_id}',                                                  ["as" => "users.functions_id", "uses" => "UserController@functions", 'middleware'    =>  ['hasPermission']]); 
+        Route::get('/bodyFunctions/{user_id}',                                              ["as" => "users.bodyFunctions", "uses" => "UserController@getBodyFunctions", 'middleware'    =>  ['hasPermission']]); 
+        Route::post("/addFunctions",                                                          ["as" => "users.addFunctions",   "uses" => "UserController@addFunctions", 'middleware'   =>  ['hasPermission']]);
     });
 
     // Bank Accounts
@@ -185,6 +187,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/getFeedstock",                                                 ["as" => "products.getFeedstock",    "uses" => "ProductsController@getFeedstock"]);
         Route::get("/getProductsToSelling",                                         ["as" => "products.getProductsToSelling",    "uses" => "ProductsController@getProductsToSelling"]);
         Route::get("/{product_id}/getStateTax/{state}",                             ["as" => "products.getStateTax",    "uses" => "ProductsController@getStateTax", 'middleware'    =>  ['hasPermission']]);        
+        Route::get("/getProductPurchaseRequest/{id_request}/{id_product}",                                         ["as" => "products.getProductPurchaseRequest",    "uses" => "ProductsController@getProductPurchaseRequest"]);
     });
 
     // Shippings

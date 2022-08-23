@@ -20,7 +20,7 @@
               </a>
 
               <a href="{{route('users.functions')}}" class="mx-2">
-                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Gerenciar Cargos </button>
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Gerenciar Permissões </button>
               </a>
             </div>
           </div>

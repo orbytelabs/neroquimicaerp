@@ -176,8 +176,13 @@
                     +"<p><b>Produtos:</b></p>"
                     +"<p>";
                     $.each($data['products'], function(index, value){
-                        console.log(value)
-                        html += value['product_name']+" ("+value['quantity']+" unidades)"+(index+1 < $data['products'].length ? ', ' : '.')
+                        html += value['product_name']+" ("+value['quantity']+" "+value['product_unit']+")"
+
+                        if(value['provider_name']){
+                            html += " | "+value['provider_name']+" - "+parseFloat(value['budget_product_price']).toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
+                        }
+                        
+                        html += (index+1 < $data['products'].length ? ', ' : '.');
                     })
 
                     html += "</p>";

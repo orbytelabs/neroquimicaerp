@@ -211,7 +211,7 @@
                             +'<div class="mb-3 form-group">'
                                 +'<label>Transportadora <span class="text-danger">*</span></label>'
                                 +'<div class="controls">'
-                                    +'<select data-id="'+count_provider+'" id="id_shipping-'+count_provider+'" name="id_shipping[]" class="form-control">'
+                                    +'<select required data-id="'+count_provider+'" id="id_shipping-'+count_provider+'" name="id_shipping[]" class="form-control">'
                                     +'</select>'
                                 +'</div>'
                             +'</div>'
@@ -228,7 +228,7 @@
                             +'<div class="mb-3 form-group">'
                                 +'<label>Tempo de entrega <span class="text-danger">*</span></label>'
                                 +'<div class="controls">'
-                                    +'<input class="form-control" type="number" name="purchase_budget_deliverytime[]">'
+                                    +'<input required class="form-control" type="number" name="purchase_budget_deliverytime[]">'
                                 +'</div>'
                             +'</div>'
                         +'</div>'
@@ -262,7 +262,7 @@
                             +'<div class="mb-3 form-group">'
                                 +'<label>Metodo de pag. <span class="text-danger">*</span></label>'
                                 +'<div class="controls">'
-                                    +'<select data-id="'+count_provider+'" id="purchase_budget_paymentmethod-'+count_provider+'" name="purchase_budget_paymentmethod[]" class="form-control">'
+                                    +'<select required data-id="'+count_provider+'" id="purchase_budget_paymentmethod-'+count_provider+'" name="purchase_budget_paymentmethod[]" class="form-control">'
                                         +'<option selected>Selecionar</option>'
                                         +'<option value="1">Cartão</option>'
                                         +'<option value="2">Boleto</option>'
@@ -319,7 +319,8 @@
                                     +'<tr>'
                                         +'<th>Produto</th>'
                                         +'<th>Preço</th>'
-                                        +'<th>Quantidade</th>'
+                                        +'<th>Qtd. Sol.</th>'
+                                        +'<th>Qtd</th>'
                                         +'<th>'
                                             +'<a class="text-success" style="cursor: pointer;" onclick="newProduct('+count_provider+');">'
                                                 +'<i style="font-size: 22px;" class="mdi mdi-plus"></i>'
@@ -332,23 +333,30 @@
                                         +'<td class="col-md-6">'
                                             +'<div class="mb-3 form-group">'
                                                 +'<div class="controls">'
-                                                    +'<select id="id_product-'+count_provider+'-'+count_product[count_provider]+'" name="id_product['+count_provider+'][]" class="form-control">'
+                                                    +'<select required data-id="'+count_provider+'" data-sub="'+count_product[count_provider]+'" id="id_product-'+count_provider+'-'+count_product[count_provider]+'" name="id_product['+count_provider+'][]" class="form-control">'
                                                         +'<option selected>Selecionar</option>'
                                                     +'</select>'
                                                 +'</div>'
                                             +'</div>'
                                         +'</td>'
-                                        +'<td class="col-md-3">'
+                                        +'<td class="col-md-2">'
                                             +'<div class="mb-3 form-group">'
                                                 +'<div class="controls">'
                                                     +'<input class="form-control" type="number" step="0.0001" name="price['+count_provider+'][]">'
                                                 +'</div>'
                                             +'</div>'
                                         +'</td>'
-                                        +'<td class="col-md-3">'
+                                        +'<td class="col-md-2">'
                                             +'<div class="mb-3 form-group">'
                                                 +'<div class="controls">'
-                                                    +'<input type="number" step="0.0001" class="form-control" name="quantity['+count_provider+'][]">'
+                                                    +'<input disabled type="number" step="0.0001" class="form-control" id="qtd_solicitated-'+count_provider+'-'+count_product[count_provider]+'">'
+                                                +'</div>'
+                                            +'</div>'
+                                        +'</td>'
+                                        +'<td class="col-md-2">'
+                                            +'<div class="mb-3 form-group">'
+                                                +'<div class="controls">'
+                                                    +'<input type="number" step="0.0001" id="quantity-'+count_provider+'-'+count_product[count_provider]+'" class="form-control" name="quantity['+count_provider+'][]">'
                                                 +'</div>'
                                             +'</div>'
                                         +'</td>'
@@ -383,6 +391,35 @@
             },
             cache: true
             }
+        });
+
+        $("#id_product-"+count_provider+"-"+count_product[count_provider]).on('change', function(){
+            var $id = $(this).data('id');
+            var $sub = $(this).data('sub');
+            $.ajax({
+                url : "/products/getProductPurchaseRequest/{{$purchase_request_id}}/"+$(this).val(),
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                console.log(data);
+                console.log($id, $sub);
+                $('#qtd_solicitated-'+$id+'-'+$sub).val(data['purchase_request_product_qty'])
+                $('#quantity-'+$id+'-'+$sub).attr({"data-max": data['purchase_request_product_qty']});
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
+
+        $("#quantity-"+count_provider+"-"+count_product[count_provider]).on('change', function(){
+            var $max = $(this).data('max');
+
+            if($(this).val() > $max)
+                $(this).val($max);
         });
 
         $("#id_shipping-"+count_provider).select2({
@@ -466,17 +503,24 @@
                             +'</div>'
                         +'</div>'
                     +'</td>'
-                    +'<td class="col-md-3">'
+                    +'<td class="col-md-2">'
                         +'<div class="mb-3 form-group">'
                             +'<div class="controls">'
                                 +'<input class="form-control" name="price['+provider+'][]">'
                             +'</div>'
                         +'</div>'
                     +'</td>'
-                    +'<td class="col-md-3">'
+                    +'<td class="col-md-2">'
                         +'<div class="mb-3 form-group">'
                             +'<div class="controls">'
-                                +'<input type="number" class="form-control" name="quantity['+provider+'][]">'
+                                +'<input disabled type="number" step="0.0001" class="form-control" id="qtd_solicitated-'+provider+'-'+count_product[provider]+'">'
+                            +'</div>'
+                        +'</div>'
+                    +'</td>'
+                    +'<td class="col-md-2">'
+                        +'<div class="mb-3 form-group">'
+                            +'<div class="controls">'
+                                +'<input type="number" step="0.0001" id="quantity-'+provider+'-'+count_product[provider]+'" class="form-control" name="quantity['+provider+'][]">'
                             +'</div>'
                         +'</div>'
                     +'</td>'
@@ -506,6 +550,33 @@
             }
         });
 
+        $("#id_product-"+provider+"-"+count_product[provider]).on('change', function(){
+            var $id = $(this).data('id');
+            var $sub = $(this).data('sub');
+            $.ajax({
+                url : "/products/getProductPurchaseRequest/{{$purchase_request_id}}/"+$(this).val(),
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                $('#qtd_solicitated-'+$id+'-'+$sub).val(data['purchase_request_qty'])
+                $('#quantity-'+$id+'-'+$sub).attr({"data-max": data['purchase_request_qty']});
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
+
+        $("#quantity-"+provider+"-"+count_product[provider]).on('change', function(){
+            var $max = $(this).data('max');
+
+            if($(this).val() > $max)
+                $(this).val($max);
+        });
+
         count_product[provider] += 1;
     }
 
@@ -529,7 +600,7 @@
     function deleteProvider(){
       $("#modal-delete-provider").modal('hide');
 
-      $('#tr-'+delete_provider_id).remove();
+      $('#div-provider-'+delete_provider_id).remove();
     }
 </script>
 
