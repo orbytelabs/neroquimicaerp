@@ -12,6 +12,7 @@ use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Controller;
 use App\Models\NotificationTypesUsers;
 use App\Models\StockUserAccess;
+use App\Models\Routes;
 use Auth;
 use DB;
 
@@ -283,5 +284,48 @@ class UserController extends Controller
         ->get();
         
         return response()->json($data);
+    }
+
+    public function functions(){
+        
+
+        return view("users.functions");
+
+    }
+
+    public function getBodyFunctions(Request $request){
+        $rotas = Routes::all();
+      
+        $body = '';
+        foreach($rotas as $index => $Route){
+            if(!str_contains($body,$Route->route_group)){
+                $body .= '<div class="col-lg-6 d-flex align-items-stretch">
+                            <div class="card w-100">
+                                <div class="border-bottom title-part-padding">
+                                    <h4 class="card-title mb-0">'.$Route->route_group.'</h4>
+                                </div>
+                                <div class="card-body">
+                                    --'.$Route->route_group.'--
+                                </div>
+                            </div>
+                          </div>';
+            }
+        }
+        foreach($rotas as $index => $Route){
+            $finder = '--'.$Route->route_group.'--';
+            $item = '<div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="'.$Route->route.'">
+                        <label class="form-check-label" for="'.$Route->route.'">'.$Route->route_name.'</label>
+                    </div>--'.$Route->route_group.'--';
+
+            $body = str_replace($finder,$item,$body); 
+        }
+                                
+        foreach($rotas as $index => $Route){
+            $finder = '--'.$Route->route_group.'--';
+            $body = str_replace($finder,'',$body);
+        }     
+        
+        return $body;
     }
 }

@@ -18,6 +18,10 @@
               <a href="{{route('users.create')}}">
                 <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo usuário </button>
               </a>
+
+              <a href="{{route('users.functions')}}" class="mx-2">
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Gerenciar Cargos </button>
+              </a>
             </div>
           </div>
         </div>

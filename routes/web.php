@@ -49,6 +49,8 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/{user_id}/edit",                                             ["as" => "users.edit",    "uses" => "UserController@edit", 'middleware'    =>  ['hasPermission']]);        
         Route::get('/hasPermission',                                              ["as" => "users.hasPermission", "uses" => "UserController@hasPermission"]);
         Route::get('/getSellers',                                                 ["as" => "users.getSellers", "uses" => "UserController@getSellers"]);
+        Route::get('/functions',                                                  ["as" => "users.functions", "uses" => "UserController@functions", 'middleware'    =>  ['hasPermission']]); 
+        Route::get('/bodyFunctions',                                              ["as" => "users.bodyFunctions", "uses" => "UserController@getBodyFunctions", 'middleware'    =>  ['hasPermission']]); 
     });
 
     // Bank Accounts
