@@ -314,7 +314,7 @@ class UserController extends Controller
         foreach($rotas as $index => $Route){
             $finder = '--'.$Route->route_group.'--';
             $item = '<div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="'.$Route->route.'">
+                        <input class="form-check-input" type="checkbox" id="'.$Route->route.'" value="'.$Route->id_route">
                         <label class="form-check-label" for="'.$Route->route.'">'.$Route->route_name.'</label>
                     </div>--'.$Route->route_group.'--';
 
