@@ -46,17 +46,18 @@
                     <div class="row" id="bodyFunctions">
                         
                     </div>
-                </form>
-                <div class="text-xs-right mt-1">
-                    <button type="submit" class="btn btn-info rounded-pill px-4">
-                    Salvar
-                    </button>
-                    <a href="{{route('users.index')}}">
-                        <button type="button" class="btn btn-secondary rounded-pill px-4">
-                            Voltar
+
+                    <div class="text-xs-right mt-1">
+                        <button type="submit" class="btn btn-info rounded-pill px-4">
+                        Salvar
                         </button>
-                    </a>
-                </div>
+                        <a href="{{route('users.index')}}">
+                            <button type="button" class="btn btn-secondary rounded-pill px-4">
+                                Voltar
+                            </button>
+                        </a>
+                    </div>
+                </form>
                 <!-- -------------------------------------------------------------- -->
                 <!-- End PAge Content -->
                 <!-- -------------------------------------------------------------- -->
