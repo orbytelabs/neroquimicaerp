@@ -27,13 +27,14 @@
                   <tr>
                     <th>#</th>
                     <th>Fornecedor</th>
-                    <th>Metodo de PG.</th>
-                    <th>Cond</th>
+                    <th>Pag.</th>
+                    <th>Condição</th>
                     <th>Entrega</th>
                     <th>Frete</th>
                     <th>Total</th>
                     <!-- <th>Comprador</th> -->
                     <th>Data Limite</th>
+                    <th>Status</th>
                     <th>Ações</th>
                   </tr>
                 </thead>
@@ -166,6 +167,22 @@
                     }},
                     //{ data: 'buyer_name'},
                     { data: 'custom_maxdate'},
+                    { data: 'purchase_request_status', render: function(data){
+                      if(data == 0)
+                        return 'Aprovar Solicitação';
+                      else if(data == 1)
+                        return 'Aguardando Orçamento';
+                      else if(data == 2)
+                        return 'Aprovar Orçamento';
+                      else if(data == 3)
+                        return 'Aguardando Ordem de Compra';
+                      else if(data == 4)
+                        return 'Aguardando Pagamento';
+                      else if(data == 5)
+                        return 'Aguardando Entrega';
+                      else if(data == 6)
+                        return 'Finalizado';
+                    }},
                     { data: null, render: function(data, idx, tp){
                       
                       var html = '<div  class="action-btn" style="float: right; font-size: 22px;">';
@@ -174,12 +191,16 @@
                                   +'<i class="mdi mdi-receipt"></i>'
                                 +'</a>';
                       }
+
+                      if(data['purchase_request_status'] < 4){
+                        html += '<a href="/purchase_order/'+data['id_purchase_order']+'/conciliate"  class="text-success delete">'
+                          +'<i class="mdi mdi-currency-usd"></i>'
+                        +'</a>'
+                      }
                                     
                       if(data['purchase_request_status'] != 5){
-                        html +='<a href="/purchase_order/'+data['id_purchase_order']+'/conciliate"  class="text-success delete">'
-                                +'<i class="mdi mdi-currency-usd"></i>'
-                              +'</a>'
-                              +'<a href="javascript::void();" onclick="openModalCancelOrder('+data['id_purchase_order']+')" class="text-danger delete">'
+                        html +=
+                              '<a href="javascript::void();" onclick="openModalCancelOrder('+data['id_purchase_order']+')" class="text-danger delete">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>';
                       }

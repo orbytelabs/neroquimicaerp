@@ -111,7 +111,7 @@
                     return data.toLocaleString("pt-BR", { style: "currency" , currency:"BRL"});
                   }},
                   { data: 'bank_account_transation_type', render: function(data){
-                    return data == 1 ? "Entrada" : "Saída";
+                    return data == 0 ? "Entrada" : "Saída";
                   }},
               ]
           });

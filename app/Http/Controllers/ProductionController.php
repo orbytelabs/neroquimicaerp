@@ -97,7 +97,7 @@ class ProductionController extends Controller
             $products[$index]['composition'] = ProductComposition::selectRaw('id_composition, sys_products.id_product, product_composition_qty, CONCAT("(", product_sku, ") ", product_name) as composition_name, product_unit')
             ->join('sys_products', 'sys_product_composition.id_composition', '=', 'sys_products.id_product')
             ->where('sys_product_composition.id_product', $data['id_product'])->get()->toArray();
-
+            
             $stockRequisition = StockRequisitions::selectRaw('DISTINCT sys_stock_requisitions.id_stock_requisition, pc.production_composition_status, stock_requisition_status')
             ->join('sys_production_compositions as pc', 'pc.id_stock_requisition', '=', 'sys_stock_requisitions.id_stock_requisition')
             ->where('id_production_product', $data['id_production_product'])->get()->toArray();
@@ -111,15 +111,13 @@ class ProductionController extends Controller
                 
                 $products[$index]['solicitation'][$value['id_stock_requisition']]['product_composition'] = 
                 ProductionComposition::selectRaw('DISTINCT(id_production_composition), CONCAT("(", product.product_sku, ") ", product.product_name) as composition_name, batch.product_batch_name, product.product_unit')
-                ->selectRaw('production_composition_qty, srp.stock_requisition_approved_qty as approved_quantity, stock_requisition_status')
+                ->selectRaw('production_composition_qty, production_composition_approved_qty as approved_quantity, stock_requisition_status')
                 ->join('sys_stock_requisitions as str', 'sys_production_compositions.id_stock_requisition', '=', 'str.id_stock_requisition')
-                ->join('sys_stock_requisition_products as srp', 'srp.id_stock_requisition', '=', 'str.id_stock_requisition')
                 ->join('sys_production_products as pdp', 'pdp.id_production_product', '=', 'sys_production_compositions.id_production_product')
                 ->join('sys_products as product', 'sys_production_compositions.id_product', '=', 'product.id_product')
                 ->join('sys_product_batches as batch', 'sys_production_compositions.id_product_batch', '=', 'batch.id_product_batch')
                 ->where('pdp.id_product', $data['id_product'])
-                ->where('srp.id_stock_requisition', $value['id_stock_requisition'])
-                ->whereRaw('srp.id_product = sys_production_compositions.id_product')
+                ->where('str.id_stock_requisition', $value['id_stock_requisition'])
                 ->get()->toArray();
             }
 
@@ -196,7 +194,7 @@ class ProductionController extends Controller
                         'id_product_batch' => $input['batch_id'][$id_product][$index],
                         'stock_requisition_product_qty' => $input['product_qtd'][$id_product][$index],
                         'id_stock_requisition' => $stockRequisition['id_stock_requisition'],
-                        'stock_requisition_approved_qty' => $input['product_qtd'][$id_product][$index],
+                        'stock_requisition_approved_qty' => 0,
                     ]);
                     
                     ProductionComposition::create([ // 
@@ -278,23 +276,28 @@ class ProductionController extends Controller
             $ProductionProducts = ProductionProducts::find($composition->id_production_product);
             $Production = Production::find($ProductionProducts->id_production);
             $oldBatch = ProductBatches::find($composition->id_new_product_batch);
+
+            $total = ProductionComposition::selectRaw('sum(product_batch_price * production_composition_approved_qty) as total')
+            ->leftJoin('sys_product_batches as pb', 'sys_production_compositions.id_new_product_batch', '=', 'pb.id_product_batch')
+            ->where('id_production_product', $composition->id_production_product)->first();
             
             if($ProductionProducts->id_product_batch){
                 $batch = ProductBatches::find($ProductionProducts->id_product_batch);
                 $batch->product_batch_act_qty += $lower_quantity;
                 $batch->product_batch_qty += $lower_quantity;
+                $batch->product_batch_price = $total->total / $batch->product_batch_qty;
                 $batch->save();
             }
             else{
                 $batch = ProductBatches::create([
                     'product_batch_name' => $Production->production_number,
                     'id_product' => $ProductionProducts->id_product,
-                    'product_batch_price' => $oldBatch->product_batch_price,
+                    'product_batch_price' => $total->total / $lower_quantity,
                     'product_batch_qty' => $lower_quantity,
                     'product_batch_act_qty' => $lower_quantity,
                     'product_batch_validity' => $oldBatch->product_batch_validity,
-                    'product_batch_ipi' => $oldBatch->product_batch_ipi,
-                    'product_batch_icms' => $oldBatch->product_batch_icms,
+                    'product_batch_ipi' => null,
+                    'product_batch_icms' => null,
                     'id_stock' => $Production->id_stock,
                 ]);
 

@@ -34,6 +34,11 @@ return new class extends Migration
             $table->timestamps();
             $table->softDeletes();
         });
+
+        Schema::table('bank_account_transations', function(Blueprint $table){
+            $table->integer('id_cashbook_register')->unsigned()->nullable();
+            $table->foreign('id_cashbook_register')->references('id_cashbook_register')->on('sys_cashbook_registers');
+        });
     }
 
     /**

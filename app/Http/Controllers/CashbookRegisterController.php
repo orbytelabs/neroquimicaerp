@@ -7,6 +7,8 @@ use App\Models\CashbookRegisters;
 use App\Models\Cashbooks;
 use App\Models\Billets;
 use App\Models\Checks;
+use App\Models\PurchaseOrder;
+use App\Models\PurchaseRequest;
 use App\Models\BankAccountTransations;
 
 class CashbookRegisterController extends Controller
@@ -79,6 +81,7 @@ class CashbookRegisterController extends Controller
         try{
             if($input['cashbook_register_value'] > 0){
                 $register = CashbookRegisters::create($input);
+                $rest -= $input['cashbook_register_value'];
 
                 BankAccountTransations::create([
                     'bank_account_transation_description' => 'Transação realizada no lançamento: '.$Cashbooks->cashbook_title,
@@ -86,12 +89,23 @@ class CashbookRegisterController extends Controller
                     'bank_account_transation_value' => ($Cashbooks->cashbook_type == 0 ? $input['cashbook_register_value'] : ($input['cashbook_register_value'] * -1)),
                     'bank_account_transation_type' => $Cashbooks->cashbook_type,
                     'id_bank_account' => $input['id_bank_account'],
+                    'id_cashbook_register' => $register->id_cashbook_register,
                 ]);
 
                 if($input['type'] == 'check')
                     $check->save();
                 else if($input['type'] == 'billet')
                     $billet->save();
+
+                if($rest <= 0 && $Cashbooks->id_purchase_order){ // caso o pagamento tenha sido finalizado, passa a etapa da compra de produto.
+                    $PurchaseOrder = PurchaseOrder::find($Cashbooks->id_purchase_order);
+                    $PurchaseRequest = PurchaseRequest::find($PurchaseOrder->id_purchase_request);
+
+                    if($PurchaseRequest->purchase_request_status < 5){
+                        $PurchaseRequest->purchase_request_status = 5;
+                        $PurchaseRequest->save();
+                    }
+                }
             }
         }
         catch(Exception $e){
@@ -99,10 +113,30 @@ class CashbookRegisterController extends Controller
         }
     }
 
-    public function destroy($cost_center_id){
-        $register = CashbookRegisters::find($cost_center_id);
+    public function destroy($register_id){
+        $register = CashbookRegisters::find($register_id);
+        $Cashbooks = Cashbooks::find($register->id_cashbook);
+
+        if($Cashbooks->id_purchase_order){
+            $PurchaseOrder = PurchaseOrder::find($Cashbooks->id_purchase_order);
+            $PurchaseRequest = PurchaseRequest::find($PurchaseOrder->id_purchase_request);
+            
+            if($PurchaseRequest->purchase_request_status == 5){
+                $total = CashbookRegisters::selectRaw('sum(cashbook_register_value) as total')
+                ->where('id_cashbook', $register->id_cashbook)->first();
+    
+                $rest = $Cashbooks->cashbook_value - $total->total;
+                $rest += $register->cashbook_register_value;
+    
+                if($rest > 0){
+                    $PurchaseRequest->purchase_request_status = 4;
+                    $PurchaseRequest->save();
+                }
+            }
+        }
 
         try{
+            BankAccountTransations::where('id_cashbook_register', $register->id_cashbook_register)->delete();
             $register->delete();
         }
         catch(Exception $e){

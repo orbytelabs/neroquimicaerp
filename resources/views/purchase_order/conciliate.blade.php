@@ -284,6 +284,36 @@
         </div>
     </div>
 </div>
+
+<!-- Modal delete purchase_request -->
+<div id="modal-payment-conciliate" class="modal fade" tabindex="-1"
+    aria-labelledby="warning-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-delete-purchase_request-id_purchase_request">
+            <div class="modal-header modal-colored-header bg-warning text-white">
+                <h4 class="modal-title" id="warning-header-modalLabel">Conciliar Ordem De Pagamento
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0">Atenção</h5>
+                <p>Ao conciliar uma ordem de pagamento, não será mais possivel modificar a mesma.
+                </p>
+                <p>Realmente deseja seguir com essa ação?.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="savePaymentOrder()" class="btn btn-warning font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
 @endsection
 @push('scripts')
 
@@ -329,7 +359,8 @@
             preventSubmit: true,
             submitSuccess: function($form, event){
                 event.preventDefault();
-                savePaymentOrder();
+                $("#modal-payment-conciliate").modal('show');
+                // savePaymentOrder();
             }
             });
         })(window, document, jQuery);
