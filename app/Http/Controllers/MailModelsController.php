@@ -157,7 +157,8 @@ class MailModelsController extends Controller
         $mail->Username = $Company->company_email;
         $mail->Password = $Company->company_email_password;
         $mail->Port = $Company->company_smtp_port;
-
+        $mail->CharSet = 'UTF-8';
+        
         $mail->setFrom($Company->company_email);
         $mail->addReplyTo($Company->company_email);
         $mail->isHTML(true);
