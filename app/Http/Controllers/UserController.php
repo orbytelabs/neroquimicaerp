@@ -72,6 +72,9 @@ class UserController extends Controller
         // setando o status do user
         $input['id_status'] = 1; // status padrão para usuario recem criado.
 
+        //Gerando token de criação de primeira senha
+        $input['user_verify_token'] = md5(date('d/m/Y H:i:s') . $input['user_f_name']);
+
         // subir imagem do usuario.
         if($request->hasFile('user_img')) {
             $file = $request->file('user_img') ;
