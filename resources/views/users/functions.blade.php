@@ -140,7 +140,7 @@
 
     function addPermissions(){
         $.ajax({
-            url : "/users/addFunctions/",
+            url : "/users/addFunctions",
             type : 'post',
             data : $("#form-functions").serialize(),
             beforeSend : function(){
