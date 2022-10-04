@@ -15,6 +15,9 @@
               <a href="{{route('shipping_contacts.create', $shipping_id)}}">
                 <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo Contato </button>
               </a>
+              <a href="{{route('shippings.index')}}">
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Transportadoras </button>
+              </a>
             </div>
           </div>
         </div>

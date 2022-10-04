@@ -26,6 +26,7 @@ class Contract extends Model
         'id_client',
         'value_month_contract', 
         'contract_expiration',
+        'contract_expiration_day',
         'id_status',
     ];
 

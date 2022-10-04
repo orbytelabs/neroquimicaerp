@@ -15,6 +15,9 @@
               <a href="{{route('client_contacts.create', $client_id)}}">
                 <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo Contato </button>
               </a>
+              <a href="{{route('clients.index')}}">
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Clientes </button>
+              </a>
             </div>
           </div>
         </div>

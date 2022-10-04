@@ -261,7 +261,7 @@ function listChecks(){
           { data:'vinculos'},
           { data: null, render: function(data, idx, tp){
             return '<div class="action-btn" style="float: right; font-size: 22px;">'
-                      +'<a href="checks/'+data.id_check+'/edit" class="text-primary edit">'
+                      +'<a href="cashbooks/'+data.id_cashbook+'/edit" class="text-primary edit">'
                         +'<i class="mdi mdi-eye"></i>'
                       +'</a>'
                       +'<a href="javascript:void(0)" onclick="openModalDeleteCheck('+data.id_check+')" class="text-danger delete ms-2">'

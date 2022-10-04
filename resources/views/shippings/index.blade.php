@@ -27,8 +27,9 @@
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Nome</th>
-                    <th>Empresa</th>
+                    <th>Nome Fantasia</th>
+                    <th>Razão Social</th>
+                    <th>CNPJ</th>
                     <th>IE</th>
                     <th>CEP</th>
                     <th>Endereço</th>
@@ -142,6 +143,7 @@
                   { data: 'id_shipping' },
                   { data: 'shipping_name' },
                   { data: 'shipping_corporate_name' },
+                  { data: 'shipping_cnpj' },
                   { data: 'shipping_ie' },
                   { data: 'shipping_cep' },
                   { data: 'shipping_address_street' },

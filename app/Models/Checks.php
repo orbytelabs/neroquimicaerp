@@ -29,7 +29,7 @@ class Checks extends Model
         'deleted_at',
         'id_sale',
         'id_purchase_order',
-        'id_chashbook'
+        'id_cashbook'
     ];
 
     /**

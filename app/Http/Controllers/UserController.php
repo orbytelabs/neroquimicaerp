@@ -281,10 +281,10 @@ class UserController extends Controller
         ->join('sys_routes as r', 'r.id_route', '=', 'ua.id_route')
         ->whereRaw('CONCAT(user_f_name, " ",user_s_name) like "%'.$search.'%"')
         ->where(function($query){
-            $query->where('route', 'seller')
-            ->orWhere('route', 'all');
+            $query->where('route', 'quotations.create')
+            ->orWhere('route', 'all')->where('user_f_name','<>','root');
         })
-        ->where('id_user', '<>', 1)
+        // -
         ->get();
         
         return response()->json($data);

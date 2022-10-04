@@ -27,8 +27,9 @@
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Nome</th>
-                    <th>Empresa</th>
+                    <th>Nome Fantasia</th>
+                    <th>Razão Social</th>
+                    <th>CNPJ</th>
                     <th>CEP</th>
                     <th>Estado</th>
                     <th>Cidade</th>
@@ -138,6 +139,7 @@
                   { data: 'id_client' },
                   { data: 'client_name' },
                   { data: 'client_corporate_name' },
+                  { data: 'client_cnpj' },
                   { data: 'client_cep' },
                   { data: 'client_address_state', render: function(data){
                     return data.toUpperCase();

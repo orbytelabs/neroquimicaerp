@@ -105,13 +105,17 @@ class ContractsController extends Controller
          // subir contrato
          if($request->hasFile('contract_file')){
             $file = $request->file('contract_file');
-            $new_name = $client['id_client'].'-'. $this->removeCaracterEspecial($client['client_name']).'-'.$contracts['contract_expiration'].'-'.substr(md5(date('Y-m-d H:i:s')), 0, 5).'.pdf';
-            $destinationPath = public_path().'/uploads/contracts';
+            $new_name = $client['id_client'].'-'. $this->removeCaracterEspecial($client['client_name']).'-'.date('d-m-Y',strtotime($contracts['contract_expiration'])).'-'.substr(md5(date('Y-m-d H:i:s')), 0, 5).'.pdf';
+            str_replace(' ', '', $new_name); 
+            $destinationPath = public_path()."/uploads/contracts/";
             $file->move($destinationPath, $new_name);
+            // $upload = $request->contract_file->storeAs('/uploads/contracts', $new_name);
+            // dd($upload);
         }
         
         try{
             if($request->hasFile('contract_file')){
+                // dd($contracts);
                 $contract = Contract::create($contracts);
 
                 ContractFile::create([
@@ -200,16 +204,18 @@ class ContractsController extends Controller
                         ]);
                 }
             } 
-
-            foreach($expenses['name_expense_product'] as $index => $data){
+            if(isset($expenses['name_expense_product'])){
+                foreach($expenses['name_expense_product'] as $index => $data){
               
-                ContractExpense::create([
-                'id_contract' => $Contract->id_contract,
-                'name_expense_service' => $expenses['name_expense_product'][$index],
-                'value_expense' =>  $expenses['value'][$index],
-                'date_expense' =>  $expenses['date_expense'][$index],
-                ]);
-        }
+                    ContractExpense::create([
+                    'id_contract' => $Contract->id_contract,
+                    'name_expense_service' => $expenses['name_expense_product'][$index],
+                    'value_expense' =>  $expenses['value'][$index],
+                    'date_expense' =>  $expenses['date_expense'][$index],
+                    ]);
+                }
+            }
+            
 
         
         } catch(Exception $e){

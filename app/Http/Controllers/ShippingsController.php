@@ -24,7 +24,7 @@ class ShippingsController extends Controller
     }
 
     public function list(Request $request){
-        $data = Shippings::selectRaw('id_shipping, shipping_name, shipping_corporate_name, shipping_ie')
+        $data = Shippings::selectRaw('id_shipping, shipping_name, shipping_corporate_name, shipping_ie,shipping_cnpj')
                     ->selectRaw('shipping_cep, shipping_address_street, shipping_address_city, shipping_address_state')
                     ->selectRaw('shipping_address_country, if(shipping_active = 1, "Ativo", "Inativo") as custom_active');
         

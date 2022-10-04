@@ -27,8 +27,9 @@
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Nome</th>
-                    <th>Empresa</th>
+                    <th>Nome Fantasia</th>
+                    <th>Razão Social</th>
+                    <th>CNPJ</th>
                     <th>CEP</th>
                     <th>Estado</th>
                     <th>Cidade</th>
@@ -139,6 +140,7 @@
                   { data: 'id_provider' },
                   { data: 'provider_name' },
                   { data: 'provider_corporate_name' },
+                  { data: 'provider_cnpj' },
                   { data: 'provider_cep' },
                   { data: 'provider_address_state', render: function(data){
                     return data.toUpperCase();

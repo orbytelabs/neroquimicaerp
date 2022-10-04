@@ -81,7 +81,7 @@
                               @foreach($files as $index => $data)
                                 <tr id="tr-{{$index}}">
                                   <td>{{$index+1}}</td>
-                                  <td>{{$data['contract_file']}}</td>
+                                  <td><a target="_blank" href="{{'/uploads/contracts/'.$data['contract_file']}}">{{$data['contract_file']}}</a></td>
                                   <td>
                                     <input type="hidden" value="{{$data['id_contract_file']}}" id="id_file-{{$index}}">
                                     <div class="form-check form-switch">
@@ -89,6 +89,9 @@
                                     </div>
                                   </td>
                                   <td>
+                                    <a target="_blank" class="text-info" download href="{{'/uploads/contracts/'.$data['contract_file']}}">
+                                      <i style='font-size: 22px;' class='mdi mdi-cloud-download'></i>
+                                    </a>
                                     <a href="javascript:void(0)" onclick="openModalcloseDocument({{$index}})" class="text-danger delete">
                                       <i style='font-size: 22px;' class='mdi mdi-delete'></i>
                                     </a>

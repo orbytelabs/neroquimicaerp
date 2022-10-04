@@ -65,7 +65,20 @@
                         <div class="accordion-item">
                             <h2 class="accordion-header" id="heading-">
                                 <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{$i}}" aria-expanded="" aria-controls="collapseOne-{{$i}}">
-                                {{$i}}
+                                @php $a = date('F/Y', strtotime($contracts->created_at.'+'.$i.' Months')); $a = str_replace('January','Janeiro',$a); @endphp
+                                @php $a = str_replace('February','Fevereiro',$a); @endphp
+                                @php $a = str_replace('March','Março',$a); @endphp
+                                @php $a = str_replace('April','Abril',$a); @endphp
+                                @php $a = str_replace('May','Maio',$a); @endphp
+                                @php $a = str_replace('June','Junho',$a); @endphp
+                                @php $a = str_replace('July','Julho',$a); @endphp
+                                @php $a = str_replace('August','Agosto',$a); @endphp
+                                @php $a = str_replace('September','Setembro',$a); @endphp
+                                @php $a = str_replace('October','Outubro',$a); @endphp
+                                @php $a = str_replace('November','Novembro',$a); @endphp
+                                @php $a = str_replace('December','Dezembro',$a); @endphp
+                                {{$a}}
+                               
                                 </button>
                             </h2>
                             <div id="collapse-{{$i}}" class="accordion-collapse collapse " aria-labelledby="heading-{{$i}}" data-bs-parent="#accordionExample-{{$i}}">

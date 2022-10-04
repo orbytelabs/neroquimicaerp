@@ -21,8 +21,8 @@
                  </a>
                 </div>
                 <div class="btn-group">
-                 <a href="{{route('transations.index', $account->id_bank_account)}}">
-                  <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Importação de OFV </button>
+                 <a href="#">
+                  <button type="button" class="btn btn-light-primary text-primary font-weight-medium rounded-pill px-4"> Importação de OFX </button>
                  </a>
                 </div>
               </div>

@@ -42,8 +42,6 @@
               </div>
               <div class="card-body">
                 <form class="mt-4" novalidate method="post" enctype="multipart/form-data" id="form-create-contacts">
-                    @csrf
-                
                     <div class="row mb-3">
                         <div class="col-md-4">
                             <label>Nome <span class="text-danger">*</span></label>
@@ -144,11 +142,21 @@
 
       function updateContacts(){
         var $form = document.getElementById("form-create-contacts")
-        $form = new FormData($form)
+        $.ajaxSetup({
+          headers: {
+            'X-CSRF-TOKEN': "{{ csrf_token() }}"
+          }
+        });
         $.ajax({
           url : "{{route('client_contacts.update', ['client_id' => $client_id, 'contact_id' => $contact->id_client_contact])}}",
           type : 'put',
-          data : $form,
+          data : {
+            'client_contact_name' : $('#client_contact_name').val(),
+            'client_contact_email' : $('#client_contact_email').val(),
+            'client_contact_phone' : $('#client_contact_phone').val(),
+            'client_contact_main' : $('#client_contact_main').val(),
+            'client_contact_description' : $('#client_contact_description').val(),
+          },
           contentType: false,
           // cache: false,
           processData: false,
