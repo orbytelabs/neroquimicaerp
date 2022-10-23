@@ -154,9 +154,7 @@
           url : "{{route('shipping_contacts.update', ['shipping_id' => $shipping_id, 'contact_id' => $contact->id_shipping_contact])}}",
           type : 'put',
           data : $form,
-          contentType: false,
           // cache: false,
-          processData: false,
         })
         .done(function(msg){
           // chamar função de acerto.

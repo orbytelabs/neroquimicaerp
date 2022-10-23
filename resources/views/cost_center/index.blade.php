@@ -107,7 +107,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="deleteTransaction()" class="btn btn-danger font-medium">SIM</button>
+                <button type="button" onclick="deleteCostCenter()" class="btn btn-danger font-medium">SIM</button>
             </div>
         </div>
         <!-- /.modal-content -->
@@ -187,7 +187,7 @@
                               +'<a href="cost_center/'+data.id_cost_center+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_cost_center+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteCostCenter('+data.id_cost_center+')" class="text-danger delete ms-2">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';
@@ -201,7 +201,7 @@
         }
 
         function openModalDeleteCostCenter(bank_account_id){
-          $("#modal-transaction-delete").modal('show');
+          $("#modal-delete-costcenter").modal('show');
           $("#modal-delete-transaction-id-transaction").val(bank_account_id);
         }
 
@@ -216,10 +216,10 @@
             }
           })
           .done(function(msg){
-            $('#list-clients').DataTable().destroy()
-            $("#modal-transaction-delete").modal('hide');
+            $('#list-cost-center').DataTable().destroy()
+            $("#modal-delete-costcenter").modal('hide');
             successmsg("Centro de custo deletado com sucesso!!!");
-            listClients();
+            listCostCenter();
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro

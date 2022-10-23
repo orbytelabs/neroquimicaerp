@@ -72,11 +72,10 @@ class ClientContactsController extends Controller
     public function update(Request $request, $client_id, $id){
         $input = $request->all();
         $input['client_contact_main'] = isset($input['client_contact_main']) && $input['client_contact_main'] == 'on' ? true : false;
-        
         if(isset($input['client_contact_main']) && $input['client_contact_main'] == 'on'){
             ClientContacts::where('client_contact_main', 1)->where('id_client', $client_id)->update(['client_contact_main' => 0]);
         }
-
+        
         $Contact = ClientContacts::find($id);
         
         try{
@@ -88,7 +87,7 @@ class ClientContactsController extends Controller
             return false;
         }
         
-        return view("client_contacts.index", compact('client_id'));
+        return $Contact;
     }
 
     public function destroy($client_id, $id){

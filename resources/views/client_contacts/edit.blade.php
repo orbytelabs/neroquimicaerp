@@ -46,33 +46,33 @@
                         <div class="col-md-4">
                             <label>Nome <span class="text-danger">*</span></label>
                             <div class="controls">
-                                <input type="text" value="{{$contact->client_contact_name}}" name="client_contact_name" class="form-control" required data-validation-required-message="Esse campo é obrigatório"/>
+                                <input type="text" value="{{$contact->client_contact_name}}" id="client_contact_name" class="form-control" required data-validation-required-message="Esse campo é obrigatório"/>
                             </div>
                         </div>
                     
                         <div class="col-md-5">
                             <label>Email <span class="text-danger">*</span></label>
                             <div class="controls">
-                                <input type="text" value="{{$contact->client_contact_email}}" name="client_contact_email" id="email-mask" class="form-control email-inputmask" im-insert="true" required data-validation-required-message="Esse campo é obrigatório"/>
+                                <input type="text" value="{{$contact->client_contact_email}}" id="client_contact_email" id="email-mask" class="form-control email-inputmask" im-insert="true" required data-validation-required-message="Esse campo é obrigatório"/>
                             </div>
                         </div>
 
                         <div class="col-md-3">
                             <label>Celular <span class="text-danger">*</span></label>
                             <div class="controls">
-                                <input type="text" id="client_contact_phone" value="{{$contact->client_contact_phone}}" name="client_contact_phone" class="form-control celphone-inputmask" required data-validation-required-message="Esse campo é obrigatório" />
+                                <input type="text" id="client_contact_phone" value="{{$contact->client_contact_phone}}" id="client_contact_phone" class="form-control celphone-inputmask" required data-validation-required-message="Esse campo é obrigatório" />
                             </div>
                         </div>
                     </div>
                     <div class="mb-3 form-group">
                         <label>Descrição <span class="text-danger">*</span></label>
                         <div class="controls">
-                            <textarea type="text" name="client_contact_description" class="form-control" required data-validation-required-message="Esse campo é obrigatório">{{$contact->client_contact_description}}</textarea>
+                            <textarea type="text" id="client_contact_description" class="form-control" required data-validation-required-message="Esse campo é obrigatório">{{$contact->client_contact_description}}</textarea>
                         </div>
                     </div>
                     <div class="mb-3">
                         <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" role="switch" {{$contact->client_contact_main ? 'checked' : ''}} name="client_contact_main" id="client_contact_main">
+                            <input class="form-check-input" type="checkbox" role="switch" {{$contact->client_contact_main ? 'checked' : ''}} id="client_contact_main" id="client_contact_main">
                             <label class="form-check-label text-info" for="client_contact_main">Tornar principal?</label>
                         </div>
                     </div>
@@ -157,9 +157,7 @@
             'client_contact_main' : $('#client_contact_main').val(),
             'client_contact_description' : $('#client_contact_description').val(),
           },
-          contentType: false,
           // cache: false,
-          processData: false,
         })
         .done(function(msg){
           // chamar função de acerto.

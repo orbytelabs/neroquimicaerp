@@ -154,9 +154,7 @@
           url : "{{route('provider_contacts.update', ['provider_id' => $provider_id, 'contact_id' => $contact->id_provider_contact])}}",
           type : 'put',
           data : $form,
-          contentType: false,
           // cache: false,
-          processData: false,
         })
         .done(function(msg){
           // chamar função de acerto.

@@ -13,7 +13,7 @@
                     <div class="ms-auto">
                         <div class="btn-group">
                             <a href="{{route('quotations.create', 0)}}">
-                                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo Cotação </button>
+                                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Nova Cotação </button>
                             </a>
                         </div>
                     </div>
