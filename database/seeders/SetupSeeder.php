@@ -240,8 +240,8 @@ class SetupSeeder extends Seeder
             'company_address' => 'R. Oito, 197 - Londrina, Mateus Leme - MG, 35670-000',
             'company_smtp_port' => '587', //465
             'company_smtp_host' => 'smtp.gmail.com',
-            'company_email' => 'teste',
-            'company_email_password' => 'teste',
+            'company_email' => 'suporte.gv@funorte.edu.br',
+            'company_email_password' => 'glpi@123',
             'company_cnpj' => '21.959.857/0001-03',
             'company_ie' => 1,
             'company_service_charge' => 1,
