@@ -362,21 +362,24 @@ class ProductionController extends Controller
         $Production = Production::find($id);
         $Production->production_status = 4; // status de cancelado
         $Production->save();
+        
+        // $products = ProductionProducts::where('id_production', $id)->get()->toArray();
+        // foreach($products as $v => $p){
+        //     $compositions = ProductionComposition::where('id_production_product', $p->id_production_product)->get()->toArray();
+        //     foreach($compositions as $index => $data){
+        //         $new_b = ProductBatches::find($data['id_product_batch']);
+        //         $b = ProductBatches::find($data['id_new_product_batch']);
+    
+        //         $b->product_batch_act_qty += $new_b->product_batch_qty;
+        //         $b->save();
+    
+        //         $composition = ProductionComposition::find($data['id_production_composition']);
+        //         $composition->id_new_product_batch = null;
+        //         $composition->save();
+    
+        //         $new_b->delete();
+        //     }
+        // }
 
-        $compositions = ProductionComposition::where('id_production', $id)->get()->toArray();
-
-        foreach($compositions as $index => $data){
-            $new_b = ProductBatches::find($data['id_product_batch']);
-            $b = ProductBatches::find($data['id_new_product_batch']);
-
-            $b->product_batch_act_qty += $new_b->product_batch_qty;
-            $b->save();
-
-            $composition = ProductionComposition::find($data['id_production_composition']);
-            $composition->id_new_product_batch = null;
-            $composition->save();
-
-            $new_b->delete();
-        }
     }
 }
