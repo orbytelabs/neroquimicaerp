@@ -297,7 +297,7 @@
           if(typeof data['razao_social'] !== "undefined" && data['razao_social'] ){
             $("#client_corporate_name").val(data['razao_social']);
             $("#client_cep").val(data['estabelecimento']['cep']).change();
-            $("#client_address_street").val(data['estabelecimento']['logadouro']);
+            $("#client_address_street").val(data['estabelecimento']['logradouro']);
             $("#client_address_number").val(data['estabelecimento']['numero']);
             $("#client_address_district").val(data['estabelecimento']['bairro']);
             $("#client_address_state").val(data['estabelecimento']['estado']['sigla']);
