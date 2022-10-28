@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('client_ie')->nullable();
             $table->integer('client_cep');
             $table->string('client_address_street');
-            $table->integer('client_address_number');
+            $table->integer('client_address_number')->nullable();
             $table->string('client_address_district');
             $table->string('client_address_city');
             $table->string('client_address_country');
