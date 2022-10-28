@@ -268,7 +268,7 @@
           consultCNPJ($(this).val());
         });
 
-        $('#client_cep').on('change', function(){
+        $('#client_cep').on('keyup', function(){
           if($.trim($("#client_cep").val()) != ""){
             $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#client_cep").val(), function(){
 
