@@ -1,3 +1,4 @@
+@php use App\Models\Routes; @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -688,14 +689,14 @@
             <div class="page-wrapper">
                 <div class="row page-titles">
                     <div class="col-md-5 col-12 align-self-center">
-                        <h3 class="text-themecolor mb-0">{{ucfirst(explode('/', Request::url())[count(explode('/', Request::url()))-1])}}</h3>
+                        <h3 class="text-themecolor mb-0">{{(Route::getCurrentRoute()->getName() == 'home')? 'Home' : Routes::where('route',Route::getCurrentRoute()->getName())->first()->route_group}}</h3>
                         <ol class="breadcrumb mb-0 p-0 bg-transparent">
                             <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
                             <?php $link = ''; ?>
-                            @foreach (explode('/', Request::url()) as $index => $part)
-                                @if($index > 2)
+                            @foreach (explode('/', Request::url()) as $index => $part )
+                                @if($index > 2 && !is_numeric($part) && $part != 'home')
                                     <?php $link = $link . '/' . $part ?>
-                                    <li class="breadcrumb-item"><a href="{{$link}}">{{ucfirst($part)}}</a></li>
+                                    <li class="breadcrumb-item"><a href="{{($loop->last)? '' : $link}}">{{ucfirst($part)}}</a></li>
                                 @endif
                             @endforeach
                         </ol>
