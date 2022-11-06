@@ -22,13 +22,12 @@ class ProviderContactsController extends Controller
         $data = ProviderContacts::selectRaw('sys_provider_contacts.*, DATE_FORMAT(sys_provider_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_provider', $provider_id);
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
         return $table;

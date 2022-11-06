@@ -23,13 +23,12 @@ class ClientContactsController extends Controller
         $contacts = ClientContacts::selectRaw('sys_client_contacts.*, DATE_FORMAT(sys_client_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_client', $client_id);
 
         $pre_data = $contacts->get()->toArray();
-        $data = $contacts->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
         
         return $table;

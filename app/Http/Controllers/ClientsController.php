@@ -27,13 +27,12 @@ class ClientsController extends Controller
         $data = Clients::selectRaw('sys_clients.*');
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
         return $table;

@@ -72,7 +72,6 @@ class ProductTypesController extends Controller
         $data = ProductTypes::selectRaw('*');
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         // for($i=0; $i < count($data);$i++){
         //     $data[$i]['product_patrimony']= $this->getStatusShow($data[$i]['product_patrimony']);
@@ -85,7 +84,7 @@ class ProductTypesController extends Controller
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
 

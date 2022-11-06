@@ -36,13 +36,12 @@ class ProductionController extends Controller
         ->join('sys_users', 'sys_productions.created_by', '=', 'sys_users.id_user');
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
         return $table;

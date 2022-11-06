@@ -27,13 +27,12 @@ class BankAccountTransationsController extends Controller
         ->where('id_bank_account', $bank_account_id);
 
         $pre_data = $transations->get()->toArray();
-        $data = $transations->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
         return $table;

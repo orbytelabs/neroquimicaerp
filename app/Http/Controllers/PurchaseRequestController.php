@@ -39,13 +39,12 @@ class PurchaseRequestController extends Controller
                             ->whereIn('ssua.stock_user_access_permission', [1,3]);
         
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
         return $table;
@@ -60,13 +59,12 @@ class PurchaseRequestController extends Controller
                             ->whereNull('purchase_request_approved');
         
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
         
         return $table;

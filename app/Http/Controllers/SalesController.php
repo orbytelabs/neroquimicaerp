@@ -252,13 +252,13 @@ class SalesController extends Controller
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($input['start'])->limit(10)->get()->toArray();
+        $data = $data->offset($input['start'])->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
         return $table;
@@ -280,13 +280,13 @@ class SalesController extends Controller
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($input['start'])->limit(10)->get()->toArray();
+        $data = $data->offset($input['start'])->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
         return $table;
@@ -308,13 +308,13 @@ class SalesController extends Controller
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($input['start'])->limit(10)->get()->toArray();
+        $data = $data->offset($input['start'])->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
         return $table;

@@ -22,13 +22,12 @@ class ProductsController extends Controller
                     ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type');
         
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($request->input(['start']))->limit(10)->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($pre_data),
             "recordsFiltered" => count($pre_data),
-            'data' => $data,
+            'data' => $pre_data,
         ];
 
         return $table;
