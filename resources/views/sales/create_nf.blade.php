@@ -162,7 +162,7 @@
                             Voltar
                         </button>
                     </a>
-                    <a href="{{route('sales.mirrorNF', $sale->id_sale)}}" target="_blank" onclick="mirrorNF()" class="btn btn-info rounded-pill px-4">Ver espelho da NF</a>
+                    <a href="{{route('sales.mirrorNF', $sale->id_sale)}}" target="_blank" class="btn btn-info rounded-pill px-4">Ver espelho da NF</a>
                     <button type="submit" id="generateNF" class="btn btn-info rounded-pill px-4">Gerar NF</button>
                 </div>
             </form>

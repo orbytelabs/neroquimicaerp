@@ -51,7 +51,6 @@ class QuotationController extends Controller
         }
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($input['start'])->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),

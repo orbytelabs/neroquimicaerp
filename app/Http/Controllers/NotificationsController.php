@@ -37,7 +37,7 @@ class NotificationsController extends Controller
     }
 
     public function list(){ // retornar as notificações pro front
-        return Notifications::where('id_user', Auth::user()->id_user)->where('notification_read', 0)->get()->toArray();
+        return Notifications::where('id_user', Auth::user()->id_user)->orderBy('created_at', 'DESC')->get()->toArray();
     }
 
     public function readAll(){

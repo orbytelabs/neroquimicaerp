@@ -252,7 +252,6 @@ class SalesController extends Controller
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($input['start'])->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
@@ -280,7 +279,6 @@ class SalesController extends Controller
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($input['start'])->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
@@ -308,7 +306,6 @@ class SalesController extends Controller
                             ->groupBy('sys_sales.id_sale', 'si.id_sale_invoice');
 
         $pre_data = $data->get()->toArray();
-        $data = $data->offset($input['start'])->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
@@ -373,18 +370,23 @@ class SalesController extends Controller
 
     public function mirrorNF($id){
 
-        $sale = Sales::selectRaw('sys_sales.*, c.*, client_contact_phone')
+        $sale = Sales::selectRaw('sys_sales.*, c.*, client_contact_phone,s.*')
         ->join('sys_clients as c', 'c.id_client', '=', 'sys_sales.id_client')
+        ->join('sys_shippings as s', 's.id_shipping', '=', 'sys_sales.id_shipping')
         ->leftJoin('sys_client_contacts as cc', 'c.id_client', '=', 'cc.id_client')
         ->where('id_sale', $id)->first();
 
-        $products = SaleProducts::selectRaw('sys_sale_products.*, product_name, product_ncm, product_batch_name')
+        $products = SaleProducts::selectRaw('sys_sale_products.*, product_name,p.*, product_ncm, product_batch_name, (sys_sale_products.sale_product_sale_price * sys_sale_products.sale_product_quantity) as total')
         ->join('sys_product_batches as pb', 'sys_sale_products.id_product_batch', '=', 'pb.id_product_batch')
         ->join('sys_products as p', 'sys_sale_products.id_product', '=', 'p.id_product')
         ->where('id_sale', $id)->get()->toArray();
-
+        foreach($products as $p){
+            $total_sale = 0;
+            $total_sale = $total_sale + $p['total'];
+        }
+        $company = Company::find(1)->toArray();
         
-        return view('sales.mirror_nf', compact('sale', 'products'));
+        return view('sales.mirror_nf', compact('sale', 'products','company','total_sale'));
     }
 
     public function generateNF(Request $request, $id){

@@ -346,12 +346,12 @@
             <tbody>
                 <tr>
                     <td colspan="2" class="txt-upper">
-                        Recebemos de [ds_company_issuer_name] os produtos e serviços constantes na nota fiscal indicada ao lado
+                        Recebemos de {{$company['company_name']}} os produtos e serviços constantes na nota fiscal indicada ao lado
                     </td>
                     <td rowspan="2" class="tserie txt-center">
                         <span class="font-12" style="margin-bottom: 5px;">NF-e</span>
-                        <span>Nº [nl_invoice]</span>
-                        <span>Série [ds_invoice_serie]</span>
+                        <span>Nº </span>
+                        <span>Série </span>
                     </td>
                 </tr>
                 <tr>
@@ -369,24 +369,19 @@
             <tbody>
                 <tr>
                     <td rowspan="3" style="width: 30mm">
-                        <img class="client_logo" src="[url_logo]" alt="" onerror=" javascript:this.src='data:image/png;base64,"/>
+                        <img class="client_logo" src="https://bhsegurancaincendio.com.br/wp-content/uploads/2019/02/Nero-qu%C3%ADmica.jpg" alt="" onerror=" javascript:this.src='data:image/png;base64,"/>
                     </td>
                     <td rowspan="3" style="width: 46mm; font-size: 7pt;" class="txt-center">
-                        <span class="mb2 bold block">[ds_company_issuer_name]</span>
-                        <span class="block">[ds_company_address]</span>
-                        <span class="block">
-                            [ds_company_neighborhood] - [nu_company_cep]
-                        </span>
-                        <span class="block">
-                            [ds_company_city_name] - [ds_company_uf]- Fone: [nl_company_phone_number]
-                        </span>
+                        <span class="mb2 bold block">{{$company['company_name']}}</span>
+                        <span class="block">{{$company['company_address']}}</span>
+                        
                     </td>
                     <td rowspan="3" class="txtc txt-upper" style="width: 34mm; height: 29.5mm;">
                         <h3 class="title">Danfe</h3>
                         <p class="mb2">Documento auxiliar da Nota Fiscal Eletrônica </p>
                         <p class="entradaSaida mb2">
                             <span class="identificacao">
-                                <span>[ds_code_operation_type]</span>
+                                <span>1</span>
                             </span>
                             <span class="legenda">
                                 <span>0 - Entrada</span>
@@ -396,17 +391,17 @@
                         <p>
                             <span class="block bold">
                                 <span>Nº</span>
-                                <span>[nl_invoice]</span>
+                                <span>NOTA ESPELHO</span>
                             </span>
                             <span class="block bold">
                                 <span>SÉRIE:</span>
-                                <span>[ds_invoice_serie]</span>
+                                <span>NOTA ESPELHO</span>
                             </span>
                             <span class="block">
                                 <span>Página</span>
-                                <span>[actual_page]</span>
+                                <span>1</span>
                                 <span>de</span>
-                                <span>[total_pages]</span>
+                                <span>1</span>
                             </span>
                         </p>
                     </td>
@@ -434,7 +429,7 @@
                 <tr>
                     <td>
                         <span class="nf-label">NATUREZA DA OPERAÇÃO</span>
-                        <span class="info">[_ds_transaction_nature]</span>
+                        <span class="info">Venda</span>
                     </td>
                     <td style="width: 84.7mm;">
                         <span class="nf-label">[protocol_label]</span>
@@ -450,7 +445,7 @@
                 <tr>
                     <td>
                         <span class="nf-label">INSCRIÇÃO ESTADUAL</span>
-                        <span class="info">[nl_company_ie]</span>
+                        <span class="info">{{$company['company_ie']}}</span>
                     </td>
                     <td style="width: 67.5mm;">
                         <span class="nf-label">INSCRIÇÃO ESTADUAL DO SUBST. TRIB.</span>
@@ -458,7 +453,7 @@
                     </td>
                     <td style="width: 64.3mm">
                         <span class="nf-label">CNPJ</span>
-                        <span class="info">[nl_company_cnpj_cpf]</span>
+                        <span class="info">{{$company['company_cnpj']}}</span>
                     </td>
                 </tr>
             </tbody>
@@ -475,11 +470,11 @@
                                 <tr>
                                     <td>
                                         <span class="nf-label">NOME/RAZÃO SOCIAL</span>
-                                        <span class="info">[ds_client_receiver_name]</span>
+                                        <span class="info">{{$sale['client_corporate_name']}}</span>
                                     </td>
                                     <td style="width: 40mm">
                                         <span class="nf-label">CNPJ/CPF</span>
-                                        <span class="info">[nl_client_cnpj_cpf]</span>
+                                        <span class="info">{{$sale['client_cnpj']}}</span>
                                     </td>
                                 </tr>
                             </tbody>
@@ -487,7 +482,7 @@
                     </td>
                     <td style="width: 22mm">
                         <span class="nf-label">DATA DE EMISSÃO</span>
-                        <span class="info">[dt_invoice_issue]</span>
+                        <span class="info">NÃO EMITIDA</span>
                     </td>
                 </tr>
                 <tr>
@@ -497,15 +492,15 @@
                                 <tr>
                                     <td>
                                         <span class="nf-label">ENDEREÇO</span>
-                                        <span class="info">[ds_client_address]</span>
+                                        <span class="info">{{$sale['client_address_street']}}, {{$sale['client_address_number']}}</span>
                                     </td>
                                     <td style="width: 47mm;">
                                         <span class="nf-label">BAIRRO/DISTRITO</span>
-                                        <span class="info">[ds_client_neighborhood]</span>
+                                        <span class="info">{{$sale['client_address_district']}}</span>
                                     </td>
                                     <td style="width: 37.2 mm">
                                         <span class="nf-label">CEP</span>
-                                        <span class="info">[nu_client_cep]</span>
+                                        <span class="info">{{$sale['client_cep']}}</span>
                                     </td>
                                 </tr>
                             </tbody>
@@ -513,7 +508,7 @@
                     </td>
                     <td>
                         <span class="nf-label">DATA DE ENTR./SAÍDA</span>
-                        <span class="info">[dt_input_output]</span>
+                        <span class="info">NÃO EMITIDA</span>
                     </td>
                 </tr>
                 <tr>
@@ -523,19 +518,19 @@
                                 <tr>
                                     <td>
                                         <span class="nf-label">MUNICÍPIO</span>
-                                        <span class="info">[ds_client_city_name]</span>
+                                        <span class="info">{{$sale['client_address_city']}}</span>
                                     </td>
                                     <td style="width: 34mm">
                                         <span class="nf-label">FONE/FAX</span>
-                                        <span class="info">[nl_client_phone_number]</span>
+                                        <span class="info">{{$sale['client_contact_phone']}}</span>
                                     </td>
                                     <td style="width: 28mm">
                                         <span class="nf-label">UF</span>
-                                        <span class="info">[ds_client_uf]</span>
+                                        <span class="info">{{$sale['client_address_state']}}</span>
                                     </td>
                                     <td style="width: 51mm">
                                         <span class="nf-label">INSCRIÇÃO ESTADUAL</span>
-                                        <span class="info">[ds_client_ie]</span>
+                                        <span class="info">{{$sale['client_ie']}}</span>
                                     </td>
                                 </tr>
                             </tbody>
@@ -543,7 +538,7 @@
                     </td>
                     <td>
                         <span class="nf-label">HORA ENTR./SAÍDA</span>
-                        <span id="info">[hr_input_output]</span>
+                        <span id="info">NÃO EMITIDA</span>
                     </td>
                 </tr>
             </tbody>
@@ -551,7 +546,7 @@
         <!-- Fatura -->
         <div class="boxFatura">
             <p class="area-name">Fatura</p>
-            [duplicates]
+            NÃO EMITIDA
         </div>
 
         <!-- Calculo do Imposto -->
@@ -562,19 +557,19 @@
                     <tr>
                         <td>
                             <span class="nf-label label-small">BASE DE CÁLC. DO ICMS</span>
-                            <span class="info">[tot_bc_icms]</span>
+                            <span class="info">0,00</span>
                         </td>
                         <td>
                             <span class="nf-label">VALOR DO ICMS</span>
-                            <span class="info">[tot_icms]</span>
+                            <span class="info">0,00</span>
                         </td>
                         <td>
                             <span class="nf-label label-small" style="font-size: 4pt;">BASE DE CÁLC. DO ICMS ST</span>
-                            <span class="info">[tot_bc_icms_st]</span>
+                            <span class="info">0,00</span>
                         </td>
                         <td>
                             <span class="nf-label">VALOR DO ICMS ST</span>
-                            <span class="info">[tot_icms_st]</span>
+                            <span class="info">0,00</span>
                         </td>
                         <td>
                             <span class="nf-label label-small">V. IMP. IMPORTAÇÃO</span>
@@ -586,7 +581,7 @@
                         </td>
                         <td>
                             <span class="nf-label">VALOR DO FCP</span>
-                            <span class="info">[tot_icms_fcp]</span>
+                            <span class="info">0,00</span>
                         </td>
                         <td>
                             <span class="nf-label">VALOR DO PIS</span>
@@ -594,29 +589,29 @@
                         </td>
                         <td>
                             <span class="nf-label label-small">V. TOTAL DE PRODUTOS</span>
-                            <span class="info">[vl_total_prod]</span>
+                            <span class="info">{{number_format($total_sale,2,',','.')}}</span>
                         </td>
                     </tr>
                     <tr>
                         <td>
                             <span class="nf-label">VALOR DO FRETE</span>
-                            <span class="info">[vl_shipping]</span>
+                            <span class="info">{{number_format($sale['sale_delivery_price'],2,',','.')}}</span>
                         </td>
                         <td>
                             <span class="nf-label">VALOR DO SEGURO</span>
-                            <span class="info">[vl_insurance]</span>
+                            <span class="info">0,00</span>
                         </td>
                         <td>
                             <span class="nf-label">DESCONTO</span>
-                            <span class="info">[vl_discount]</span>
+                            <span class="info">{{number_format($sale['sale_payment_discont'],2,',','.')}}</span>
                         </td>
                         <td>
                             <span class="nf-label">OUTRAS DESP.</span>
-                            <span class="info">[vl_other_expense]</span>
+                            <span class="info">0,00</span>
                         </td>
                         <td>
                             <span class="nf-label">VALOR DO IPI</span>
-                            <span class="info">[tot_total_ipi_tax]</span>
+                            <span class="info">0,00</span>
                         </td>
                         <td>
                             <span class="nf-label">V. ICMS UF DEST.</span>
@@ -624,7 +619,7 @@
                         </td>
                         <td>
                             <span class="nf-label label-small">V. APROX. DO TRIBUTO</span>
-                            <span class="info">{ApproximateTax}</span>
+                            <span class="info">0,00</span>
                         </td>
                         <td>
                             <span class="nf-label label-small">VALOR DA CONFINS</span>
@@ -632,7 +627,7 @@
                         </td>
                         <td>
                             <span class="nf-label label-small">V. TOTAL DA NOTA</span>
-                            <span class="info">[vl_total]</span>
+                            <span class="info">{{number_format($total_sale,2,',','.')}}</span>
                         </td>
                     </tr>
                 </tbody>
@@ -645,31 +640,31 @@
                 <tr>
                     <td>
                         <span class="nf-label">RAZÃO SOCIAL</span>
-                        <span class="info">[ds_transport_carrier_name]</span>
+                        <span class="info">{{$sale['shipping_corporate_name']}}</span>
                     </td>
                     <td class="freteConta" style="width: 32mm">
                         <span class="nf-label">FRETE POR CONTA</span>
                         <div class="border">
-                            <span class="info">[ds_transport_code_shipping_type]</span>
+                            <span class="info">{{($sale['sale_delivery_method'] == 2)? '0' : '1'}}</span>
                         </div>
                         <p>0 - Emitente</p>
                         <p>1 - Destinatário</p>
                     </td>
                     <td style="width: 17.3mm">
                         <span class="nf-label">CÓDIGO ANTT</span>
-                        <span class="info">[ds_transport_rntc]</span>
+                        <span class="info">SEM INFORMAÇÕES</span>
                     </td>
                     <td style="width: 24.5mm">
                         <span class="nf-label">PLACA</span>
-                        <span class="info">[ds_transport_vehicle_plate]</span>
+                        <span class="info">SEM INFORMAÇÕES</span>
                     </td>
                     <td style="width: 11.3mm">
                         <span class="nf-label">UF</span>
-                        <span class="info">[ds_transport_vehicle_uf]</span>
+                        <span class="info">{{$sale['shipping_address_state']}}</span>
                     </td>
                     <td style="width: 29.5mm">
                         <span class="nf-label">CNPJ/CPF</span>
-                        <span class="info">[nl_transport_cnpj_cpf]</span>
+                        <span class="info">{{$sale['shipping_cnpj']}}</span>
                     </td>
                 </tr>
             </tbody>
@@ -680,19 +675,19 @@
                 <tr>
                     <td class="field endereco">
                         <span class="nf-label">ENDEREÇO</span>
-                        <span class="content-spacer info">[ds_transport_address]</span>
+                        <span class="content-spacer info">{{$sale['shipping_address_street']}}, {{$sale['shipping_address_number']}}</span>
                     </td>
                     <td style="width: 32mm">
                         <span class="nf-label">MUNICÍPIO</span>
-                        <span class="info">[ds_transport_city]</span>
+                        <span class="info">{{$sale['shipping_address_city']}}</span>
                     </td>
                     <td style="width: 31mm">
                         <span class="nf-label">UF</span>
-                        <span class="info">[ds_transport_uf]</span>
+                        <span class="info">{{$sale['shipping_address_state']}}</span>
                     </td>
                     <td style="width: 51.4mm">
                         <span class="nf-label">INSC. ESTADUAL</span>
-                        <span class="info">[ds_transport_ie]</span>
+                        <span class="info">{{$sale['shipping_ie']}}</span>
                     </td>
                 </tr>
             </tbody>
@@ -702,27 +697,27 @@
                 <tr>
                     <td class="field quantidade">
                         <span class="nf-label">QUANTIDADE</span>
-                        <span class="content-spacer info">[nu_transport_amount_transported_volumes]</span>
+                        <span class="content-spacer info"></span>
                     </td>
                     <td style="width: 31.4mm">
                         <span class="nf-label">ESPÉCIE</span>
-                        <span class="info">[ds_transport_type_volumes_transported]</span>
+                        <span class="info"></span>
                     </td>
                     <td style="width: 31mm">
                         <span class="nf-label">MARCA</span>
-                        <span class="info">[ds_transport_mark_volumes_transported]</span>
+                        <span class="info">{{$company['company_name']}}</span>
                     </td>
                     <td style="width: 31.5mm">
                         <span class="nf-label">NUMERAÇÃO</span>
-                        <span class="info">[ds_transport_number_volumes_transported]</span>
+                        <span class="info"></span>
                     </td>
                     <td style="width: 31.5mm">
                         <span class="nf-label">PESO BRUTO</span>
-                        <span class="info">[vl_transport_gross_weight]</span>
+                        <span class="info"></span>
                     </td>
                     <td style="width: 32.5mm">
                         <span class="nf-label">PESO LÍQUIDO</span>
-                        <span class="info">[vl_transport_net_weight]</span>
+                        <span class="info"></span>
                     </td>
                 </tr>
             </tbody>
@@ -750,7 +745,24 @@
                     </tr>
                 </thead>
                 <tbody>
-                    [items]
+                    @foreach($products as $p)
+                        <tr>
+                            <td>{{$p['product_sku']}}</td>
+                            <td>{{$p['product_name']}}</td>
+                            <td>{{$p['product_ncm']}}</td>
+                            <td>{{$p['product_cest']}}</td>
+                            <td>{{$p['product_cfop']}}</td>
+                            <td>{{$p['product_unit']}}</td>
+                            <td>{{$p['sale_product_quantity']}}</td>
+                            <td>{{number_format($p['sale_product_sale_price'],2,',','.')}}</td>
+                            <td>{{number_format($p['total'],2,',','.')}}</td>
+                            <td>{{number_format($p['total'],2,',','.')}}</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>
@@ -762,19 +774,19 @@
                 <tr>
                     <td class="field inscrMunicipal">
                         <span class="nf-label">INSCRIÇÃO MUNICIPAL</span>
-                        <span class="info txt-center">[ds_company_im]</span>
+                        <span class="info txt-center">0,00</span>
                     </td>
                     <td class="field valorTotal">
                         <span class="nf-label">VALOR TOTAL DOS SERVIÇOS</span>
-                        <span class="info txt-right">[vl_total_serv]</span>
+                        <span class="info txt-right">0,00</span>
                     </td>
                     <td class="field baseCalculo">
                         <span class="nf-label">BASE DE CÁLCULO DO ISSQN</span>
-                        <span class="info txt-right">[tot_bc_issqn]</span>
+                        <span class="info txt-right">0,00</span>
                     </td>
                     <td class="field valorIssqn">
                         <span class="nf-label">VALOR DO ISSQN</span>
-                        <span class="info txt-right">[tot_issqn]</span>
+                        <span class="info txt-right">0,00</span>
                     </td>
                 </tr>
             </tbody>
@@ -787,7 +799,7 @@
                 <tr>
                     <td class="field infoComplementar">
                         <span class="nf-label">INFORMAÇÕES COMPLEMENTARES</span>
-                        <span>[ds_additional_information]</span>
+                        <span></span>
                     </td>
                     <td class="field reservaFisco" style="width: 85mm; height: 24mm">
                         <span class="nf-label">RESERVA AO FISCO</span>
@@ -801,11 +813,11 @@
             <table cellpadding="0" cellspacing="0">
                 <tbody>
                     <tr>
-                        <td style="text-align: right"><strong>Empresa de Software www.empresa.com</strong></td>
+                        <td style="text-align: right"><strong>www.neroquimica.com.br</strong></td>
                     </tr>
                 </tbody>
             </table>
         </footer>
     </div>
-    [page-break]
+    
 </div>
