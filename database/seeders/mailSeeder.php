@@ -21,14 +21,14 @@ class mailSeeder extends Seeder
         $mail_model = [
             [
                 'mail_model_subject' => 'Confirmação de cadastro',
-                'mail_model_body' => 'Email de confirmação de cadastro teste.',
+                'mail_model_body' => 'Email de confirmação de cadastro teste. <br /> acesse o link para criar sua senha: http://186.248.195.195/resetPassword/**--user_token--**',
                 'mail_model_type' => 1,
                 "created_at"        => $currentTimestamp,
                 "updated_at"        => $currentTimestamp,
             ],
             [
                 'mail_model_subject' => 'Recuperação de senha',
-                'mail_model_body' => 'Email de recuperação de senha, seu token é: **--user_toke--** <br /> acesse o link para desbloquear: http://127.0.0.1/resetPassword/**--user_toke--**',
+                'mail_model_body' => 'Email de recuperação de senha, seu token é: **--user_token--** <br /> acesse o link para desbloquear: http://186.248.195.195/resetPassword/**--user_token--**',
                 'mail_model_type' => 2,
                 "created_at"        => $currentTimestamp,
                 "updated_at"        => $currentTimestamp,
@@ -49,7 +49,7 @@ class mailSeeder extends Seeder
             ],
             [
                 'mail_model_subject' => 'Conta Bloqueada',
-                'mail_model_body' => 'Olá! **--user_fname--** por segurança bloqueamos sua conta após 5 tentativa invalidas e esse de recuperação de senha foi gerado automaticamente. <br /> seu token é: **--user_toke--** <br /> acesse o link para desbloquear: http://127.0.0.1/resetPassword/**--user_toke--**',
+                'mail_model_body' => 'Olá! **--user_fname--** por segurança bloqueamos sua conta após 5 tentativa invalidas e esse de recuperação de senha foi gerado automaticamente. <br /> seu token é: **--user_token--** <br /> acesse o link para desbloquear: http://186.248.195.194/resetPassword/**--user_token--**',
                 'mail_model_type' => 5,
                 "created_at"        => $currentTimestamp,
                 "updated_at"        => $currentTimestamp,

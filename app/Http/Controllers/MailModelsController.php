@@ -190,7 +190,7 @@ class MailModelsController extends Controller
         $message = str_replace('**--user_fname--**', $user->user_f_name, $message);
         $message = str_replace('**--user_sname--**', $user->user_s_name, $message);
         $message = str_replace('**--user_email--**', $user->user_email, $message);
-        $message = str_replace('**--user_toke--**', $user->user_verify_token, $message);
+        $message = str_replace('**--user_token--**', $user->user_verify_token, $message);
 
         //Busca dados de produto
         $product = Products::find($product);
