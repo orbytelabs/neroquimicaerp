@@ -119,4 +119,14 @@ class ServicesController extends Controller
 
         return $products;
     }
+
+    public function getServiceFeedstock(Request $request){
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = Products::selectRaw('product_name as name, id_product as id')
+        ->whereRaw('product_name like "%'.$search.'%"')->get()->toArray();
+
+        return response()->json($data);
+    }
 }

@@ -256,10 +256,10 @@
                     
                         placeholder: 'Escolha um produto',
                         ajax: {
-                        url: '/products/getFeedstock/',
+                        url: '{{route("services.getServiceFeedstock")}}',
                         type: 'get',
                         dataType: 'json',
-                        data:{'_token': "{{csrf_token()}}"},
+                        // data:{'_token': "{{csrf_token()}}"},
                         delay: 250,
                         processResults: function (data) {
                             return {
