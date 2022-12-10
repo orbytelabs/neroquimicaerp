@@ -21,6 +21,15 @@ class BankAccountsController extends Controller
         ->leftJoin('bank_account_transations as bt', 'sys_bank_accounts.id_bank_account', '=', 'bt.id_bank_account')
         ->groupBy('sys_bank_accounts.id_bank_account')
         ->groupBy('sys_bank_accounts.bank_account_number')
+        ->groupBy('sys_bank_accounts.bank_account_agency')
+        ->groupBy('sys_bank_accounts.bank_account_name')
+        ->groupBy('sys_bank_accounts.bank_account_transfertax')
+        ->groupBy('sys_bank_accounts.bank_account_withdrawtax')
+        ->groupBy('sys_bank_accounts.bank_account_maintenance')
+        ->groupBy('sys_bank_accounts.bank_account_wallet')
+        ->groupBy('sys_bank_accounts.created_at')
+        ->groupBy('sys_bank_accounts.updated_at')
+        ->groupBy('sys_bank_accounts.deleted_at')
         ->get()->toArray();
         
         return view("banks_accounts.index", compact('accounts')); // retornar para a index de BankAccounts
