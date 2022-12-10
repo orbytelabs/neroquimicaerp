@@ -22,6 +22,7 @@ class BankAccountsController extends Controller
         ->groupBy('sys_bank_accounts.id_bank_account')
         ->groupBy('sys_bank_accounts.bank_account_number')
         ->groupBy('sys_bank_accounts.bank_account_agency')
+        ->groupBy('sys_bank_accounts.bank_account_desc')
         ->groupBy('sys_bank_accounts.bank_account_name')
         ->groupBy('sys_bank_accounts.bank_account_transfertax')
         ->groupBy('sys_bank_accounts.bank_account_withdrawtax')
