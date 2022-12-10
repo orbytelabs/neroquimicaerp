@@ -28,6 +28,7 @@ class BankAccountsController extends Controller
         ->groupBy('sys_bank_accounts.bank_account_withdrawtax')
         ->groupBy('sys_bank_accounts.bank_account_maintenance')
         ->groupBy('sys_bank_accounts.bank_account_wallet')
+        ->groupBy('sys_bank_accounts.bank_account_code')
         ->groupBy('sys_bank_accounts.created_at')
         ->groupBy('sys_bank_accounts.updated_at')
         ->groupBy('sys_bank_accounts.deleted_at')
