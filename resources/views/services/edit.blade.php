@@ -76,36 +76,36 @@
                                                                         <input type="text"  id="service-{{$index}}" name="service_expense_name[]" value="{{$data['service_expense_name']}}" class="form-control">
                                                                     </td>
                                                                     <td> 
-                                                                        <input type="number"  id="quantidade-{{$index}}"  value="{{$data['service_expense_qty']}}" name="service_expense_qty[]"class="form-control" >
+                                                                        <input type="number"  id="quantidade-{{$index}}" onkeyup="calc({{$index}})" value="{{$data['service_expense_qty']}}" name="service_expense_qty[]"class="form-control" >
                                                                     </td>
                                                                     <td>
                                                                         <input type="text" class="form-control" id="unit-{{$index}}"aria-label="Unidade" name ="service_expense_unit[]" value="{{$data['service_expense_unit']}}" aria-describedby="basic-addon1" >
                                                                     </td>
                                                                     <td >
-                                                                        <input type="number" class="form-control" aria-label="Preco media" id="totalMedium-{{$index}}" name="service_expense_medium[]" value="{{$data['service_expense_medium']}}" aria-describedby="basic-addon1" >
+                                                                        <input type="text" class="form-control" aria-label="Preco media" id="medium-{{$index}}" name="service_expense_medium[]" value="{{$data['service_expense_medium']}}" aria-describedby="basic-addon1" >
                                                                     </td>
                                                                     <td >
-                                                                        <input type="number" class="form-control" aria-label="Total" id="subtotal-{{$index}}" name="service_expense_total[]" value="{{$data['service_expense_total']}}" aria-describedby="basic-addon1" readonly>
+                                                                        <input type="text" class="form-control" aria-label="Total" id="total-{{$index}}" name="service_expense_total[]" value="{{$data['service_expense_total']}}" aria-describedby="basic-addon1" readonly>
                                                                     </td>
                                                         </tr>
                                                         @elseif(!$data['products'] == "")
                                                         <tr id="tr-services-products-{{$index}}">
                                                             <td>
-                                                                <select id="select-products-{{$index}}" name="products[]" class="form-control select-products" multiple>
-                                                                        <option selected value="{{$data['id_product']}}">{{$data['products_name']}}</option>
+                                                                <select id="select-products-{{$index}}" name="products[]" onchange="getProduct({{$index}})" class="form-control select-products" >
+                                                                        <option selected value="{{$data['id_product']}}">{{$data['products']}}</option>
                                                                 </select>
                                                             </td>
                                                             <td> 
-                                                                <input type="number"  id="quantidade-{{$index}}"  value="{{$data['service_expense_qty']}}" name="service_expense_qty[]"class="form-control" >
+                                                                <input type="number"  id="quantidade-{{$index}}" onkeyup="calc({{$index}})" value="{{$data['service_expense_qty']}}" name="pservice_expense_qty[]"class="form-control" >
                                                             </td>
                                                             <td>
-                                                                <input type="text" class="form-control" id="unit-{{$index}}"aria-label="Unidade" name ="service_expense_unit[]" value="{{$data['service_expense_unit']}}" aria-describedby="basic-addon1" >
+                                                                <input type="text" class="form-control" id="unit-{{$index}}"aria-label="Unidade" name ="pservice_expense_unit[]" value="{{$data['service_expense_unit']}}" aria-describedby="basic-addon1" >
                                                             </td>
                                                             <td >
-                                                                <input type="number" class="form-control" aria-label="Preco media" id="totalMedium-{{$index}}" name="service_expense_medium[]" value="{{$data['service_expense_medium']}}" aria-describedby="basic-addon1" >
+                                                                <input type="text" class="form-control" aria-label="Preco media" id="medium-{{$index}}" name="pservice_expense_medium[]" value="{{$data['service_expense_medium']}}" aria-describedby="basic-addon1" >
                                                             </td>
                                                             <td >
-                                                                <input type="number" class="form-control" aria-label="Total" id="subtotal-{{$index}}" name="service_expense_total[]" value="{{$data['service_expense_total']}}" aria-describedby="basic-addon1" readonly>
+                                                                <input type="text" class="form-control" aria-label="Total" id="total-{{$index}}" name="pservice_expense_total[]" value="{{$data['service_expense_total']}}" aria-describedby="basic-addon1" readonly>
                                                             </td>
                                                         </tr>
 
@@ -289,21 +289,21 @@
       var html = "";
                 html +=  '<tr id="tr-service-product-'+order+'">' 
                                 +'<td class= "col-sm-3">' 
-                                    +'<select id="select-product-'+order+'" name="products[]" class="form-control" data-order="'+order+'" >'
+                                    +'<select id="select-product-'+order+'" name="products[]" onchange="getProduct('+order+')" class="form-control" data-order="'+order+'" >'
                                         +'<option selected>Selecionar</option>'
                                     +'</select>'
                                 +' </td>'
                                 +'<td class= "col-sm-1">'
-                                    +'<input type="number" class="form-control qtd qtd-'+order+'" aria-label="Quantidade" id="quantidade-'+order+'" name="stock_requisition_product_qty[]" aria-describedby="basic-addon1">'
+                                    +'<input type="number" class="form-control qtd qtd-'+order+'" name="pservice_expense_qty[]" aria-label="Quantidade" onkeyup="calc('+order+')" id="quantidade-'+order+'" name="stock_requisition_product_qty[]" aria-describedby="basic-addon1">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="text" readonly class="form-control-plaintext unit"  value=""  id="unit-'+order+' value="" disabled>'
+                                    +'<input type="text" readonly class="form-control-plaintext unit"  value="" name="pservice_expense_unit[]"  id="unit-'+order+'" value="" >'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="number" readonly class="form-control-plaintext medium " value="" id="medium-'+order+'" disabled>'
+                                    +'<input type="text" readonly class="form-control-plaintext medium " name="pservice_expense_medium[]" value="" id="medium-'+order+'" >'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="number" readonly class="form-control-plaintext subtotal"  id="subtotal-'+order+'" disabled>'
+                                    +'<input type="text" readonly class="form-control-plaintext subtotal" name="pservice_expense_total[]" id="total-'+order+'" >'
                                 +'</td>'
                                 +'<td>'
                                     +'<a href="javascript:void(0)" onclick="openModalDeleteProductService('+order+')" class="text-danger delete ">'
@@ -326,7 +326,7 @@
                     processResults: function (data) {
                         return {
                             results: $.map(data, function(obj) {
-                                        return { id: obj.id_product, text: obj.product_name };
+                                        return { id: obj.id, text: obj.name };
                                     })
                         };
                     },
@@ -428,6 +428,37 @@
             //sem R$
             return val.toLocaleString('pt-br', {minimumFractionDigits: 2, maximumFractionDigits: 2});
         } 
+    }
+
+    function getProduct(select){
+        id = $('#select-product-'+select).val()
+        console.log('select-product-'+select);
+        $.ajax({
+        url : "/products/"+id+"/show",
+        type : 'get',
+        data:{'_token': "{{csrf_token()}}"},
+        beforeSend: function(){
+            //nothing todo
+        }
+
+        })
+        .done(function(data){
+            $('#unit-'+select).val(data.product_unit)
+            $('#medium-'+select).val(data.preco_medio)
+        })
+        .fail(function(jqXHR, textStatus, msg){
+        // chamar função de erro
+        errormsg(msg);
+        });
+    }
+
+    function calc(campo){
+        qtd = $('#quantidade-'+campo).val()
+        preco = $('#medium-'+campo).val().replace("R$ ", "").replace(",",".")
+        $('#total-'+campo).val('R$ '+(qtd*preco).toFixed(2))
+        console.log(qtd)
+        console.log(preco)
+        console.log('R$ '+(qtd*preco))
     }
 </script>
 

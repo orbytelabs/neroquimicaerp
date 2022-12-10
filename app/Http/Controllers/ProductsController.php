@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Products;
+use App\Models\ProductBatches;
 use App\Models\ProductTaxes;
 use App\Models\TaxIcms;
 use App\Http\Controllers\Controller;
@@ -134,7 +135,8 @@ class ProductsController extends Controller
 
     public function show($product_id){
         $product = Products::find($product_id);
-
+        $preco = ProductBatches::selectRaw('avg(product_batch_price) as preco_medio')->where('id_product', $product_id)->first();
+        $product['preco_medio'] = 'R$ '.number_format($preco['preco_medio'],2,',','.');
         return $product;
     }
 

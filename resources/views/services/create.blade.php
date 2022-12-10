@@ -227,21 +227,21 @@
       var html = "";
                 html +=  '<tr id="tr-service-product-'+order+'">' 
                                 +'<td class= "col-sm-3">' 
-                                    +'<select id="select-product-'+order+'" name="products[]" class="form-control" data-order="'+order+'" >'
+                                    +'<select id="select-product-'+order+'" name="products[]" onchange="getProduct('+order+')" class="form-control" data-order="'+order+'" >'
                                         +'<option selected>Selecionar</option>'
                                     +'</select>'
                                 +' </td>'
                                 +'<td class= "col-sm-1">'
-                                    +'<input type="number" class="form-control qtd qtd-'+order+'" aria-label="Quantidade" id="quantidade-'+order+'" name="stock_requisition_product_qty[]" aria-describedby="basic-addon1">'
+                                    +'<input type="number" class="form-control qtd qtd-'+order+'" aria-label="Quantidade" onkeyup="calc('+order+')" id="quantidade-'+order+'" name="pservice_expense_qty[]" aria-describedby="basic-addon1">'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="text" readonly class="form-control-plaintext unit"  value=""  id="unit-'+order+' value="" disabled>'
+                                    +'<input type="text" readonly class="form-control-plaintext unit"  value=""  id="unit-'+order+'" name="pservice_expense_unit[]" value="" disabled>'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="number" readonly class="form-control-plaintext medium " value="" id="medium-'+order+'" disabled>'
+                                    +'<input type="text" readonly class="form-control-plaintext medium " value="" id="medium-'+order+'" name="pservice_expense_medium[]" disabled>'
                                 +'</td>'
                                 +'<td class= "col-sm-2">'
-                                    +'<input type="number" readonly class="form-control-plaintext subtotal"  id="total-'+order+'" disabled>'
+                                    +'<input type="text" readonly class="form-control-plaintext subtotal"  id="total-'+order+'" name="pservice_expense_total[]" disabled>'
                                 +'</td>'
                                 +'<td>'
                                     +'<a href="javascript:void(0)" onclick="openModalDeleteProductService('+order+')" class="text-danger delete ">'
@@ -259,12 +259,12 @@
                         url: '{{route("services.getServiceFeedstock")}}',
                         type: 'get',
                         dataType: 'json',
-                        // data:{'_token': "{{csrf_token()}}"},
+                        data:{'_token': "{{csrf_token()}}"},
                         delay: 250,
                         processResults: function (data) {
                             return {
                                 results: $.map(data, function(obj) {
-                                            return { id: obj.id_product, text: obj.product_name };
+                                            return { id: obj.id, text: obj.name };
                                         })
                             };
                         },
@@ -364,7 +364,36 @@
             return val.toLocaleString('pt-br', {minimumFractionDigits: 2, maximumFractionDigits: 2});
         } 
     }
+    function getProduct(select){
+        id = $('#select-product-'+select).val()
+        console.log('select-product-'+select);
+        $.ajax({
+        url : "/products/"+id+"/show",
+        type : 'get',
+        data:{'_token': "{{csrf_token()}}"},
+        beforeSend: function(){
+            //nothing todo
+        }
 
+        })
+        .done(function(data){
+            $('#unit-'+select).val(data.product_unit)
+            $('#medium-'+select).val(data.preco_medio)
+        })
+        .fail(function(jqXHR, textStatus, msg){
+        // chamar função de erro
+        errormsg(msg);
+        });
+    }
+
+    function calc(campo){
+        qtd = $('#quantidade-'+campo).val()
+        preco = $('#medium-'+campo).val().replace("R$ ", "").replace(",",".")
+        $('#total-'+campo).val('R$ '+(qtd*preco).toFixed(2))
+        console.log(qtd)
+        console.log(preco)
+        console.log('R$ '+(qtd*preco))
+    }
     load_eventos();
 </script>
 

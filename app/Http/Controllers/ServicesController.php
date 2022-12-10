@@ -52,17 +52,19 @@ class ServicesController extends Controller
 
                             ]);
                     }
-                } else if (isset($services['id_product'])){
-                        
-                    ServiceExpense::create([
-                        'id_service' => $service->id_service,
-                        'id_product' => $services['id_product'][$index],
-                        'service_expense_total' => $services['service_expense_total'][$index],
-                        'service_expense_qty' => $services['service_expense_qty'][$index],
-                        'service_expense_medium' =>  $services['service_expense_medium'][$index],
-                        'service_expense_unit' =>  $services['service_expense_unit'][$index],
+                } 
+                if (isset($services['products'])){
+                    foreach($services['products'] as $index => $data){
+                        ServiceExpense::create([
+                            'id_service' => $service->id_service,
+                            'id_product' => $services['products'][$index],
+                            'service_expense_total' => str_replace(",",".",str_replace("R$ ","",$services['pservice_expense_total'][$index])),
+                            'service_expense_qty' => $services['pservice_expense_qty'][$index],
+                            'service_expense_medium' => str_replace(",",".",str_replace("R$ ","", $services['pservice_expense_medium'][$index])),
+                            'service_expense_unit' =>  str_replace(",",".",str_replace("R$ ","",$services['pservice_expense_unit'][$index])),
 
-                    ]);
+                        ]);
+                    }
                 }
 
            
