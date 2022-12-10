@@ -19,7 +19,7 @@ class BankAccountsController extends Controller
         // puxar os dados necessarios para retornar junta da tela de contas bancarias (possivelmente um datatable)
         $accounts = BankAccounts::selectRaw('sys_bank_accounts.*, sum(bt.bank_account_transation_value) as total')
         ->leftJoin('bank_account_transations as bt', 'sys_bank_accounts.id_bank_account', '=', 'bt.id_bank_account')
-        ->groupBy('bt.id_bank_account')
+        ->groupBy('sys_bank_accounts.id_bank_account')
         ->get()->toArray();
         
         return view("banks_accounts.index", compact('accounts')); // retornar para a index de BankAccounts
