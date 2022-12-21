@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('sys_productions', function (Blueprint $table) {
             $table->increments('id_production');
             $table->integer('created_by')->unsigned();
-            $table->string('production_description')->nullable();
+            $table->string('production_description',1024)->nullable();
             $table->string('production_number');
             $table->datetime('production_maxdate');
             $table->integer('production_status')->nullable();
@@ -38,7 +38,7 @@ return new class extends Migration
             $table->string('production_product_batch');
             $table->float('production_product_qty', 12, 6);
             $table->float('production_product_remaining_qty', 12, 6);
-            $table->string('production_product_description')->nullable();
+            $table->string('production_product_description',1024)->nullable();
             $table->integer('id_product_batch')->unsigned()->nullable();
             
             $table->foreign('id_product_batch')->references('id_product_batch')->on('sys_product_batches');

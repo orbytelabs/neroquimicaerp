@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('stock_requisition_origin')->unsigned();
             $table->integer('stock_requisition_requester')->unsigned();
             $table->integer('stock_requisition_destiny')->unsigned();
-            $table->char('stock_requisition_obs', 255)->nullable();
+            $table->string('stock_requisition_obs', 1024)->nullable();
             $table->integer('is_production')->nullable();
             $table->integer('stock_requisition_status');
 

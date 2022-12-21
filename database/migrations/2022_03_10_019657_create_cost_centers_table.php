@@ -15,11 +15,11 @@ return new class extends Migration
     {
         Schema::create('sys_cost_center', function (Blueprint $table) {
             $table->increments('id_cost_center');
-            $table->char('cost_center_name', 45);
+            $table->char('cost_center_name', 255);
             $table->integer('cost_center_active');
             $table->float('cost_center_spending_goal', 21, 4);
             $table->float('cost_center_profit_goal', 21, 4);
-            $table->string('cost_center_description');
+            $table->string('cost_center_description', 1024);
 
             $table->timestamps();
             $table->softDeletes();

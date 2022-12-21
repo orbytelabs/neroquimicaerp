@@ -83,8 +83,10 @@ class ProductPatrimonyController extends Controller
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'pd.id_product_type')
         ->where('sys_product_types.product_patrimony', 1)
         ->where('product_batch_act_qty', '>', 0)
-        ->groupBy('sys_product_batches.id_product');
-
+        ->groupBy('pd.id_product')
+        ->groupBy('pd.product_sku')
+        ->groupBy('pd.product_name');
+        
         $pre_data = $data->get()->toArray();
 
         $table = [

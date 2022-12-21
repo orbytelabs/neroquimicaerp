@@ -21,7 +21,7 @@ return new class extends Migration
             $table->integer('company_smtp_port');
             $table->string('company_smtp_host', 45);
             $table->string('company_email', 180);
-            $table->string('company_email_password', 45);
+            $table->string('company_email_password', 255);
             $table->string('company_cnpj');
             $table->integer('company_ie');
             $table->integer('company_service_charge');

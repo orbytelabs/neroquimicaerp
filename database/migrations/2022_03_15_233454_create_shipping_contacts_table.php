@@ -15,11 +15,11 @@ return new class extends Migration
     {
         Schema::create('sys_shipping_contacts', function (Blueprint $table) {
             $table->increments('id_shipping_contact');
-            $table->string('shipping_contact_name', 45);
+            $table->string('shipping_contact_name', 255);
             $table->string('shipping_contact_email', 45);
             $table->string('shipping_contact_phone')->nullable();
             $table->integer('shipping_contact_main');
-            $table->string('shipping_contact_description', 45);
+            $table->string('shipping_contact_description', 1024);
             $table->integer('created_by')->unsigned();
             $table->integer('id_shipping')->unsigned();
 

@@ -293,7 +293,7 @@
         
         $.ajax({
           url : "{{route('users.update', $user->id_user)}}",
-          type : 'put',
+          type : 'post',
           data : $form,
           contentType: false,
           // cache: false,

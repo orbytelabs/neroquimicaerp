@@ -43,16 +43,16 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/",                                                           ["as" => "users.index",   "uses" => "UserController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list",                                                       ["as" => "users.list",   "uses" => "UserController@list", 'middleware'   =>  ['hasPermission']]);
         Route::get("/create",                                                     ["as" => "users.create",  "uses" => "UserController@create", 'middleware'  =>  ['hasPermission']]);
-        Route::post("/",                                                          ["as" => "users.store",   "uses" => "UserController@store", 'middleware'   =>  ['hasPermission']]);
-        Route::put("/{user_id}",                                                 ["as" => "users.update",  "uses" => "UserController@update", 'middleware'  =>  ['hasPermission']]);
-        Route::delete("/{user_id}",                                               ["as" => "users.destroy", "uses" => "UserController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{user_id}/edit",                                             ["as" => "users.edit",    "uses" => "UserController@edit", 'middleware'    =>  ['hasPermission']]);        
         Route::get('/hasPermission',                                              ["as" => "users.hasPermission", "uses" => "UserController@hasPermission"]);
         Route::get('/getSellers',                                                 ["as" => "users.getSellers", "uses" => "UserController@getSellers"]);
         Route::get('/functions',                                                  ["as" => "users.functions", "uses" => "UserController@functions", 'middleware'    =>  ['hasPermission']]); 
-        Route::get('/functions/{user_id}',                                                  ["as" => "users.functions_id", "uses" => "UserController@functions", 'middleware'    =>  ['hasPermission']]); 
-        Route::get('/bodyFunctions/{user_id}',                                              ["as" => "users.bodyFunctions", "uses" => "UserController@getBodyFunctions", 'middleware'    =>  ['hasPermission']]); 
-        Route::post("/addFunctions",                                                          ["as" => "users.addFunctions",   "uses" => "UserController@addFunctions", 'middleware'   =>  ['hasPermission']]);
+        Route::get('/functions/{user_id}',                                        ["as" => "users.functions_id", "uses" => "UserController@functions", 'middleware'    =>  ['hasPermission']]); 
+        Route::get('/bodyFunctions/{user_id}',                                    ["as" => "users.bodyFunctions", "uses" => "UserController@getBodyFunctions", 'middleware'    =>  ['hasPermission']]); 
+        Route::post("/",                                                          ["as" => "users.store",   "uses" => "UserController@store", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/addFunctions",                                              ["as" => "users.addFunctions",   "uses" => "UserController@addFunctions", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/{user_id}",                                                 ["as" => "users.update",  "uses" => "UserController@update", 'middleware'  =>  ['hasPermission']]);
+        Route::delete("/{user_id}",                                               ["as" => "users.destroy", "uses" => "UserController@destroy", 'middleware' =>  ['hasPermission']]);
     });
 
     // Bank Accounts
@@ -269,9 +269,9 @@ Route::group(["middleware" => "auth"], function () {
 
     // Notifications
     Route::group(["prefix" => "notifications"], function () {
-        Route::get("/list",                                                            ["as" => "notifications.list",   "uses" => "NotificationsController@list", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/readAll",                                                         ["as" => "notifications.readAll",   "uses" => "NotificationsController@readAll", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/",                                                                ["as" => "notifications.index", "uses" => "NotificationsController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list",                                                            ["as" => "notifications.list",   "uses" => "NotificationsController@list"]);
+        Route::get("/readAll",                                                         ["as" => "notifications.readAll",   "uses" => "NotificationsController@readAll"]);
+        Route::get("/",                                                                ["as" => "notifications.index", "uses" => "NotificationsController@index"]);
     });    
 
     // Configurações do sistema
@@ -500,7 +500,7 @@ Route::group(["middleware" => "auth"], function () {
 
     //Menu
     Route::group(["prefix" => "menu"], function(){
-        Route::get("/",                                                                 ["as" => "menu.generateMenu","uses" => "RoutesController@generateMenu", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/",                                                                 ["as" => "menu.generateMenu","uses" => "RoutesController@generateMenu"]);
     }); 
     
     //financial

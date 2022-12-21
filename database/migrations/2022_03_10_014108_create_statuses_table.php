@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('sys_status', function (Blueprint $table) {
             $table->increments('id_status');
-            $table->char('status_description', 45);
+            $table->char('status_description', 1024);
             $table->timestamps();
             $table->softDeletes();
         });

@@ -16,7 +16,7 @@ return new class extends Migration
         //
         Schema::create('sys_cashbooks', function (Blueprint $table) {
             $table->increments('id_cashbook');
-            $table->string('cashbook_title', 45);
+            $table->string('cashbook_title', 255);
             $table->string('cashbook_description', 1024)->nullable();
             $table->integer('cashbook_type');
             $table->datetime('cashbook_date');

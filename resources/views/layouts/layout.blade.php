@@ -738,7 +738,7 @@
                 if (typeof msg['full'] === 'undefined') {
                     $('#sidebarnav').html(msg);
                     item = document.getElementById(window.location.href.toString())
-                    item.classList.add("selected");
+                    // item.classList.add("selected");
                 }
             })
             .fail(function(jqXHR, textStatus, msg){

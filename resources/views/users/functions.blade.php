@@ -149,6 +149,9 @@
         })
         .done(function(data){
             successmsg("Permissões adicionadas com sucesso!!!");
+            setTimeout(() => {
+            window.location.replace("{{route('users.index')}}")
+          }, 1500);
         })
         .fail(function(msg){
         // chamar função de erro

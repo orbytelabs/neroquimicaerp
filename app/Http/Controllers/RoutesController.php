@@ -55,6 +55,7 @@ class RoutesController extends Controller
             
             //Pega grupos
             foreach($Routes->where('route_menu_group','<>','') as $index => $Route){
+                if(!str_contains($Menu,$Route->route_menu_group)){
                     $finder = '--'.$Route->route_menu_class.'--';
                     $item = '<li class="sidebar-item">
                                 <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
@@ -65,9 +66,10 @@ class RoutesController extends Controller
                                     item-'.$Route->route_menu_group.'-item
                                 </ul>
                             </li>
-                            --'.$Route->route_menu_group.'--';
+                            --'.$Route->route_menu_class.'--';
 
                     $Menu = str_replace($finder,$item,$Menu); 
+                }
             }
 
             //Desenha menu
