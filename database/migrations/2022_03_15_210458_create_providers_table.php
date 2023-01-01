@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('provider_ie');
             $table->integer('provider_cep');
             $table->string('provider_address_street');
-            $table->integer('provider_address_number');
+            $table->string('provider_address_number')->nullable();
             $table->string('provider_address_district');
             $table->string('provider_address_city');
             $table->string('provider_address_state', 2);

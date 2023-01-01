@@ -50,9 +50,6 @@ class ClientsController extends Controller
         $input['client_cep'] =  str_replace("-", "", $input['client_cep']);
         $input['created_by'] = Auth::user()->id_user;
 
-        if(!is_numeric($input['client_address_number']))
-            $input['client_address_number'] = null;
-
         if($input['client_ie'] == "")
             $input['client_ie'] = 'ISENTO';
 

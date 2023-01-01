@@ -362,11 +362,11 @@
                                                     </div>
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">CFOP</label>
-                                                        <input type="text" required value="" name="purchase_invoice_product_cfop[]" class="form-control" data-validation-required-message="Esse campo é obrigatório">
+                                                        <input type="text" required value="{{$product['product_cfop']}}" name="purchase_invoice_product_cfop[]" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                                     </div>
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">ALIQ. IPI</label>
-                                                        <input type="number" data-id="{{$i}}" onkeyup="calcIPI({{$i}})" required value="0" step="0.01" value="" id="purchase_invoice_product_alq_ipi-{{$i}}" name="purchase_invoice_product_alq_ipi[]" class="form-control aliqipi" data-validation-required-message="Esse campo é obrigatório">
+                                                        <input type="number" data-id="{{$i}}" onkeyup="calcIPI({{$i}})" required value="0" step="0.01" value="{{$product['product_ipi']}}" id="purchase_invoice_product_alq_ipi-{{$i}}" name="purchase_invoice_product_alq_ipi[]" class="form-control aliqipi" data-validation-required-message="Esse campo é obrigatório">
                                                     </div>
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">BC ICMS</label>
