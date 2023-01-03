@@ -358,7 +358,7 @@
                                                     </div>
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">CST</label>
-                                                        <input type="text" required value="" name="purchase_invoice_product_cst[]" class="form-control" data-validation-required-message="Esse campo é obrigatório">
+                                                        <input type="text" required value="{{$product['product_cst']}}" name="purchase_invoice_product_cst[]" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                                     </div>
                                                     <div class="col-md-3 mb-3">
                                                         <label class="control-label">CFOP</label>

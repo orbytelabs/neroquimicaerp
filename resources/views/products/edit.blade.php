@@ -197,6 +197,22 @@
                         />
                       </div>
                     </div>
+
+                    <div class="col-md-4 form-group mt-4">
+                      <label>CST<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_cst"
+                          value="{{$product->product_cfop}}"
+                          class="form-control"
+                          step="0"
+                          readonly
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
                   </div>
                 
                 <div class="col-md-12 form-group mb-3">

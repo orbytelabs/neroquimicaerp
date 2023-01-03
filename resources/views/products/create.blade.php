@@ -210,6 +210,22 @@
                         />
                       </div>
                     </div>
+
+                    <div class="col-md-4 form-group mt-4">
+                      <label>CST<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          name="product_cst"
+                          class="form-control"
+                          maxlength="4"
+                          step="0"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
                   </div>
                 
                 <div class="col-md-12 form-group mb-3">
