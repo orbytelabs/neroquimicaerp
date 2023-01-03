@@ -205,7 +205,7 @@
                           autocomplete="off"
                           type="text"
                           name="product_cst"
-                          value="{{$product->product_cfop}}"
+                          value="{{$product->product_cst}}"
                           class="form-control"
                           step="0"
                           readonly
