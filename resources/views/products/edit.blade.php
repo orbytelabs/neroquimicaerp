@@ -208,6 +208,7 @@
                           value="{{$product->product_cst}}"
                           class="form-control"
                           step="0"
+                          maxlength="3"
                           readonly
                           data-validation-required-message="Esse campo é obrigatório"
                         />

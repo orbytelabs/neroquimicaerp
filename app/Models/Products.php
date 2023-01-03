@@ -33,6 +33,7 @@ class Products extends Model
         'product_ipi',
         'product_pis',
         'product_cfop',
+        'product_cst',
     ];
 
 /**
@@ -54,6 +55,7 @@ class Products extends Model
         'product_ipi'         => 'float',
         'product_pis' => 'integer',
         'product_cfop' => 'integer',
+        'product_cst' => 'integer',
     ];
 
     public function stock()

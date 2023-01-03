@@ -219,7 +219,7 @@
                           type="text"
                           name="product_cst"
                           class="form-control"
-                          maxlength="4"
+                          maxlength="3"
                           step="0"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
