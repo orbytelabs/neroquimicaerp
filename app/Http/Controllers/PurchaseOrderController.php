@@ -246,7 +246,7 @@ class PurchaseOrderController extends Controller
         ->selectRaw('DATE_FORMAT(purchase_order_payment_date, "%d/%m/%Y") as date')
         ->where('id_purchase_order', $id)->get()->toArray(); // pagamentos
 
-        $products = PurchaseBudgetProducts::selectRaw('sys_products.id_product, product_sku, product_description, product_unit, product_ncm, product_name')
+        $products = PurchaseBudgetProducts::selectRaw('sys_products.*')
                     ->selectRaw('budget_product_price as price, budget_product_qty as quantity, (budget_product_price * budget_product_qty) as total_price')
                     ->leftJoin('sys_products', 'sys_purchase_budget_products.id_product', '=', 'sys_products.id_product')
                     ->where('id_purchase_budget', $PurchaseOrder->id_purchase_budget)
