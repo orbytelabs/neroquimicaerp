@@ -273,17 +273,17 @@ class ProductsController extends Controller
             $newProduct = $product->replicate();
             if ($a <= 25){
 
-                $newProduct->product_name = $product->product_sku .' ' . chr(ord('A') + $a);
+                $newProduct->product_sku = $product->product_sku .' ' . chr(ord('A') + $a);
                 
             }
             if($a >= 26 && $a <= 51){
 
-                $newProduct->product_name = $product->product_sku .' A' . chr(ord('A') + ($a-25));
+                $newProduct->product_sku = $product->product_sku .' A' . chr(ord('A') + ($a-25));
 
             }
             if($a >= 52 && $a <= 78){
 
-                $newProduct->product_name = $product->product_sku .' B' . chr(ord('A') + ($a-25));
+                $newProduct->product_sku = $product->product_sku .' B' . chr(ord('A') + ($a-25));
 
             }
             $newProduct->save();
