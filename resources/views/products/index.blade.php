@@ -51,27 +51,26 @@
 </div>
 
 <!-- Modal delete product -->
-<div id="modal-delete-product" class="modal fade" tabindex="-1"
-    aria-labelledby="danger-header-modalLabel" aria-hidden="true">
+<div id="modal-copy-product" class="modal fade" tabindex="-1"
+    aria-labelledby="info-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <input type="hidden" id="modal-delete-product-id_product">
-            <div class="modal-header modal-colored-header bg-danger text-white">
-                <h4 class="modal-title" id="danger-header-modalLabel">Deletar Produto
+            <input type="hidden" id="modal-copy-product-id_product">
+            <div class="modal-header modal-colored-header bg-info text-white">
+                <h4 class="modal-title" id="info-header-modalLabel">Copiar Produtos
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <h5 class="mt-0">Cuidado</h5>
-                <p>Ao deletar um Produto, todos os dados atrelados a ele serão apagados junto.
+                <h5 class="mt-0">Cópia de Produtos</h5>
+                <p>Selecione o numero de cópias você deseja fazer.
                 </p>
-                <p>Realmente deseja seguir com essa ação?.
-                </p>
+                <input type="number" id="number_copy">
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="deleteProduct()" class="btn btn-danger font-medium">SIM</button>
+                <button type="button" onclick="copyProduct()" class="btn btn-info font-medium">SIM</button>
             </div>
         </div>
         <!-- /.modal-content -->
@@ -154,31 +153,39 @@
                               +'<a href="products/'+data.id_product+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
+                            +'</div>'
+                            +'<div  class="action-btn" style="float: right; font-size: 22px;">'
+                              +'<a href="#" onclick="openModalCopyProduct('+data.id_product+')" class="text-primary copy">'
+                                +'<i class="mdi mdi-content-copy"></i>'
+                              +'</a>'
                             +'</div>';
                   }},
               ]
           });
         }
 
-        function openModalDeleteProduct(product_id){
-          $("#modal-delete-product").modal('show');
-          $("#modal-delete-product-id_product").val(product_id);
+        function openModalCopyProduct(product_id){
+          $("#modal-copy-product").modal('show');
+          $("#modal-copy-product-id_product").val(product_id);
         }
 
-        function deleteProduct(){
-          $id = $("#modal-delete-product-id_product").val();
+        function copyProduct(){
+          $id = $("#modal-copy-product-id_product").val();
           $.ajax({
-            url : "/products/"+$id,
-            type : 'delete',
-            data : {'_token': "{{csrf_token()}}"},
+            url : "/products/"+$id+"/copy",
+            type : 'post',
+            data : {
+              '_token': "{{csrf_token()}}",
+              'qty' : $('#number_copy').val()
+            },
             beforeSend : function(){
               // chamar loading.
             }
           })
           .done(function(msg){
             $('#list-products').DataTable().destroy()
-            $("#modal-delete-product").modal('hide');
-            successmsg("produto deletado com sucesso!!!");
+            $("#modal-copy-product").modal('hide');
+            successmsg("produto copiado com sucesso!!!");
 
             setTimeout(() => {
               listProducts();  
@@ -186,7 +193,7 @@
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
-            errormsg("Não foi possivel deletar o produto");
+            errormsg("Não foi possivel copiar o produto");
           });
         }
     </script>

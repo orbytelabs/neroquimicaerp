@@ -179,6 +179,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::match(["put", "patch"], "/{product_id}",                             ["as" => "products.update",  "uses" => "ProductsController@update", 'middleware'  =>  ['hasPermission']]);
         Route::delete("/{product_id}",                                              ["as" => "products.destroy", "uses" => "ProductsController@destroy", 'middleware' =>  ['hasPermission']]);
         Route::get("/{product_id}/edit",                                            ["as" => "products.edit",    "uses" => "ProductsController@edit", 'middleware'    =>  ['hasPermission']]);        
+        Route::post("/{product_id}/copy",                                           ["as" => "products.copy",    "uses" => "ProductsController@copyProduct", 'middleware'    =>  ['hasPermission']]);        
         Route::get("/getByStockPermission/{stock_id}",                              ["as" => "products.getByStockPermission",    "uses" => "ProductsController@getByStockPermission"]);
         Route::get("/getByPurchaseRequest/{purchase_request_id}",                   ["as" => "products.getByPurchaseRequest",    "uses" => "ProductsController@getByPurchaseRequest"]);
         Route::get("/getPackingProducts",                                           ["as" => "products.getPackingProducts",    "uses" => "ProductsController@getPackingProducts"]);

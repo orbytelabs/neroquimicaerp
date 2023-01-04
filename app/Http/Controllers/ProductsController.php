@@ -263,4 +263,28 @@ class ProductsController extends Controller
 
         return response()->json($data);
     }
+
+    public function copyProduct(Request $request, $idProduct){
+        $input = $request->all();
+        for($a=0 ; $a < $input['qty']; $a++){
+            $product = Products::find($idProduct);
+            $icms = ProductTaxes::where('id_product', $idProduct)->get()->toArray();
+            $stock = $product->stock()->get()->toArray();
+            $newProduct = $product->replicate();
+            $newProduct->product_name = $product->product_name .' ' . chr(ord('A') + $a);
+            $newProduct->save();
+            foreach($stock as $s){
+
+                $newProduct->stock()->attach($s['id_stock']);
+
+            }
+
+            foreach ($icms as $i){
+                unset($i['id_product_tax']);
+                $i['id_product'] = $newProduct->id_product;
+                ProductTaxes::create($i);
+
+            }
+        }        
+    }
 }
