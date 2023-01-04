@@ -168,16 +168,31 @@
                       </div>
                     </div>
                     <div class="col-md-4 mt-4 form-group">
-                      <label>PIS/COFINS<span class="text-danger">*</span></label>
+                      <label>PIS<span class="text-danger">*</span></label>
                       <div class="controls">
                         <input
                           autocomplete="off"
-                          type="text"
+                          type="number"
                           name="product_pis"
                           value="{{$product->product_pis}}"
                           class="form-control"
-                          step="0"
+                          step="0.01"
                           readonly
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                    </div>
+                    <div class="col-md-4 mt-4 form-group">
+                      <label>COFINS<span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="number"
+                          name="product_cofins"
+                          class="form-control"
+                          value="{{$product->product_cofins}}"
+                          step="0.01"
+                          required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
