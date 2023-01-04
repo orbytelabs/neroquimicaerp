@@ -278,12 +278,12 @@ class ProductsController extends Controller
             }
             if($a >= 26 && $a <= 51){
 
-                $newProduct->product_sku = $product->product_sku .' A' . chr(ord('A') + ($a-25));
+                $newProduct->product_sku = $product->product_sku .' A' . chr(ord('A') + ($a-26));
 
             }
             if($a >= 52 && $a <= 78){
 
-                $newProduct->product_sku = $product->product_sku .' B' . chr(ord('A') + ($a-25));
+                $newProduct->product_sku = $product->product_sku .' B' . chr(ord('A') + ($a-52));
 
             }
             $newProduct->save();
