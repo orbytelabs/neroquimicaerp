@@ -271,7 +271,21 @@ class ProductsController extends Controller
             $icms = ProductTaxes::where('id_product', $idProduct)->get()->toArray();
             $stock = $product->stock()->get()->toArray();
             $newProduct = $product->replicate();
-            $newProduct->product_name = $product->product_sku .' ' . chr(ord('A') + $a);
+            if ($a <= 25){
+
+                $newProduct->product_name = $product->product_sku .' ' . chr(ord('A') + $a);
+                
+            }
+            if($a >= 26 && $a <= 51){
+
+                $newProduct->product_name = $product->product_sku .' A' . chr(ord('A') + ($a-25));
+
+            }
+            if($a >= 52 && $a <= 78){
+
+                $newProduct->product_name = $product->product_sku .' B' . chr(ord('A') + ($a-25));
+
+            }
             $newProduct->save();
             foreach($stock as $s){
 
