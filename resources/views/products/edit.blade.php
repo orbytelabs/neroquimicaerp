@@ -192,7 +192,7 @@
                           class="form-control"
                           value="{{$product->product_cofins}}"
                           step="0.01"
-                          required
+                          readonly
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
