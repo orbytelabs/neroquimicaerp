@@ -853,6 +853,7 @@
             })
             .done(function(data){
                 // chamar função de acerto.
+                console.log(data)
                 $("#quotation_product_cest").val(data.product_cest);
                 $("#quotation_product_cst").val(data.product_cst);
                 $("#quotation_product_cfop").val(data.product_cfop);
