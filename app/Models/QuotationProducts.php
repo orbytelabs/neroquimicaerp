@@ -22,7 +22,7 @@ class QuotationProducts extends Model
     protected $fillable = [
         'quotation_product_cest',
         'quotation_product_cfop',
-        'quotation_product_csosn',
+        'quotation_product_cst',
         'quotation_product_quantity',
         'quotation_product_purchase_price',
         'quotation_product_dilution',
@@ -53,7 +53,7 @@ class QuotationProducts extends Model
     protected $casts = [
         'quotation_product_cest' => 'string',
         'quotation_product_cfop' => 'string',
-        'quotation_product_csosn' => 'string',
+        'quotation_product_cst' => 'string',
         'quotation_product_quantity' => 'float',
         'quotation_product_purchase_price' => 'float',
         'quotation_product_dilution' => 'float',

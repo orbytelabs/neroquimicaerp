@@ -27,8 +27,10 @@ return new class extends Migration
             $table->integer('product_active');
             $table->float('product_ipi', 21, 2)->nullable();
             
-            $table->integer('product_pis')->unsigned();
-            $table->integer('product_cfop')->unsigned();
+            $table->float('product_pis', 21, 2)->unsigned();
+            $table->float('product_cofins', 21, 2)->unsigned();
+            $table->int('product_cfop', 4)->unsigned();
+            $table->string('product_cst', 3)->unsigned();
 
             $table->foreign('id_product_type')->references('id_product_type')->on('sys_product_types')->onDelete('restrict')->onUpdate('restrict');
             $table->foreign('id_product_category')->references('id_product_category')->on('sys_product_categorys')->onDelete('restrict')->onUpdate('restrict');

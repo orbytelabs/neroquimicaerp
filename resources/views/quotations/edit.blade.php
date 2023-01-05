@@ -232,8 +232,8 @@
                                         </div>
 
                                         <div class="col-md-3 mb-3 form-group">
-                                            <label>CSOSN</label>
-                                            <input class="form-control" id="quotation_product_csosn" name="quotation_product_csosn" value="">
+                                            <label>CST</label>
+                                            <input class="form-control" id="quotation_product_cst" name="quotation_product_cst" value="">
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
                                             <label>Quantidade</label>
@@ -313,7 +313,7 @@
                                                         <th>CEST</th>
                                                         <th>CFOP</th>
                                                         <th>GTIN</th>
-                                                        <th>CSOSN</th>
+                                                        <th>CST</th>
                                                         <th>Quantidade</th>
                                                         <th>Compra</th>
                                                         <th>Diluição</th>
@@ -340,7 +340,7 @@
                                                             <td>{{$data['quotation_product_cest']}}</td>
                                                             <td>{{$data['quotation_product_cfop']}}</td>
                                                             <td>{{$data['quotation_product_gtin']}}</td>
-                                                            <td>{{$data['quotation_product_csosn']}}</td>
+                                                            <td>{{$data['quotation_product_cst']}}</td>
                                                             <td>{{$data['quotation_product_quantity']}}</td>
                                                             <td>{{$data['quotation_product_purchase_price']}}</td>
                                                             <td>{{$data['quotation_product_dilution']}}</td>
@@ -474,7 +474,7 @@
                                                     <th>Lote</th>
                                                     <th>CEST</th>
                                                     <th>CFOP</th>
-                                                    <th>CSOSN</th>
+                                                    <th>CST</th>
                                                     <th>Quantidade</th>
                                                     <th>Compra</th>
                                                     <th>Diluição</th>
@@ -500,7 +500,7 @@
                                                         <td>{{$data['quotation_product_cest']}}</td>
                                                         <td>{{$data['quotation_product_cfop']}}</td>
                                                         <td>{{$data['quotation_product_gtin']}}</td>
-                                                        <td>{{$data['quotation_product_csosn']}}</td>
+                                                        <td>{{$data['quotation_product_cst']}}</td>
                                                         <td>{{$data['quotation_product_quantity']}}</td>
                                                         <td>{{$data['quotation_product_purchase_price']}}</td>
                                                         <td>{{$data['quotation_product_dilution']}}</td>
@@ -1033,7 +1033,7 @@
                     +'<td>'+value['quotation_product_cest']+'</td>'
                     +'<td>'+value['quotation_product_cfop']+'</td>'
                     +'<td>'+value['quotation_product_gtin']+'</td>'
-                    +'<td>'+value['quotation_product_csosn']+'</td>'
+                    +'<td>'+value['quotation_product_cst']+'</td>'
                     +'<td>'+value['quotation_product_quantity']+'</td>'
                     +'<td>'+value['quotation_product_purchase_price']+'</td>'
                     +'<td>'+value['quotation_product_dilution']+'</td>'
@@ -1067,7 +1067,7 @@
                             +'<td>'+value['quotation_product_cest']+'</td>'
                             +'<td>'+value['quotation_product_cfop']+'</td>'
                             +'<td>'+value['quotation_product_gtin']+'</td>'
-                            +'<td>'+value['quotation_product_csosn']+'</td>'
+                            +'<td>'+value['quotation_product_cst']+'</td>'
                             +'<td>'+value['quotation_product_quantity']+'</td>'
                             +'<td>'+value['quotation_product_purchase_price']+'</td>'
                             +'<td>'+value['quotation_product_dilution']+'</td>'
@@ -1091,7 +1091,7 @@
         $("#quotation_product_cest").val("")
         $("#quotation_product_cfop").val("")
         $("#quotation_product_gtin").val("");
-        $("#quotation_product_csosn").val("")
+        $("#quotation_product_cst").val("")
         $("#quotation_product_quantity").val("")
         $("#quotation_product_purchase_price").val("")
         $("#quotation_product_dilution").val("")
@@ -1143,7 +1143,7 @@
             $("#quotation_product_cest").val(data.quotation_product_cest)
             $("#quotation_product_cfop").val(data.quotation_product_cfop)
             $("#quotation_product_gtin").val(data.quotation_product_gtin)
-            $("#quotation_product_csosn").val(data.quotation_product_csosn)
+            $("#quotation_product_cst").val(data.quotation_product_cst)
             $("#quotation_product_quantity").val(data.quotation_product_quantity)
             $("#quotation_product_purchase_price").val(data.quotation_product_purchase_price)
             $("#quotation_product_dilution").val(data.quotation_product_dilution)

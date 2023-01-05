@@ -22,7 +22,7 @@ class SaleProducts extends Model
     protected $fillable = [
         'sale_product_cest',
         'sale_product_cfop',
-        'sale_product_csosn',
+        'sale_product_cst',
         'sale_product_quantity',
         'sale_product_purchase_price',
         'sale_product_dilution',
@@ -54,7 +54,7 @@ class SaleProducts extends Model
     protected $casts = [
         'sale_product_cest' => 'string',
         'sale_product_cfop' => 'string',
-        'sale_product_csosn' => 'string',
+        'sale_product_cst' => 'string',
         'sale_product_quantity' => 'float',
         'sale_product_purchase_price' => 'float',
         'sale_product_dilution' => 'float',

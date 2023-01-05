@@ -59,7 +59,7 @@ return new class extends Migration
             $table->float('quotation_product_profit', 21, 5);
             $table->float('quotation_product_profit_percentage', 6, 2);
             $table->float('quotation_product_sale_price', 21, 5);
-            $table->string('quotation_product_csosn');
+            $table->string('quotation_product_cst');
             $table->float('quotation_product_quantity', 21, 4);
             $table->float('quotation_product_shipping_price', 21, 4);
             $table->float('quotation_product_total_price', 21, 4);

@@ -666,7 +666,7 @@
                             <input type="text" value="{{$product['product_ncm']}}" name="purchase_invoice_product_ncmsh[]" class="form-control">
                         </div>
                         <div class="col">
-                            <label style="font-size: 13px;" class="control-label">CSOSN</label>
+                            <label style="font-size: 13px;" class="control-label">CST</label>
                             <input type="text" value="" name="purchase_invoice_product_cson[]" class="form-control">
                         </div>
                         <div class="col">

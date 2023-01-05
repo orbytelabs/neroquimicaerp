@@ -409,14 +409,14 @@ class SalesController extends Controller
             ->update([
                 'sale_product_cest' => $input['product_cest'][$index],
                 'sale_product_cfop' => $input['product_cfop'][$index],
-                'sale_product_csosn' => $input['product_csosn'][$index],
+                'sale_product_cst' => $input['product_cst'][$index],
             ]);
 
             QuotationProducts::where('id_product', $data)->where('id_quotation', $Sale->id_quotation)
             ->update([
                 'quotation_product_cest' => $input['product_cest'][$index],
                 'quotation_product_cfop' => $input['product_cfop'][$index],
-                'quotation_product_csosn' => $input['product_csosn'][$index],
+                'quotation_product_cst' => $input['product_cst'][$index],
             ]);
         }
 
@@ -584,8 +584,8 @@ class SalesController extends Controller
                                 "fonte": "De Olho no Imposto"
                             },
                             "icms": {
-                                "situacaoTributaria": "'.$data['sale_product_csosn'][1].$data['sale_product_csosn'][2].'",
-                                "origem": '.$data['sale_product_csosn'][0].',
+                                "situacaoTributaria": "'.$data['sale_product_cst'][1].$data['sale_product_cst'][2].'",
+                                "origem": '.$data['sale_product_cst'][0].',
                                 "aliquota": '.$data['sale_product_icms'].',
                             },
                             "pis": {

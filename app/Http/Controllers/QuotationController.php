@@ -186,7 +186,7 @@ class QuotationController extends Controller
         $Quotation->products()->attach($input['id_product'], [
             'quotation_product_cest' => $input['quotation_product_cest'],
             'quotation_product_cfop' => $input['quotation_product_cfop'],
-            'quotation_product_csosn' => $input['quotation_product_csosn'],
+            'quotation_product_cst' => $input['quotation_product_cst'],
             'quotation_product_quantity' => $input['quotation_product_quantity'],
             'quotation_product_purchase_price' => $input['quotation_product_purchase_price'],
             'quotation_product_dilution' => $input['quotation_product_dilution'],
@@ -209,7 +209,7 @@ class QuotationController extends Controller
         $Sales->saleProducts()->attach($input['id_product'], [
             'sale_product_cest' => $input['quotation_product_cest'],
             'sale_product_cfop' => $input['quotation_product_cfop'],
-            'sale_product_csosn' => $input['quotation_product_csosn'],
+            'sale_product_cst' => $input['quotation_product_cst'],
             'sale_product_quantity' => $input['quotation_product_quantity'],
             'sale_product_purchase_price' => $input['quotation_product_purchase_price'],
             'sale_product_dilution' => $input['quotation_product_dilution'],
@@ -239,7 +239,7 @@ class QuotationController extends Controller
         $QuotationProduct->update([
             'quotation_product_cest' => $input['quotation_product_cest'],
             'quotation_product_cfop' => $input['quotation_product_cfop'],
-            'quotation_product_csosn' => $input['quotation_product_csosn'],
+            'quotation_product_cst' => $input['quotation_product_cst'],
             'quotation_product_quantity' => $input['quotation_product_quantity'],
             'quotation_product_purchase_price' => $input['quotation_product_purchase_price'],
             'quotation_product_dilution' => $input['quotation_product_dilution'],
@@ -266,7 +266,7 @@ class QuotationController extends Controller
         $SaleProducts->update([
             'sale_product_cest' => $input['quotation_product_cest'],
             'sale_product_cfop' => $input['quotation_product_cfop'],
-            'sale_product_csosn' => $input['quotation_product_csosn'],
+            'sale_product_cst' => $input['quotation_product_cst'],
             'sale_product_quantity' => $input['quotation_product_quantity'],
             'sale_product_purchase_price' => $input['quotation_product_purchase_price'],
             'sale_product_dilution' => $input['quotation_product_dilution'],
@@ -448,7 +448,7 @@ class QuotationController extends Controller
             SaleProducts::create([
                 'sale_product_cest' => $data->quotation_product_cest,
                 'sale_product_cfop' => $data->quotation_product_cfop,
-                'sale_product_csosn' => $data->quotation_product_csosn,
+                'sale_product_cst' => $data->quotation_product_cst,
                 'sale_product_quantity' => $data->quotation_product_quantity,
                 'sale_product_shipping_price' => $data->quotation_product_shipping_price,
                 'sale_product_total_price' => $data->quotation_product_total_price,

@@ -99,7 +99,7 @@
                                     <th>NCM</th>
                                     <th>CFOP</th>
                                     <th>CEST</th>
-                                    <th>CSOSN</th>
+                                    <th>CST</th>
                                     <th>Valor</th>
                                     <th>Quantidade</th>
                                     <th>Montante</th>
@@ -125,7 +125,7 @@
                                             <input class="form-control" disabled type="text" name="product_cest[]" value="{{$data['sale_product_cest']}}">
                                         </td>
                                         <td>
-                                            <input class="form-control" disabled type="text" name="product_csosn[]" value="{{$data['sale_product_csosn']}}">
+                                            <input class="form-control" disabled type="text" name="product_cst[]" value="{{$data['sale_product_cst']}}">
                                         </td>
                                         <td>
                                             <label>{{$data['sale_product_sale_price']}}</label>
