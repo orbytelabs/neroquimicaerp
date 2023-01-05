@@ -17,7 +17,7 @@ class ProductPatrimonyController extends Controller
         $input = $request->all();
         $search = $request->input('search')['value'];
 
-        $data = ProductPatrimony::selectRaw('sys_product_patrimony.*, pc.product_category_depreciation, CONCAT("(", product_sku, ") ", product_name) as p_name, department_name, DATE_FORMAT(product_patrimony_date, "%d/%m/%Y") as patrimony_date, DATE_FORMAT(product_patrimony_acquisition_date, "%d/%m/%Y") as acquisition_date')
+        $data = ProductPatrimony::selectRaw('sys_product_patrimony.*, pc.product_category_depreciation, CONCAT(product_sku, " - ", product_name) as p_name, department_name, DATE_FORMAT(product_patrimony_date, "%d/%m/%Y") as patrimony_date, DATE_FORMAT(product_patrimony_acquisition_date, "%d/%m/%Y") as acquisition_date')
                 ->selectRaw('TIMESTAMPDIFF(YEAR, product_patrimony_acquisition_date, CURDATE()) as time_different')
                 ->join('sys_products as p', 'p.id_product', '=', 'sys_product_patrimony.id_product')
                 ->join('sys_departments as d', 'd.id_department', '=', 'sys_product_patrimony.id_department')
@@ -46,7 +46,7 @@ class ProductPatrimonyController extends Controller
     }
 
     public function edit($id){
-        $patrimony = ProductPatrimony::selectRaw('pc.*, sys_product_patrimony.*, CONCAT("(", product_sku, ") ", product_name) as p_name, department_name, DATE_FORMAT(product_patrimony_date, "%d/%m/%Y") as custom_date')
+        $patrimony = ProductPatrimony::selectRaw('pc.*, sys_product_patrimony.*, CONCAT(product_sku, " - ", product_name) as p_name, department_name, DATE_FORMAT(product_patrimony_date, "%d/%m/%Y") as custom_date')
         ->selectRaw('TIMESTAMPDIFF(YEAR, product_patrimony_acquisition_date, CURDATE()) as time_different')
         ->join('sys_products as p', 'p.id_product', '=', 'sys_product_patrimony.id_product')
         ->leftJoin('sys_product_categorys as pc', 'pc.id_product_category', '=', 'p.id_product_category')
@@ -78,7 +78,7 @@ class ProductPatrimonyController extends Controller
     }
 
     public function listTipping(Request $request){ // listar produtos para tombamento
-        $data = ProductBatches::selectRaw('pd.id_product, CONCAT("(", pd.product_sku, ") ", pd.product_name) as name_product, sum(product_batch_act_qty) as quantity')
+        $data = ProductBatches::selectRaw('pd.id_product, CONCAT(pd.product_sku, " - ", pd.product_name) as name_product, sum(product_batch_act_qty) as quantity')
         ->join('sys_products as pd', 'pd.id_product', '=', 'sys_product_batches.id_product')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'pd.id_product_type')
         ->where('sys_product_types.product_patrimony', 1)

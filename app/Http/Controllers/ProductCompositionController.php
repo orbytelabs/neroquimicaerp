@@ -39,7 +39,7 @@ class ProductCompositionController extends Controller
     }
 
     public function getComposition($id_product){
-        $composition = ProductComposition::selectRaw('id_composition, product_composition_qty, CONCAT("(", product_sku, ") ", product_name) as composition_name, product_unit')
+        $composition = ProductComposition::selectRaw('id_composition, product_composition_qty, CONCAT(product_sku, " - ", product_name) as composition_name, product_unit')
         ->join('sys_products', 'sys_product_composition.id_composition', '=', 'sys_products.id_product')
         ->where('sys_product_composition.id_product', $id_product)->get()->toArray();
 

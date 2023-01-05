@@ -163,8 +163,8 @@ class ProductsController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
-        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT( product_sku, " - ", product_name) as name')
+        ->whereRaw('CONCAT(product_sku, " - ", product_name) like "%'.$search.'%"')
         ->where('product_active', 1)->get()->toArray();
 
         return response()->json($data);
@@ -174,10 +174,10 @@ class ProductsController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT(product_sku, " - ", product_name) as name')
         ->leftJoin('sys_purchase_request_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
         ->where('sys_purchase_request_products.id_purchase_request', $purchase_request_id)
-        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')
+        ->whereRaw('CONCAT( product_sku, " - ", product_name) like "%'.$search.'%"')
         ->where('product_active', 1)->get()->toArray();
 
         return response()->json($data);
@@ -197,13 +197,13 @@ class ProductsController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT(product_sku, " - ", product_name) as name')
         ->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_stocks.id_stock', $stock_id)
         ->where('sys_product_types.product_type_composition', '<>', 1)
         ->where('product_active', 1)
-        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+        ->whereRaw('CONCAT(product_sku, " - ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);
     }
@@ -212,12 +212,12 @@ class ProductsController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('DISTINCT(sys_products.id_product) as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        $data = Products::selectRaw('DISTINCT(sys_products.id_product) as id, CONCAT(product_sku, " - ", product_name) as name')
         ->join('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_types.product_type_composition', 1)
         ->where('product_active', 1)
-        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+        ->whereRaw('CONCAT(product_sku, " - ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);
     }
@@ -226,11 +226,11 @@ class ProductsController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT(product_sku, " - ", product_name) as name')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_types.product_type_composition', 1)
         ->where('product_active', 1)
-        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+        ->whereRaw('CONCAT(product_sku, " - ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);
     }
@@ -239,13 +239,13 @@ class ProductsController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT(product_sku, " - ", product_name) as name')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_types.product_type_composition', 0)
         ->where('sys_product_types.product_type_packing', 0)
         ->where('sys_product_types.product_patrimony', 0)
         ->where('product_active', 1)
-        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+        ->whereRaw('CONCAT(product_sku, " - ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);
     }
@@ -254,12 +254,12 @@ class ProductsController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT(product_sku, " - ", product_name) as name')
         //->leftJoin('sys_product_stocks', 'sys_products.id_product', '=', 'sys_product_stocks.id_product')
         ->join('sys_product_types', 'sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
         ->where('sys_product_types.product_type_packing', 1)
         ->where('product_active', 1)
-        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+        ->whereRaw('CONCAT(product_sku, " - ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);
     }

@@ -143,7 +143,7 @@
             columns: [
               { data: 'id_product_patrimony', name: 'id_product_patrimony'},
               { data: 'product_patrimony_tag', name: 'product_patrimony_tag'},
-              { data: 'p_name', name: 'CONCAT("(", product_sku, ") ", product_name)'},
+              { data: 'p_name', name: 'CONCAT(product_sku, " - ", product_name)'},
               { data: 'product_patrimony_serial', name: 'product_patrimony_serial'},
               { data: 'product_patrimony_brand', name: 'product_patrimony_brand'},
               { data: 'department_name', name: 'department_name'},

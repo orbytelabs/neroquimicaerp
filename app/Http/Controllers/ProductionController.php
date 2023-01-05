@@ -87,13 +87,13 @@ class ProductionController extends Controller
     public function viewProduction(Request $request, $production_id){
         $production = Production::find($production_id);
 
-        $products = ProductionProducts::selectRaw('sys_production_products.*, CONCAT("(", product.product_sku, ") ", product.product_name) as product_name, product.product_unit, CONCAT("(", packing.product_sku, ") ", packing.product_name) as packing_name')
+        $products = ProductionProducts::selectRaw('sys_production_products.*, CONCAT(product.product_sku, " - ", product.product_name) as product_name, product.product_unit, CONCAT(packing.product_sku, " - ", packing.product_name) as packing_name')
         ->join('sys_products as product', 'sys_production_products.id_product', '=', 'product.id_product')
         ->leftJoin('sys_products as packing', 'sys_production_products.id_packing', '=', 'packing.id_product')
         ->where('id_production', $production_id)->get()->toArray();
 
         foreach($products as $index => $data){
-            $products[$index]['composition'] = ProductComposition::selectRaw('id_composition, sys_products.id_product, product_composition_qty, CONCAT("(", product_sku, ") ", product_name) as composition_name, product_unit')
+            $products[$index]['composition'] = ProductComposition::selectRaw('id_composition, sys_products.id_product, product_composition_qty, CONCAT(product_sku, " - ", product_name) as composition_name, product_unit')
             ->join('sys_products', 'sys_product_composition.id_composition', '=', 'sys_products.id_product')
             ->where('sys_product_composition.id_product', $data['id_product'])->get()->toArray();
             
@@ -109,7 +109,7 @@ class ProductionController extends Controller
                 $products[$index]['solicitation'][$value['id_stock_requisition']]['requisition_status'] = $value['stock_requisition_status'];
                 
                 $products[$index]['solicitation'][$value['id_stock_requisition']]['product_composition'] = 
-                ProductionComposition::selectRaw('DISTINCT(id_production_composition), CONCAT("(", product.product_sku, ") ", product.product_name) as composition_name, batch.product_batch_name, product.product_unit')
+                ProductionComposition::selectRaw('DISTINCT(id_production_composition), CONCAT(product.product_sku, " - ", product.product_name) as composition_name, batch.product_batch_name, product.product_unit')
                 ->selectRaw('production_composition_qty, production_composition_approved_qty as approved_quantity, stock_requisition_status')
                 ->join('sys_stock_requisitions as str', 'sys_production_compositions.id_stock_requisition', '=', 'str.id_stock_requisition')
                 ->join('sys_production_products as pdp', 'pdp.id_production_product', '=', 'sys_production_compositions.id_production_product')
@@ -129,10 +129,10 @@ class ProductionController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
 
-        $data = ProductComposition::selectRaw('sys_products.id_product as id, CONCAT("(", product_sku, ") ", product_name) as name')
+        $data = ProductComposition::selectRaw('sys_products.id_product as id, CONCAT(product_sku, " - ", product_name) as name')
         ->join('sys_products', 'sys_product_composition.id_composition', '=', 'sys_products.id_product')
         ->where('sys_product_composition.id_product', $id)
-        ->whereRaw('CONCAT("(", product_sku, ") ", product_name) like "%'.$search.'%"')->get()->toArray();
+        ->whereRaw('CONCAT( product_sku, " - ", product_name) like "%'.$search.'%"')->get()->toArray();
 
         return response()->json($data);
     }
