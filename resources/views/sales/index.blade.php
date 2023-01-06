@@ -243,7 +243,7 @@
               },
               columns: [
                   { data: 'sale_code', name: 'sale_code'},
-                  { data: 'sale_invoice_code', name: 'sale_invoice_code'},
+                  { data: 'sale_invoice_number', name: 'sale_invoice_number'},
                   { data: 'client_name', name: 'client_name'},
                   { data: 'c_sale_date', name: 'DATE_FORMAT(sale_date, "%d/%m/%Y")'},
                   { data: 'sale_invoice_date', name: 'DATE_FORMAT(si.created_at, "%d/%m/%Y")'},
