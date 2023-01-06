@@ -157,11 +157,11 @@
                         </div>
                         <div class="col-md-2">
                             <label>Email</label>
-                            <input type="text" class="form-control" value="{{$contact->provider_contact_email}}" disabled>
+                            <input type="text" class="form-control" value="{{(isset($contact->provider_contact_email))? $contact->provider_contact_email : '' }}" disabled>
                         </div>
                         <div class="col-md-2">
                             <label>Telefone</label>
-                            <input type="text" class="form-control" value="{{$contact->provider_contact_phone}}" disabled>
+                            <input type="text" class="form-control" value="{{(isset($contact->provider_contact_phone))? $contact->provider_contact_phone : '' }}" disabled>
                         </div>
                     @endforeach
                     
