@@ -625,14 +625,14 @@ class SalesController extends Controller
 
         $json = (str_replace("\n", "", $json));
 
-        $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e', [
-            'headers' => [
-              'Accept' => 'application/json',
-              'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
-              'Content-Type' => 'application/json',
-            ],
-            'body' => $json
-        ]);
+        // $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e', [
+        //     'headers' => [
+        //       'Accept' => 'application/json',
+        //       'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+        //       'Content-Type' => 'application/json',
+        //     ],
+        //     'body' => $json
+        // ]);
 
         $Sale->update([
             'sale_delivery_time' => $input['sale_delivery_time'],
