@@ -660,7 +660,7 @@ class SalesController extends Controller
             'sale_invoice_delivery_time' => $input['sale_delivery_time'],
             'sale_invoice_delivery_method' => $input['sale_delivery_method'],
             'sale_invoice_payment_terms' => $input['sale_payment_terms'],
-            'sale_invoice_cst_icms' => $input['icms_situation'],
+            'sale_invoice_cst_icms' => '000',
             'sale_invoice_cst_ipi' => $input['ipi_situation'],
             'id_sale' => $id,
         ]);
