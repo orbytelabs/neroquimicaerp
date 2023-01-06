@@ -153,7 +153,7 @@
                     @foreach($provider_contacts as $contact)
                         <div class="col-md-2">
                             <label>Nome</label>
-                            <input type="text" class="form-control" value="{{$contact->provider_contact_name}}" disabled>
+                            <input type="text" class="form-control" value="{{(isset($contact->provider_contact_name))? $contact->provider_contact_name : '' }}" disabled>
                         </div>
                         <div class="col-md-2">
                             <label>Email</label>
