@@ -26,12 +26,12 @@
                     </div>
                     <div class="col-md-3 mb-2">
                         <label>Ambiente de emissão</label>
-                        <input id="nfe-ambienteEmissao" type="text" class="form-control" value="NQNF-{{substr(strtoupper(md5(date('d/m/Y h:i:s'))),0,5)}}">
+                        <input id="ambienteEmissao" type="text" class="form-control" value="NQNF-{{substr(strtoupper(md5(date('d/m/Y h:i:s'))),0,5)}}">
                     </div>
 
                     <div class="col-md-3 mb-2">
-                        <label>Natureza da operação</label>
-                        <input id="nature" name="nature" type="text" value="Venda" required data-validation-required-message="Esse campo é obrigatório" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
+                        <label>Ambiente de emissão</label>
+                        <input id="naturezaOperacao" type="text" class="form-control" value="NQNF-{{substr(strtoupper(md5(date('d/m/Y h:i:s'))),0,5)}}">
                     </div>
 
                     <div class="col-md-4 mb-2">

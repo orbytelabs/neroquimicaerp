@@ -304,7 +304,7 @@
                                 +'</select>'
                             +'</td>'
                             +'<td class="col-md-5">'
-                                +'<input id="product_quantity-'+count+'" type="number" name="quantity[]" class="form-control">'
+                                +'<input id="product_quantity-'+count+'" type="number" step="0.000001" name="quantity[]" class="form-control">'
                             +'</td>'
                             +'<td class="col-md-1">'
                                 +'<input id="product_unity-'+count+'" type="text" class="form-control" disabled>'
