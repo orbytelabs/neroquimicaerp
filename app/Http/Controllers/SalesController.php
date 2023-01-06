@@ -242,7 +242,7 @@ class SalesController extends Controller
 
         $data = Sales::selectRaw('sale_code, sale_shipping_code, sale_status, sys_sales.id_sale, client_name, DATE_FORMAT(sale_date, "%d/%m/%Y") as c_sale_date')
                             ->selectRaw('sum(sale_product_quantity * sale_product_sale_price) as total_selling')
-                            ->selectRaw('si.id_sale_invoice, sale_invoice_code, DATE_FORMAT(si.created_at, "%d/%m/%Y") as sale_invoice_date')
+                            ->selectRaw('si.id_sale_invoice, sale_invoice_code,sale_invoice_number,sale_invoice_pdf,sale_invoice_xml,sale_invoice_cancel_code, DATE_FORMAT(si.created_at, "%d/%m/%Y") as sale_invoice_date')
                             ->selectRaw('JSON_ARRAYAGG(JSON_OBJECT("id", id_sale_invoice_correction, "number", sale_invoice_correction_number)) as invoice_correction')
                             ->join('sys_clients as c', 'c.id_client', '=', 'sys_sales.id_client')
                             ->join('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
