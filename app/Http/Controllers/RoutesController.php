@@ -30,7 +30,7 @@ class RoutesController extends Controller
             return ['full' => 'yes'];
         }else{
             //Configura menu
-            $Routes = Routes::whereIn("id_route", $Access)->where('route_menu', 1)->get();
+            $Routes = Routes::whereIn("id_route", $Access)->where('route_menu', 1)->orderBy('route_menu_order')->get();
             $Menu = '<li class="nav-small-cap">
                         <i class="mdi mdi-dots-horizontal"></i>
                         <span class="hide-menu">Acessos Rápidos </span>
