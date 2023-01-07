@@ -77,7 +77,7 @@ class RoutesController extends Controller
                 $finder = 'item-'.$Route->route_menu_group.'-item';
                 $item = '<li class="sidebar-item">
                             <a href="'.route($Route->route).'" class="sidebar-link">
-                                <span class="hide-menu"> '.$Route->route_name.' </span>
+                                <span class="hide-menu"> '.$Route->route_menu_name.' </span>
                             </a>
                         </li>
                         item-'.$Route->route_menu_group.'-item';
