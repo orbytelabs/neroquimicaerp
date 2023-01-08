@@ -121,7 +121,7 @@ class StockRequisitionProductsController extends Controller
 
     public function getStockProduct($stockProduct){
 
-        $stockProducts = ProductStocks::selectRaw('sys_product_stocks.id_product as id, sys_products.product_name as name')
+        $stockProducts = ProductStocks::selectRaw('sys_product_stocks.id_product as id, CONCAT(sys_products.product_sku," - ", sys_products.product_name) as name')
         ->join('sys_products', 'sys_product_stocks.id_product', '=', 'sys_products.id_product')
         ->join('sys_product_types as pt', 'sys_products.id_product_type', '=', 'pt.id_product_type')
         ->where('sys_product_stocks.id_stock', $stockProduct)
