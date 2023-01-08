@@ -90,7 +90,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::match(["put", "patch"], "/{id_stock}",                               ["as" => "stocks.update", "uses" => "StockController@update", 'middleware' => ['hasPermission']]);
         Route::delete("/{id_stock}",                                                ["as" => "stocks.delete", "uses" => "StockController@destroy", 'middleware' => ['hasPermission']]);
         Route::get("/{id_stock}/show",                                              ["as" => "stocks.show", "uses" => "StockController@show", 'middleware' => ['hasPermission']]);
-        Route::get("/getByUserPermissionToPurchaseRequest",                         ["as" => "stocks.getByUserPermissionToPurchaseRequest",    "uses" => "StockController@getByUserPermissionToPurchaseRequest", 'middleware'    =>  ['hasPermission']]);        
+        Route::get("/getByUserPermissionToPurchaseRequest",                         ["as" => "stocks.getByUserPermissionToPurchaseRequest",    "uses" => "StockController@getByUserPermissionToPurchaseRequest"]);        
     });
 
     // Clients
