@@ -152,6 +152,7 @@
                                     type="text"
                                     name="sale_code"
                                     id="sale_code"
+                                    value="{{$financial->id_sale}}"
                                     class="form-control"
                                     />
                                 </div>
