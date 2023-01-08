@@ -497,7 +497,7 @@
                     +'<td class="col-md-6">'
                         +'<div class="mb-3 form-group">'
                             +'<div class="controls">'
-                                +'<select id="id_product-'+provider+'-'+count_product[provider]+'" data-sub="'+count_product[count_provider]+'" name="id_product['+provider+'][]" class="form-control">'
+                                +'<select required data-id="'+count_provider+'" data-sub="'+count_product[count_provider]+'" id="id_product-'+count_provider+'-'+count_product[count_provider]+'" name="id_product['+count_provider+'][]" class="form-control">'
                                     +'<option selected>Selecionar</option>'
                                 +'</select>'
                             +'</div>'
