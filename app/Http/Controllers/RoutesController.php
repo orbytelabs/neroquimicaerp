@@ -37,8 +37,8 @@ class RoutesController extends Controller
                     </li>
                     <li class="sidebar-item" id="'.route('home').'">
                         <a class="sidebar-link waves-effect waves-dark sidebar-link" href="/home" aria-expanded="false">
-                            <i class=""></i>
-                            <span class="hide-menu">Home</span>
+                            <i class="fas fa-home"></i>
+                            <span class="hide-menu">&nbsp;&nbsp;Home</span>
                         </a>
                     </li>';
 
