@@ -271,7 +271,10 @@ function selectLotes(order){
 
         url : "/stock_request/stock_product/"+idProduct+"/getBatch",
         type: 'get',
-        data: {'_token': "{{csrf_token()}}"},
+        data: {
+            '_token': "{{csrf_token()}}",
+            'stock' : $("#select-stock_requisition_origin").val()
+        },
         beforeSend : function(){
             // chamar loading.
         }
