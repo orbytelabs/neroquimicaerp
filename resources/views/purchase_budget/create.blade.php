@@ -506,7 +506,7 @@
                     +'<td class="col-md-2">'
                         +'<div class="mb-3 form-group">'
                             +'<div class="controls">'
-                                +'<input class="form-control" name="price['+provider+'][]">'
+                                +'<input class="form-control" type="number" step="0.0001" name="price['+provider+'][]">'
                             +'</div>'
                         +'</div>'
                     +'</td>'
