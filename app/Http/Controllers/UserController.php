@@ -299,7 +299,7 @@ class UserController extends Controller
 
         $body = '';
         foreach($rotas as $index => $Route){
-            if(!str_contains($body,$Route->route_group)){
+            if(!str_contains($body,'--'.$Route->route_group.'--')){
                 $body .= '<div class="col-lg-6 d-flex align-items-stretch">
                             <div class="card w-100">
                                 <div class="border-bottom title-part-padding">
@@ -324,10 +324,10 @@ class UserController extends Controller
             $body = str_replace($finder,$item,$body); 
         }
                                 
-        // foreach($rotas as $index => $Route){
-        //     $finder = '--'.$Route->route_group.'--';
-        //     $body = str_replace($finder,'',$body);
-        // }     
+        foreach($rotas as $index => $Route){
+            $finder = '--'.$Route->route_group.'--';
+            $body = str_replace($finder,'',$body);
+        }     
         
         return $body;
     }
