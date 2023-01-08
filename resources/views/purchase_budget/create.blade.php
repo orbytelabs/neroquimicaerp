@@ -394,7 +394,7 @@
         });
 
         $("#id_product-"+count_provider+"-"+count_product[count_provider]).on('change', function(){
-            var $id = $(this).data('id');
+            var $id = $("#id_product-"+count_provider+"-"+count_product[count_provider]).data('id');
             var $sub = $(this).data('sub');
             $.ajax({
                 url : "/products/getProductPurchaseRequest/{{$purchase_request_id}}/"+$(this).val(),
@@ -553,7 +553,6 @@
         $("#id_product-"+provider+"-"+count_product[provider]).on('change', function(){
             var $id = $(this).data('id');
             var $sub = $(this).data('sub');
-            console.log($sub)
             $.ajax({
                 url : "/products/getProductPurchaseRequest/{{$purchase_request_id}}/"+$(this).val(),
                 type : 'get',
