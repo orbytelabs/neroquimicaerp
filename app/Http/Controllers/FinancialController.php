@@ -43,13 +43,13 @@ class FinancialController extends Controller
             $financial->sale_code = $sales->sale_code;
         }
         else if($financial->id_purchase_order){
-            $purchase = PurchaseOrder::selectRaw('p.provider_name')
+            $purchase = PurchaseOrder::selectRaw('p.provider_corporate_name')
             ->join('sys_purchase_budgets as pb', 'sys_purchase_orders.id_purchase_budget', '=', 'pb.id_purchase_budget')
             ->join('sys_providers as p', 'pb.id_provider', '=', 'p.id_provider')
             ->where('id_purchase_order', $financial->id_purchase_order)
             ->first();
 
-            $financial->provider_name = $purchase->provider_name;
+            $financial->provider_name = $purchase->provider_corporate_name;
         }
         
         $checks = Checks::selectRaw('sys_checks.*, DATE_FORMAT(check_maxdate, "%d/%m/%Y") as check_maxdate_f')
