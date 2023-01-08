@@ -561,10 +561,8 @@
                 }
             })
             .done(function(data){
-                console.log($id)
-                console.log(data)
-                {{-- $('#qtd_solicitated-'+$id+'-'+$sub).val(data['purchase_request_qty']) --}}
-                $('#quantity-'+$id+'-'+$sub).attr({"data-max": data});
+                $('#qtd_solicitated-'+$id+'-'+$sub).val(data['purchase_request_product_qty'])
+                $('#quantity-'+$id+'-'+$sub).attr({"data-max": data['purchase_request_product_qty']});
             })
             .fail(function(jqXHR, textStatus, msg){
                 // chamar função de erro
