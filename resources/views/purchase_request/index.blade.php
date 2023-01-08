@@ -28,6 +28,7 @@
                   <tr>
                     <th>#</th>
                     <th>OC</th>
+                    <th>NF-e</th>
                     <th>Motivo da compra</th>
                     <th>Criado por</th>
                     <th>Comprador</th>
@@ -137,6 +138,7 @@
               columns: [
                   { data: 'id_purchase_request' },
                   { data: 'id_purchase_order'},
+                  { data: 'purchase_invoice_number'},
                   { data: 'purchase_reason_name'},
                   { data: 'u_name' },
                   { data: 'buyer_name'},
