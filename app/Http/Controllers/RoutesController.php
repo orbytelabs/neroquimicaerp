@@ -60,7 +60,7 @@ class RoutesController extends Controller
                     $item = '<li class="sidebar-item">
                                 <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
                                     <i class="'.$Route->route_menu_icon.'"></i>
-                                    <span class="hide-menu">&nbsp;'.$Route->route_menu_group.' </span>
+                                    <span class="hide-menu">&nbsp;&nbsp;'.$Route->route_menu_group.' </span>
                                 </a>
                                 <ul aria-expanded="false" class="collapse first-level">
                                     item-'.$Route->route_menu_group.'-item
