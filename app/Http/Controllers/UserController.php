@@ -324,10 +324,10 @@ class UserController extends Controller
             $body = str_replace($finder,$item,$body); 
         }
                                 
-        foreach($rotas as $index => $Route){
-            $finder = '--'.$Route->route_group.'--';
-            $body = str_replace($finder,'',$body);
-        }     
+        // foreach($rotas as $index => $Route){
+        //     $finder = '--'.$Route->route_group.'--';
+        //     $body = str_replace($finder,'',$body);
+        // }     
         
         return $body;
     }
