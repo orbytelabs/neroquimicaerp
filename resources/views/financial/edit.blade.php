@@ -181,7 +181,7 @@
                                 disabled
                                 type="text"
                                 name="cashbook_value"
-                                value="{{$financial->cashbook_value}}"
+                                value="R$ {{number_format($financial->cashbook_value,2,",",".")}}"
                                 id="cashbook_value"
                                 class="form-control"
                                 />
