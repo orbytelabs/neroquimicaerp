@@ -140,7 +140,7 @@ class StockRequisitionProductsController extends Controller
         $Productbatches = ProductBatches::selectRaw('sys_product_batches.id_product, sys_product_batches.id_product_batch ,sys_product_batches.product_batch_name, sys_product_batches.product_batch_qty, sys_products.product_unit')
         ->join('sys_products', 'sys_product_batches.id_product', '=', 'sys_products.id_product')
         ->where('sys_product_batches.id_product', $product_id)
-        ->where('sys_product_batches.id_stock', $input['stock'])
+        ->where('sys_product_batches.id_stock', $input)
         ->get();
 
         $batch ='<option value="" disabled selected>Selecione um lote</option>';
