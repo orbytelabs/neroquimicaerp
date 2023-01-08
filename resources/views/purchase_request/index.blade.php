@@ -160,6 +160,8 @@
                       return 'Aguardando Entrega';
                     else if(data.purchase_request_status == 6)
                       return 'Finalizado';
+                    else if(data.purchase_request_status == 7)
+                      return 'Ordem Cancelada';
                   }},
                   { data: null, render: function(data, idx, tp){
                     if(data.purchase_request_status == 0){

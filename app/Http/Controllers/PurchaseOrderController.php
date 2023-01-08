@@ -274,7 +274,8 @@ class PurchaseOrderController extends Controller
         $order = PurchaseOrder::find($id);
         $purchase = PurchaseRequest::find($order->id_purchase_request);
 
-        $purchase->purchase_request_approved = 0;
+        $order->delete();
+        $purchase->purchase_request_status = 7;
         $purchase->save();
     }
  
