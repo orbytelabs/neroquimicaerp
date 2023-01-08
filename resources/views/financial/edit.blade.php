@@ -122,6 +122,7 @@
                                     disabled
                                     type="text"
                                     name="id_purchase_order"
+                                    value="{{$financial->id_purchase_order}}"
                                     id="id_purchase_order"
                                     class="form-control"
                                     />
