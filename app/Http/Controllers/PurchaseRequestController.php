@@ -35,7 +35,7 @@ class PurchaseRequestController extends Controller
                             ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')
                             ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
                             ->leftJoin('sys_purchase_orders as spo', 'spo.id_purchase_request', '=', 'sys_purchase_requests.id_purchase_request')
-                            ->leftJoin('sys_purchase_invoices as spi', 'spi.id_purchase_order', '=', 'spo.id_purchase_order')
+                            ->leftJoin('sys_purchase_invoice as spi', 'spi.id_purchase_order', '=', 'spo.id_purchase_order')
                             // ->where('sys_purchase_requests.created_by', Auth::user()->id_user)
                             ->where('ssua.id_user', Auth::user()->id_user)
                             ->whereIn('ssua.stock_user_access_permission', [1,3]);
