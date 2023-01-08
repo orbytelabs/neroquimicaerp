@@ -46,7 +46,9 @@
                                                             <select id="select-stock_requisition_destiny" name="stock_requisition_destiny" class="form-control">
                                                             <option selected>Selecionar</option>
                                                             @foreach($stocks as $stock)
-                                                                    <option value="{{$stock->id_stock}}">{{$stock->stock_name}}</option>
+                                                                    @if($stock->id_stock > 3)
+                                                                        <option value="{{$stock->id_stock}}">{{$stock->stock_name}}</option>
+                                                                    @endif
                                                                 @endforeach
                                                             </select>
                                                         </div>
