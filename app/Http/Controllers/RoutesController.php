@@ -59,7 +59,7 @@ class RoutesController extends Controller
                     $finder = '--'.$Route->route_menu_class.'--';
                     $item = '<li class="sidebar-item">
                                 <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false">
-                                    <i class="'.$Route->route_menu_icon.'"></i>
+                                    <i class="'.$Route->route_menu_icon.'&nbsp;"></i>
                                     <span class="hide-menu"> '.$Route->route_menu_group.' </span>
                                 </a>
                                 <ul aria-expanded="false" class="collapse first-level">
