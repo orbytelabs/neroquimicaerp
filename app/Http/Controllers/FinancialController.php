@@ -39,8 +39,8 @@ class FinancialController extends Controller
             ->join('sys_clients as c', 'sys_sales.id_client', '=', 'c.id_client')
             ->where('id_sale', $financial->id_sale)->first();
 
-            $financial->client_name = $purchase->client_name;
-            $financial->sale_code = $purchase->sale_code;
+            $financial->client_name = $sales->client_name;
+            $financial->sale_code = $sales->sale_code;
         }
         else if($financial->id_purchase_order){
             $purchase = PurchaseOrder::selectRaw('provider_name')
