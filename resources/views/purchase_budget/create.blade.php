@@ -394,7 +394,7 @@
         });
 
         $("#id_product-"+count_provider+"-"+count_product[count_provider]).on('change', function(){
-            var $id = $("#id_product-"+count_provider+"-"+count_product[count_provider]).data('id');
+            var $id = $(this).data('id');
             var $sub = $(this).data('sub');
             $.ajax({
                 url : "/products/getProductPurchaseRequest/{{$purchase_request_id}}/"+$(this).val(),
