@@ -562,7 +562,7 @@
             })
             .done(function(data){
                 console.log($id)
-                console.log(data['purchase_request_qty'])
+                console.log(data[0])
                 $('#qtd_solicitated-'+$id+'-'+$sub).val(data['purchase_request_qty'])
                 $('#quantity-'+$id+'-'+$sub).attr({"data-max": data['purchase_request_qty']});
             })
