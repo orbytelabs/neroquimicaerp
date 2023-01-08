@@ -128,6 +128,7 @@ class StockRequisitionProductsController extends Controller
         ->where('pt.is_service', 0)
         ->where('pt.product_patrimony', 0)
         ->where('sys_products.product_active', 1)
+        ->where('sys_products.deleted_at', null)
         ->get();
 
         return $stockProducts;
