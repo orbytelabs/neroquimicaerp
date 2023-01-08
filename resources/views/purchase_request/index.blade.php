@@ -147,11 +147,11 @@
                     if(data.purchase_request_approved == 0)
                       return 'Reprovado';
                     if(data.purchase_request_status == 0)
-                      return 'Aprovar Solicitação';
+                      return 'Aguardando Aprovação';
                     else if(data.purchase_request_status == 1)
                       return 'Aguardando Orçamento';
                     else if(data.purchase_request_status == 2)
-                      return 'Aprovar Orçamento';
+                      return 'Aprovação do Orçamento';
                     else if(data.purchase_request_status == 3)
                       return 'Aguardando Ordem de Compra';
                     else if(data.purchase_request_status == 4)
