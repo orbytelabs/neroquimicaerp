@@ -67,43 +67,6 @@ class SetupSeeder extends Seeder
         ];
         DB::table("sys_users")->insert($users);
 
-        $route = [
-            [
-                'route' => 'all',
-                'route_method' => 'all',
-                'route_group' => 'Todas',
-                'route_name' => 'Todas',
-                'route_menu_group' => null,
-                'route_menu_icon' => null,
-                'route_menu' => 0,
-                "created_at"        => $currentTimestamp,
-                "updated_at"        => $currentTimestamp,
-            ],
-            [
-                'route' => 'users.create',
-                'route_method' => 'get',
-                'route_group' => 'Usuarios',
-                'route_name' => 'Tela de Criação de Usuarios',
-                'route_menu_group' => null,
-                'route_menu_icon' => null,
-                'route_menu' => 0,
-                "created_at"        => $currentTimestamp,
-                "updated_at"        => $currentTimestamp,
-            ],
-            [
-                'route' => 'users.store',
-                'route_method' => 'post',
-                'route_group' => 'Usuarios',
-                'route_name' => 'Criação de Usuarios',
-                'route_menu_group' => null,
-                'route_menu_icon' => null,
-                'route_menu' => 0,
-                "created_at"        => $currentTimestamp,
-                "updated_at"        => $currentTimestamp,
-            ]
-        ];
-
-        DB::table('sys_routes')->insert($route);
 
         $user_permission = [[
             'id_user' => 1,
@@ -113,16 +76,6 @@ class SetupSeeder extends Seeder
         ]];
 
         DB::table('sys_users_access')->insert($user_permission);
-
-        $mail_model = [[
-            'mail_model_subject' => 'Confirmação de cadastro',
-            'mail_model_body' => 'Email de confirmação de cadastro teste.',
-            'mail_model_type' => 1,
-            "created_at"        => $currentTimestamp,
-            "updated_at"        => $currentTimestamp,
-        ]];
-
-        DB::table('sys_mail_models')->insert($mail_model);
 
         $shipping = [[
             'shipping_name' => 'teste',
@@ -188,6 +141,8 @@ class SetupSeeder extends Seeder
         $product_category = [[
             'product_category_name' => 'teste',
             'product_category_active' => 1,
+            'product_category_depreciation' => 20,
+            'product_category_lifespan' => 20,
             'created_by' => 1,
             "created_at" => $currentTimestamp,
             "updated_at" => $currentTimestamp,
@@ -195,15 +150,81 @@ class SetupSeeder extends Seeder
 
         DB::table('sys_product_categorys')->insert($product_category);
 
-        $product_type = [[
-            'product_type_name' => 'teste',
-            'product_type_active' => 1,
-            'product_type_composition' => 1,
-            'product_patrimony' => 1,
-            'created_by' => 1,
-            "created_at" => $currentTimestamp,
-            "updated_at" => $currentTimestamp,
-        ]];
+        $product_type = [
+            [
+                'product_type_name' => 'Produto Final',
+                'product_type_active' => 1,
+                'product_type_composition' => 1,
+                'product_patrimony' => 0,
+                'product_type_packing' => 0,
+                'is_service' => 0,
+                'product_consumption' => 0,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ],
+            [
+                'product_type_name' => 'Embalagem',
+                'product_type_active' => 1,
+                'product_type_composition' => 0,
+                'product_patrimony' => 0,
+                'product_type_packing' => 1,
+                'is_service' => 0,
+                'product_consumption' => 0,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ],
+            [
+                'product_type_name' => 'Patrimônio',
+                'product_type_active' => 1,
+                'product_type_composition' => 0,
+                'product_patrimony' => 1,
+                'product_type_packing' => 0,
+                'is_service' => 0,
+                'product_consumption' => 0,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ],
+            [
+                'product_type_name' => 'Composição',
+                'product_type_active' => 1,
+                'product_type_composition' => 0,
+                'product_patrimony' => 0,
+                'product_type_packing' => 0,
+                'is_service' => 0,
+                'product_consumption' => 0,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ],
+            [
+                'product_type_name' => 'Serviço',
+                'product_type_active' => 1,
+                'product_type_composition' => 0,
+                'product_patrimony' => 0,
+                'product_type_packing' => 0,
+                'is_service' => 1,
+                'product_consumption' => 0,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ],
+            [
+                'product_type_name' => 'Consumivel',
+                'product_type_active' => 1,
+                'product_type_composition' => 0,
+                'product_patrimony' => 0,
+                'product_type_packing' => 0,
+                'is_service' => 0,
+                'product_consumption' => 1,
+                'created_by' => 1,
+                "created_at" => $currentTimestamp,
+                "updated_at" => $currentTimestamp,
+            ]
+        ];
+        
 
         DB::table('sys_product_types')->insert($product_type);
 
@@ -214,24 +235,111 @@ class SetupSeeder extends Seeder
         DB::table('notification_types')->insert($notification_type);
 
         $company = [[
-            'company_name' => 'teste',
-            'company_phone' => '1111',
-            'company_address' => 'teste',
+            'company_name' => 'Nero Química Produtos e Serviços',
+            'company_phone' => '3135351880',
+            'company_address' => 'R. Oito, 197 - Londrina, Mateus Leme - MG, 35670-000',
             'company_smtp_port' => '587', //465
             'company_smtp_host' => 'smtp.gmail.com',
-            'company_email' => 'teste',
-            'company_email_password' => 'teste',
-            'company_cnpj' => 1,
+            'company_email' => 'suporte.gv@funorte.edu.br',
+            'company_email_password' => 'glpi@123',
+            'company_cnpj' => '21.959.857/0001-03',
             'company_ie' => 1,
             'company_service_charge' => 1,
             'company_pis' => 1,
             'company_irpj' => 1,
             'company_csll' => 1,
             'company_cofins' => 1,
+            'company_cep' => '35670-000',
+            'company_street' => 'R. Oito',
+            'company_city' => 'Mateus Leme',
+            'company_number' => 197,
+            'company_district' => 'Londrina',
+            'company_state' => 'MG',
+            'company_country' => 'Brasil',
             "created_at" => $currentTimestamp,
             "updated_at" => $currentTimestamp,
         ]];
 
         DB::table('sys_company')->insert($company);
+
+        $cost_center = [
+            
+            [
+                'cost_center_name' => 'Sistema',
+                'cost_center_active' => 1, 
+                'cost_center_spending_goal' => 0,
+                'cost_center_profit_goal' => 0,
+                'cost_center_description' => 'Centro de custo do Sistema',
+            ],
+            [
+                'cost_center_name' => 'Almoxarifado',
+                'cost_center_active' => 1, 
+                'cost_center_spending_goal' => 0,
+                'cost_center_profit_goal' => 0,
+                'cost_center_description' => 'Centro de custo do Almoxarifado',
+            ]
+        ];
+
+        DB::table('sys_cost_center')->insert($cost_center);
+
+        $department = [
+            [
+                'department_name' => 'Sistema',
+                'department_active' => 1,
+                'department_description' => 'Sistema',
+                'id_cost_center' => 1,
+            ],
+            [
+                'department_name' => 'Almoxarifado',
+                'department_active' => 1,
+                'department_description' => 'Almoxarifado',
+                'id_cost_center' => 2,
+            ]
+        ];
+
+        DB::table('sys_departments')->insert($department);
+
+        $stock = [
+            [
+                'stock_name' => 'Produção',
+                'stock_description' => 'Estoque de produção',
+                'id_department' => 1,
+                'stock_active' => 1,
+            ],
+            [
+                'stock_name' => 'Venda',
+                'stock_description' => 'Estoque de venda',
+                'id_department' => 1,
+                'stock_active' => 1,
+            ],
+            [
+                'stock_name' => 'Estoque de descarte',
+                'stock_description' => 'Descarte',
+                'id_department' => 1,
+                'stock_active' => 1,
+            ],
+            [
+                'stock_name' => 'Almoxarifado Central',
+                'stock_description' => 'Almoxarifado',
+                'id_department' => 2,
+                'stock_active' => 1,
+            ]
+        ];
+
+        DB::table('sys_stock')->insert($stock);
+
+        $bank_account = [
+            'bank_account_number' => 0,
+            'bank_account_agency' => 0,
+            'bank_account_desc' => 'Conta destinada ao dinheiro fisico',
+            'bank_account_code' => 'dinheiro',
+            'bank_account_wallet' => '',
+            'bank_account_name' => 'Dinheiro',
+            'bank_account_transfertax' => 0,
+            'bank_account_withdrawtax' => 0,
+            'bank_account_maintenance' => 0,
+        ];
+
+        DB::table('sys_bank_accounts')->insert($bank_account);
     }
 }

@@ -66,8 +66,6 @@
                               name="shipping_ie"
                               id="shipping_ie"
                               class="form-control"
-                              required
-                              data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
@@ -111,8 +109,6 @@
                           name="shipping_address_number"
                           id="shipping_address_number"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>

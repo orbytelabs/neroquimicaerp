@@ -24,6 +24,8 @@ class BankAccountTransations extends Model
         'bank_account_transation_date',
         'bank_account_transation_value',
         'bank_account_transation_type',
+        'id_bank_account',
+        'id_cashbook_register',
     ];
 
     /**
@@ -36,5 +38,7 @@ class BankAccountTransations extends Model
         'bank_account_transation_date' => 'datetime',
         'bank_account_transation_value' => 'float',
         'bank_account_transation_type' => 'integer',
+        'id_bank_account' => 'integer',
+        'id_cashbook_register' => 'integer',
     ];
 }

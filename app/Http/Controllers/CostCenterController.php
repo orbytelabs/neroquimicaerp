@@ -24,19 +24,22 @@ class CostCenterController extends Controller
 
         $data = CostCenter::selectRaw('id_cost_center as id, cost_center_name as name')
         ->whereRaw('cost_center_name like "%'.$search.'%"')
+        ->where('cost_center_active', 1)
         ->get();
         
         return response()->json($data);
     }
 
-    public function list(){
-        $cost = costCenter::all();
+    public function list(Request $request){
+        $data = costCenter::selectRaw("*")->where('id_cost_center', '<>', 1);
+
+        $pre_data = $data->get()->toArray();
 
         $table = [
-            "draw" => 1,
-            "recordsTotal" => count($cost),
-            "recordsFiltered" => count($cost),
-            'data' => $cost,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;

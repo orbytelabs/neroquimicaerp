@@ -17,11 +17,13 @@ return new class extends Migration
             $table->increments('id_bank_account');
             $table->integer('bank_account_number');
             $table->integer('bank_account_agency');
-            $table->char('bank_account_desc', 45);
+            $table->string('bank_account_desc', 1024);
             $table->char('bank_account_name', 60);
             $table->float('bank_account_transfertax', 5, 2);
             $table->float('bank_account_withdrawtax', 5, 2);
             $table->float('bank_account_maintenance', 5, 2);
+            $table->string('bank_account_code');
+            $table->string('bank_account_wallet')->nullable();
 
             $table->timestamps();
             $table->softDeletes();

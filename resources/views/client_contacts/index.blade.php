@@ -15,10 +15,13 @@
               <a href="{{route('client_contacts.create', $client_id)}}">
                 <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Novo Contato </button>
               </a>
+              <a href="{{route('clients.index')}}">
+                <button type="button" class="btn btn-light-info text-info font-weight-medium rounded-pill px-4" href=""> Clientes </button>
+              </a>
             </div>
           </div>
         </div>
-          <table id="list-contacts" class="table table-bordered nowrap display">
+          <table id="list-contacts" class="table table-striped table-responsive table-bordered nowrap display">
             <thead>
               <tr>
                 <th></th>
@@ -106,7 +109,7 @@
         function listContacts(){
           $('#list-contacts').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {

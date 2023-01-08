@@ -27,6 +27,6 @@ class HasPermission
             return $next($request);
         }
 
-        return redirect(RouteServiceProvider::HOME);
+        return redirect()->route('home', ['error' => 'Você não tem acesso a essa função!!!']);
     }
 }

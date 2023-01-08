@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('sys_stock', function (Blueprint $table) {
             $table->increments('id_stock');
-            $table->string('stock_name', 45);
-            $table->string('stock_description', 800);
+            $table->string('stock_name', 255);
+            $table->string('stock_description', 1024);
             $table->integer('id_department')->unsigned();
             $table->integer('stock_active');
 

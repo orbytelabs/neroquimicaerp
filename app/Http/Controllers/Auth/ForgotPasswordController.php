@@ -25,8 +25,10 @@ class ForgotPasswordController extends Controller
 
             $user->user_verify_token = $token_gerado;
             $user->save();
-            // $this->mail_model->sendEmail($user['id'], 1);
-            return back()->with('message', 'Metodo de recuperação de senha enviado para seu email.');
+
+            $this->mail_model->sendEmail($user->id_user, 2, $data = array());
+
+            return back()->withErrors(['success' => 'Metodo de recuperação de senha enviado para seu email.']);
         }
         else{
             return back()->withErrors([

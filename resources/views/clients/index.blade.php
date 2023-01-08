@@ -23,16 +23,17 @@
           </div>
         </div>
         <div>
-            <table id="list-clients" class="table table-bordered nowrap display">
+            <table id="list-clients" class="table table-responsive table-striped table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Nome</th>
-                    <th>Empresa</th>
+                    <th>Nome Fantasia</th>
+                    <th>Razão Social</th>
+                    <th>CNPJ</th>
                     <th>CEP</th>
                     <th>Estado</th>
                     <th>Cidade</th>
-                    <th></th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -113,7 +114,7 @@
         function listClients(){
           $('#list-clients').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
@@ -138,6 +139,7 @@
                   { data: 'id_client' },
                   { data: 'client_name' },
                   { data: 'client_corporate_name' },
+                  { data: 'client_cnpj' },
                   { data: 'client_cep' },
                   { data: 'client_address_state', render: function(data){
                     return data.toUpperCase();

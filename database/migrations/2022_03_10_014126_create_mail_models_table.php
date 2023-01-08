@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('sys_mail_models', function (Blueprint $table) {
             $table->increments('id_mail_model');
-            $table->char('mail_model_subject', 45);
-            $table->string('mail_model_body');
+            $table->char('mail_model_subject', 255);
+            $table->string('mail_model_body', 4096);
             $table->integer('mail_model_type');
 
             $table->timestamps();

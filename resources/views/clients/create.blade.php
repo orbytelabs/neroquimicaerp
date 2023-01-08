@@ -66,8 +66,6 @@
                               name="client_ie"
                               id="client_ie"
                               class="form-control"
-                              required
-                              data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
@@ -110,8 +108,6 @@
                           name="client_address_number"
                           id="client_address_number"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>
@@ -272,7 +268,7 @@
           consultCNPJ($(this).val());
         });
 
-        $('#client_cep').on('change', function(){
+        $('#client_cep').on('keyup', function(){
           if($.trim($("#client_cep").val()) != ""){
             $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#client_cep").val(), function(){
 
@@ -301,7 +297,11 @@
           if(typeof data['razao_social'] !== "undefined" && data['razao_social'] ){
             $("#client_corporate_name").val(data['razao_social']);
             $("#client_cep").val(data['estabelecimento']['cep']).change();
+            $("#client_address_street").val(data['estabelecimento']['logradouro']);
             $("#client_address_number").val(data['estabelecimento']['numero']);
+            $("#client_address_district").val(data['estabelecimento']['bairro']);
+            $("#client_address_state").val(data['estabelecimento']['estado']['sigla']);
+            $("#client_address_city").val(data['estabelecimento']['cidade']['nome']);
             $("#client_name").val(data['estabelecimento']['nome_fantasia']);
             $("#client_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
             $("#client_address_country").val('Brasil');

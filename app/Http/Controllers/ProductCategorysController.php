@@ -65,17 +65,18 @@ class ProductCategorysController extends Controller
         return view("product_category.edit", compact("product_categorys"));
     }
 
-    public function list()
+    public function list(Request $request)
     
     {
-        $productCategory = ProductCategorys::all();
+        $data = ProductCategorys::selectRaw('*');
+
+        $pre_data = $data->get()->toArray();
 
         $table = [
-
-            "draw" => 1,
-            "recordsTotal"=> count($productCategory),
-            "recordsFiltered" => count($productCategory),
-            "data" => $productCategory,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;

@@ -66,8 +66,6 @@
                               name="provider_ie"
                               id="provider_ie"
                               class="form-control"
-                              required
-                              data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
@@ -111,8 +109,6 @@
                           name="provider_address_number"
                           id="provider_address_number"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>
@@ -265,11 +261,12 @@
           consultCNPJ($(this).val());
         });
 
-        $('#provider_cep').on('change', function(){
+        $('#provider_cep').on('keyup', function(){
           if($.trim($("#provider_cep").val()) != ""){
             $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#provider_cep").val(), function(){
 
               if(resultadoCEP["resultado"]){
+                console.log()
                 $("#provider_address_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
                 $("#provider_address_district").val(unescape(resultadoCEP["bairro"]));
                 $("#provider_address_city").val(unescape(resultadoCEP["cidade"]));
@@ -294,11 +291,15 @@
           // chamar função de acerto.
           if(typeof data['razao_social'] !== "undefined" && data['razao_social'] ){
             $("#provider_corporate_name").val(data['razao_social']);
-            $("#provider_cep").val(data['estabelecimento']['cep']).change();
+            $("#provider_cep").val(data['estabelecimento']['cep']);
             $("#provider_address_number").val(data['estabelecimento']['numero']);
+            $("#provider_address_street").val(data['estabelecimento']['logradouro']);
+            $("#provider_address_district").val(data['estabelecimento']['bairro']);
+            $("#provider_address_state").val(data['estabelecimento']['estado']['sigla']);
+            $("#provider_address_city").val(data['estabelecimento']['cidade']['nome']);
             $("#provider_name").val(data['estabelecimento']['nome_fantasia']);
-            $("#provider_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
             $("#provider_address_country").val('Brasil');
+            $("#provider_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
           }else{
             errormsg(data['detalhes']);
             $("#provider_cnpj").val('');

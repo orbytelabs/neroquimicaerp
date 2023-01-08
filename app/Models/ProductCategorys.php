@@ -22,7 +22,9 @@ class ProductCategorys extends Model
     protected $fillable = [
       
     'product_category_name',
+    'product_category_depreciation',
     'product_category_active',
+    'product_category_lifespan',
     'created_at',
     'created_by',
     'deleted_at',
@@ -37,6 +39,8 @@ class ProductCategorys extends Model
     protected $casts = [
        
         'product_category_name' => 'string',
+        'product_category_depreciation' => 'float',
+        'product_category_lifespan' => 'integer',
         'product_category_active' => 'integer',
         'created_at' => 'datetime',
         'created_by' => 'integer',

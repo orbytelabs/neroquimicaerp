@@ -21,6 +21,7 @@ class ProductTypesController extends Controller
          // puxar os dados necessarios para retornar junta da tela de Produtos (possivelmente um datatable)
         return view("product_type.index"); // retornar para a index de Produtos
     }
+
     public function getToSelect(Request $request)
     {
         $data = [];
@@ -28,6 +29,7 @@ class ProductTypesController extends Controller
 
         $data = ProductTypes::selectRaw('id_product_type as id, product_type_name as name')
         ->whereRaw('product_type_name like "%'.$search.'%"')
+        ->where('product_type_active', 1)
         ->get();
         
         return response()->json($data);
@@ -43,13 +45,16 @@ class ProductTypesController extends Controller
 
     public function store(ProductTypesRequest $request)
     {
-       $input = $request->all();
+        $input = $request->all();
 
+        $input['product_type_active'] = isset($input['product_type_active']) && $input['product_type_active'] == 'on' ? true : false;
+        $input['product_type_composition'] = isset($input['product_type_composition']) && $input['product_type_composition'] == 'on' ? true : false;
+        $input['product_type_packing'] = isset($input['product_type_packing']) && $input['product_type_packing'] == 'on' ? true : false;
+        $input['product_patrimony'] = isset($input['product_patrimony']) && $input['product_patrimony'] == 'on' ? true : false;
+        $input['is_service'] = isset($input['is_service']) && $input['is_service'] == 'on' ? true : false;
+        $input['product_consumption'] = isset($input['product_consumption']) && $input['product_consumption'] == 'on' ? true : false;
 
-       $input['product_type_active'] = isset($input['product_type_active']) && $input['product_type_active'] == 'on' ? true : false;
-       $input['product_type_composition'] = isset($input['product_type_composition']) && $input['product_type_composition'] == 'on' ? true : false;
-       $input['product_patrimony'] = isset($input['product_patrimony']) && $input['product_patrimony'] == 'on' ? true : false;
-       $input['created_by'] = Auth::user()->id_user;
+        $input['created_by'] = Auth::user()->id_user;
        
         try{
             $productTypes = ProductTypes::create($input);
@@ -62,23 +67,24 @@ class ProductTypesController extends Controller
         return view("product_type.index");
     }
 
-    public function list()
+    public function list(Request $request)
     {
-        
-        
-        $productTypes = ProductTypes::all()->toArray();
+        $data = ProductTypes::selectRaw('*');
 
-        for($i=0; $i < count($productTypes);$i++){
-            $productTypes[$i]['product_patrimony']= $this->getStatusShow($productTypes[$i]['product_patrimony']);
-            $productTypes[$i]['product_type_composition']= $this->getStatusShow($productTypes[$i]['product_type_composition']);
-            $productTypes[$i]['product_type_active']= $this->getStatus($productTypes[$i]['product_type_active']);
-        }
+        $pre_data = $data->get()->toArray();
+
+        // for($i=0; $i < count($data);$i++){
+        //     $data[$i]['product_patrimony']= $this->getStatusShow($data[$i]['product_patrimony']);
+        //     $data[$i]['product_type_composition']= $this->getStatusShow($data[$i]['product_type_composition']);
+        //     $data[$i]['product_type_active']= $this->getStatus($data[$i]['product_type_active']);
+        //     $data[$i]['product_type_packing']= $this->getStatusShow($data[$i]['product_type_packing']);
+        // }
 
         $table = [
-            "draw" => 1,
-            "recordsTotal"=> count($productTypes),
-            "recordsFiltered" => count($productTypes),
-            "data" => $productTypes,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
 
@@ -92,7 +98,10 @@ class ProductTypesController extends Controller
         
         $input['product_type_active'] = isset($input['product_type_active']) && $input['product_type_active'] == 'on' ? true: false ;
         $input['product_type_composition'] =  isset($input['product_type_composition']) && $input['product_type_composition'] == 'on' ? true : false;
+        $input['product_type_packing'] = isset($input['product_type_packing']) && $input['product_type_packing'] == 'on' ? true : false;
         $input['product_patrimony'] = isset($input['product_patrimony']) && $input['product_patrimony'] == 'on' ? true : false ;
+        $input['is_service'] = isset($input['is_service']) && $input['is_service'] == 'on' ? true : false;
+        $input['product_consumption'] = isset($input['product_consumption']) && $input['product_consumption'] == 'on' ? true : false;
 
         $productTypes = ProductTypes::find($productTypes_id);
        

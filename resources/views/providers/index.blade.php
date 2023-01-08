@@ -23,17 +23,18 @@
           </div>
         </div>
         <div>
-            <table id="list-providers" class="table table-bordered nowrap display">
+            <table id="list-providers" class="table table-responsible table-striped table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Nome</th>
-                    <th>Empresa</th>
+                    <th>Nome Fantasia</th>
+                    <th>Razão Social</th>
+                    <th>CNPJ</th>
                     <th>CEP</th>
                     <th>Estado</th>
                     <th>Cidade</th>
                     <th>Status</th>
-                    <th></th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -114,7 +115,7 @@
         function listProviders(){
           $('#list-providers').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
@@ -139,6 +140,7 @@
                   { data: 'id_provider' },
                   { data: 'provider_name' },
                   { data: 'provider_corporate_name' },
+                  { data: 'provider_cnpj' },
                   { data: 'provider_cep' },
                   { data: 'provider_address_state', render: function(data){
                     return data.toUpperCase();

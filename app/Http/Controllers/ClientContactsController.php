@@ -19,16 +19,18 @@ class ClientContactsController extends Controller
         return view("client_contacts.index", compact('client_id')); // retornar para a index de contacts
     }
 
-    public function list($client_id){
-        $contacts = ClientContacts::selectRaw('sys_client_contacts.*, DATE_FORMAT(sys_client_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_client', $client_id)->get()->toArray();
+    public function list(Request $request, $client_id){
+        $contacts = ClientContacts::selectRaw('sys_client_contacts.*, DATE_FORMAT(sys_client_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_client', $client_id);
+
+        $pre_data = $contacts->get()->toArray();
 
         $table = [
-            "draw" => 1,
-            "recordsTotal" => count($contacts),
-            "recordsFiltered" => count($contacts),
-            'data' => $contacts,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
-
+        
         return $table;
     }
 
@@ -69,11 +71,10 @@ class ClientContactsController extends Controller
     public function update(Request $request, $client_id, $id){
         $input = $request->all();
         $input['client_contact_main'] = isset($input['client_contact_main']) && $input['client_contact_main'] == 'on' ? true : false;
-        
         if(isset($input['client_contact_main']) && $input['client_contact_main'] == 'on'){
             ClientContacts::where('client_contact_main', 1)->where('id_client', $client_id)->update(['client_contact_main' => 0]);
         }
-
+        
         $Contact = ClientContacts::find($id);
         
         try{
@@ -85,7 +86,7 @@ class ClientContactsController extends Controller
             return false;
         }
         
-        return view("client_contacts.index", compact('client_id'));
+        return $Contact;
     }
 
     public function destroy($client_id, $id){

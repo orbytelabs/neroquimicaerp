@@ -82,8 +82,6 @@
                               name="provider_ie"
                               value="{{$provider->provider_ie}}"
                               class="form-control"
-                              required
-                              data-validation-required-message="Esse campo é obrigatório"
                             />
                         </div>
                     </div>
@@ -129,8 +127,6 @@
                           name="provider_address_number"
                           value="{{$provider->provider_address_number}}"
                           class="form-control"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
                         />
                         </div>
                     </div>

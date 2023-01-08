@@ -33,7 +33,7 @@
                     <label>Comprador <span class="text-danger">*</span></label>
                     <div class="controls">
                         <select id="select-user_id" name="purchase_request_buyer" class="form-control">
-                            <option selected>Selecionar</option>
+                            <option selected value="0">Selecionar</option>
                             @foreach($users as $user)
                                 <option value="{{$user->id_user}}">{{$user->user_f_name." ".$user->user_s_name}}</option>
                             @endforeach
@@ -47,7 +47,7 @@
                     <label>Estoque <span class="text-danger">*</span></label>
                     <div class="controls">
                         <select id="select-id_stock" name="id_stock" class="form-control">
-                            <option selected>Selecionar</option>
+                            <option selected value="0">Selecionar</option>
                         </select>
                     </div>
                 </div>
@@ -58,22 +58,34 @@
                     <label>Motivo da compra <span class="text-danger">*</span></label>
                     <div class="controls">
                         <select id="select-id_purchase_reason" name="id_purchase_reason" class="form-control">
-                            <option selected>Selecionar</option>
+                            <option selected value="0">Selecionar</option>
                         </select>
                     </div>
                 </div>
             </div>
 
         </div>
+        <div class="row mt-3" id="div-new-products" style="display:none ;">
+              <div class="col-md-12">
+                  <table class="table table-striped table-bordered no-wrap">
+                      <thead>
+                          <tr>
+                              <th class="col-md-5">Produto</th>
+                              <th class="col-md-5">Quantidade</th>
+                              <th class="col-md-1">UN</th>
+                              <th>
+                                  <a href="javascript:void(0)" onclick="newProduct();"  class="btn btn-sm btn-outline-secondary delete ms-2">
+                                      <i class="mdi mdi-plus"></i>
+                                  </a>
+                              </th>
+                          </tr>
+                      </thead>
+                      <tbody id="table-body">
 
-        <div class="row" id="div-new-products">
-
+                      </tbody>
+                  </table>
+              </div>
         </div>
-
-        <button id="new-product-button" style="display: none" type="button" onclick="newProduct();" class="btn btn-success rounded-pill px-4 mb-3">
-            Adicionar Produto
-        </button>
-
         <div class="text-xs-right">
           <button type="submit" class="btn btn-info rounded-pill px-4">
             Salvar
@@ -169,10 +181,12 @@
 
         $(function(){
             $("#select-user_id").select2();
-            $("#select-id_stock").on('change', function(){
+            $("#select-id_purchase_reason").on('change', function(){
+               
                 count = 0
-                $("#div-new-products").html("")
+                $("#div-new-products").show()
                 $("#new-product-button").show();
+             
             })
 
             // $("#purchase_request_maxdate").inputmask("99/99/9999");  //static mask
@@ -260,50 +274,92 @@
         }
 
         function newProduct(){
-            var html = "";
-            var stock_id = $("#select-id_stock").val();
+            err = 0;
+            if($("#select-user_id").val() < 1){
+                    
+                    err = 1
 
-            html += 
-                    "<div class='col-md-6 col-lg-6 mb-2' id='div-new-product-"+count+"'>"
-                        +"<div class='row'>"
-                            +"<div class='col-md-5'>"
-                                +"<label>Produto</label>"
-                                +"<select id='select-product_id-"+count+"' name='product_id[]' class='form-control'>"
-                                    +"<option selected>Selecionar</option>"
-                                +"</select>"
-                            +"</div>"
-                            +"<div class='col-md-5'>"
-                                +"<label>Quantidade</label>"
-                                +"<input type='number' name='quantity[]' id='product_quantity-"+count+"' class='form-control'>"
-                            +"</div>"
-                            +"<div class='col-md-2'>"
-                                +"<a href='javascript:void(0)' onclick='openModalDeleteProduct("+count+")' class='text-danger delete ms-2'>"
-                                    +"<i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i>"
-                                +"</a>"
-                            +"</div>"
-                        +"</div>"
-                    +"</div>"
-
-            $("#div-new-products").append(html)
-            $("#select-product_id-"+count).select2({
-                placeholder: 'Escolha um produto',
-                ajax: {
-                    url: '/products/getByStockPermission/'+stock_id,
-                    type: 'get',
-                    dataType: 'json',
-                    delay: 250,
-                    processResults: function (data) {
-                        return {
-                            results: $.map(data, function(obj) {
-                                return { id: obj.id, text: obj.name };
-                            })
-                        };
-                    },
-                    cache: true
                 }
-            });
 
-            count++;
+                if($("#select-id_stock").val() < 1){
+
+                    err = 1
+
+                }
+
+                if($("#purchase_request_maxdate").val() == ''){
+
+                    err = 1
+
+                }
+
+                if(err == 0){
+                    var html = "";
+                    var stock_id = $("#select-id_stock").val();
+
+                    html += '<tr id="tr-product-'+count+'">'
+                            +'<td class="col-md-5">'
+                                +'<select data-id="'+count+'" id="select-product_id-'+count+'" name="product_id[]" class="form-control select-stock_id">'
+                                +"<option selected value=''>Selecione</option>"
+                                +'</select>'
+                            +'</td>'
+                            +'<td class="col-md-5">'
+                                +'<input id="product_quantity-'+count+'" type="number" step="0.000001" name="quantity[]" class="form-control">'
+                            +'</td>'
+                            +'<td class="col-md-1">'
+                                +'<input id="product_unity-'+count+'" type="text" class="form-control" disabled>'
+                            +'</td>'
+                            +'<td>'
+                            +"<a href='javascript:void(0)' onclick='openModalDeleteProduct("+count+")' class='text-danger delete'>"
+                            +"<i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i>"
+                            +"</a>"
+                            +'</td>'
+                        +'</tr>';
+
+                    $("#table-body").append(html)
+                    $("#select-product_id-"+count).select2({
+                        placeholder: 'Escolha um produto',
+                        ajax: {
+                            url: '/products/getByStockPermission/'+stock_id,
+                            type: 'get',
+                            dataType: 'json',
+                            delay: 250,
+                            processResults: function (data) {
+                                return {
+                                    results: $.map(data, function(obj) {
+                                        return { id: obj.id, text: obj.name };
+                                    })
+                                };
+                            },
+                            cache: true
+                        }
+                    });
+
+                    $("#select-product_id-"+count).on('change', function(){
+                    var input = this;
+
+                    if($(input).val() == '')
+                        return false;
+
+                    $.ajax({
+                            url : "/products/"+$(this).val()+"/show",
+                            type : 'get',
+                        })
+                        .done(function(data){
+                            var id = $(input).data("id");
+                            $("#product_unity-"+id).val(data['product_unit']).change();
+                        })
+                        .fail(function(jqXHR, textStatus, msg){
+                            // chamar função de erro
+                            errormsg();
+                        });
+                    })
+
+                    count++;
+            }else{
+                errormsg('Você não selecionou todos os campos. Para adicionar um produto é necessário o preenchimento de todos os campos.');
+            }
+            
         }
 
         function openModalDeleteProduct(product_id){
@@ -315,7 +371,7 @@
             $id = $("#modal-delete-product-id_product").val();
             $("#modal-delete-product").modal('hide');
 
-            $("#div-new-product-"+$id).remove();
+            $("#tr-product-"+$id).remove();
         }
 
     </script>

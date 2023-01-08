@@ -33,7 +33,7 @@ class GerenalController extends Controller
         
         if($cnpj != '' && !is_null($cnpj)){
 
-            return $this->get("https://publica.cnpj.ws/cnpj/". $cnpj);
+            return $this->get("https://comercial.cnpj.ws/cnpj/". $cnpj);
         }
     }    
 
@@ -48,7 +48,10 @@ class GerenalController extends Controller
         $curl = curl_init($url);
         curl_setopt($curl, CURLOPT_URL, $url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
-
+        $headers = array(
+            "x_api_token: 1kDBcwWcm5q1CKRzRCfh6E4tFZzzPLVEyRwpjWuCbvoq",
+        );
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
         //for debug only!
         curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, false);
         curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);

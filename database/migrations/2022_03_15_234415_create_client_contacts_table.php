@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('client_contact_email', 45);
             $table->string('client_contact_phone', 16)->nullable();
             $table->integer('client_contact_main');
-            $table->string('client_contact_description', 45);
+            $table->string('client_contact_description', 1024);
             $table->integer('created_by')->unsigned();
             $table->integer('id_client')->unsigned();
 

@@ -11,7 +11,11 @@ use App\Http\Controllers\MailModelsController;
 use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Controller;
 use App\Models\NotificationTypesUsers;
+use App\Models\StockUserAccess;
+use App\Models\UsersAccess;
+use App\Models\Routes;
 use Auth;
+use DB;
 
 class UserController extends Controller
 {
@@ -27,16 +31,18 @@ class UserController extends Controller
     }
 
     public function list(Request $request){
-        $users = User::selectRaw('id_user, user_f_name, user_img, user_s_name, user_email, user_cpf, DATE_FORMAT(sys_users.created_at, "%d/%m/%Y") as created_at_format')
+        $data = User::selectRaw('id_user, user_f_name, user_img, user_s_name, user_email, user_cpf, DATE_FORMAT(sys_users.created_at, "%d/%m/%Y") as created_at_format')
         ->selectRaw('status_description')
         ->leftJoin('sys_status', 'sys_users.id_status', '=', 'sys_status.id_status')
-        ->get()->toArray();
+        ->where('id_user', '<>', 1);
         
+        $pre_data = $data->get()->toArray();
+
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($users),
-            "recordsFiltered" => count($users),
-            'data' => $users,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;
@@ -56,11 +62,17 @@ class UserController extends Controller
 
         // retirar mascara de cpf
         $input['user_cpf'] =  str_replace('.', '', str_replace("-", "", $input['user_cpf']));
+        if($input['user_cpf'][0] == '0')
+            $input['user_cpf'] = '1'.$input['user_cpf'];
+
         $input['created_by'] =  Auth::user()->id_user;
         $input['user_attempts'] = 0;
 
         // setando o status do user
         $input['id_status'] = 1; // status padrão para usuario recem criado.
+
+        //Gerando token de criação de primeira senha
+        $input['user_verify_token'] = md5(date('d/m/Y H:i:s') . $input['user_f_name']);
 
         // subir imagem do usuario.
         if($request->hasFile('user_img')) {
@@ -73,11 +85,15 @@ class UserController extends Controller
 
         try{
             $user = User::create($input);
-            $user->routes()->attach($input['user_routes']);
 
-            if($input['user_notifications']){
+            // if(isset($input['user_routes']))
+            //     $user->routes()->attach($input['user_routes']);
+
+            if(isset($input['user_notifications'])){
                 $user->notificationTypes()->attach($input['user_notifications']);
             }
+            
+            $user->stockAccess()->attach([1,2,3], ['stock_user_access_permission' => 3]);
 
             $users = NotificationTypesUsers::select('id_user')->where('notification_type', 1)->get()->toArray();
 
@@ -91,14 +107,16 @@ class UserController extends Controller
                 'created_by' => Auth::user()->id_user,
             ];
             
-            NotificationsController::generateNotifications($notification, $users);
-            MailModelsController::sendEmail($user->id_user, 1);
+            $notification = NotificationsController::generateNotifications($notification, $users);
+            MailModelsController::sendEmail($user->id_user, 1, $data = array(''));
+            
         }
         catch(Exception $e){
+            DB::rollback();
             return redirect(route("users.create", $input));
         }
 
-        return view("users.create");
+        return $user->id_user;
     }
 
     public function edit($user_id){
@@ -134,15 +152,19 @@ class UserController extends Controller
 
         try{
             $user->update($input);
-            $user->routes()->detach();
-            $user->routes()->attach($input['user_routes']);
+            // $user->routes()->detach();
+
+            // if(isset($input['user_routes']))
+            //     $user->routes()->attach($input['user_routes']);
+
             $user->notificationTypes()->detach();
 
-            if($input['user_notifications']){
+            if(isset($input['user_notifications'])){
                 $user->notificationTypes()->attach($input['user_notifications']);
             }
         }
         catch(Exception $e){
+            DB::rollback();
             return redirect(route("users.create", $input));
         }
 
@@ -234,7 +256,7 @@ class UserController extends Controller
 
         if($input['password'] === $input['co_password']){
             $input['password'] = bcrypt($input['password']);
-            
+                       
             try{
                 $user->update($input);
             }
@@ -246,5 +268,76 @@ class UserController extends Controller
         }
 
         return false;
+    }
+
+    public function getSellers(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = User::selectRaw('sys_users.id_user as id, CONCAT(user_f_name, " ",user_s_name) as name')
+        ->join('sys_users_access as ua', 'ua.id_user', '=', 'sys_users.id_user')
+        ->join('sys_routes as r', 'r.id_route', '=', 'ua.id_route')
+        ->whereRaw('CONCAT(user_f_name, " ",user_s_name) like "%'.$search.'%"')
+        ->where(function($query){
+            $query->where('route', 'quotations.create')
+            ->orWhere('route', 'all')->where('user_f_name','<>','root');
+        })
+        // -
+        ->get();
+        
+        return response()->json($data);
+    }
+
+    public function functions($user_id = null){
+        $users = User::where('id_user', '<>', 1)->get();
+        return view("users.functions", compact('users', 'user_id'));
+    }
+
+    public function getBodyFunctions(Request $request, $user_id){
+        $rotas = Routes::all();
+
+        $body = '';
+        foreach($rotas as $index => $Route){
+            if(!str_contains($body,'--'.$Route->route_group.'--')){
+                $body .= '<div class="col-lg-6 d-flex align-items-stretch">
+                            <div class="card w-100">
+                                <div class="border-bottom title-part-padding">
+                                    <h4 class="card-title mb-0">'.$Route->route_group.'</h4>
+                                </div>
+                                <div class="card-body">
+                                    --'.$Route->route_group.'--
+                                </div>
+                            </div>
+                          </div>';
+            }
+        }
+        foreach($rotas as $index => $Route){
+            $has = UsersAccess::where('id_user', $user_id)->where('id_route', $Route->id_route)->exists();
+            
+            $finder = '--'.$Route->route_group.'--';
+            $item = '<div class="form-check form-switch">
+                        <input class="form-check-input"'.($has ? "checked" : "").' type="checkbox" name="id_route[]" id="'.$Route->route.'" value="'.$Route->id_route.'">
+                        <label class="form-check-label" for="'.$Route->route.'">'.$Route->route_name.'</label>
+                    </div>--'.$Route->route_group.'--';
+
+            $body = str_replace($finder,$item,$body); 
+        }
+                                
+        foreach($rotas as $index => $Route){
+            $finder = '--'.$Route->route_group.'--';
+            $body = str_replace($finder,'',$body);
+        }     
+        
+        return $body;
+    }
+
+    public function addFunctions(Request $request){
+        $input = $request->all();
+        $user_id = $input['id_user'];
+        $user = User::find($user_id);
+
+        $user->routes()->detach();
+        $user->routes()->attach($input['id_route']);
     }
 }

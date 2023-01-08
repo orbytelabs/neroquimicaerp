@@ -11,10 +11,15 @@ use App\Models\PurchaseRequest;
 use App\Models\PurchaseBudgetProducts;
 use App\Models\Company;
 use App\Models\Providers;
+use App\Models\Shippings;
 use App\Models\PurchaseInvoice;
 use App\Models\PurchaseInvoiceProducts;
 use App\Models\PurchaseOrderPayments;
+use App\Models\Cashbooks;
+use App\Models\Billets;
+use App\Models\Checks;
 use Auth;
+use DB;
 
 class PurchaseOrderController extends Controller
 {
@@ -30,7 +35,7 @@ class PurchaseOrderController extends Controller
     }
 
     public function list(Request $request){
-        $data = PurchaseOrder::selectRaw('id_purchase_order, provider_name, DATE_FORMAT(purchase_budget_maxdate, "%d/%m/%Y") as custom_maxdate, purchase_budget_deliverytime')
+        $data = PurchaseOrder::selectRaw('id_purchase_order, purchase_request_status, provider_name, DATE_FORMAT(purchase_budget_maxdate, "%d/%m/%Y") as custom_maxdate, purchase_budget_deliverytime')
                 ->selectRaw('purchase_budget_shippingprice, purchase_budget_paymentterm, purchase_budget_paymentmethod')
                 ->selectRaw('purchase_budget_paymentbank, CONCAT(sys_users.user_f_name, " ", sys_users.user_s_name) as buyer_name')
                 ->selectRaw('sum(budget_product_price * budget_product_qty) as budget_product_total')
@@ -40,14 +45,16 @@ class PurchaseOrderController extends Controller
                 ->leftJoin('sys_providers', 'spb.id_provider', '=', 'sys_providers.id_provider')
                 ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
                 ->where('sys_purchase_orders.id_status', 4)
-                ->groupBy('spb.id_purchase_budget', 'id_purchase_order')
-                ->get()->toArray();
+                ->where('purchase_request_approved', 1)
+                ->groupBy('spb.id_purchase_budget', 'id_purchase_order');
+
+        $pre_data = $data->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($data),
-            "recordsFiltered" => count($data),
-            'data' => $data,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;
@@ -59,11 +66,13 @@ class PurchaseOrderController extends Controller
         ->selectRaw('purchase_budget_shippingprice, purchase_budget_paymentterm, purchase_budget_paymentmethod')
         ->selectRaw('purchase_budget_paymentbank, purchase_budget_paymentagency, purchase_budget_paymentaccount')
         ->selectRaw('sum(budget_product_price * budget_product_qty) as budget_product_total')
-        ->selectRaw('provider_corporate_name, provider_cep, provider_address_state, spb.id_provider')
+        ->selectRaw('provider_corporate_name, provider_cep, provider_address_state, spb.id_provider, purchase_budget_pix_key')
+        ->selectRaw('shipping_corporate_name, shipping_name, shipping_cep, shipping_address_state')
         ->leftJoin('sys_purchase_budgets as spb', 'sys_purchase_orders.id_purchase_budget', '=', 'spb.id_purchase_budget')
         ->leftJoin('sys_purchase_requests as spr', 'sys_purchase_orders.id_purchase_request', '=', 'spr.id_purchase_request')
         ->leftJoin('sys_users', 'purchase_request_buyer', '=', 'sys_users.id_user')
         ->leftJoin('sys_providers', 'spb.id_provider', '=', 'sys_providers.id_provider')
+        ->leftJoin('sys_shippings as s', 'spb.id_shipping', '=', 's.id_shipping')
         ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
         ->where('id_purchase_order', $id_order)
         ->groupBy('spb.id_purchase_budget', 'id_purchase_order')
@@ -72,7 +81,7 @@ class PurchaseOrderController extends Controller
         $provider_contacts = ProviderContacts::where('id_provider', $order->id_provider)->get()->toArray();
 
         $array = explode("/", $order->purchase_budget_paymentterm);
-        $date = date('d/m/Y', strtotime($order->custom_maxdate));
+        $date = $order->purchase_budget_maxdate;
 
         $order_payments = PurchaseOrderPayments::selectRaw('id_purchase_order_payment as id, purchase_order_payment_number as number')
         ->selectRaw('purchase_order_payment_value as value, purchase_order_payment_type as type, purchase_order_payment_user_name as user')
@@ -103,10 +112,20 @@ class PurchaseOrderController extends Controller
         $PurchaseOrder = PurchaseOrder::find($id);
         $PurchaseBudget = PurchaseBudgets::find($PurchaseOrder->id_purchase_budget);
         $PurchaseRequest = PurchaseRequest::find($PurchaseOrder->id_purchase_request);
+        $Provider = Providers::find($PurchaseBudget->id_provider);
+        $Cashbooks = Cashbooks::where('id_purchase_order', $PurchaseOrder->id_purchase_order)->get();
+        $Billets = Billets::where('id_purchase_order', $PurchaseOrder->id_purchase_order)->get();
+        $Checks = Checks::where('id_purchase_order', $PurchaseOrder->id_purchase_order)->get();
+        $Company = Company::find(1);
 
         try{
+            if($input['purchase_budget_paymentterm'] == "0")
+                $status = 4;
+            else
+                $status = 5;
+
             $PurchaseRequest->update([
-                'purchase_request_status' => 4,
+                'purchase_request_status' => $status,
             ]);
             
             $PurchaseOrder->update([
@@ -117,12 +136,15 @@ class PurchaseOrderController extends Controller
             $PurchaseBudget->update([
                 'purchase_budget_paymentterm' => $input['purchase_budget_paymentterm'],
                 'purchase_budget_paymentmethod' => $input['purchase_budget_paymentmethod'],
+                'purchase_budget_pix_key' => isset($input['purchase_budget_pix_key']) ? $input['purchase_budget_pix_key'] : null,
                 'purchase_budget_paymentbank' => isset($input['purchase_budget_paymentbank']) ? $input['purchase_budget_paymentbank'] : null,
                 'purchase_budget_paymentagency' => isset($input['purchase_budget_paymentagency']) ? $input['purchase_budget_paymentagency'] : null,
                 'purchase_budget_paymentaccount' => isset($input['purchase_budget_paymentaccount']) ? $input['purchase_budget_paymentaccount'] : null,
             ]);
 
-            foreach($input['number'] as $index => $data){
+            PurchaseOrderPayments::where('id_purchase_order', $id)->delete();
+
+            foreach($input['value'] as $index => $data){
                 $date = str_replace('/', '-', $input['date'][$index]);
                 $custom_date = date('Y-m-d H:i:s', strtotime($date));
 
@@ -131,14 +153,73 @@ class PurchaseOrderController extends Controller
                         'id_purchase_order_payment' => isset($input['id']) && isset($input['id'][$index]) ? $input['id'][$index] : null,
                     ],
                     [
-                    'id_purchase_order' => $id,
-                    'purchase_order_payment_number' => $data,
-                    'purchase_order_payment_value' => $input['value'][$index],
-                    'purchase_order_payment_type' => isset($input['type']) && isset($input['type'][$index]) ? $input['type'][$index] : null,
-                    'purchase_order_payment_user_name' => isset($input['user']) && isset($input['user'][$index]) ? $input['user'][$index] : null,
-                    'purchase_order_payment_date' => $custom_date,
+                        'id_purchase_order' => $id,
+                        'purchase_order_payment_number' => isset($input['value'][$index]) && $input['value'][$index] ? $input['value'][$index] : null,
+                        'purchase_order_payment_value' => $data,
+                        'purchase_order_payment_type' => isset($input['type']) && isset($input['type'][$index]) ? $input['type'][$index] : null,
+                        'purchase_order_payment_user_name' => isset($input['user']) && isset($input['user'][$index]) ? $input['user'][$index] : null,
+                        'purchase_order_payment_date' => $custom_date,
                     ]
                 );
+                //Cria registro de pagamento em aberto
+                $NewCashbook = Cashbooks::updateOrCreate(
+                    [
+                        'id_cashbook' => isset($Cashbooks['id_cashbook']) && isset($Cashbooks['id_cashbook'][$index]) ? $Cashbooks['id_cashbook'][$index] : null,
+                    ],
+                    [
+                        'id_purchase_order' => $id,
+                        'cashbook_title' => '-R$ '.number_format($data,2,',','.').' / OC:'.$id,
+                        'cashbook_description' => 'PAGAMENTO DA ORDEM DE COMPRA '.$id. ' DESTINADO AO FORNECEDOR '.$Provider->provider_name,
+                        'cashbook_type' => 1,
+                        'cashbook_date' => $custom_date,
+                        'cashbook_value' => $data,
+                        'cashbook_recurrence' => 0,
+                        'cashbook_paymentinfo' => 1,
+                        'cashbook_paymentinfotype' => $input['purchase_budget_paymentmethod'],
+                        'cashbook_pixkey' => isset($input['purchase_budget_pix_key']) ? $input['purchase_budget_pix_key'] : null,
+                        'cashbook_pibank' => isset($input['purchase_budget_paymentbank']) ? $input['purchase_budget_paymentbank'] : null,
+                        'cashbook_piagency' => isset($input['purchase_budget_paymentagency']) ? $input['purchase_budget_paymentagency'] : null,
+                        'cashbook_piaccount' => isset($input['purchase_budget_paymentaccount']) ? $input['purchase_budget_paymentaccount'] : null,
+
+                        ]
+                );
+                if($input['purchase_budget_paymentmethod'] == 2){
+                    //Cria Boletos
+                    Billets::updateOrCreate(
+                        [
+                            'id_billet' => isset($Billets['id_billet']) && isset($Billets['id_billet'][$index]) ? $Billet['billet'][$index] : null,
+                        ],
+                        [
+                            'billet_number' => isset($input['number'][$index]) && $input['number'][$index] ? $input['number'][$index] : null,
+                            'billet_recipient' => $Provider->provider_name,
+                            'billet_payer' => $Company->company_name,
+                            'billet_number_barcode' => '0',
+                            'billet_value' => $data,
+                            'billet_maxdate' => $custom_date,
+                            'billet_status' => 0,
+                            'id_purchase_order' => $id,
+                            'id_cashbook' => $NewCashbook->id_cashbook
+                        ]
+                    );
+                }
+                if($input['purchase_budget_paymentmethod'] == 6){
+                    //Cria Cheques
+                    Checks::updateOrCreate(
+                        [
+                            'id_check' => isset($Checks['id_check']) && isset($Checks['id_check'][$index]) ? $Checks['check'][$index] : null,
+                        ],
+                        [
+                            'check_number' => isset($input['number'][$index]) && $input['number'][$index] ? $input['number'][$index] : null,
+                            'check_value' => $data,
+                            'check_crossed' => 0,
+                            'check_nominal' => 0,
+                            'check_maxdate' => $custom_date,
+                            'check_status' => 0,
+                            'id_purchase_order' => $id,
+                            'id_cashbook' => $NewCashbook->id_cashbook
+                        ]
+                    );
+                }
             }
         } catch(Exception $e){
             DB::rollback();
@@ -148,33 +229,34 @@ class PurchaseOrderController extends Controller
     public function launchNF($id){
         $company = Company::find(1);
 
-        $PurchaseOrder = PurchaseOrder::selectRaw('id_purchase_order, spb.id_purchase_budget, purchase_order_discount')
+        $PurchaseOrder = PurchaseOrder::selectRaw('id_purchase_order, spb.id_purchase_budget, purchase_budget_shippingprice, purchase_order_discount')
         ->selectRaw('sum(budget_product_price * budget_product_qty) * (1 - (purchase_order_discount / 100)) as budget_product_total')
         ->leftJoin('sys_purchase_budgets as spb', 'sys_purchase_orders.id_purchase_budget', '=', 'spb.id_purchase_budget')
         ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
         ->where('id_purchase_order', $id)
         ->groupBy('spb.id_purchase_budget', 'id_purchase_order')
-        ->first();
+        ->first(); // pegar os dados da order
         
-        $PurchaseBudget = PurchaseBudgets::find($PurchaseOrder->id_purchase_budget);
-        $provider = Providers::find($PurchaseBudget->id_provider);
+        $PurchaseBudget = PurchaseBudgets::find($PurchaseOrder->id_purchase_budget); // apenas para pegar o fornecedor e transporadora
+        $provider = Providers::find($PurchaseBudget->id_provider); // fornecedor
+        $shipping = Shippings::find($PurchaseBudget->id_shipping); // transporatadora
 
         $order_payments = PurchaseOrderPayments::selectRaw('id_purchase_order_payment as id, purchase_order_payment_number as number')
         ->selectRaw('purchase_order_payment_value as value, purchase_order_payment_type as type, purchase_order_payment_user_name as user')
         ->selectRaw('DATE_FORMAT(purchase_order_payment_date, "%d/%m/%Y") as date')
-        ->where('id_purchase_order', $id)->get()->toArray();
+        ->where('id_purchase_order', $id)->get()->toArray(); // pagamentos
 
-        $products = PurchaseBudgetProducts::selectRaw('sys_products.id_product, product_sku, product_description, product_unit, product_ncm')
+        $products = PurchaseBudgetProducts::selectRaw('sys_products.*')
                     ->selectRaw('budget_product_price as price, budget_product_qty as quantity, (budget_product_price * budget_product_qty) as total_price')
                     ->leftJoin('sys_products', 'sys_purchase_budget_products.id_product', '=', 'sys_products.id_product')
                     ->where('id_purchase_budget', $PurchaseOrder->id_purchase_budget)
-                    ->get()->toArray();
+                    ->get()->toArray(); // produtos
 
-        return view("purchase_order.launch_nf", compact('company', 'provider', 'order_payments', 'PurchaseOrder', 'products'));
+        return view("purchase_order.launch_nf", compact('company', 'shipping', 'provider', 'order_payments', 'PurchaseOrder', 'products'));
     }
 
     public function barcode($id){
-        $products = PurchaseOrder::selectRaw('sys_products.id_product, product_sku')
+        $products = PurchaseOrder::selectRaw('sys_products.id_product, product_sku, spb.id_purchase_budget')
         ->leftJoin('sys_purchase_budgets as spb', 'sys_purchase_orders.id_purchase_budget', '=', 'spb.id_purchase_budget')
         ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
         ->leftJoin('sys_products', 'sys_purchase_budget_products.id_product', '=', 'sys_products.id_product')
@@ -188,7 +270,13 @@ class PurchaseOrderController extends Controller
         return view('purchase_order.barcode', compact('barcode'));
     }
 
-    
+    public function cancelOrder($id){
+        $order = PurchaseOrder::find($id);
+        $purchase = PurchaseRequest::find($order->id_purchase_request);
+
+        $purchase->purchase_request_approved = 0;
+        $purchase->save();
+    }
  
     ////Define Function
     function generateBarcode($text) { // Part 1, make list of widths
@@ -222,94 +310,5 @@ class PurchaseOrderController extends Controller
                     $html .= "<td><div class=\"b128\" style=\"border-left-width:{$w[$x]};width:{$w[$x+1]}\"></div></td>"; 
 
         return "$html<tr><td colspan=".strlen($w)." align=left><font family=arial size=2>$text</td></tr></table>"; 
-    }
-
-    public function generateNF(Request $request, $id){
-        $input = $request->all();
-
-        $PurchaseOrder = PurchaseOrder::find($id);
-        $PurchaseRequest = PurchaseRequest::find($PurchaseOrder->id_purchase_request);
-
-        try{
-            $PurchaseOrder->update([
-                'id_status' => 5,
-            ]);
-
-            $PurchaseRequest->update([
-                'purchase_request_status' => 5,
-            ]);
-            
-            $invoice = PurchaseInvoice::create([
-                'id_purchase_order' => $id,
-                'purchase_invoice_issuer_name' => $input['purchase_invoice_issuer_name'],
-                'purchase_invoice_issuer_nf_cod' => $input['purchase_invoice_issuer_nf_cod'],
-                'purchase_invoice_issuer_access_key' => $input['purchase_invoice_issuer_access_key'],
-                'purchase_invoice_issuer_operation_nature' => $input['purchase_invoice_issuer_operation_nature'],
-                'purchase_invoice_issuer_authorization_protocol' => $input['purchase_invoice_issuer_authorization_protocol'],
-                'purchase_invoice_ie' => $input['purchase_invoice_ie'],
-                'purchase_invoice_issuer_subst_tributary' => $input['purchase_invoice_issuer_subst_tributary'],
-                'purchase_invoice_issuer_cnpj' => $input['purchase_invoice_issuer_cnpj'],
-                'purchase_invoice_sender_name' => $input['purchase_invoice_sender_name'],
-                'purchase_invoice_sender_document' => $input['purchase_invoice_sender_document'],
-                'purchase_invoice_emition_date' => $input['purchase_invoice_emition_date'],
-                'purchase_invoice_sender_address' => $input['purchase_invoice_sender_address'],
-                'purchase_invoice_sender_district' => $input['purchase_invoice_sender_district'],
-                'purchase_invoice_sender_cep' => $input['purchase_invoice_sender_cep'],
-                'purchase_invoice_entrace_date' => $input['purchase_invoice_entrace_date'],
-                'purchase_invoice_sender_city' => $input['purchase_invoice_sender_city'],
-                'purchase_invoice_sender_phone' => $input['purchase_invoice_sender_phone'],
-                'purchase_invoice_sender_uf' => $input['purchase_invoice_sender_uf'],
-                'purchase_invoice_sender_ie' => $input['purchase_invoice_sender_ie'],
-                'purchase_invoice_left_time' => $input['purchase_invoice_left_time'],
-                'purchase_invoice_base_calc_icms' => $input['purchase_invoice_base_calc_icms'],
-                'purchase_invoice_icms_value' => $input['purchase_invoice_icms_value'],
-                'purchase_invoice_base_calc_icms_subst' => $input['purchase_invoice_base_calc_icms_subst'],
-                'purchase_invoice_icms_value_subst' => $input['purchase_invoice_icms_value_subst'],
-                'purchase_invoice_total_value_products' => $input['purchase_invoice_total_value_products'],
-                'purchase_invoice_shipping_price' => $input['purchase_invoice_shipping_price'],
-                'purchase_invoice_security_price' => $input['purchase_invoice_security_price'],
-                'purchase_invoice_discount' => $input['purchase_invoice_discount'],
-                'purchase_invoice_other_expenses' => $input['purchase_invoice_other_expenses'],
-                'purchase_invoice_npi_price' => $input['purchase_invoice_npi_price'],
-                'purchase_invoice_total_price_note' => $input['purchase_invoice_total_price_note'],
-                'purchase_invoice_shipping_name' => $input['purchase_invoice_shipping_name'],
-                'purchase_invoice_shipping_price_count' => $input['purchase_invoice_shipping_price_count'],
-                'purchase_invoice_code_antt' => $input['purchase_invoice_code_antt'],
-                'purchase_invoice_license_plate' => $input['purchase_invoice_license_plate'],
-                'purchase_invoice_shipping_uf' => $input['purchase_invoice_shipping_uf'],
-                'purchase_invoice_shipping_document' => $input['purchase_invoice_shipping_document'],
-                'purchase_invoice_shipping_address' => $input['purchase_invoice_shipping_address'],
-                'purchase_invoice_shipping_city' => $input['purchase_invoice_shipping_city'],
-                'purchase_invoice_shipping_uf_2' => $input['purchase_invoice_shipping_uf_2'],
-                'purchase_invoice_shipping_ie' => $input['purchase_invoice_shipping_ie'],
-                'purchase_invoice_shipping_quantity' => $input['purchase_invoice_shipping_quantity'],
-                'purchase_invoice_shipping_specie' => $input['purchase_invoice_shipping_specie'],
-                'purchase_invoice_shipping_mark' => $input['purchase_invoice_shipping_mark'],
-                'purchase_invoice_shipping_number' => $input['purchase_invoice_shipping_number'],
-                'purchase_invoice_shipping_gross_weight' => $input['purchase_invoice_shipping_gross_weight'],
-                'purchase_invoice_shipping_net_weight' => $input['purchase_invoice_shipping_net_weight'],
-            ]);
-
-            foreach($input['id_product'] as $index => $data){
-                PurchaseInvoiceProducts::create([
-                    'id_purchase_invoice' => $invoice->id_purchase_invoice,
-                    'id_product' => $data,
-                    'purchase_invoice_product_cod' => $input['purchase_invoice_product_cod'][$index],
-                    'purchase_invoice_product_desc' => $input['purchase_invoice_product_desc'][$index],
-                    'purchase_invoice_product_ncmsh' => $input['purchase_invoice_product_ncmsh'][$index],
-                    'purchase_invoice_product_cson' => $input['purchase_invoice_product_cson'][$index],
-                    'purchase_invoice_product_cfop' => $input['purchase_invoice_product_cfop'][$index],
-                    'purchase_invoice_product_un' => $input['purchase_invoice_product_un'][$index],
-                    'purchase_invoice_product_qty' => $input['purchase_invoice_product_qty'][$index],
-                    'purchase_invoice_product_val_un' => $input['purchase_invoice_product_val_un'][$index],
-                    'purchase_invoice_product_val_total' => $input['purchase_invoice_product_val_total'][$index],
-                    'purchase_invoice_product_scims' => $input['purchase_invoice_product_scims'][$index],
-                    'purchase_invoice_product_val_icms' => $input['purchase_invoice_product_val_icms'][$index],
-                    'purchase_invoice_product_alo_icms' => $input['purchase_invoice_product_alo_icms'][$index],
-                ]);
-            }
-        } catch(Exception $e){
-            DB::rollback();
-        }
     }
 }

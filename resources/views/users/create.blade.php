@@ -119,12 +119,6 @@
                           </div>
                         </div>
                         <div class="mb-3 form-group">
-                          <label>Permissões <span class="text-danger">*</span></label>
-                          <div class="controls">
-                            <select id="select-user_routes" name="user_routes[]" class="form-control" multiple></select>
-                          </div>
-                        </div>
-                        <div class="mb-3 form-group">
                           <label>Notificações <span class="text-danger">*</span></label>
                           <div class="controls">
                             <select id="select-user_notifications" name="user_notifications[]" class="form-control" multiple></select>
@@ -298,6 +292,7 @@
       });
 
       function createUsers(){
+        $('.preloader').show()
         var $form = document.getElementById("form-create-users")
         $form = new FormData($form)
         $.ajax({
@@ -308,15 +303,17 @@
           // cache: false,
           processData: false,
         })
-        .done(function(msg){
+        .done(function(data){
           // chamar função de acerto.
+          $('.preloader').hide()
           successmsg("Usuário cadastrado com sucesso!!!");
           setTimeout(() => {
-            window.location.replace("{{route('users.index')}}")
+            window.location.replace("/users/functions/"+data)
           }, 1500);
         })
         .fail(function(jqXHR, textStatus, msg){
           // chamar função de erro
+          $('.preloader').hide()
           errormsg();
         });
       }

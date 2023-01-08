@@ -49,6 +49,9 @@ class ResetPasswordController extends Controller
         try{
             $User->password = bcrypt($input['password']);
             $User->user_verify_token = null;
+            $User->id_status = 2;
+            $User->user_attempts = 0;
+
             $User->save();
         } catch(Exception $e){
             return back()->withErrors([

@@ -23,12 +23,13 @@
           </div>
         </div>
         <div>
-            <table id="list-shippings" class="table table-bordered nowrap display">
+            <table id="list-shippings" class="table table-striped table-responsive table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Nome</th>
-                    <th>Empresa</th>
+                    <th>Nome Fantasia</th>
+                    <th>Razão Social</th>
+                    <th>CNPJ</th>
                     <th>IE</th>
                     <th>CEP</th>
                     <th>Endereço</th>
@@ -36,7 +37,7 @@
                     <th>Estado</th>
                     <th>País</th>
                     <th>Status</th>
-                    <th></th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -117,7 +118,7 @@
         function listShippings(){
           $('#list-shippings').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
@@ -142,6 +143,7 @@
                   { data: 'id_shipping' },
                   { data: 'shipping_name' },
                   { data: 'shipping_corporate_name' },
+                  { data: 'shipping_cnpj' },
                   { data: 'shipping_ie' },
                   { data: 'shipping_cep' },
                   { data: 'shipping_address_street' },

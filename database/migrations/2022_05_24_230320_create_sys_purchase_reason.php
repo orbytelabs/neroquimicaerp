@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('sys_purchase_reasons', function (Blueprint $table) {
             $table->increments('id_purchase_reason');
             $table->string('purchase_reason_name');
-            $table->string('purchase_reason_description');
+            $table->string('purchase_reason_description', 1024);
             $table->integer('created_by')->unsigned();
 
             $table->foreign('created_by')->references('id_user')->on('sys_users');

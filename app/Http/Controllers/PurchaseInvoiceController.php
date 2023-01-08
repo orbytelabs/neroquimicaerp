@@ -3,8 +3,105 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\PurchaseInvoice;
+use App\Models\PurchaseInvoiceProducts;
+use App\Models\PurchaseOrderPayments;
+use App\Models\PurchaseOrder;
+use App\Models\PurchaseRequest;
+use App\Models\ProductBatches;
+use Auth;
+use DB;
 
 class PurchaseInvoiceController extends Controller
 {
     //
+
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+    
+    public function generateNF(Request $request, $id){
+        $input = $request->all();
+
+        $PurchaseOrder = PurchaseOrder::find($id);
+        $PurchaseRequest = PurchaseRequest::find($PurchaseOrder->id_purchase_request);
+
+        try{
+            $PurchaseOrder->update([
+                'id_status' => 5,
+            ]);
+
+            $PurchaseRequest->update([
+                'purchase_request_status' => 6,
+            ]);
+            
+            $invoice = PurchaseInvoice::create([
+                'id_purchase_order' => $id,
+                'id_provider' => $input['id_provider'],
+                'purchase_invoice_number' => $input['purchase_invoice_number'],
+                'purchase_invoice_serie' => $input['purchase_invoice_serie'],
+                'purchase_invoice_access_key' => $input['purchase_invoice_access_key'],
+                'purchase_invoice_auth_protocol' => $input['purchase_invoice_auth_protocol'],
+                'purchase_invoice_nature' => $input['purchase_invoice_nature'],
+                'purchase_invoice_emission_date' => $input['purchase_invoice_emission_date'],
+                'purchase_invoice_exit_date' => $input['purchase_invoice_exit_date'],
+                'purchase_invoice_exit_hour' => $input['purchase_invoice_exit_hour'],
+                'id_shipping' => $input['id_shipping'],
+                'purchase_invoice_bc_icms' => $input['purchase_invoice_bc_icms'],
+                'purchase_invoice_val_icms' => $input['purchase_invoice_val_icms'],
+                'purchase_invoice_bc_icms_st' => $input['purchase_invoice_bc_icms_st'],
+                'purchase_invoice_val_icms_st' => $input['purchase_invoice_val_icms_st'],
+                'purchase_invoice_total_products' => $input['purchase_invoice_total_products'],
+                'purchase_invoice_shipping_price' => $input['purchase_invoice_shipping_price'],
+                'purchase_invoice_security_price' => $input['purchase_invoice_security_price'],
+                'purchase_invoice_discount' => $input['purchase_invoice_discount'],
+                'purchase_invoice_val_ipi' => $input['purchase_invoice_val_ipi'],
+                'purchase_invoice_total' => $input['purchase_invoice_total'],
+                'purchase_invoice_expenses' => $input['purchase_invoice_expenses'],
+                'purchase_invoice_type_shipping' => $input['purchase_invoice_type_shipping'],
+                'purchase_invoice_antt' => $input['purchase_invoice_antt'],
+                'purchase_invoice_vehicle_plate' => $input['purchase_invoice_vehicle_plate'],
+                'purchase_invoice_volume' => $input['purchase_invoice_volume'],
+                'purchase_invoice_species' => $input['purchase_invoice_species'],
+                'purchase_invoice_gross_weight' => $input['purchase_invoice_gross_weight'],
+                'purchase_invoice_liquid_weight' => $input['purchase_invoice_liquid_weight'],
+            ]);
+
+            foreach($input['id_product'] as $index => $data){
+                $batch = ProductBatches::create([
+                    'product_batch_name' => $input['product_batch_name'][$index],
+                    'product_batch_price' => $input['purchase_invoice_product_price'][$index],
+                    'product_batch_qty' => $input['purchase_invoice_product_qty'][$index],
+                    'product_batch_act_qty' => $input['purchase_invoice_product_qty'][$index],
+                    'product_batch_ipi' => $input['purchase_invoice_product_alq_ipi'][$index], // rever com felipe se é a aliq ou valor
+                    'product_batch_icms' => $input['purchase_invoice_product_alq_icms'][$index], // rever com felipe se é a aliq ou valor
+                    'id_product' => $data,
+                    'id_stock' => $PurchaseRequest->id_stock,
+                    'product_batch_validity' => $input['product_batch_validity'][$index],
+                ]);
+
+                PurchaseInvoiceProducts::create([
+                    'id_purchase_invoice' => $invoice->id_purchase_invoice,
+                    'id_product' => $data,
+                    'purchase_invoice_product_total' => $input['purchase_invoice_product_total'][$index],
+                    'purchase_invoice_product_qty' => $input['purchase_invoice_product_qty'][$index],
+                    'purchase_invoice_product_price' => $input['purchase_invoice_product_price'][$index],
+                    'purchase_invoice_product_ncmsh' => $input['purchase_invoice_product_ncmsh'][$index],
+                    'purchase_invoice_product_cst' => $input['purchase_invoice_product_cst'][$index],
+                    'purchase_invoice_product_cfop' => $input['purchase_invoice_product_cfop'][$index],
+                    'purchase_invoice_product_alq_ipi' => $input['purchase_invoice_product_alq_ipi'][$index],
+                    'purchase_invoice_product_bcicms' => $input['purchase_invoice_product_bcicms'][$index],
+                    'purchase_invoice_product_alq_icms' => $input['purchase_invoice_product_alq_icms'][$index],
+                    'purchase_invoice_product_val_icms' => $input['purchase_invoice_product_val_icms'][$index],
+                    'purchase_invoice_product_bcicms_st' => $input['purchase_invoice_product_bcicms_st'][$index],
+                    'purchase_invoice_product_alq_icms_st' => $input['purchase_invoice_product_alq_icms_st'][$index],
+                    'purchase_invoice_product_val_icms_st' => $input['purchase_invoice_product_val_icms_st'][$index],
+                    'id_product_batch' => $batch->id_product_batch,
+                ]);
+            }
+        } catch(Exception $e){
+            DB::rollback();
+        }
+    }
 }

@@ -23,17 +23,18 @@ class ShippingsController extends Controller
         return view("shippings.index"); // retornar para a index de users
     }
 
-    public function list(){
-        $shippings = Shippings::selectRaw('id_shipping, shipping_name, shipping_corporate_name, shipping_ie')
+    public function list(Request $request){
+        $data = Shippings::selectRaw('id_shipping, shipping_name, shipping_corporate_name, shipping_ie,shipping_cnpj')
                     ->selectRaw('shipping_cep, shipping_address_street, shipping_address_city, shipping_address_state')
-                    ->selectRaw('shipping_address_country, if(shipping_active = 1, "Ativo", "Inativo") as custom_active')
-                    ->get()->toArray();
+                    ->selectRaw('shipping_address_country, if(shipping_active = 1, "Ativo", "Inativo") as custom_active');
         
+        $pre_data = $data->get()->toArray();
+
         $table = [
-            "draw" => 1,
-            "recordsTotal" => count($shippings),
-            "recordsFiltered" => count($shippings),
-            'data' => $shippings,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;
@@ -50,6 +51,12 @@ class ShippingsController extends Controller
         $input['shipping_active'] = $input['shipping_active'] == 'on' ? true : false;
         $input['shipping_cep'] =  str_replace("-", "", $input['shipping_cep']);
         $input['created_by'] = Auth::user()->id_user;
+
+        if($input['shipping_address_number'] == "")
+            $input['shipping_address_number'] = 'NA';
+
+        if($input['shipping_ie'] == "")
+            $input['shipping_ie'] = 'ISENTO';
 
         try{
             $shippings = Shippings::create($input);
@@ -78,6 +85,12 @@ class ShippingsController extends Controller
         $input['shipping_active'] = $input['shipping_active'] == 'on' ? true : false;
         $input['shipping_cep'] =  str_replace("-", "", $input['shipping_cep']);
 
+        if($input['shipping_address_number'] == "")
+            $input['shipping_address_number'] = 'NA';
+
+        if($input['shipping_ie'] == "")
+            $input['shipping_ie'] = 'ISENTO';
+
         try{
             $shipping->update($input);
         }
@@ -89,9 +102,12 @@ class ShippingsController extends Controller
     }
 
     public function show($shipping_id){
-        $shippings = Shippings::find($shipping_id);
+        $shippings = Shippings::
+        leftJoin('sys_shipping_contacts as sc', 'sc.id_shipping', '=', 'sys_shippings.id_shipping')
+        ->where('sys_shippings.id_shipping', $shipping_id)
+        ->orderBy('shipping_contact_main', 'desc')->first();
 
-        return view("shippings.show", compact('shippings'));
+        return $shippings;
     }
 
     public function destroy($shipping_id){
@@ -105,6 +121,18 @@ class ShippingsController extends Controller
         }
 
         return view('shippings.index');
+    }
+
+    public function getShippings(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = Shippings::selectRaw('id_shipping as id, shipping_name as name')
+        ->whereRaw('shipping_name like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
     }
 
 }

@@ -18,14 +18,16 @@ class ProviderContactsController extends Controller
         return view("provider_contacts.index", compact('provider_id')); // retornar para a index de contacts
     }
 
-    public function list($provider_id){
-        $contacts = ProviderContacts::selectRaw('sys_provider_contacts.*, DATE_FORMAT(sys_provider_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_provider', $provider_id)->get()->toArray();
+    public function list(Request $request, $provider_id){
+        $data = ProviderContacts::selectRaw('sys_provider_contacts.*, DATE_FORMAT(sys_provider_contacts.created_at, "%d/%m/%Y") as created_at_format')->where('id_provider', $provider_id);
+
+        $pre_data = $data->get()->toArray();
 
         $table = [
-            "draw" => 1,
-            "recordsTotal" => count($contacts),
-            "recordsFiltered" => count($contacts),
-            'data' => $contacts,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;

@@ -139,9 +139,9 @@
             var y = date.getFullYear();
             var form = '';
             var today = new Date($.now());
-
+            
             var defaultEvents = [{
-                    title: 'Meeting #3',
+                    title: 'Neroquimica #3',
                     start: new Date($.now() + 506800000),
                     className: 'bg-info'
                 }, {

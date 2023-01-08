@@ -26,15 +26,33 @@
               </div>
             </div>
           </div>
+          <div class="row mt-3" id="table_stock_user" style="display:none ;">
+              <div class="col-md-12">
+                  <table class="table table-striped table-bordered no-wrap">
+                      <thead>
+                          <tr>
+                              <th class="col-md-6">Estoque</th>
+                              <th class="col-md-6">Acesso</th>
+                              <th>
+                                  <a href="javascript:void(0)" onclick="newStockUserAccess();" class="btn btn-sm btn-outline-secondary delete ms-2">
+                                      <i class="mdi mdi-plus"></i>
+                                  </a>
+                              </th>
+                          </tr>
+                      </thead>
+                      <tbody id="table-body">
+
+                      </tbody>
+                  </table>
+              </div>
+            </div>
           <div class="row" id="div-stock_user_access">
 
           </div>
           <div class="row" id="div-new-stock_user_access">
 
           </div>
-          <button id="new-access-button" style="display: none;" type="button" onclick="newStockUserAccess();" class="btn btn-success rounded-pill px-4">
-            Adicionar
-          </button>
+          
           <div class="text-xs-right mt-4">
             <button type="submit" class="btn btn-info rounded-pill px-4">
             Salvar
@@ -123,6 +141,8 @@
     })(window, document, jQuery);
 
     $(function(){
+      
+
       $("#select-user_id").select2();
 
       $("#select-user_id").on('change', function(){
@@ -158,9 +178,7 @@
       .done(function(msg){
         // chamar função de acerto.
         successmsg("Liberação de estoque atualizada com sucesso!!!");
-        setTimeout(() => {
-          window.location.replace("{{route('stock_user.index')}}")
-        }, 1500);
+        
       })
       .fail(function(jqXHR, textStatus, msg){
         // chamar função de erro
@@ -171,43 +189,41 @@
     function listStocks(data){
       $("#div-new-stock_user_access").html("");
       var html = "";
+      $("#table-body").html(html);
       count = 0;
-      $("#new-access-button").show();
-      console.log(data);
+      $("#table_stock_user").show();
+      
       $.each(data, function(idx, value){
-        console.log(value);
-        html += 
-              "<div class='col-md-6 col-lg-6 mb-2' id='div-new-access-"+count+"'>"
-                +"<div class='row'>"
-                  +"<div class='col-md-5'>"
-                    +"<label>Estoque</label>"
-                    +"<select id='select-stock_id-"+count+"' name='stock_id[]' class='form-control select-stock'>"
-                      +"<option>Selecionar</option>"
-                      +"<option selected value='"+value['id_stock']+"'>"+value['stock_name']+"</option>"
-                    +"</select>"
-                  +"</div>"
-                  +"<div class='col-md-5'>"
-                    +"<label>Permissão</label>"
-                    +"<select id='select-permission-"+count+"' name='permission[]' class='form-control select-permission'>"
-                      +"<option "+(value['permission'] == 1? 'selected' : '')+" value='1'>Solicitar</option>"
-                      +"<option "+(value['permission'] == 2? 'selected' : '')+" value='2'>Atender</option>"
-                      +"<option "+(value['permission'] == 3? 'selected' : '')+" value='3'>Solicitar e Atender</option>"
-                    +"</select>"
-                  +"</div>"
-                  +"<div class='col-md-2'>"
-                    +"<a href='javascript:void(0)' onclick='openModalDeleteAccess("+count+")' class='text-danger delete ms-2'>"
+        console.log(count);
+        html += '<tr id="tr-stock-access-'+count+'">'
+                    +'<td class="col-md-6">'
+                        +'<select data-id="'+count+'" id="select-stock_id-'+count+'" name="stock_id[]" class="form-control select-stock_id">'
+                          +"<option selected value='"+value['id_stock']+"'>"+value['stock_name']+"</option>"
+                        +'</select>'
+                    +'</td>'
+                    +'<td class="col-md-6">'
+                        +'<select data-id="'+count+'" id="select-permission-'+count+'" name="permission[]" class="form-control select-permission">'
+                          +"<option "+(value['permission'] == 1? 'selected' : '')+" value='1'>Solicitar</option>"
+                          +"<option "+(value['permission'] == 2? 'selected' : '')+" value='2'>Atender</option>"
+                          +"<option "+(value['permission'] == 3? 'selected' : '')+" value='3'>Solicitar e Atender</option>"
+                        +'</select>'
+                    +'</td>'
+                    +'<td>'
+                    +"<a href='javascript:void(0)' onclick='deleteAccess("+count+")' class='text-danger delete'>"
                       +"<i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i>"
                     +"</a>"
-                  +"</div>"
-                +"</div>"
-              +"</div>"
-
+                    +'</td>'
+                +'</tr>'; 
+        
+                
         count++;
       });
 
-      $("#div-stock_user_access").html(html);
+      $("#table-body").append(html);
+       
       $(".select-permission").select2();
-      $(".select-stock").select2({
+
+      $(".select-stock_id").select2({
         placeholder: 'Escolha um estoque',
         ajax: {
           url: '{{route("stocks.getToSelect")}}',
@@ -224,37 +240,31 @@
           cache: true
         }
       });
+
     }
 
     function newStockUserAccess(){
       var html = "";
+      html +=  '<tr id="tr-stock-access-'+count+'">'
+                    +'<td class="col-md-3">'
+                        +'<select data-id="'+count+'" id="select-stock_id-'+count+'" name="stock_id[]" class="form-control">'
+                            +'<option selected>Selecionar</option>'
+                        +'</select>'
+                    +'</td>'
+                    +'<td class="col-md-3">'
+                        +'<select data-id="'+count+'" id="select-permission-'+count+'" name="permission[]" class="form-control">'
+                            +'<option selected>Selecionar</option>'
+                            +"<option value='1'>Solicitar</option>"
+                            +"<option value='2'>Atender</option>"
+                            +"<option value='3'>Solicitar e Atender</option>"
+                        +'</select>'
+                    +'</td>'
+                    +'<td>'
+                    +"<a href='javascript:void(0)' onclick='deleteAccess("+count+")' class='text-danger delete'><i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i></a>"
+                    +'</td>'
+                +'</tr>'; 
 
-      html += 
-              "<div class='col-md-6 col-lg-6 mb-2' id='div-new-access-"+count+"'>"
-                +"<div class='row'>"
-                  +"<div class='col-md-5'>"
-                    +"<label>Estoque</label>"
-                    +"<select id='select-stock_id-"+count+"' name='stock_id[]' class='form-control'>"
-                      +"<option selected>Selecionar</option>"
-                    +"</select>"
-                  +"</div>"
-                  +"<div class='col-md-5'>"
-                    +"<label>Permissão</label>"
-                    +"<select id='select-permission-"+count+"' name='permission[]' class='form-control'>"
-                      +"<option value='1'>Solicitar</option>"
-                      +"<option value='2'>Atender</option>"
-                      +"<option value='3'>Solicitar e Atender</option>"
-                    +"</select>"
-                  +"</div>"
-                  +"<div class='col-md-2'>"
-                    +"<a href='javascript:void(0)' onclick='openModalDeleteAccess("+count+")' class='text-danger delete ms-2'>"
-                      +"<i style='bottom: 0; display: block; font-size: 23px;' class='mdi mdi-delete'></i>"
-                    +"</a>"
-                  +"</div>"
-                +"</div>"
-              +"</div>"
-
-      $("#div-new-stock_user_access").append(html);
+      $("#table-body").append(html);
       $("#select-permission-"+count).select2();
       $("#select-stock_id-"+count).select2({
         placeholder: 'Escolha um estoque',
@@ -277,17 +287,20 @@
       count++;
     }
 
-    function openModalDeleteAccess(access_id){
-      $("#modal-delete-access").modal('show');
-      $("#modal-delete-access-id_access").val(access_id);
+    // function openModalDeleteAccess(access_id){
+    //   $("#modal-delete-access").modal('show');
+    //   $("#modal-delete-access-id_access").val(access_id);
+    // }
+
+    function deleteAccess(id){
+      // id = $("#modal-delete-access-id_access").val();
+      // $("#modal-delete-access").modal('hide');
+
+      $("#tr-stock-access-"+id).remove();
+      
     }
 
-    function deleteAccess(){
-      $id = $("#modal-delete-access-id_access").val();
-      $("#modal-delete-access").modal('hide');
-
-      $("#div-new-access-"+$id).remove();
-    }
+    
 </script>
 
 

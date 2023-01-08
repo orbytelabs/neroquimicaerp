@@ -145,13 +145,16 @@
       function updateContacts(){
         var $form = document.getElementById("form-create-contacts")
         $form = new FormData($form)
+        $.ajaxSetup({
+          headers: {
+            'X-CSRF-TOKEN': "{{ csrf_token() }}"
+          }
+        });
         $.ajax({
           url : "{{route('shipping_contacts.update', ['shipping_id' => $shipping_id, 'contact_id' => $contact->id_shipping_contact])}}",
           type : 'put',
           data : $form,
-          contentType: false,
           // cache: false,
-          processData: false,
         })
         .done(function(msg){
           // chamar função de acerto.

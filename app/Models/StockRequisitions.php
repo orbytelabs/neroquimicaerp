@@ -12,6 +12,9 @@ class StockRequisitions extends Model
 
         public $table = 'sys_stock_requisitions';
 
+
+        protected $primaryKey = 'id_stock_requisition';
+
         /**
         * The attributes that are mass assignable.
         *
@@ -23,7 +26,9 @@ class StockRequisitions extends Model
             'stock_requisition_destiny',
             'stock_requisition_requester',
             'stock_requisition_obs',
-            'created_at'
+            'created_at',
+            'is_production',
+            'stock_requisition_status',
         
         ];
 
@@ -40,5 +45,7 @@ class StockRequisitions extends Model
             'stock_requisition_requester'  => 'integer',
             'stock_requisition_obs' => 'string',
             'created_at' => 'datetime',
-];
+            'is_production' => 'integer',
+            'stock_requisition_status' => 'integer',
+        ];
 }

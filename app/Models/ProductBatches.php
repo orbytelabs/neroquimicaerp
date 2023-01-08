@@ -12,6 +12,7 @@ class ProductBatches extends Model
     use HasFactory, SoftDeletes;
 
     public $table = 'sys_product_batches';
+    protected $primaryKey = 'id_product_batch';
 
         /**
     * The attributes that are mass assignable.
@@ -19,15 +20,17 @@ class ProductBatches extends Model
     * @var array<int, string>
     */
     protected $fillable = [
-
         'product_batch_name',
         'product_batch_price',
         'product_batch_qty',
-        'product_bacth_validity',
+        'product_batch_validity',
+        'product_batch_ipi',
+        'product_batch_icms',
         'id_product',
+        'id_stock',
+        'product_batch_act_qty',
         'created_at',
         'deleted_at',
-    
     ];
 
     /**
@@ -36,12 +39,15 @@ class ProductBatches extends Model
     * @var array<string, string>
     */
     protected $casts = [
-    
         'product_batch_name'  =>  'string',
         'product_batch_price' =>  'float',
         'product_batch_qty'   =>  'float',
-        'product_bacth_validity' => 'datetime',
+        'product_batch_act_qty' => 'float',
+        'product_batch_validity' => 'datetime',
         'id_product'          => 'integer',
+        'product_batch_ipi' => 'float',
+        'product_batch_icms' => 'float',
+        'id_stock' => 'integer',
         'created_at'          => 'datetime',
         'deleted_at'          => 'datetime',
     ];

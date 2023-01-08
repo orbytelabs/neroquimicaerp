@@ -6,65 +6,89 @@
 @section('content')
 <div class="col-12 mx-2">
   <div class="card">
-              <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Tipo de produto</h4>
-              </div>
+    <div class="border-bottom title-part-padding">
+      <h4 class="card-title mb-0">Tipo de produto</h4>
+    </div>
     <div class="card-body">
-            <form autocomplete="off" class="mt-4" novalidate id="form-create-product-type">
-                  @csrf
-                <div class="mb-3 row">
-                        <div class="col-md-6 form-group">
-                            <label>Nome tipo de produto <span class="text-danger">*</span></label>
-                                    <div class="controls">
-                                        <input
-                                            autocomplete="off"
-                                            type="text"
-                                            name="product_type_name"
-                                            class="form-control"
-                                            required
-                                            data-validation-required-message="Esse campo é obrigatório"
-                                        />
-                                    </div>
-                        </div>
-                </div>
-                    <div class="row mb-3">
-                        <div class="col-md-12">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" checked type="checkbox" role="switch" name="product_type_composition"  id="product_type_composition">
-                                <label class="form-check-label text-info" for="product_type_composition">Produto possui Composição?</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-12">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" checked type="checkbox" role="switch" name="product_patrimony"  id="product_patrimony">
-                                <label class="form-check-label text-info" for="product_patrimony">Produto tem patrimônio?</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mb-3">
-                        <div class="col-md-12">
-                            <div class="form-check form-switch">
-                                <input class="form-check-input" checked type="checkbox" role="switch" name="product_type_active" id="product_type_active">
-                                <label class="form-check-label text-info" for="product_type_active">Item ativo?</label>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="text-xs-right">
-                        <button type="submit" class="btn btn-info rounded-pill px-4">
-                        Salvar
-                        </button>
-                    <a href="{{route('product_type.index')}}">
-                      <button type="button" class="btn btn-danger rounded-pill px-4">
-                        Cancelar
-                      </button>
-                    </a>
-                  </div>
-                </form>
-              </div>
+      <form autocomplete="off" class="mt-4" novalidate id="form-create-product-type">
+        @csrf
+        <div class="mb-3 row">
+          <div class="col-md-6 form-group">
+            <label>Nome tipo de produto <span class="text-danger">*</span></label>
+            <div class="controls">
+              <input
+                autocomplete="off"
+                type="text"
+                name="product_type_name"
+                class="form-control"
+                required
+                data-validation-required-message="Esse campo é obrigatório"
+              />
             </div>
           </div>
+          </div>
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" name="product_type_packing"  id="product_type_packing">
+                    <label class="form-check-label text-info" for="product_type_packing">É uma embalagem?</label>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" checked type="checkbox" role="switch" name="product_type_composition"  id="product_type_composition">
+                        <label class="form-check-label text-info" for="product_type_composition">Produto possui composição?</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" name="product_patrimony"  id="product_patrimony">
+                        <label class="form-check-label text-info" for="product_patrimony">Produto tem patrimônio?</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" name="is_service" id="is_service">
+                        <label class="form-check-label text-info" for="is_service">É um serviço?</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" name="product_consumption" id="product_consumption">
+                        <label class="form-check-label text-info" for="product_consumption">É um item de consumo?</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" checked type="checkbox" role="switch" name="product_type_active" id="product_type_active">
+                        <label class="form-check-label text-info" for="product_type_active">Item ativo?</label>
+                    </div>
+                </div>
+            </div>
+            <div class="text-xs-right">
+                <button type="submit" class="btn btn-info rounded-pill px-4">
+                Salvar
+                </button>
+            <a href="{{route('product_type.index')}}">
+              <button type="button" class="btn btn-danger rounded-pill px-4">
+                Cancelar
+              </button>
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 @endsection
 @push('scripts')
 
@@ -117,6 +141,54 @@
         });
 
       })(window, document, jQuery);
+
+      $(function(){
+        $("#product_type_packing").on('change', function(){
+          if(this.checked){
+            $("#product_type_composition").prop('checked', false)
+            $("#product_patrimony").prop('checked', false)
+            $("#product_consumption").prop('checked', false)
+            $("#is_service").prop('checked', false)
+          }
+        });
+
+        $("#product_type_composition").on('change', function(){
+          if(this.checked){
+            $("#product_type_packing").prop('checked', false)
+            $("#product_patrimony").prop('checked', false)
+            $("#product_consumption").prop('checked', false)
+            $("#is_service").prop('checked', false)
+          }
+        })
+
+        $("#product_patrimony").on('change', function(){
+          if(this.checked){
+            $("#product_type_packing").prop('checked', false)
+            $("#product_type_composition").prop('checked', false)
+            $("#product_consumption").prop('checked', false)
+            $("#is_service").prop('checked', false)
+          }
+        })
+
+        $("#is_service").on('change', function(){
+          if(this.checked){
+            $("#product_type_packing").prop('checked', false)
+            $("#product_type_composition").prop('checked', false)
+            $("#product_patrimony").prop('checked', false)
+            $("#product_consumption").prop('checked', false)
+          }
+        });
+
+        $("#product_consumption").on('change', function(){
+          if(this.checked){
+            $("#product_type_packing").prop('checked', false)
+            $("#product_type_composition").prop('checked', false)
+            $("#product_patrimony").prop('checked', false)
+            $("#is_service").prop('checked', false)
+          }
+        });
+
+      });
 
       function createTypeProducts(){
         $.ajax({

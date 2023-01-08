@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Http\Controllers\MailModelsController;
 
 class LoginController extends Controller
 {
@@ -40,6 +41,11 @@ class LoginController extends Controller
         
     // }
 
+    public function __construct()
+    {
+        $this->mail_model = new MailModelsController() ;
+    }
+
     public function login(){
 
         if (Auth::check())
@@ -63,6 +69,11 @@ class LoginController extends Controller
 
         $User = User::where('username', $username)->first();
 
+        if(!$User)
+            return back()->withErrors([
+                'email' => 'Credenciais inválidas.',
+            ]);
+
         if($User->id_status == 3){
             return back()->withErrors([
                 'email' => 'Usuario bloqueado por excesso de tentativas.',
@@ -84,17 +95,21 @@ class LoginController extends Controller
         if($User->user_attempts >= 5)
         {
             $User->id_status = 3;
+            $token_gerado = strtoupper(substr(bin2hex(random_bytes(16)), 1));
+            $User->user_verify_token = $token_gerado;
             $User->save();
             
+            $this->mail_model->sendEmail($User->id_user, 5, $data = array());
+
             return back()->withErrors([
-                'email' => 'Usuario bloqueado por excesso de tentativas.',
+                'email' => 'Usuario bloqueado por excesso de tentativas. Foi enviado uma e-mail de recuperação de senha para reaver seu acessso!',
             ]);
         }
 
         $User->save();
 
         return back()->withErrors([
-            'email' => 'Credenciais inválidas.',
+            'email' => 'Credenciais inválidas. Tentativas: '. $User->user_attempts . ' de 5',
         ]);
     }
 

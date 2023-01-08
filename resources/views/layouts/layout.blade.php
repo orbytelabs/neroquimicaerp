@@ -1,3 +1,4 @@
+@php use App\Models\Routes; @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -27,6 +28,11 @@
             .modal{
                 z-index: 1041 !important;
             }
+            
+            .table-responsive{
+                width: 100% !important;
+            }
+
 
             .select2.select2-container.select2-container--default{
                 width: 100% !important;
@@ -49,6 +55,14 @@
             .mini-sidebar .expand-logo .light-logo{
                 max-width: 60% !important;
                 margin-left: 20px !important;
+            }
+
+            .sidebar-nav ul .sidebar-item .sidebar-link{
+                white-space: initial !important;
+            }
+
+            .sidebar-nav ul .sidebar-item .sidebar-link .hide-menu{
+                white-space: initial !important;
             }
 
             .notification-popup{
@@ -285,7 +299,7 @@
                                     <div class="notify" id="notification-alert">
                                     <!-- <span class="heartbit"></span> 
                                     <span class="point"></span> -->
-                                </div>
+                                    </div>
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end mailbox dropdown-menu-animate-up">
                                     <ul class="list-style-none">
@@ -389,6 +403,7 @@
                             <li class="nav-small-cap">
                                 <i class="mdi mdi-dots-horizontal"></i>
                                 <span class="hide-menu">Apps</span>
+                            </li>
                            
 
                             <li class="nav-small-cap">
@@ -455,6 +470,12 @@
                                     </li>
 
                                     <li class="sidebar-item">
+                                        <a href="{{route('product_composition.create')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Composição </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
                                         <a href="{{route('product_category.index')}}" class="sidebar-link">
                                             <span class="hide-menu"> Categoria </span>
                                         </a>
@@ -465,12 +486,24 @@
                                             <span class="hide-menu"> Tipo </span>
                                         </a>
                                     </li>
+                                    <li class="sidebar-item">
+                                        <a href="{{route('stock_request.create')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Solicitação de produto </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="sidebar-item">
+                                        <a href="{{route('stock_request.indexrequest')}}" class="sidebar-link">
+                                            <span class="hide-menu"> Aprovar solicitação de produtos </span>
+                                        </a>
+                                    </li>
 
                                     <li class="sidebar-item">
                                         <a href="{{route('purchase_request.index')}}" class="sidebar-link">
                                             <span class="hide-menu"> Solicitação de Compra </span>
                                         </a>
                                     </li>
+                                    
 
                                     <li class="sidebar-item">
                                         <a href="{{route('purchase_request.indexToApprove')}}" class="sidebar-link">
@@ -496,6 +529,40 @@
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_order.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-briefcase"></i>
                                     <span class="hide-menu">Ordem de compra</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('contracts.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Contratos</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('quotations.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Ordem de venda</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sales.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Gerenciar vendas</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sales.indexNFSingle')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Nota Fiscal Avulsa</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sales.indexNFServices')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Nota Fiscal de Serviço</span>
                                 </a>
                             </li>
 
@@ -532,6 +599,42 @@
                                 <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('purchase_reason.index')}}" aria-expanded="false">
                                     <i class="mdi mdi-ballot"></i>
                                     <span class="hide-menu">Motivos de Compra</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('production.create')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Solicitar Produção</span>
+                                </a>
+                            </li>
+
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('production.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Produções</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('tippings.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Tombamento</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('product_patrimony.index')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Produtos Patrimoniados</span>
+                                </a>
+                            </li>
+
+                            <li class="sidebar-item">
+                                <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('sped.create')}}" aria-expanded="false">
+                                    <i class="mdi mdi-briefcase"></i>
+                                    <span class="hide-menu">Gerar SPED</span>
                                 </a>
                             </li>
 
@@ -586,14 +689,14 @@
             <div class="page-wrapper">
                 <div class="row page-titles">
                     <div class="col-md-5 col-12 align-self-center">
-                        <h3 class="text-themecolor mb-0">{{ucfirst(explode('/', Request::url())[count(explode('/', Request::url()))-1])}}</h3>
+                        <h3 class="text-themecolor mb-0">{{(Route::getCurrentRoute()->getName() == 'home' || !isset(Routes::where('route',Route::getCurrentRoute()->getName())->first()->route_group)) ? 'Home' : Routes::where('route',Route::getCurrentRoute()->getName())->first()->route_group}}</h3>
                         <ol class="breadcrumb mb-0 p-0 bg-transparent">
                             <li class="breadcrumb-item"><a href="{{route('home')}}">Home</a></li>
                             <?php $link = ''; ?>
-                            @foreach (explode('/', Request::url()) as $index => $part)
-                                @if($index > 2)
+                            @foreach (explode('/', Request::url()) as $index => $part )
+                                @if($index > 2 && !is_numeric($part) && $part != 'home')
                                     <?php $link = $link . '/' . $part ?>
-                                    <li class="breadcrumb-item"><a href="{{$link}}">{{ucfirst($part)}}</a></li>
+                                    <li class="breadcrumb-item"><a href="{{($loop->last)? '' : $link}}">{{ucfirst($part)}}</a></li>
                                 @endif
                             @endforeach
                         </ol>
@@ -619,6 +722,31 @@
         <!-- ============================================================== -->
         <div class="chat-windows"></div>
         @stack('scripts')
+        <script>
+            $.ajax({
+                url : "{{route('menu.generateMenu')}}",
+                type : 'get',
+                contentType: false,
+                // cache: false,
+                processData: false,
+                async: false,
+            })
+            .done(function(msg){
+                // chamar função de acerto.
+                // successmsg("Menu carregado com sucesso!!!");
+                console.log(msg['full']);
+                if (typeof msg['full'] === 'undefined') {
+                    $('#sidebarnav').html(msg);
+                    item = document.getElementById(window.location.href.toString())
+                    // item.classList.add("selected");
+                }
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                $('.preloader').hide()
+                errormsg();
+            });            
+        </script>
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
         <script src="{{ asset('js/general.js') }}"></script>
         <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>

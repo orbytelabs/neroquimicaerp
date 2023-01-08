@@ -20,12 +20,12 @@
 
                     <div class="col-md-3">
                       <label for="emailaddress">Meta de lucro</label>
-                      <input class="form-control number-mask" type="text" id="cost_center_profit_goal" name="cost_center_profit_goal" required="">
+                      <input class="form-control number-mask" type="number" step="0.0001" id="cost_center_profit_goal" name="cost_center_profit_goal" required="">
                     </div>
 
                     <div class="col-md-3">
                       <label for="emailaddress">Meta de gasto</label>
-                      <input class="form-control number-mask" type="text" id="cost_center_spending_goal" name="cost_center_spending_goal" required="">
+                      <input class="form-control number-mask" type="number" step="0.0001" id="cost_center_spending_goal" name="cost_center_spending_goal" required="">
                     </div>
                   </div>
                   <div class="row mb-3">

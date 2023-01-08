@@ -58,7 +58,7 @@
                         <input type="text" class="form-control" value="{{$order->custom_maxdate}}" disabled>
                     </div>
                     <div class="col-md-2">
-                        <label>Termo de pag.</label>
+                        <label>Condição de pag.</label>
                         <input type="text" id="purchase_budget_paymentterm" name="purchase_budget_paymentterm" class="form-control" value="{{$order->purchase_budget_paymentterm}}">
                     </div>
                     <div class="col-md-2">
@@ -73,12 +73,17 @@
                         </select>
                     </div>
 
-                    @if($order['purchase_budget_paymentmethod'] == 1 || $order['purchase_budget_paymentmethod'] == 5)
+                    
+                    <div class="col-md-4" style="display:none" id="pix_code" {{$order['purchase_budget_paymentmethod'] == 4 ? "" : "style='display: none;'"}}>
+                        <label>Codigo PIX</label>
+                        <input type="text" name="purchase_budget_pix_key" class="form-control" value="{{$order->purchase_budget_pix_key}}">
+                    </div>
+                    
+                    @if($order['purchase_budget_paymentmethod'] == 5)
                     <div id="div-bank" class="col-md-6 row">
                     @else
                     <div style="display: none;" id="div-bank" class="col-md-6 row">
                     @endif
-
                         <div class="col-md-4">
                             <label>Banco</label>
                             <input type="text" name="purchase_budget_paymentbank" class="form-control" value="{{$order->purchase_budget_paymentbank}}">
@@ -106,8 +111,9 @@
                     </div>
 
                     <h4 class="mt-4"><b>Dados do fornecedor:</b></h4>
-                    <div class="col-md-12">
-                        <label>{{$order->provider_name}}</label>
+                    <div class="col-md-4">
+                        <label>Nome Fantasia</label>
+                        <input type="text" class="form-control" value="{{$order->provider_name}}" disabled>
                     </div>
                     <div class="col-md-4">
                         <label>Empresa</label>
@@ -121,20 +127,41 @@
                         <label>Cep</label>
                         <input type="text" class="form-control" value="{{$order->provider_cep}}" disabled>
                     </div>
+
+                    <h4 class="mt-4"><b>Dados da transportadora:</b></h4>
+                    <div class="col-md-4">
+                        <label>Nome Fantasia</label>
+                        <input type="text" class="form-control" value="{{$order->shipping_name}}" disabled>
+                    </div>
+                    <div class="col-md-4">
+                        <label>Empresa</label>
+                        <input type="text" class="form-control" value="{{$order->shipping_corporate_name}}" disabled>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Estado</label>
+                        <input type="text" class="form-control" value="{{$order->shipping_address_state}}" disabled>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Cep</label>
+                        <input type="text" class="form-control" value="{{$order->shipping_cep}}" disabled>
+                    </div>
+
+                    @if($provider_contacts)
                     <h5 class="mt-3"><b>Contatos</b></h5>
+                    @endif
 
                     @foreach($provider_contacts as $contact)
                         <div class="col-md-2">
                             <label>Nome</label>
-                            <input type="text" class="form-control" value="{{$contact->provider_contact_name}}" disabled>
+                            <input type="text" class="form-control" value="{{(isset($contact->provider_contact_name))? $contact->provider_contact_name : '' }}" disabled>
                         </div>
                         <div class="col-md-2">
                             <label>Email</label>
-                            <input type="text" class="form-control" value="{{$contact->provider_contact_email}}" disabled>
+                            <input type="text" class="form-control" value="{{(isset($contact->provider_contact_email))? $contact->provider_contact_email : '' }}" disabled>
                         </div>
                         <div class="col-md-2">
                             <label>Telefone</label>
-                            <input type="text" class="form-control" value="{{$contact->provider_contact_phone}}" disabled>
+                            <input type="text" class="form-control" value="{{(isset($contact->provider_contact_phone))? $contact->provider_contact_phone : '' }}" disabled>
                         </div>
                     @endforeach
                     
@@ -222,10 +249,10 @@
                                     @if(isset($payment['id']))
                                         <input type="hidden" name="id[{{$index}}]" value="{{$payment['id']}}">
                                     @endif
-                                    <div class="col-md-4">
+                                    <!-- <div class="col-md-4">
                                         <label>Numero</label>
                                         <input type="text" name="number[{{$index}}]" class="form-control" value="{{$payment['number']}}">
-                                    </div>
+                                    </div> -->
                                     <div class="col-md-2">
                                         <label>Valor</label>
                                         <input type="number" name="value[{{$index}}]" class="payment-value form-control" value="{{$payment['value']}}">
@@ -257,6 +284,36 @@
         </div>
     </div>
 </div>
+
+<!-- Modal delete purchase_request -->
+<div id="modal-payment-conciliate" class="modal fade" tabindex="-1"
+    aria-labelledby="warning-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-delete-purchase_request-id_purchase_request">
+            <div class="modal-header modal-colored-header bg-warning text-white">
+                <h4 class="modal-title" id="warning-header-modalLabel">Conciliar Ordem De Pagamento
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 class="mt-0">Atenção</h5>
+                <p>Ao conciliar uma ordem de pagamento, não será mais possivel modificar a mesma.
+                </p>
+                <p>Realmente deseja seguir com essa ação?.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="savePaymentOrder()" class="btn btn-warning font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
 @endsection
 @push('scripts')
 
@@ -302,7 +359,8 @@
             preventSubmit: true,
             submitSuccess: function($form, event){
                 event.preventDefault();
-                savePaymentOrder();
+                $("#modal-payment-conciliate").modal('show');
+                // savePaymentOrder();
             }
             });
         })(window, document, jQuery);
@@ -346,10 +404,13 @@
 
                 $("#div-payments").html('');
 
-                if($(this).val() == 1 || $(this).val() == 5)
-                    $("#div-bank").show();
-                else
-                    $("#div-bank").hide();
+                $("#div-bank").hide(300);
+                $("#pix_code").hide(300);
+
+                if($(this).val() == 5)
+                    $("#div-bank").show(300);
+                else if($(this).val() == 4)
+                    $("#pix_code").show(300)
                 
                 
                 $.each(terms_array, function(index, value){
@@ -492,10 +553,10 @@
                                 +'<div class="col-md-1">'
                                     +'Outro #'+$count_payments
                                 +'</div>'
-                                +'<div class="col-md-4">'
+                                /*+'<div class="col-md-4">'
                                     +'<label>Numero</label>'
                                     +'<input type="text" name="number['+$count_payments+']" class="form-control" value="">'
-                                +'</div>'
+                                +'</div>'*/
                                 +'<div class="col-md-2">'
                                     +'<label>Valor</label>'
                                     +'<input type="number" name="value['+$count_payments+']" class="payment-value form-control" value="">'

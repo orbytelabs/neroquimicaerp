@@ -30,10 +30,10 @@
   </div>
   <div class="row">
   @foreach($accounts as $account)
-    <div id="div-bank_account-{{$account->id_bank_account}}" class="col-md-4 col-xl-2 d-flex align-items-stretch">
-      <div onclick="openEditBankAccount(event, '{{$account->id_bank_account}}');" class="card bg-success text-white w-100 card-hover">
+    <div id="div-bank_account-{{$account['id_bank_account']}}" class="col-md-4 col-xl-2 d-flex align-items-stretch">
+      <div onclick="openEditBankAccount(event, '{{$account['id_bank_account']}}');" class="card bg-success text-white w-100 card-hover">
         <div class="card-header d-flex align-items-center">
-          <h4 class="mb-0 text-white">{{$account->bank_account_name}}</h4>
+          <h4 class="mb-0 text-white">{{$account['bank_account_name']}}</h4>
           <div class="ms-auto">
             <i style="font-size: 1.5em;" class="fa-1x mdi mdi-bank"></i>
           </div>
@@ -42,23 +42,25 @@
           <div class="d-flex align-items-center">
             <div class="ms-0 d-flex align-items-center">
               <!--<i class="fa-2x mdi mdi-currency-usd"></i> -->
-              <h4 class="mt-2 text-white">R$ 34500,00</h4>
+              <h4 class="mt-2 text-white">R$ {{number_format($account['total'],2,",",".")}}</h4>
             </div>
           </div>
           <div class="d-flex align-items-center">
             <div class="ms-0 d-flex align-items-center">
               <!--<i class="fa-2x mdi mdi-currency-usd"></i> -->
-              <label class="mt-1 text-white">{{$account->bank_account_desc}}</label>
+              <label class="mt-1 text-white">{{$account['bank_account_desc']}}</label>
             </div>
           </div>
           <div class="mt-2 d-flex">
-            <h5 class="card-title text-white border-end pe-2">{{$account->bank_account_agency}}</h4>
+            <h5 class="card-title text-white border-end pe-2">{{$account['bank_account_agency']}}</h4>
             <div class="ms-2">
-              <h5 class="card-title text-white">{{$account->bank_account_number}}</h4>
+              <h5 class="card-title text-white">{{$account['bank_account_number']}}</h4>
             </div>
             <div class="ms-auto">
-              <i onclick="window.location.replace('{{route('transations.index', $account->id_bank_account)}}')" class="transactions-list fa-1x mdi mdi-view-list"></i>
-              <i onclick="openModalBankAccount({{$account->id_bank_account}})" class="delete-bank fa-1x mdi mdi-delete"></i>
+              <i onclick="window.location.replace('{{route('transations.index', $account['id_bank_account'])}}')" class="transactions-list fa-1x mdi mdi-view-list"></i>
+              @if($account['id_bank_account'] != 1)
+                <i onclick="openModalBankAccount({{$account['id_bank_account']}})" class="delete-bank fa-1x mdi mdi-delete"></i>
+              @endif
             </div>
             <!-- <h6 class="card-text fw-normal text-white-50">Shoes, Jeans, Party wear, Watchs</h6> -->
           </div>

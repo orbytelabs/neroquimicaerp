@@ -25,14 +25,16 @@ class ProvidersController extends Controller
         return view("providers.index", compact('provider')); // retornar para a index de estoque
     }
 
-    public function list(){
-        $providers = Providers::all();
+    public function list(Request $request){
+        $data = Providers::selectRaw('*');
+
+        $pre_data = $data->get()->toArray();
 
         $table = [
-            "draw" => 1,
-            "recordsTotal" => count($providers),
-            "recordsFiltered" => count($providers),
-            'data' => $providers,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;
@@ -53,9 +55,16 @@ class ProvidersController extends Controller
         $input['provider_cep'] =  str_replace("-", "", $input['provider_cep']);
         $input['created_by'] = Auth::user()->id_user;
 
+        if($input['provider_address_number'] == "")
+            $input['provider_address_number'] = 'NA';
+
+        if($input['provider_ie'] == "")
+            $input['provider_ie'] = 'ISENTO';
+
         if(isset($input['make_client']) && $input['make_client'] == 'on'){
             $client = [
                 'client_name' => isset($input['provider_name']) ? $input['provider_name'] : null,
+                'client_cnpj' => isset($input['provider_cnpj']) ? $input['provider_cnpj'] : null,
                 'client_corporate_name' => isset($input['provider_corporate_name']) ? $input['provider_corporate_name'] : null,
                 'client_ie' => isset($input['provider_ie']) ? $input['provider_ie'] : null,
                 'client_cep' => isset($input['provider_cep']) ? $input['provider_cep'] : null,
@@ -99,6 +108,12 @@ class ProvidersController extends Controller
         $input['provider_active'] = $input['provider_active'] == 'on' ? true : false;
         $input['provider_cep'] =  str_replace("-", "", $input['provider_cep']);
 
+        if($input['provider_address_number'] == "")
+            $input['provider_address_number'] = 'NA';
+
+        if($input['provider_ie'] == "")
+            $input['provider_ie'] = 'ISENTO';
+
         $provider = Providers::find($provider_id);
 
         try{
@@ -131,6 +146,18 @@ class ProvidersController extends Controller
         }
         catch(Exception $e){
         }
+    }
+
+    public function getProviders(Request $request){
+        $data = [];
+        
+        $search = $request->has('q') ? $request->q : '';
+
+        $data = Providers::selectRaw('id_provider as id, provider_name as name')
+        ->whereRaw('provider_name like "%'.$search.'%"')
+        ->get();
+        
+        return response()->json($data);
     }
 
 }

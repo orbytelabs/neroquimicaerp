@@ -158,7 +158,6 @@
         count_provider = 0;
         count_product = [];
         $("#select-provider_id").select2();
-
     });
 
     function createPurchaseBudget(){
@@ -208,11 +207,28 @@
                                 +'<i style="font-size: 21px;" class="mdi mdi-delete"></i>'
                             +'</a>'
                         +'</h4>'
+                        +'<div class="col-md-6">'
+                            +'<div class="mb-3 form-group">'
+                                +'<label>Transportadora <span class="text-danger">*</span></label>'
+                                +'<div class="controls">'
+                                    +'<select required data-id="'+count_provider+'" id="id_shipping-'+count_provider+'" name="id_shipping[]" class="form-control">'
+                                    +'</select>'
+                                +'</div>'
+                            +'</div>'
+                        +'</div>'
+                        +'<div class="col-md-6">'
+                            +'<div class="mb-3 form-group">'
+                                +'<label>CNPJ Trans. <span class="text-danger">*</span></label>'
+                                +'<div class="controls">'
+                                    +'<input disabled class="form-control" value="" data-id="'+count_provider+'" id="shipping_cnpj-'+count_provider+'">'
+                                +'</div>'
+                            +'</div>'
+                        +'</div>'
                         +'<div class="col-md-3">'
                             +'<div class="mb-3 form-group">'
                                 +'<label>Tempo de entrega <span class="text-danger">*</span></label>'
                                 +'<div class="controls">'
-                                    +'<input class="form-control" type="number" name="purchase_budget_deliverytime[]">'
+                                    +'<input required class="form-control" type="number" name="purchase_budget_deliverytime[]">'
                                 +'</div>'
                             +'</div>'
                         +'</div>'
@@ -226,16 +242,16 @@
                         +'</div>'
                         +'<div class="col-md-2">'
                             +'<div class="mb-3 form-group">'
-                                +'<label>Frete <span class="text-danger">*</span></label>'
+                                +'<label>Frete <span class="text-danger"></span></label>'
                                 +'<div class="controls">'
-                                    +'<input class="form-control" name="purchase_budget_shippingprice[]">'
+                                    +'<input type="number" step="0.0001" class="form-control" name="purchase_budget_shippingprice[]">'
                                 +'</div>'
                             +'</div>'
                         +'</div>'
 
                         +'<div class="col-md-4">'
                             +'<div class="mb-3 form-group">'
-                                +'<label>Termo de pag. <span class="text-danger">*</span></label>'
+                                +'<label>Termo de pag. <span class="text-danger"></span></label>'
                                 +'<div class="controls">'
                                     +'<input class="form-control" name="purchase_budget_paymentterm[]">'
                                 +'</div>'
@@ -246,7 +262,7 @@
                             +'<div class="mb-3 form-group">'
                                 +'<label>Metodo de pag. <span class="text-danger">*</span></label>'
                                 +'<div class="controls">'
-                                    +'<select data-id="'+count_provider+'" id="purchase_budget_paymentmethod-'+count_provider+'" name="purchase_budget_paymentmethod[]" class="form-control">'
+                                    +'<select required data-id="'+count_provider+'" id="purchase_budget_paymentmethod-'+count_provider+'" name="purchase_budget_paymentmethod[]" class="form-control">'
                                         +'<option selected>Selecionar</option>'
                                         +'<option value="1">Cartão</option>'
                                         +'<option value="2">Boleto</option>'
@@ -255,6 +271,14 @@
                                         +'<option value="5">TED</option>'
                                         +'<option value="6">Cheque</option>'
                                     +'</select>'
+                                +'</div>'
+                            +'</div>'
+                        +'</div>'
+                        +'<div style="display: none;" id="div-pix-'+count_provider+'" class="col-md-4">'
+                            +'<div class="mb-3 form-group">'
+                                +'<label>Chave PIX <span class="text-danger">*</span></label>'
+                                +'<div class="controls">'
+                                    +'<input class="form-control" name="purchase_budget_pix_key[]">'
                                 +'</div>'
                             +'</div>'
                         +'</div>'
@@ -287,48 +311,63 @@
                             +'</div>'
                         +'</div>'
                     +'</div>'
-                    +'<button type="button" onclick="newProduct('+count_provider+');" class="btn btn-success rounded-pill px-4">'
-                        +'Adicionar Produto'
-                    +'</button>'
-                    +'<div id="div-provider-products-'+count_provider+'" class="mt-3 row">'
+                    +'<div class="mt-3 row">'
                         +'<h4>Produtos:</h4>'
-                        +'<div class="col-md-6" id="div-product-'+count_provider+'-'+count_product[count_provider]+'">'
-                            +'<div class="row">'
-                                +'<div class="col-md-4">'
-                                    +'<div class="mb-3 form-group">'
-                                        +'<label>Produto</label>'
-                                        +'<div class="controls">'
-                                            +'<select id="id_product-'+count_provider+'-'+count_product[count_provider]+'" name="id_product['+count_provider+'][]" class="form-control">'
-                                                +'<option selected>Selecionar</option>'
-                                            +'</select>'
-                                        +'</div>'
-                                    +'</div>'
-                                +'</div>'
-
-                                +'<div class="col-md-3">'
-                                    +'<div class="mb-3 form-group">'
-                                        +'<label>Preço</label>'
-                                        +'<div class="controls">'
-                                            +'<input class="form-control" name="price['+count_provider+'][]">'
-                                        +'</div>'
-                                    +'</div>'
-                                +'</div>'
-
-                                +'<div class="col-md-3">'
-                                    +'<div class="mb-3 form-group">'
-                                        +'<label>Quantidade</label>'
-                                        +'<div class="controls">'
-                                            +'<input type="number" class="form-control" name="quantity['+count_provider+'][]">'
-                                        +'</div>'
-                                    +'</div>'
-                                +'</div>'
-
-                                +'<div class="col-md-2">'
-                                    +'<a href="javascript:void(0)" onclick="openModalDeleteProduct('+count_provider+', '+count_product[count_provider]+')" class="text-danger delete ms-2">'
-                                    +'<i style="bottom: 0; display: block; font-size: 23px;" class="mdi mdi-delete"></i>'
-                                    +'</a>'
-                                +'</div>'
-                            +'</div>'
+                        +'<div class="col-md-12">'
+                            +'<table class="table table-striped table-responsive table-bordered nowrap display">'
+                                +'<thead>'
+                                    +'<tr>'
+                                        +'<th>Produto</th>'
+                                        +'<th>Preço</th>'
+                                        +'<th>Qtd. Sol.</th>'
+                                        +'<th>Qtd</th>'
+                                        +'<th>'
+                                            +'<a class="text-success" style="cursor: pointer;" onclick="newProduct('+count_provider+');">'
+                                                +'<i style="font-size: 22px;" class="mdi mdi-plus"></i>'
+                                            +'</a>'
+                                        +'</th>'
+                                    +'</tr>'
+                                +'</thead>'
+                                +'<tbody id="table-'+count_provider+'">'
+                                    +'<tr id="tr-'+count_provider+'-'+count_product[count_provider]+'">'
+                                        +'<td class="col-md-6">'
+                                            +'<div class="mb-3 form-group">'
+                                                +'<div class="controls">'
+                                                    +'<select required data-id="'+count_provider+'" data-sub="'+count_product[count_provider]+'" id="id_product-'+count_provider+'-'+count_product[count_provider]+'" name="id_product['+count_provider+'][]" class="form-control">'
+                                                        +'<option selected>Selecionar</option>'
+                                                    +'</select>'
+                                                +'</div>'
+                                            +'</div>'
+                                        +'</td>'
+                                        +'<td class="col-md-2">'
+                                            +'<div class="mb-3 form-group">'
+                                                +'<div class="controls">'
+                                                    +'<input class="form-control" type="number" step="0.0001" name="price['+count_provider+'][]">'
+                                                +'</div>'
+                                            +'</div>'
+                                        +'</td>'
+                                        +'<td class="col-md-2">'
+                                            +'<div class="mb-3 form-group">'
+                                                +'<div class="controls">'
+                                                    +'<input disabled type="number" step="0.0001" class="form-control" id="qtd_solicitated-'+count_provider+'-'+count_product[count_provider]+'">'
+                                                +'</div>'
+                                            +'</div>'
+                                        +'</td>'
+                                        +'<td class="col-md-2">'
+                                            +'<div class="mb-3 form-group">'
+                                                +'<div class="controls">'
+                                                    +'<input type="number" step="0.0001" id="quantity-'+count_provider+'-'+count_product[count_provider]+'" class="form-control" name="quantity['+count_provider+'][]">'
+                                                +'</div>'
+                                            +'</div>'
+                                        +'</td>'
+                                        +'<td class="">'
+                                            +'<a href="javascript:void(0)" onclick="openModalDeleteProduct('+count_provider+', '+count_product[count_provider]+')" class="text-danger delete">'
+                                                +'<i style="font-size: 22px;" class="mdi mdi-delete"></i>'
+                                            +'</a>'
+                                        +'</td>'
+                                    +'</tr>'
+                                +'</tbody>'
+                            +'</table>'
                         +'</div>'
                     +'</div>'
                 +'</div>'
@@ -354,15 +393,85 @@
             }
         });
 
+        $("#id_product-"+count_provider+"-"+count_product[count_provider]).on('change', function(){
+            var $id = $(this).data('id');
+            var $sub = $(this).data('sub');
+            $.ajax({
+                url : "/products/getProductPurchaseRequest/{{$purchase_request_id}}/"+$(this).val(),
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                console.log(data);
+                console.log($id, $sub);
+                $('#qtd_solicitated-'+$id+'-'+$sub).val(data['purchase_request_product_qty'])
+                $('#quantity-'+$id+'-'+$sub).attr({"data-max": data['purchase_request_product_qty']});
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
+
+        $("#quantity-"+count_provider+"-"+count_product[count_provider]).on('change', function(){
+            var $max = $(this).data('max');
+
+            if($(this).val() > $max)
+                $(this).val($max);
+        });
+
+        $("#id_shipping-"+count_provider).select2({
+            placeholder: 'Escolha uma transportadora',
+            ajax: {
+            url: '{{route("shippings.getShippings")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
+        });
+
+        $("#id_shipping-"+count_provider).on('change', function(){
+            var $id = $(this).data('id');
+
+            $.ajax({
+                url : "/shippings/"+$(this).val()+"/show",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#shipping_cnpj-"+$id).val(data.shipping_cnpj).change();
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
+
         $("#purchase_budget_paymentmethod-"+count_provider).on('change', function(){
             var method = $(this).val();
             var $id = $(this).data('id');
+
+            $("#div-pix-"+$id).hide(300);
+            $("#div-bank-"+$id).hide(300)
             
-            if(method == 1 || method == 5){
+            if(method == 5){
                 $("#div-bank-"+$id).show(300)
             }
-            else{
-                $("#div-bank-"+$id).hide(300)
+            else if(method == 4){
+                $("#div-pix-"+$id).show(300)
             }
         })
 
@@ -384,46 +493,45 @@
     function newProduct(provider){
         var html = "";
 
-        html =  '<div class="col-md-6" id="div-product-'+provider+'-'+count_product[provider]+'">'
-                    +'<div class="row">'
-                        +'<div class="col-md-4">'
-                            +'<div class="mb-3 form-group">'
-                                +'<label>Produto</label>'
-                                +'<div class="controls">'
-                                    +'<select id="id_product-'+provider+'-'+count_product[provider]+'" name="id_product['+provider+'][]" class="form-control">'
-                                        +'<option selected>Selecionar</option>'
-                                    +'</select>'
-                                +'</div>'
+        html =  '<tr id="tr-'+provider+'-'+count_product[provider]+'">'
+                    +'<td class="col-md-6">'
+                        +'<div class="mb-3 form-group">'
+                            +'<div class="controls">'
+                                +'<select id="id_product-'+provider+'-'+count_product[provider]+'" name="id_product['+provider+'][]" class="form-control">'
+                                    +'<option selected>Selecionar</option>'
+                                +'</select>'
                             +'</div>'
                         +'</div>'
-
-                        +'<div class="col-md-3">'
-                            +'<div class="mb-3 form-group">'
-                                +'<label>Preço</label>'
-                                +'<div class="controls">'
-                                    +'<input class="form-control" name="price['+provider+'][]">'
-                                +'</div>'
+                    +'</td>'
+                    +'<td class="col-md-2">'
+                        +'<div class="mb-3 form-group">'
+                            +'<div class="controls">'
+                                +'<input class="form-control" name="price['+provider+'][]">'
                             +'</div>'
                         +'</div>'
-
-                        +'<div class="col-md-3">'
-                            +'<div class="mb-3 form-group">'
-                                +'<label>Quantidade</label>'
-                                +'<div class="controls">'
-                                    +'<input type="number" class="form-control" name="quantity['+provider+'][]">'
-                                +'</div>'
+                    +'</td>'
+                    +'<td class="col-md-2">'
+                        +'<div class="mb-3 form-group">'
+                            +'<div class="controls">'
+                                +'<input disabled type="number" step="0.0001" class="form-control" id="qtd_solicitated-'+provider+'-'+count_product[provider]+'">'
                             +'</div>'
                         +'</div>'
-
-                        +'<div class="col-md-2">'
-                            +'<a href="javascript:void(0)" onclick="openModalDeleteProduct('+provider+', '+count_product[provider]+')" class="text-danger delete ms-2">'
-                            +'<i style="bottom: 0; display: block; font-size: 23px;" class="mdi mdi-delete"></i>'
-                            +'</a>'
+                    +'</td>'
+                    +'<td class="col-md-2">'
+                        +'<div class="mb-3 form-group">'
+                            +'<div class="controls">'
+                                +'<input type="number" step="0.0001" id="quantity-'+provider+'-'+count_product[provider]+'" class="form-control" name="quantity['+provider+'][]">'
+                            +'</div>'
                         +'</div>'
-                    +'</div>'
-                +'</div>'
+                    +'</td>'
+                    +'<td class="">'
+                        +'<a href="javascript:void(0)" onclick="openModalDeleteProduct('+provider+', '+count_product[provider]+')" class="text-danger delete">'
+                            +'<i style="font-size: 22px;" class="mdi mdi-delete"></i>'
+                        +'</a>'
+                    +'</td>'
+                +'</tr>'
 
-        $("#div-provider-products-"+provider).append(html);
+        $("#table-"+provider).append(html);
         $("#id_product-"+provider+"-"+count_product[provider]).select2({
             placeholder: 'Escolha um produto',
             ajax: {
@@ -442,6 +550,33 @@
             }
         });
 
+        $("#id_product-"+provider+"-"+count_product[provider]).on('change', function(){
+            var $id = $(this).data('id');
+            var $sub = $(this).data('sub');
+            $.ajax({
+                url : "/products/getProductPurchaseRequest/{{$purchase_request_id}}/"+$(this).val(),
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                $('#qtd_solicitated-'+$id+'-'+$sub).val(data['purchase_request_qty'])
+                $('#quantity-'+$id+'-'+$sub).attr({"data-max": data['purchase_request_qty']});
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
+
+        $("#quantity-"+provider+"-"+count_product[provider]).on('change', function(){
+            var $max = $(this).data('max');
+
+            if($(this).val() > $max)
+                $(this).val($max);
+        });
+
         count_product[provider] += 1;
     }
 
@@ -454,7 +589,7 @@
     function deleteProduct(){
       $("#modal-delete-product").modal('hide');
 
-      $('#div-product-'+delete_provider_id+'-'+delete_product_id).remove();
+      $('#tr-'+delete_provider_id+'-'+delete_product_id).remove();
     }
 
     function openModalDeleteProvider(provider_id){

@@ -22,7 +22,7 @@
           </div>
         </div>
         <div>
-            <table id="list-purchase_request" class="table table-bordered nowrap display">
+            <table id="list-purchase_request" class="table table-striped table-responsive table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -31,7 +31,7 @@
                     <th>Criado por</th>
                     <th>Comprador</th>
                     <th>Data Limite</th>
-                    <th></th>
+                    <th>Ações</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -61,7 +61,7 @@
                 <div class="div-purchase-request" id="div-purchase_request_data">
 
                 </div>
-                <p><b>Deseja aceitar essa solicitação?.</b></p>
+                <p><b>Deseja aceitar essa solicitação?</b></p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary" data-bs-dismiss="modal">VOLTAR</button>
@@ -110,7 +110,7 @@
         function list(){
             $('#list-purchase_request').DataTable( {
                 processing: true,
-                serverSide: true,
+                //serverSide: true,
                 autoWidth: true,
                 "dom": '<"pull-right"f><"pull-left"l>tip',
                 "language": {
@@ -176,8 +176,13 @@
                     +"<p><b>Produtos:</b></p>"
                     +"<p>";
                     $.each($data['products'], function(index, value){
-                        console.log(value)
-                        html += value['product_name']+" ("+value['quantity']+" unidades)"+(index+1 < $data['products'].length ? ', ' : '.')
+                        html += value['product_name']+" ("+value['quantity']+" "+value['product_unit']+")"
+
+                        if(value['provider_name']){
+                            html += " | "+value['provider_name']+" - "+parseFloat(value['budget_product_price']).toLocaleString('pt-br',{style: 'currency', currency: 'BRL'});
+                        }
+                        
+                        html += (index+1 < $data['products'].length ? ', ' : '.');
                     })
 
                     html += "</p>";

@@ -23,15 +23,18 @@
           </div>
         </div>
         <div>
-            <table id="list-product-type" class="table table-bordered nowrap display">
+            <table id="list-product-type" class="table table-striped table-responsive table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Nome do tipo de produto</th>
-                    <th>Composição</th>
+                    <th>Nome</th>
+                    <th>Produto Final</th>
                     <th>Patrimônio</th>
+                    <th>Embalagem</th>
+                    <th>Serviço</th>
+                    <th>Consumivel</th>
                     <th>Ativo</th>
-                    <th></th>
+                    <th>Ação</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -107,7 +110,7 @@
         function listProductTypes(){
           $('#list-product-type').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
@@ -131,9 +134,24 @@
               columns: [
                   { data: 'id_product_type' },
                   { data: 'product_type_name' },
-                  { data: 'product_type_composition'},
-                  { data: 'product_patrimony'},
-                  { data: 'product_type_active'},
+                  { data: 'product_type_composition', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'product_patrimony', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'product_type_packing', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'is_service', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'product_consumption', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
+                  { data: 'product_type_active', render: function(data){
+                    return data == 1 ? 'Sim' : 'Não';
+                  }},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="product_type/'+data.id_product_type+'/edit" class="text-primary edit">'

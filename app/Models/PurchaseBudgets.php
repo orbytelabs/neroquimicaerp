@@ -32,7 +32,9 @@ class PurchaseBudgets extends Model
         'purchase_budget_paymentagency',
         'purchase_budget_paymentaccount',
         'purchase_budget_approvedby',
-        'purchase_budget_approved'
+        'purchase_budget_approved',
+        'id_shipping',
+        'purchase_budget_pix_key',
     ];
 
     /**
@@ -53,6 +55,8 @@ class PurchaseBudgets extends Model
         'purchase_budget_paymentaccount' => 'string',
         'purchase_budget_approvedby' => 'integer',
         'purchase_budget_approved' => 'integer',
+        'id_shipping' => 'integer',
+        'purchase_budget_pix_key' => 'string',
     ];
 
     public function purchaseBudgetProducts(){

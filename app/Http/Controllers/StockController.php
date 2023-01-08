@@ -21,16 +21,18 @@ class StockController extends Controller
         return view("stocks.index"); // retornar para a index de estoque
     }
 
-    public function list(){
-        $stocks = Stock::selectRaw("id_stock, stock_name, department_name, stock_description, stock_active")
+    public function list(Request $request){
+        $data = Stock::selectRaw("id_stock, stock_name, department_name, stock_description, stock_active")
                     ->leftJoin('sys_departments as dp', 'dp.id_department', '=', 'sys_stock.id_department')
-                    ->get()->toArray();
+                    ->whereNotIn('id_stock', [1, 2, 3]); // adicionar o 3
+
+        $pre_data = $data->get()->toArray();
 
         $table = [
-            "draw" => 1,
-            "recordsTotal" => count($stocks),
-            "recordsFiltered" => count($stocks),
-            'data' => $stocks,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;
@@ -42,6 +44,7 @@ class StockController extends Controller
 
         $data = Stock::selectRaw('id_stock as id, stock_name as name')
         ->whereRaw('stock_name like "%'.$search.'%"')
+        ->whereNotIn('id_stock', [1, 2, 3])
         ->get();
         
         return response()->json($data);

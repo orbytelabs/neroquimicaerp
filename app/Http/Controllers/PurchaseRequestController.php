@@ -8,6 +8,7 @@ use App\Models\PurchaseRequestProducts;
 use App\Models\User;
 use Auth;
 use App\Http\Controllers\Controller;
+use DB;
 
 class PurchaseRequestController extends Controller
 {
@@ -27,7 +28,7 @@ class PurchaseRequestController extends Controller
     }
 
     public function list(Request $request){
-        $purchaseRequest = PurchaseRequest::selectRaw('sys_purchase_requests.*, spo.id_purchase_order, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
+        $data = PurchaseRequest::selectRaw('sys_purchase_requests.*, spo.id_purchase_order, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
                             ->join('sys_stock_user_accesses as ssua', 'sys_purchase_requests.id_stock', '=', 'ssua.id_stock')
                             ->join('sys_stock', 'sys_purchase_requests.id_stock', '=', 'sys_stock.id_stock')
                             ->join('sys_purchase_reasons as spr', 'sys_purchase_requests.id_purchase_reason', '=', 'spr.id_purchase_reason')
@@ -35,34 +36,37 @@ class PurchaseRequestController extends Controller
                             ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
                             ->leftJoin('sys_purchase_orders as spo', 'spo.id_purchase_request', '=', 'sys_purchase_requests.id_purchase_request')
                             ->where('ssua.id_user', Auth::user()->id_user)
-                            ->where('purchase_request_status', '!=', 5)
-                            ->whereIn('ssua.stock_user_access_permission', [1,3])->get()->toArray();
+                            ->whereIn('ssua.stock_user_access_permission', [1,3]);
         
+        $pre_data = $data->get()->toArray();
+
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($purchaseRequest),
-            "recordsFiltered" => count($purchaseRequest),
-            'data' => $purchaseRequest,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;
     }
 
     public function listToApprove(Request $request){
-        $purchaseRequest = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
+        $data = PurchaseRequest::selectRaw('sys_purchase_requests.*, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
                             ->join('sys_stock', 'sys_purchase_requests.id_stock', '=', 'sys_stock.id_stock')
                             ->join('sys_purchase_reasons as spr', 'sys_purchase_requests.id_purchase_reason', '=', 'spr.id_purchase_reason')
                             ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')
                             ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
-                            ->whereNull('purchase_request_approved')->get()->toArray();
+                            ->whereNull('purchase_request_approved');
         
+        $pre_data = $data->get()->toArray();
+
         $table = [
             "draw" => $request->input('draw'),
-            "recordsTotal" => count($purchaseRequest),
-            "recordsFiltered" => count($purchaseRequest),
-            'data' => $purchaseRequest,
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
-
+        
         return $table;
     }
 
@@ -74,10 +78,22 @@ class PurchaseRequestController extends Controller
                             ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
                             ->where('sys_purchase_requests.id_purchase_request', $id)->first();
 
-        $data['products'] = PurchaseRequestProducts::selectRaw('purchase_request_product_qty as quantity, product_name')
-                                                    ->join('sys_products', 'sys_purchase_request_products.id_product', '=', 'sys_products.id_product')
-                                                    ->where('id_purchase_request', $id)->get()->toArray();
-                                                    
+        $data['products'] = PurchaseRequestProducts::
+        selectRaw('purchase_request_product_qty as quantity, product_name, product_unit, ppb.provider_name, ppb.budget_product_price')
+        ->join('sys_products', 'sys_purchase_request_products.id_product', '=', 'sys_products.id_product')
+        ->leftJoin(
+            DB::raw('(select id_product, provider_name, budget_product_price from 
+            sys_purchase_budget_products as pbp
+            left join sys_purchase_budgets as pb on pbp.id_purchase_budget = pb.id_purchase_budget
+            left join sys_providers as pr on pb.id_provider = pr.id_provider
+            order by pb.created_at desc
+            limit 1) as ppb'),
+            function($query){
+                $query->on('sys_products.id_product', '=', 'ppb.id_product');
+            }
+        )
+        ->where('id_purchase_request', $id)->get()->toArray();
+        
         return $data;                                                    
     }
 
@@ -96,7 +112,17 @@ class PurchaseRequestController extends Controller
     }
 
     public function create(){
-        $users = User::all();
+        $users = User::selectRaw('sys_users.*')
+        ->join('sys_users_access as ua', 'sys_users.id_user', '=', 'ua.id_user')
+        ->join('sys_routes as r', 'ua.id_route', '=', 'r.id_route')
+        ->where(function($query){
+            $query->where('r.route', 'purchase_budget.index')
+            ->orWhere('r.route', 'all');
+        })
+        ->where('sys_users.id_status', 2)
+        ->where('sys_users.id_user', '<>', 1)
+        ->get();
+        
         return view("purchase_request.create", compact('users'));
     }
 

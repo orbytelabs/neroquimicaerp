@@ -17,20 +17,22 @@ class BankAccountTransationsController extends Controller
     public function index($bank_account_id){
         // puxar os dados necessarios para retornar junta da tela de contas bancarias (possivelmente um datatable)
         // $accounts = BankAccountTransations::all();
-        return view("transations.index", compact('bank_account_id')); // retornar para a index de BanckAccounts
+        return view("transations.index", compact('bank_account_id')); // retornar para a index de BankAccounts
     }
 
-    public function list($bank_account_id){
+    public function list(Request $request, $bank_account_id){
         $transations = BankAccountTransations::
         selectRaw('id_bank_account_transation, DATE_FORMAT(bank_account_transation_date, "%d/%m/%Y") as custom_date')
         ->selectRaw('bank_account_transation_description, bank_account_transation_value, bank_account_transation_type')
-        ->where('id_bank_account', $bank_account_id)->get()->toArray();
+        ->where('id_bank_account', $bank_account_id);
+
+        $pre_data = $transations->get()->toArray();
 
         $table = [
-            "draw" => 1,
-            "recordsTotal" => count($transations),
-            "recordsFiltered" => count($transations),
-            'data' => $transations,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($pre_data),
+            "recordsFiltered" => count($pre_data),
+            'data' => $pre_data,
         ];
 
         return $table;

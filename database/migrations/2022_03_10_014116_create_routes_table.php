@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('route_group', 90);
             $table->string('route_name', 120);
             $table->integer('route_menu');
+            $table->string('route_menu_class', 45)->nullable();
             $table->string('route_menu_group', 45)->nullable();
             $table->string('route_menu_icon', 45)->nullable();
 

@@ -17,14 +17,15 @@ return new class extends Migration
             $table->increments('id_shipping');
             $table->string('shipping_name', 45);
             $table->string('shipping_corporate_name', 45);
+            $table->string('shipping_cnpj')->nullable();
             $table->char('shipping_ie', 30);
             $table->integer('shipping_cep');
-            $table->string('shipping_address_street', 45);
+            $table->string('shipping_address_street', 255);
             $table->integer('shipping_address_number');
-            $table->string('shipping_address_district', 45);
-            $table->string('shipping_address_city', 45);
+            $table->string('shipping_address_district', 255);
+            $table->string('shipping_address_city', 255);
             $table->string('shipping_address_state', 2);
-            $table->string('shipping_address_country', 45);
+            $table->string('shipping_address_country', 255);
             $table->integer('shipping_active');
             $table->integer('created_by')->unsigned();
 

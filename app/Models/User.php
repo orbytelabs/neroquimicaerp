@@ -98,16 +98,21 @@ class User extends Authenticatable
     public static function hasPermission($route, $method){
         $route = preg_replace("/[0-9]+/", "{id}", $route);
 
-        $Route = Routes::select('id_route')->where(function($query) use ($route){
-            $query->where('route', $route)->orWhere('route', 'all');
+        $perm = Routes::
+        join('sys_users_access as ua', 'sys_routes.id_route', '=', 'ua.id_route')
+        ->leftJoin('sys_sub_routes as sr', 'sys_routes.id_route', '=', 'sr.id_route')
+        ->where('id_user', Auth::user()->id_user)
+        ->where(function($query) use ($route){
+            $query->where('sys_routes.route', $route)
+            ->orWhere('sys_routes.route', 'all')
+            ->orWhere('sr.route', $route);
         })
         ->where(function($query) use ($method){
-            $query->where('route_method', $method)->orWhere('route_method', 'all');
-        })->get()->first();
+            $query->where('sys_routes.route_method', $method)
+            ->orWhere('sys_routes.route_method', 'all')
+            ->orWhere('sr.route_method', $method);
+        })->exists();
 
-        if($Route)
-            return UsersAccess::where('id_user', Auth::user()->id_user)->where('id_route', $Route->id_route)->exists();
-        else
-            return false;
+        return $perm;
     }
 }
