@@ -128,6 +128,21 @@
                                     />
                                 </div>
                             </div>
+                        @if($financial->id_sale)
+                            <div class="col-md-4 mb-3 form-group">
+                                <label>Codigo da Compra <span class="text-danger">*</span></label>
+                                <div class="controls">
+                                    <input
+                                    autocomplete="off"
+                                    disabled
+                                    type="text"
+                                    name="id_purchase_order"
+                                    value="{{$financial->id_sale}}"
+                                    id="id_purchase_order"
+                                    class="form-control"
+                                    />
+                                </div>
+                            </div>
 
                             <div class="col-md-4 mb-3 form-group">
                                 <label>Fornecedor <span class="text-danger">*</span></label>
