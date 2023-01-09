@@ -525,11 +525,11 @@ Route::group(["middleware" => "auth"], function () {
         Route::delete("/{id}/removeChecks",                                             ["as" => "financial.removeChecks","uses" => "FinancialController@removeChecks", 'middleware'   =>  ['hasPermission']]);
     
         Route::get("/billets",                                                           ["as" => "financial.Billets","uses" => "FinancialController@Billets", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/listbillets",                                                       ["as" => "financial.listBillets","uses" => "FinancialController@listBillets", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/billets/{id}",                                                      ["as" => "financial.editBillet","uses" => "FinancialController@editBillets", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/storeBilelt",                                                      ["as" => "financial.storeBillet","uses" => "FinancialController@storeBillet", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/billets/{id}",                                                     ["as" => "financial.editBilletStore","uses" => "FinancialController@editBilletStore", 'middleware'   =>  ['hasPermission']]);
-        Route::delete("/{id}/removeBillets",                                             ["as" => "financial.removeBillets","uses" => "FinancialController@removeBillets", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/listbillets",                                                       ["as" => "financial.listBillets","uses" => "FinancialController@listBillets"]);
+        Route::get("/billets/{id}",                                                      ["as" => "financial.editBillet","uses" => "FinancialController@editBillets"]);
+        Route::post("/storeBilelt",                                                      ["as" => "financial.storeBillet","uses" => "FinancialController@storeBillet"]);
+        Route::post("/billets/{id}",                                                     ["as" => "financial.editBilletStore","uses" => "FinancialController@editBilletStore"]);
+        Route::delete("/{id}/removeBillets",                                             ["as" => "financial.removeBillets","uses" => "FinancialController@removeBillets"]);
     });
 
     // Cashbook Registers
