@@ -213,14 +213,7 @@
                                 +'</a>'
                                 +'</div>';
                     }else{
-                       '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                            +'<a target="_blanck" href="'+data.sale_invoice_pdf+'" class="text-danger edit">'
-                                +'<i class="fas fa-file-pdf"></i>'
-                            +'</a> '
-                            +'<a target="_blanck" href="'+data.sale_invoice_xml+'" class="text-secodary edit">'
-                                +'<i class="fas fa-file-code"></i>'
-                            +'</a>'
-                        +'</div>';
+                       return '';
                     }
                   }},
               ]

@@ -30,6 +30,30 @@ class InvoicesController extends Controller
 
     }
 
+    public function nfeSale(){
+
+        return view("invoices.sale_invoice"); // retornar para a index de invoices
+
+    }
+
+    public function nfeSingle(){
+
+        return view("invoices.general_invoice"); // retornar para a index de invoices
+
+    }
+
+    public function nfeImportation(){
+
+        return view("invoices.importation_invoice"); // retornar para a index de invoices
+
+    }
+
+    public function nfeDevolution(){
+
+        return view("invoices.devolution_invoice"); // retornar para a index de invoices
+
+    }
+
     public function list(Request $request){
         $salesInvoices = Sales::selectRaw('sys_sales.sale_code,
                                            si.sale_invoice_number,si.sale_invoice_nature,si.sale_invoice_type,si.sale_invoice_status,si.id_sale_invoice,si.sale_invoice_pdf,si.sale_invoice_xml,

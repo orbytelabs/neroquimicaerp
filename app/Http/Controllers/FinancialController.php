@@ -367,9 +367,6 @@ class FinancialController extends Controller
                 $billets[$index]['vinculos'] .= 'OC:'.$c['id_sale'].' <br />';
             }
             $billets[$index]['vinculos'] .= '<a href="/financial/cashbooks/'.$c['id_cashbook'].'/edit">Lançamento: '.$c['id_cashbook'].' </a><br />';
-            //Codigo de barras
-
-            //2288|ztK12Qpbuc6zp7MnU408Sr16THtJ9KDN
         }
 
         $table = [
@@ -418,5 +415,33 @@ class FinancialController extends Controller
         $billet->delete();
         $cashbook->delete(); 
         return true;
+    }
+
+    public function editBillets($id){
+        return Billets::find($id);
+    }
+
+    public function editBilletsStore(Request $request,$id){
+        $input = $request->all();
+
+        $billet = Billets::find($id);
+        $billet->billet_number = $input['billet_number'];
+        $billet->billet_maxdate = $input['billet_maxdate'];
+        $billet->billet_value = $input['billet_value'];
+        
+        if(isset($input['check_crossed'])){
+            $check->check_crossed = 1;
+        }else{
+            $check->check_crossed = 0;
+        }
+        if(isset($input['check_nominal'])){
+            $check->check_nominal = 1;
+            $check->check_person_name = $input['check_person_name'];
+        }else{
+            $check->check_nominal = 0;
+            $check->check_person_name = "";
+        }
+
+        $check->save();
     }
 }

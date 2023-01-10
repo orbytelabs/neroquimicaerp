@@ -78,7 +78,7 @@
                     <div class="modal-dialog">
                       <div class="modal-content">
                           <div class="modal-header d-flex align-items-center">
-                              <h4 class="modal-title" id="title-modal"><strong>Registrar</strong> novo Boleto</h4>
+                              <h4 class="modal-title" id="title-modal"><strong>Registrar</strong> novo cheque</h4>
                               <button type="button" class="btn-close" data-bs-dismiss="modal" id="close-button" aria-label="Close" onclick="$('#add-new-event').hide()"></button>
                           </div>
                           <div class="modal-body">
@@ -91,7 +91,7 @@
                                         <input class="form-control form-white"  type="hidden"id="id_billet"  />
                                     </div>
                                     <div class="col-4 mt-4">
-                                        <label class="control-label">Bom para</label>
+                                        <label class="control-label">Vencimento</label>
                                         <input class="form-control form-white"  type="date" id="billet_maxdate"  />
                                     </div>
                                     <div class="col-12 mt-4">
@@ -99,51 +99,43 @@
                                         <input class="form-control form-white"  type="text" id="billet_value"  />
                                     </div>
 
+                                    <div class="col-12 mt-4">
+                                        <label class="control-label">Beneficiário</label>
+                                        <input class="form-control form-white"  type="text" id="billet_recipient"  />
+                                    </div>
+
+                                    <div class="col-12 mt-4">
+                                        <label class="control-label">Pagador</label>
+                                        <input class="form-control form-white"  type="text" id="billet_payer"  />
+                                    </div>
+
                                     <div class="col-12 mt-4"  id="tipo">
                                         <label class="control-label col-12 ">Tipo</label>
-                                        <div class="form-billet-inline">
-                                          <input class="form-billet-input" type="radio" onclick="loadCashbooks()" name="cashbook_type" id="cashbook_type_r" value="0">
-                                          <label class="form-billet-label" for="flexRadioDefault2">
+                                        <div class="form-check-inline">
+                                          <input class="form-check-input" type="radio" onclick="loadCashbooks()" name="billet_type" id="billet_type_r" value="0">
+                                          <label class="form-check-label" for="flexRadioDefault2">
                                               Receita
                                           </label>
                                         </div>
-                                        <div class="form-billet-inline">
-                                          <input class="form-billet-input" type="radio" onclick="loadCashbooks()" name="cashbook_type" id="cashbook_type_d" value="1">
-                                          <label class="form-billet-label" for="flexRadioDefault2">
+                                        <div class="form-check-inline">
+                                          <input class="form-check-input" type="radio" onclick="loadCashbooks()" name="billet_type" id="billet_type_d" value="1">
+                                          <label class="form-check-label" for="flexRadioDefault2">
                                               Despesa
                                           </label>
                                         </div>
                                     </div>
                                     <div class="col-12 mt-4">
                                       <label class="control-label "></label>
-                                      <div class="form-billet form-switch">
-                                        <input class="form-billet-input" type="checkbox" id="billet_status" name="billet_status" value="1">
-                                        <label class="form-billet-label" for="flexSwitchCheckDefault">Boleto baixado?</label>
-                                      </div>    
-                                    </div>
-                                    <div class="col-12 mt-4">
-                                      <label class="control-label "></label>
-                                      <div class="form-billet form-switch">
-                                        <input class="form-billet-input" onclick="showElement('#billet_person')" type="checkbox" id="billet_nominal" name="billet_nominal" value="1">
-                                        <label class="form-billet-label" for="flexSwitchbilletDefault">Nominal?</label>
-                                      </div>    
-                                    </div>
-                                    <div class="col-12 mt-4" style="display:none;" id="billet_person">
-                                        <label class="control-label">Nome</label>
-                                        <input class="form-control form-white"  type="text"id="billet_person_name"  />
-                                    </div>
-                                    <div class="col-12 mt-4" id="billet_crossed_menu">
-                                      <label class="control-label "></label>
-                                      <div class="form-billet form-switch">
-                                        <input class="form-billet-input" type="checkbox" id="billet_crossed" name="billet_crossed" value="1">
-                                        <label class="form-billet-label" for="flexSwitchbilletDefault">Cruzado?</label>
+                                      <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="billet_status" name="billet_status" value="1">
+                                        <label class="form-check-label" for="flexSwitchCheckDefault">Boleto baixado?</label>
                                       </div>    
                                     </div>
                                     <div class="col-12 mt-4" id="vincula">
                                       <label class="control-label "></label>
-                                      <div class="form-billet form-switch">
-                                        <input class="form-billet-input" onclick="showElement2('#cashbooklist')" type="checkbox" id="cashbook" name="cashbook">
-                                        <label class="form-billet-label" for="flexSwitchbilletDefault">Vinculado à registro?</label>
+                                      <div class="form-check form-switch">
+                                        <input class="form-check-input" onclick="showElement2('#cashbooklist')" type="checkbox" id="cashbook" name="cashbook">
+                                        <label class="form-check-label" for="flexSwitchCheckDefault">Vinculado à registro?</label>
                                       </div>    
                                     </div>
                                     <div class="col-md-12 mt-4 form-group" style="display:none;" id="cashbooklist">
@@ -156,10 +148,10 @@
                             </div>
                             <div class="modal-footer">
                               <button type="button"  id="salvar" class="btn btn-info waves-effect waves-light " 
-                                onclick="storeBillet()" >Salvar
+                                onclick="storeCheck()" >Salvar
                               </button>
                               <button type="button"  id="editar" class="btn btn-info waves-effect waves-light " 
-                                onclick="editBilletStore()" >Editar
+                                onclick="editCheckStore()" >Editar
                               </button>
                               <button type="button" class="btn btn-secondary waves-effect"
                                 data-bs-dismiss="modal" onclick="$('#add-new-event').hide()" id="close-button2">Cancelar
@@ -171,31 +163,6 @@
                     </div>
                   </div>
                 <!-- END MODAL -->
-
-          <!-- Modal barcode user -->
-<div id="barCode" class="modal fade" tabindex="-1"
-    aria-labelledby="info-header-modalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <input type="hidden" id="modal-delete-user-id_user">
-            <div class="modal-header modal-colored-header bg-info text-white">
-                <h4 class="modal-title" id="info-header-modalLabel">Código de Barras
-                </h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <img id="barcodeimg" style="width: 100%" src=''>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn text-secondary btn-light-secondary"
-                    data-bs-dismiss="modal">VOLTAR</button>
-            </div>
-        </div>
-        <!-- /.modal-content -->
-    </div>
-    <!-- /.modal-dialog -->
-</div>
-<!-- /.modal -->     
 
 @endsection 
 @push('scripts')
@@ -358,14 +325,13 @@ function storebillet(){
       data : {
           '_token': "{{csrf_token()}}",
           'billet_number' : $('#billet_number').val(),
+          'billet_payer' : $('#billet_payer').val(),
+          'billet_recipient' : $('#billet_recipient').val(),
           'cashbook_type' : $("[name='cashbook_type']:checked").val(),
           'cashbook' : $("[name='cashbook']:checked").val(),
           'id_cashbook' : $("#id_cashbook").val(),
           'billet_maxdate' : $('#billet_maxdate').val(),
           'billet_value' : $('#billet_value').val(),
-          'billet_crossed' : $("[name='billet_crossed']:checked").val(),
-          'billet_nominal' : $("[name='billet_nominal']:checked").val(),
-          'billet_person_name' : $('#billet_person_name').val(),
           'billet_status' : $("[name='billet_status']:checked").val(),
       },
       beforeSend : function(){
@@ -403,6 +369,8 @@ function editBillet(id){
 
       $('#billet_number').val(data.billet_number)
       $('#id_billet').val(data.id_billet)
+      $('#billet_recipient').val(data.billet_recipient)
+      $('#billet_payer').val(data.billet_payer)
       $('#billet_value').val(data.billet_value)
       $('#billet_maxdate').val(data.billet_maxdate.substr(0,10))
       $('#tipo').hide();
@@ -412,17 +380,6 @@ function editBillet(id){
 
       }
 
-      if(data.billet_nominal == 1){
-
-        $('#billet_nominal').click() 
-
-        $('#billet_person_name').val(data.billet_person_name)
-      }
-      if(data.billet_crossed == 1){
-
-        $('#billet_crossed').click() 
-
-      }
       $('#vincula').hide()
   
   })
@@ -441,9 +398,8 @@ function editBilletStore(){
           'billet_number' : $('#billet_number').val(),
           'billet_maxdate' : $('#billet_maxdate').val(),
           'billet_value' : $('#billet_value').val(),
-          'billet_crossed' : $("[name='billet_crossed']:checked").val(),
-          'billet_nominal' : $("[name='billet_nominal']:checked").val(),
-          'billet_person_name' : $('#billet_person_name').val(),
+          'billet_payer' : $('#billet_payer').val(),
+          'billet_recipient' : $('#billet_recipient').val(),
       },
       beforeSend : function(){
           // chamar loading.
@@ -466,39 +422,29 @@ $("#close-button").on("click",function(){
   $("#editar").hide();
   $('#billet_number').val("")
   $('#billet_value').val("")
+  $('#billet_payer').val("")
+  $('#billet_recipient').val("")
   $('#billet_maxdate').val("")
   $('#tipo').show();
-  if($('#billet_nominal').is(':checked') == true){
-
-    $('#billet_nominal').click();
-
-  }
+  
   
   $('#billet_status').prop("checked", false);
-  $('#billet_nominal').prop("checked", false);
-  $('#billet_person_name').val("")
   $('#id_billet').val("")
-  $('#billet_crossed').prop("checked", false);
   $('#vincula').show()
 })
 $("#close-button2").on("click",function(){
-  $("#salvar").show();
+ $("#salvar").show();
   $("#editar").hide();
   $('#billet_number').val("")
   $('#billet_value').val("")
+  $('#billet_payer').val("")
+  $('#billet_recipient').val("")
   $('#billet_maxdate').val("")
   $('#tipo').show();
-  if($('#billet_nominal').is(':checked') == true){
-
-    $('#billet_nominal').click();
-
-  }
+  
   
   $('#billet_status').prop("checked", false);
-  $('#billet_nominal').prop("checked", false);
-  $('#billet_person_name').val("")
   $('#id_billet').val("")
-  $('#billet_crossed').prop("checked", false);
   $('#vincula').show()
 })
 
