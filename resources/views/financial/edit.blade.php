@@ -482,6 +482,12 @@
               processing: true,
               //serverSide: true,
               autoWidth: true,
+              columnDefs: [
+                { responsivePriority: 1, targets: 1 },
+                { responsivePriority: 2, targets: -1 }
+              ],
+
+              responsive: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",
@@ -518,7 +524,7 @@
                   }},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="javascript:void(0)" onclick="openModalDeletePayment('+data.id_cashbook_register+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeletePayment('+data.id_cashbook_register+')" class="text-danger delete ">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

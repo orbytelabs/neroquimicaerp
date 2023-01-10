@@ -206,6 +206,7 @@
 <script>
 $(function(){
     listChecks();
+    $('#editar').hide();
 });
 
 function listChecks(){
@@ -269,7 +270,7 @@ function listChecks(){
                       +'<a href="#" onclick="editCheck('+data.id_check+')" class="text-primary edit">'
                         +'<i class="mdi mdi-eye"></i>'
                       +'</a>'
-                      +'<a href="javascript:void(0)" onclick="openModalDeleteCheck('+data.id_check+')" class="text-danger delete ms-2">'
+                      +'<a href="javascript:void(0)" onclick="openModalDeleteCheck('+data.id_check+')" class="text-danger delete ">'
                         +'<i class="mdi mdi-delete"></i>'
                       +'</a>'
                     +'</div>';

@@ -96,7 +96,7 @@
                                     </div>
                                     <div class="col-12 mt-4">
                                         <label class="control-label">Valor</label>
-                                        <input class="form-control form-white"  type="text" id="billet_value"  />
+                                        <input class="form-control form-white"  type="number" step="0.01" id="billet_value"  />
                                     </div>
 
                                     <div class="col-12 mt-4">
@@ -109,16 +109,21 @@
                                         <input class="form-control form-white"  type="text" id="billet_payer"  />
                                     </div>
 
+                                    <div class="col-12 mt-4">
+                                        <label class="control-label">Código de barras</label>
+                                        <input class="form-control form-white"  type="number" id="billet_number_barcode"  />
+                                    </div>
+
                                     <div class="col-12 mt-4"  id="tipo">
                                         <label class="control-label col-12 ">Tipo</label>
                                         <div class="form-check-inline">
-                                          <input class="form-check-input" type="radio" onclick="loadCashbooks()" name="billet_type" id="billet_type_r" value="0">
+                                          <input class="form-check-input" type="radio" onclick="loadCashbooks()" name="cashbook_type" id="cashbook_type_r" value="0">
                                           <label class="form-check-label" for="flexRadioDefault2">
                                               Receita
                                           </label>
                                         </div>
                                         <div class="form-check-inline">
-                                          <input class="form-check-input" type="radio" onclick="loadCashbooks()" name="billet_type" id="billet_type_d" value="1">
+                                          <input class="form-check-input" type="radio" onclick="loadCashbooks()" name="cashbook_type" id="cashbook_type_d" value="1">
                                           <label class="form-check-label" for="flexRadioDefault2">
                                               Despesa
                                           </label>
@@ -148,10 +153,10 @@
                             </div>
                             <div class="modal-footer">
                               <button type="button"  id="salvar" class="btn btn-info waves-effect waves-light " 
-                                onclick="storeCheck()" >Salvar
+                                onclick="storebillet()" >Salvar
                               </button>
                               <button type="button"  id="editar" class="btn btn-info waves-effect waves-light " 
-                                onclick="editCheckStore()" >Editar
+                                onclick="editBilletStore()" >Editar
                               </button>
                               <button type="button" class="btn btn-secondary waves-effect"
                                 data-bs-dismiss="modal" onclick="$('#add-new-event').hide()" id="close-button2">Cancelar
@@ -163,6 +168,31 @@
                     </div>
                   </div>
                 <!-- END MODAL -->
+
+                 <!-- Modal barcode user -->
+<div id="barCode" class="modal fade" tabindex="-1"
+    aria-labelledby="info-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-delete-user-id_user">
+            <div class="modal-header modal-colored-header bg-info text-white">
+                <h4 class="modal-title" id="info-header-modalLabel">Código de Barras
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <img id="barcodeimg" style="width: 100%" src=''>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->   
 
 @endsection 
 @push('scripts')
@@ -195,6 +225,7 @@
 <script>
 $(function(){
     listbillets();
+    $('#editar').hide();
 });
 
 function listbillets(){
@@ -307,7 +338,7 @@ function loadCashbooks(){
     processResults: function (data) {
         return {
             results: $.map(data, function(obj) {
-              if(obj.type == $("[name='cashbook_type']:billeted").val()){
+              if(obj.type == $("[name='cashbook_type']:checked").val()){
                 return { id: obj.id, text: obj.description +' ( '+obj.name+' )' };
               }
             })
@@ -327,6 +358,7 @@ function storebillet(){
           'billet_number' : $('#billet_number').val(),
           'billet_payer' : $('#billet_payer').val(),
           'billet_recipient' : $('#billet_recipient').val(),
+          'billet_number_barcode' : $('#billet_number_barcode').val(),
           'cashbook_type' : $("[name='cashbook_type']:checked").val(),
           'cashbook' : $("[name='cashbook']:checked").val(),
           'id_cashbook' : $("#id_cashbook").val(),
@@ -370,6 +402,7 @@ function editBillet(id){
       $('#billet_number').val(data.billet_number)
       $('#id_billet').val(data.id_billet)
       $('#billet_recipient').val(data.billet_recipient)
+      $('#billet_number_barcode').val(data.billet_number_barcode)
       $('#billet_payer').val(data.billet_payer)
       $('#billet_value').val(data.billet_value)
       $('#billet_maxdate').val(data.billet_maxdate.substr(0,10))
@@ -397,6 +430,7 @@ function editBilletStore(){
           '_token': "{{csrf_token()}}",
           'billet_number' : $('#billet_number').val(),
           'billet_maxdate' : $('#billet_maxdate').val(),
+          'billet_number_barcode' : $('#billet_number_barcode').val(),
           'billet_value' : $('#billet_value').val(),
           'billet_payer' : $('#billet_payer').val(),
           'billet_recipient' : $('#billet_recipient').val(),

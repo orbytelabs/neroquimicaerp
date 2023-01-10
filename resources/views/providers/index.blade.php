@@ -23,7 +23,7 @@
           </div>
         </div>
         <div>
-            <table id="list-providers" class="table table-responsible table-striped table-bordered nowrap display">
+            <table id="list-providers" class="table table-responsive table-striped table-bordered nowrap display">
                 <thead>
                   <tr>
                     <th>#</th>
@@ -117,6 +117,12 @@
               processing: true,
               //serverSide: true,
               autoWidth: true,
+              columnDefs: [
+                { responsivePriority: 1, targets: 1 },
+                { responsivePriority: 2, targets: -1 }
+              ],
+
+              responsive: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",
@@ -154,7 +160,7 @@
                               +'<a href="providers/'+data.id_provider+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteProvider('+data.id_provider+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteProvider('+data.id_provider+')" class="text-danger delete ">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

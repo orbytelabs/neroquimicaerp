@@ -34,7 +34,7 @@
                               <th class="col-md-6">Estoque</th>
                               <th class="col-md-6">Acesso</th>
                               <th>
-                                  <a href="javascript:void(0)" onclick="newStockUserAccess();" class="btn btn-sm btn-outline-secondary delete ms-2">
+                                  <a href="javascript:void(0)" onclick="newStockUserAccess();" class="btn btn-sm btn-outline-secondary delete ">
                                       <i class="mdi mdi-plus"></i>
                                   </a>
                               </th>

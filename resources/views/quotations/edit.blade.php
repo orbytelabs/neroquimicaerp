@@ -361,7 +361,7 @@
                                                                     <a href="javascript:void(0);" onclick="editProduct({{$data['id_quotation_product']}})" class="text-primary edit">
                                                                         <i class="mdi mdi-eye"></i>
                                                                     </a>
-                                                                    <a href="javascript:void(0);" onclick="openModalDeleteProduct({{$data['id_quotation_product']}})" class="text-danger delete ms-2">
+                                                                    <a href="javascript:void(0);" onclick="openModalDeleteProduct({{$data['id_quotation_product']}})" class="text-danger delete ">
                                                                         <i class="mdi mdi-delete"></i>
                                                                     </a>
                                                                 </div>
@@ -1056,7 +1056,7 @@
                             +'<a href="javascript:void(0);" onclick="editProduct('+value['id_quotation_product']+')" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                             +'</a>'
-                            +'<a href="javascript:void(0);" onclick="openModalDeleteProduct('+value['id_quotation_product']+')" class="text-danger delete ms-2">'
+                            +'<a href="javascript:void(0);" onclick="openModalDeleteProduct('+value['id_quotation_product']+')" class="text-danger delete ">'
                                 +'<i class="mdi mdi-delete"></i>'
                             +'</a>'
                         +'</div>'

@@ -300,7 +300,7 @@
                           <th class="col-md-6">Estado</th>
                           <th class="col-md-6">Aliquota</th>
                           <th>
-                            <a href="javascript:void(0)" onclick="newProductTax();" class="btn btn-sm btn-outline-secondary delete ms-2">
+                            <a href="javascript:void(0)" onclick="newProductTax();" class="btn btn-sm btn-outline-secondary delete ">
                               <i class="mdi mdi-plus"></i>
                             </a>
                           </th>

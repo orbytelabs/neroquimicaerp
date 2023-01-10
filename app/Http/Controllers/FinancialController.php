@@ -421,27 +421,56 @@ class FinancialController extends Controller
         return Billets::find($id);
     }
 
-    public function editBilletsStore(Request $request,$id){
+    public function editBilletStore(Request $request,$id){
         $input = $request->all();
 
         $billet = Billets::find($id);
         $billet->billet_number = $input['billet_number'];
         $billet->billet_maxdate = $input['billet_maxdate'];
         $billet->billet_value = $input['billet_value'];
+        $billet->billet_payer = $input['billet_payer'];
+        $billet->billet_number_barcode = $input['billet_number_barcode'];
+        $billet->billet_recipient = $input['billet_recipient'];
         
-        if(isset($input['check_crossed'])){
-            $check->check_crossed = 1;
-        }else{
-            $check->check_crossed = 0;
-        }
-        if(isset($input['check_nominal'])){
-            $check->check_nominal = 1;
-            $check->check_person_name = $input['check_person_name'];
-        }else{
-            $check->check_nominal = 0;
-            $check->check_person_name = "";
+        $billet->save();
+    }
+
+    public function StoreBillet(Request $request){
+        $input = $request->all();
+        dd($input);
+        $billet = [
+            'billet_number' => $input['billet_number'],
+            'billet_value' => $input['billet_value'],
+            'billet_payer' => $input['billet_payer'],
+            'billet_recipient' => $input['billet_recipient'],
+            'billet_number_barcode' => $input['billet_number_barcode'],
+            'billet_maxdate' => $input['billet_maxdate'],
+            'billet_status' =>  0,
+            'id_cashbook' => $input['id_cashbook']
+        ];
+        
+        if(isset($input['billet_status'])){
+            $billet['billet_status'] =  1;
         }
 
-        $check->save();
+        if(!isset($input['id_cashbook'])){
+            $cashbook = [
+                'cashbook_title' => ($input['cashbook_type'] == 0)? 'R$ '. $input['billet_value']. ' BOLETO MANUAL': '-R$ '. $input['billet_value']. ' BOLETO MANUAL',
+                'cashbook_description' => 'Movimentação do Boleto número: '.$input['billet_number'],
+                'cashbook_type' => $input['cashbook_type'],
+                'cashbook_date' => $input['billet_maxdate'],
+                'cashbook_value' => $input['billet_value'],
+                'cashbook_recurrence' => 0,
+                'cashbook_recurrencetime' => null,
+                'cashbook_paymentinfo' => 0,
+                'cashbook_paymentinfotype' => null,
+                'cashbook_pixkey' => null,
+                'cashbook_pibank' => null,
+            ];
+            $cashbookNew = Cashbooks::create($cashbook);
+            $billet['id_cashbook'] = $cashbookNew->id_cashbook;
+        }
+        billets::create($billet);
+        
     }
 }

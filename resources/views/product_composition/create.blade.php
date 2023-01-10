@@ -38,7 +38,7 @@
                                     <th>Qtd</th>
                                     <th>UN</th>
                                     <th>
-                                        <a href="#" onclick="addComposition();" class="btn btn-sm btn-outline-secondary delete ms-2">
+                                        <a href="#" onclick="addComposition();" class="btn btn-sm btn-outline-secondary delete ">
                                             <i class="mdi mdi-plus"></i>
                                         </a>
                                     </th>
@@ -175,7 +175,7 @@
                         +'<input id="product_unity-'+count+'" disabled type="text" class="form-control" value="'+value['product_unit']+'">'
                     +'</td>'
                     +'<td class="col-md-1">'
-                        +'<a href="javascript:void(0)" onclick="deleteComposition('+count+')" style="font-size: 21px;" class="text-danger delete ms-2">'
+                        +'<a href="javascript:void(0)" onclick="deleteComposition('+count+')" style="font-size: 21px;" class="text-danger delete ">'
                             +'<i class="mdi mdi-delete"></i>'
                         +'</a>'
                     +'</td>'
@@ -242,7 +242,7 @@
                         +'<input id="product_unity-'+count+'" disabled type="text" class="form-control" value="">'
                     +'</td>'
                     +'<td class="col-md-1">'
-                        +'<a href="javascript:void(0)" onclick="deleteComposition('+count+')" style="font-size: 21px;" class="text-danger delete ms-2">'
+                        +'<a href="javascript:void(0)" onclick="deleteComposition('+count+')" style="font-size: 21px;" class="text-danger delete ">'
                             +'<i class="mdi mdi-delete"></i>'
                         +'</a>'
                     +'</td>'

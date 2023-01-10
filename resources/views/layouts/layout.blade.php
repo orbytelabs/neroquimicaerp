@@ -752,5 +752,7 @@
         <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
         <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
         <script src="{{url('/js/notification-toast.js')}}"></script>
+        <script src="https://cdn.datatables.net/rowreorder/1.3.1/js/dataTables.rowReorder.min.js"></script>
+        <script src="https://cdn.datatables.net/responsive/2.4.0/js/dataTables.responsive.min.js"></script>
     </body>
 </html>

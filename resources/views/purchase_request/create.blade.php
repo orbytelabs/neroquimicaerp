@@ -74,7 +74,7 @@
                               <th class="col-md-5">Quantidade</th>
                               <th class="col-md-1">UN</th>
                               <th>
-                                  <a href="javascript:void(0)" onclick="newProduct();"  class="btn btn-sm btn-outline-secondary delete ms-2">
+                                  <a href="javascript:void(0)" onclick="newProduct();"  class="btn btn-sm btn-outline-secondary delete ">
                                       <i class="mdi mdi-plus"></i>
                                   </a>
                               </th>

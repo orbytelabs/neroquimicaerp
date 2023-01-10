@@ -193,7 +193,7 @@
                                         <input type="text" name="date[{{$index}}]" class="form-control date-mask" value="{{$payment['date']}}">
                                     </div>
                                     <div class="col-md-1" style="font-size: 22px; padding-top: 28px;">
-                                        <a onclick="deletePayment({{$index}})" class="text-danger delete ms-2">
+                                        <a onclick="deletePayment({{$index}})" class="text-danger delete ">
                                             <i class="mdi mdi-delete" style="cursor:pointer"></i>
                                         </a>
                                     </div>
@@ -234,7 +234,7 @@
                                         <input type="text" name="date[{{$index}}]" class="form-control date-mask" value="{{$payment['date']}}">
                                     </div>
                                     <div class="col-md-1" style="font-size: 22px; padding-top: 28px;">
-                                        <a onclick="deletePayment({{$index}})" class="text-danger delete ms-2">
+                                        <a onclick="deletePayment({{$index}})" class="text-danger delete ">
                                             <i class="mdi mdi-delete" style="cursor:pointer"></i>
                                         </a>
                                     </div>
@@ -262,7 +262,7 @@
                                         <input type="text" name="date[{{$index}}]" class="form-control date-mask" value="{{$payment['date']}}">
                                     </div>
                                     <div class="col-md-1" style="font-size: 22px; padding-top: 28px;">
-                                        <a onclick="deletePayment({{$index}})" class="text-danger delete ms-2">
+                                        <a onclick="deletePayment({{$index}})" class="text-danger delete ">
                                             <i class="mdi mdi-delete" style="cursor:pointer"></i>
                                         </a>
                                     </div>
@@ -501,7 +501,7 @@
                                     +'<input type="text" id="payment_date-'+$count_payments+'" name="date['+$count_payments+']" class="form-control date-mask" value="">'
                                 +'</div>'
                                 +'<div class="col-md-1" style="font-size: 22px; padding-top: 28px;">'
-                                    +'<a onclick="deletePayment('+$count_payments+')" class="text-danger delete ms-2">'
+                                    +'<a onclick="deletePayment('+$count_payments+')" class="text-danger delete ">'
                                         +'<i class="mdi mdi-delete" style="cursor:pointer"></i>'
                                     +'</a>'
                                 +'</div>'
@@ -540,7 +540,7 @@
                                     +'<input type="text" id="payment_date-'+$count_payments+'" name="date['+$count_payments+']" class="form-control date-mask" value="">'
                                 +'</div>'
                                 +'<div class="col-md-1" style="font-size: 22px; padding-top: 28px;">'
-                                    +'<a onclick="deletePayment('+$count_payments+')" class="text-danger delete ms-2">'
+                                    +'<a onclick="deletePayment('+$count_payments+')" class="text-danger delete ">'
                                         +'<i class="mdi mdi-delete" style="cursor:pointer"></i>'
                                     +'</a>'
                                 +'</div>'
@@ -566,7 +566,7 @@
                                     +'<input type="text" id="payment_date-'+$count_payments+'" name="date['+$count_payments+']" class="form-control date-mask" value="">'
                                 +'</div>'
                                 +'<div class="col-md-1" style="font-size: 22px; padding-top: 28px;">'
-                                    +'<a onclick="deletePayment('+$count_payments+')" class="text-danger delete ms-2">'
+                                    +'<a onclick="deletePayment('+$count_payments+')" class="text-danger delete ">'
                                         +'<i class="mdi mdi-delete" style="cursor:pointer"></i>'
                                     +'</a>'
                                 +'</div>'

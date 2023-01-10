@@ -203,7 +203,7 @@
                     +'<div class="row">'
                         +'<input id="id_provider-'+count_provider+'" type="hidden" name="id_provider[]" value="'+$id_provider+'">'
                         +'<h4>Fornecedor: '+$provider_name
-                            +'<a href="javascript:void(0)" onclick="openModalDeleteProvider('+count_provider+')" class="text-danger delete ms-2">'
+                            +'<a href="javascript:void(0)" onclick="openModalDeleteProvider('+count_provider+')" class="text-danger delete ">'
                                 +'<i style="font-size: 21px;" class="mdi mdi-delete"></i>'
                             +'</a>'
                         +'</h4>'

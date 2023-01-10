@@ -152,7 +152,7 @@
                                             <th>Qtd</th>
                                             <th>UN</th>
                                             <th>
-                                                <a href="javascript:void(0)" onclick="addProduct({{$data['id_product']}}, {{$index}});" class="btn btn-sm btn-outline-secondary delete ms-2">
+                                                <a href="javascript:void(0)" onclick="addProduct({{$data['id_product']}}, {{$index}});" class="btn btn-sm btn-outline-secondary delete ">
                                                     <i class="mdi mdi-plus"></i>
                                                 </a>
                                             </th>
@@ -367,7 +367,7 @@
                         +'<input id="product_unity-'+id+'-'+count_products[id]+'" disabled type="text" class="form-control" value="">'
                     +'</td>'
                     +'<td>'
-                        +'<a href="javascript:void(0)" onclick="deleteProduct('+id+', '+count_products[id]+')" style="font-size: 21px;" class="text-danger delete ms-2">'
+                        +'<a href="javascript:void(0)" onclick="deleteProduct('+id+', '+count_products[id]+')" style="font-size: 21px;" class="text-danger delete ">'
                             +'<i class="mdi mdi-delete"></i>'
                         +'</a>'
                     +'</td>'
