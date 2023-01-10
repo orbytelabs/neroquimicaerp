@@ -16,162 +16,477 @@
         <div class="d-flex no-block align-items-center mb-4">
           <h4 class="card-title">Emitir Nota Fiscal Eletrônica</h4>
         </div>
+        <div class="d-flex no-block align-items-center mb-4">
+          <h5 class="card-title">Cabeçalho da nota</h5>
+        </div>
+
+        {{-- Cabeçalho da nota --}}
         <div class="row">
             <form autocomplete="off" class="mt-4" novalidate id="form-generate_nf">
                 @csrf
-                <div class="row">
-                    <div class="col mb-2-md-2">
-                        <label>ID NFe</label>
-                        <input id="id" type="text" class="form-control" value="NQNF-{{substr(strtoupper(md5(date('d/m/Y h:i:s'))),0,5)}}">
-                    </div>
-                    <div class="col-md-3 mb-2">
-                        <label>Ambiente de emissão</label>
-                        <input id="ambienteEmissao" type="text" class="form-control" value="NQNF-{{substr(strtoupper(md5(date('d/m/Y h:i:s'))),0,5)}}">
-                    </div>
-
-                    <div class="col-md-3 mb-2">
-                        <label>Ambiente de emissão</label>
-                        <input id="naturezaOperacao" type="text" class="form-control" value="NQNF-{{substr(strtoupper(md5(date('d/m/Y h:i:s'))),0,5)}}">
-                    </div>
-
-                    <div class="col-md-4 mb-2">
-                        <label>Cliente</label>
-                        <input id="client_name"  type="text" class="form-control" value="{{$sale->client_name}}">
-                    </div>
-
-                    <div class="col-md-3 mb-2">
-                        <label>CNPJ</label>
-                        <input id="client_cnpj" disabled type="text" class="form-control" value="{{$sale->client_cnpj}}">
-                    </div>
-
-                    <div class="col-md-3 mb-2">
-                        <label>Telefone</label>
-                        <input name="client_contact_phone" type="hidden" class="form-control" value="{{$sale->client_contact_phone}}">
-                        <input id="client_contact_phone" disabled type="text" class="form-control" value="{{$sale->client_contact_phone}}">
-                    </div>
-
-                    <div class="col-md-6 mb-2">
-                        <label>Endereço</label>
-                        <input id="client_contact_address" disabled type="text" class="form-control" value="{{$sale->client_address_street.', '.$sale->client_address_number.' - '.$sale->client_address_district.' - '.$sale->client_address_state}}">
-                    </div>
-
-                    <div class="col-md-4 mb-2">
-                        <label>Condição de pagamento</label>
-                        <input id="sale_payment_terms" name="sale_payment_terms" type="text" value="{{$sale->sale_payment_terms}}" required data-validation-required-message="Esse campo é obrigatório" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
-                    </div>
-
-                    <div class="col-md-3 mb-2">
-                        <label>Forma de entrega<span class="text-danger"></span></label>
-                        <select id="sale_delivery_method" name="sale_delivery_method" required data-validation-required-message="Esse campo é obrigatório" class="form-control select2" required data-validation-required-message="Esse campo é obrigatório">
-                            <option {{$sale->sale_delivery_method == 1 ? 'selected' : ''}} value="1"> Frete FOP</option>
-                            <option {{$sale->sale_delivery_method == 2 ? 'selected' : ''}} value="2">Frete CIF</option>
-                        </select>
-                    </div>
-
-                    <div class="col-md-4 mb-2">
-                        <label>Prazo de entrega</label>
-                        <input id="sale_delivery_time" name="sale_delivery_time" type="number" value="{{$sale->sale_delivery_time}}" required data-validation-required-message="Esse campo é obrigatório" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
-                    </div>
-
-                    <div class="col-md-4 mb-2">
-                        <label>Volume</label>
-                        <input id="volume" name="volume" type="number" value="1" required data-validation-required-message="Esse campo é obrigatório" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
-                    </div>
-
-                    <div class="col-md-4 mb-2">
-                        <label>Peso Bruto (KG)</label>
-                        <input id="weight" name="weight" type="number" value="" required data-validation-required-message="Esse campo é obrigatório" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
-                    </div>
-
-                    <div class="col-md-4 mb-2">
-                        <label>Peso Liquído (KG)</label>
-                        <input id="liquid_weight" name="liquid_weight" type="number" value="" required data-validation-required-message="Esse campo é obrigatório" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
-                    </div>
 
 
-                    <div class="col-md-4 mb-2">
-                        <label>Chave NF-e (Para devolução)</label>
-                        <input id="nfe_key" name="nfe_key" type="text" value="" placeholder="Preencher somente em caso de devolução" required data-validation-required-message="Esse campo é obrigatório" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
-                    </div>
-
-                    <div class="col-md-4 mb-2">
-                        <label>Outras Despesas</label>
-                        <input id="expenses" name="expenses" type="number" value="" required data-validation-required-message="Esse campo é obrigatório" class="form-control" required data-validation-required-message="Esse campo é obrigatório">
-                    </div>
+                <div class="mb-3 row">
+                    <div class="col-md-3 form-group">
+                      <label>ID NFe: <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
                 </div>
 
-                <div class="row mt-3">
-                    <div class="col-md-12 mb-2">
+                <div class="col-md-3 mb-2">
+
+                      <label>Ambiente de emissão: <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                </div>
+
+                <div class="col-md-3 mb-2">
+
+                      <label>natureza da operação: <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                </div>
+
+                <div class="col-md-3 mb-2">
+
+                      <label>tipo da operação: <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <select class="form-select" aria-label="Default select example">
+                            <option selected>selecione a operação</option>
+                            <option value="1">Saida</option>
+                            <option value="2">Entrada</option>
+                        </select>
+                        <br />
+                        {{-- <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"
+                        /> --}}
+                      </div>
+                </div>
+
+                <div class="col-md-3 mb-2">
+
+                      <label>Finalidade: <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <select class="form-select" aria-label="Default select example">
+                            <option selected>selecione a finalidade</option>
+                            <option value="1">Venda</option>
+                            <option value="2">Compra</option>
+                        </select>
+                        <br />
+                      </div>
+                </div>
+
+                <div class="col-md-3 mb-2">
+
+                      <label>Condição de pagamento: <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
+                </div>
+
+                <div class="col-md-3 mb-2">
+
+                      <label>Método de pagamento: <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <select class="form-select" aria-label="Default select example">
+                            <option selected>Selecione o método</option>
+                            <option value="1">Dinheiro</option>
+                            <option value="2">Boleto</option>
+                            <option value="3">PIX</option>
+                            <option value="4">Cheque</option>
+                        </select>
+                        <br />
+                      </div>
+                </div>
+
+
+
+
+                <hr><br />
+
+
+            {{-- Dados do transporte da nota fiscal --}}
+            <div class="d-flex no-block align-items-center">
+            <h1 class="card-title">Dados do transporte</h1>
+            </div>
+
+
+
+            {{-- Check boxs  --}}
+                 <div class="col-12 mt-1">
+                        <label class="control-label "></label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" onclick="showElement('#check_person')" type="checkbox" id="check_nominal" name="check_nominal" value="1">
+                            <label class="form-check-label" for="flexSwitchCheckDefault">A nero vai enviar?</label>
+                        </div>
+                        <br />
+                <div class="col-md-3 mb-2">
+                        <label>Modalidade do frete: <span class="text-danger">*</span></label>
+                        <div class="controls">
+                        <select class="form-select" aria-label="Default select example">
+                            <option selected>selecione o tipo</option>
+                            <option value="1">Por conta do emitinte</option>
+                            <option value="2">Por conta do destinatário</option>
+                        </select>
+                        <br />
+                        </div>
+                </div>
+            </div>
+
+
+            {{-- <div class="col-md-3 mb-2">
+                <label>Tipo de personalidade: <span class="text-danger">*</span></label>
+                <div class="controls">
+                        <select class="form-select" aria-label="Default select example">
+                            <option selected>selecione a natureza</option>
+                            <option value="1">Pessoa Jurídica</option>
+                            <option value="2">Pessoa Física</option>
+                        </select>
+                        <br />
+                      </div>
+            </div> --}}
+
+
+            {{-- Dados transportadora --}}
+
+
+
+            <div class="col-md-3 mb-2">
+                <label>CNPJ: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Inscrição Estadual: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" disabled type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Nome: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" disabled type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Endereço completo: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" disabled type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+
+            <div class="col-md-3 mb-2">
+                <label>UF: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" disabled type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Cidade: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" disabled type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Placa Veículo: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>UF Veículo: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div><br />
+            </div>
+
+            <div class="d-flex no-block align-items-center">
+            <p class="card-title">Dados do endereço de entrega</p>
+            </div>
+
+            {{-- Dados endereço de entrega --}}
+
+
+            {{-- Check boxs  --}}
+                 <div class="col-12 mt-1">
+                        <label class="control-label "></label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" onclick="showElement('#check_person')" type="checkbox" id="check_nominal" name="check_nominal" value="1">
+                            <label class="form-check-label" for="flexSwitchCheckDefault">O mesmo do cliente?</label>
+                        </div>
+                        <br /><br />
+                 </div>
+
+
+
+            <div class="col-md-3 mb-2">
+                <label>pais: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>UF: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Cidade: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Logradouro: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Número: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Complemento: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>bairro: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>CEP: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+            <hr>
+
+        <div class="d-flex no-block align-items-center mb-4">
+            <h5 class="card-title">Volume</h5>
+        </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Quantidade: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Espécie: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Marca: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Numeração: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Peso Bruto: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Peso Líquido: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+            <hr>
+
+        <div class="d-flex no-block align-items-center mb-4">
+            <h5 class="card-title">Dados do Cliente</h5>
+        </div>
+
+            <div class="col-md-3 mb-2">
+                <label>CNPJ: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Inscrição Estadual: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Nome: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>E-mail: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+
+            <div class="col-md-3 mb-2">
+                <label>Telefone: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Pais: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>UF: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Cidade: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Logradouro: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Número: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Complemento: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>Bairro: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-2">
+                <label>CEP: <span class="text-danger">*</span></label>
+                <div class="controls">
+                    <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                </div>
+            </div>
+            <hr>
+            <div class="d-flex no-block align-items-center mb-4">
+                <h5 class="card-title">Informações Adicionais:</h5>
+            </div>
+            <div class="col-md-12 mb-2">
+                <textarea autocomplete="off" rows="5" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"></textarea>
+            </div>
+            <hr>
+
+        <div class="d-flex no-block align-items-center mb-4">
+            <h5 class="card-title">Itens</h5>
+        </div>
+
+            <div class="col-md-12 mb-2">
                         <table class="table table-striped table-bordered no-wrap">
                             <thead>
                                 <tr>
-                                    <th>Produto</th>
-                                    <th>Lote</th>
-                                    <th>NCM</th>
-                                    <th>CFOP</th>
-                                    <th>CEST</th>
-                                    <th>CST</th>
-                                    <th>Valor</th>
+                                    <th>Código</th>
+                                    <th>Descrição</th>
+                                    <th>UN</th>
                                     <th>Quantidade</th>
-                                    <th>Montante</th>
+                                    <th>Valor Unitário</th>
+                                    <th>Valor Total</th>
+                                    <th>
+                                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-secondary delete ms-2">
+                                            <i class="mdi mdi-plus"></i>
+                                        </a>
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody id="table-body">
-                                @foreach($products as $index => $data)
                                     <tr>
-                                        <td>
-                                            <input type="hidden" name="id_product[]" value="{{$data['id_product']}}">
-                                            <label>{{$data['product_name']}}</label>
-                                        </td>
-                                        <td>
-                                            <label>{{$data['product_batch_name']}}</label>
-                                        </td>
-                                        <td>
-                                            <label>{{$data['product_ncm']}}</label>
-                                        </td>
-                                        <td>
-                                            <input class="form-control" type="text" name="product_cfop[]" value="{{$data['sale_product_cfop']}}">
-                                        </td>
-                                        <td>
-                                            <input class="form-control" type="text" name="product_cest[]" value="{{$data['sale_product_cest']}}">
-                                        </td>
-                                        <td>
-                                            <input class="form-control" type="text" name="product_cst[]" value="">
-                                        </td>
-                                        <td>
-                                            <label>{{$data['sale_product_sale_price']}}</label>
-                                        </td>
-                                        <td>
-                                            <label>{{$data['sale_product_quantity']}}</label>
-                                        </td>
-                                        <td>
-                                            <label>{{$data['sale_product_sale_price'] * $data['sale_product_quantity']}}</label>
-                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
                                     </tr>
-                                @endforeach
                             </tbody>
                         </table>
                     </div>
-                </div>
 
-                <div class="row mt-2">
-                    <div class="col-md-12">
-                        <label>Descrição</label>
-                        <textarea class="form-control" name="description"></textarea>
-                    </div>
-                </div>
-                
-                <div class="text-xs-right mt-4">
-                    <a href="{{route('sales.index')}}">
-                        <button type="button" class="btn btn-secondary rounded-pill px-4">
-                            Voltar
-                        </button>
-                    </a>
-                    <a href="{{route('sales.mirrorNF', $sale->id_sale)}}" target="_blank" class="btn btn-info rounded-pill px-4">Ver espelho da NF</a>
-                    <button type="submit" id="generateNF" class="btn btn-info rounded-pill px-4">Gerar NF</button>
-                </div>
-            </form>
-        </div>
+
+                <hr>
+                {{-- Check boxs  --}}
+                 <div class="col-12">
+                        <label class="control-label "></label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" onclick="showElement('#check_person')" type="checkbox" id="check_nominal" name="check_nominal" value="1">
+                            <label class="form-check-label" for="flexSwitchCheckDefault">Enviar nfe por e-mail?</label>
+                        </div>
+                        <label class="control-label "></label>
+                 </div>
       </div>
     </div>
   </div>
@@ -225,24 +540,6 @@
         $(".select2").select2();
     })
 
-    function generateNF(){
-        $.ajax({
-            url : "{{route('sales.generateNF', $sale->id_sale)}}",
-            type : 'post',
-            data : $("#form-generate_nf").serialize(),
-        })
-        .done(function(msg){
-            // chamar função de acerto.
-            successmsg("NF criada com sucesso!!!");
-            setTimeout(() => {
-                window.location.replace("{{route('sales.index')}}")
-            }, 1500);
-        })
-        .fail(function(jqXHR, textStatus, msg){
-            // chamar função de erro
-            errormsg();
-        });
-    }
 
 </script>
 
