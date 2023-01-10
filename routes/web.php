@@ -540,4 +540,11 @@ Route::group(["middleware" => "auth"], function () {
         Route::post("/store/{id}",                                                      ["as" => "cashbook_register.store","uses" => "CashbookRegisterController@store", 'middleware'   =>  ['hasPermission']]);
         Route::delete("/{id}/destroy",                                                  ["as" => "cashbook_register.destroy","uses" => "CashbookRegisterController@destroy", 'middleware'   =>  ['hasPermission']]);
     });
+
+    // NF
+    Route::group(["prefix"=> "invoices"], function(){
+        Route::get("/",                                                                 ["as" => "invoices.index","uses" => "InvoicesController@index", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/list",                                                             ["as" => "invoices.list","uses" => "InvoicesController@list"]);
+    });
+        
 });
