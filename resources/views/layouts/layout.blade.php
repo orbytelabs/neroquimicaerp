@@ -48,8 +48,8 @@
             }
 
             .mini-sidebar .light-logo{
-                max-width: 120% !important;
-                margin-left: 0 !important;
+                max-width: 50% !important;
+                margin-left: 25% !important;
             }
 
             .mini-sidebar .expand-logo .light-logo{
