@@ -107,8 +107,9 @@
 
 
 
-
-                <hr><br />
+                <br />
+                <hr>
+                <br />
 
 
             {{-- Dados do transporte da nota fiscal --}}
@@ -288,6 +289,7 @@
                     <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
                 </div>
             </div>
+            <br />
             <hr>
 
         <div class="d-flex no-block align-items-center mb-4">
@@ -335,6 +337,7 @@
                     <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
                 </div>
             </div>
+            <br />
             <hr>
 
         <div class="d-flex no-block align-items-center mb-4">
@@ -432,6 +435,7 @@
                     <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
                 </div>
             </div>
+            <br />
             <hr>
             <div class="d-flex no-block align-items-center mb-4">
                 <h5 class="card-title">Informações Adicionais:</h5>
@@ -439,6 +443,7 @@
             <div class="col-md-12 mb-2">
                 <textarea autocomplete="off" rows="5" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"></textarea>
             </div>
+            <br />
             <hr>
 
         <div class="d-flex no-block align-items-center mb-4">
@@ -456,9 +461,9 @@
                                     <th>Valor Unitário</th>
                                     <th>Valor Total</th>
                                     <th>
-                                         <a href="javascript:void(0)" class="btn btn-sm btn-outline-secondary delete ms-2">
-                                            <i class="mdi mdi-plus"></i>
-                                        </a>
+                                         <button type="button" class="btn btn-light-primary text-primary  btn-lg px-4 fs-4 font-weight-medium" data-bs-toggle="modal" data-bs-target="#primary-header-modal">
+                                                <i class="mdi mdi-plus"></i>
+                                         </button>
                                     </th>
                                 </tr>
                             </thead>
@@ -476,7 +481,7 @@
                         </table>
                     </div>
 
-
+                <br />
                 <hr>
                 {{-- Check boxs  --}}
                  <div class="col-12">
@@ -492,6 +497,135 @@
   </div>
 </div>
 
+{{-- Modal Botão MAIS + --}}
+
+<div id="primary-header-modal" class="modal fade" tabindex="-1" aria-labelledby="primary-header-modalLabel"  aria-modal="true" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header modal-colored-header bg-primary text-white">
+        <h4 class="modal-title" id="primary-header-modalLabel">Modal Heading </h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      {{-- body do modal --}}
+      <div class="modal-body">
+
+        <h5 class="mt-0">Dados do produto</h5>
+        <div class="mb-3 row">
+
+
+        <div class="col-md-3 mb-2">
+                    <label>Código: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>Descrição: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>UN: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>Quantidade: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>Valor unitário: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>Valor Total: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>SKU: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>NCM: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>CEST: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>Frete: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>BC ICMS: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>Alic ICMS: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>BC IPI: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+                    <label>ALIC IPI: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="text" name="" id="" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+
+      </div>
+      </div>
+
+      {{-- Footer do Modal --}}
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fechar</button>
+        <button type="button" class="btn btn-light-primary text-primary font-weight-medium">Adicionar</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
 
 
 @endsection
