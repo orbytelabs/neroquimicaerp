@@ -548,7 +548,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/nfe/sale",                                                         ["as" => "invoices.nfeSale","uses" => "InvoicesController@nfeSale"]);
         Route::get("/nfe/single",                                                       ["as" => "invoices.nfeSingle","uses" => "InvoicesController@nfeSingle"]);
         Route::get("/nfe/importation",                                                  ["as" => "invoices.nfeImportation","uses" => "InvoicesController@nfeImportation"]);
-        Route::get("/nfe/devolution",                                                  ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);
+        Route::get("/nfe/devolution",                                                   ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);
     });
 
 });
