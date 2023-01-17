@@ -137,6 +137,13 @@ class ProvidersController extends Controller
         return view("providers.show", compact("provider"));
     }
 
+    public function show2($provider_id)
+    {
+        $provider = Providers::find($provider_id);
+
+        return $provider;
+    }
+
     public function destroy($provider_id)
     {
         $provider = Providers::find($provider_id);

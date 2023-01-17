@@ -125,6 +125,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/create",                                                       ["as" => "providers.create", "uses" => "ProvidersController@create", 'middleware' => ['hasPermission']]);
         Route::post("/",                                                            ["as" => "providers.store", "uses" => "ProvidersController@store", 'middleware' => ['hasPermission']]);
         Route::get("/{id_provider}/show",                                           ["as" => "providers.show", "uses" => "ProvidersController@show", 'middleware' => ['hasPermission']]);
+        Route::get("/{id_provider}/show2",                                          ["as" => "providers.show2", "uses" => "ProvidersController@show2"]);
         Route::match(["put", "patch"], "/{id_provider}",                            ["as" => "providers.update", "uses" => "ProvidersController@update", 'middleware' => ['hasPermission']]);
         Route::delete("/{id_provider}",                                             ["as" => "providers.delete", "uses" => "ProvidersController@destroy", 'middleware' => ['hasPermission']]);
         Route::get("/{id_provider}/edit",                                           ["as" => "providers.edit", "uses" => "ProvidersController@edit", 'middleware' => ['hasPermission']]);
@@ -185,6 +186,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/getPackingProducts",                                           ["as" => "products.getPackingProducts",    "uses" => "ProductsController@getPackingProducts"]);
         Route::get("/getProductsToProduction",                                      ["as" => "products.getProductsToProduction",    "uses" => "ProductsController@getProductsToProduction"]);
         Route::get("/getProducts",                                                  ["as" => "products.getProducts",    "uses" => "ProductsController@getProducts"]);
+        Route::get("/getProductsService",                                           ["as" => "products.getProductsService",    "uses" => "ProductsController@getProductsService"]);
         Route::get("/getFeedstock",                                                 ["as" => "products.getFeedstock",    "uses" => "ProductsController@getFeedstock"]);
         Route::get("/getProductsToSelling",                                         ["as" => "products.getProductsToSelling",    "uses" => "ProductsController@getProductsToSelling"]);
         Route::get("/{product_id}/getStateTax/{state}",                             ["as" => "products.getStateTax",    "uses" => "ProductsController@getStateTax", 'middleware'    =>  ['hasPermission']]);
@@ -545,10 +547,21 @@ Route::group(["middleware" => "auth"], function () {
     Route::group(["prefix"=> "invoices"], function(){
         Route::get("/",                                                                 ["as" => "invoices.index","uses" => "InvoicesController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list",                                                             ["as" => "invoices.list","uses" => "InvoicesController@list"]);
-        Route::get("/nfe/sale",                                                         ["as" => "invoices.nfeSale","uses" => "InvoicesController@nfeSale"]);
+        Route::get("/nfe/{id}/sale",                                                    ["as" => "invoices.nfeSale","uses" => "InvoicesController@nfeSale"]);
+        Route::post("/nfe/sale/gen",                                                    ["as" => "invoices.nfeSaleGen","uses" => "InvoicesController@genSale"]);
+      
+        
         Route::get("/nfe/single",                                                       ["as" => "invoices.nfeSingle","uses" => "InvoicesController@nfeSingle"]);
+        Route::post("/nfe/single/gen",                                                   ["as" => "invoices.nfeSingleGen","uses" => "InvoicesController@genSingle"]);
+        
+        Route::get("/nfe/service",                                                       ["as" => "invoices.nfeService","uses" => "InvoiceServiceController@index"]);
+        Route::post("/nfe/service/gen",                                                  ["as" => "invoices.nnfeServiceGen","uses" => "InvoiceServiceController@store"]);
+        
         Route::get("/nfe/importation",                                                  ["as" => "invoices.nfeImportation","uses" => "InvoicesController@nfeImportation"]);
+        Route::post("/nfe/importation/gen",                                              ["as" => "invoices.nfeImportation","uses" => "InvoicesController@nfeImportation"]);
+        
         Route::get("/nfe/devolution",                                                   ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);
+        Route::post("/nfe/devolution/gen",                                               ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);
     });
 
 });

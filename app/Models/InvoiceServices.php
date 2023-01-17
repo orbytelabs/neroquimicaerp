@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class InvoiceService extends Model
+class InvoiceServices extends Model
 {
     use HasFactory;
     public $table = 'sys_invoice_service';
@@ -57,25 +57,6 @@ class InvoiceService extends Model
         'invoice_service_brute' => 'float',
         'id_shipping' => 'integer',
         'id_provider' => 'integer',
-
-        'invoice_service_status' => 'string',
-        'invoice_service_cancel_code' => 'string',
-        'invoice_service_correction_code' => 'string',
-        'invoice_service_correction_number' => 'integer',
-        'invoice_service_correction_description' => 'string',
-        'invoice_service_disablement_code' => 'string',
-        'invoice_service_status_desc' => 'string',
-        'invoice_service_pdf' => 'string',
-        'invoice_service_xml' => 'string',
-        'invoice_service_number' => 'string',
-        'invoice_service_serie' => 'string',
-        'invoice_service_access_key' => 'string',
-        'invoice_service_auth_date' => 'datetime',
-        'invoice_service_protocol' => 'string',
-        'invoice_service_cancel_date' => 'datetime',
-        'invoice_service_cst_icms' => 'integer',
-        'invoice_service_cst_ipi' => 'integer',
-        'id_sale' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

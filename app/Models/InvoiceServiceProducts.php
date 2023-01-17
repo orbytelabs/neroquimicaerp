@@ -27,6 +27,7 @@ class InvoiceServiceProducts extends Model
         'invoice_service_product_cst',
         'invoice_service_product_icms',
         'invoice_service_product_ipi',
+        'id_invoice_service',
         'created_at',
         'updated_at',
     ];
@@ -45,6 +46,7 @@ class InvoiceServiceProducts extends Model
         'invoice_service_product_cst' => 'string',
         'invoice_service_product_icms' => 'float',
         'invoice_service_product_ipi' => 'float',
+        'id_invoice_service' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

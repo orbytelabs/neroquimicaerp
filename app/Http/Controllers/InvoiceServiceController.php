@@ -7,7 +7,9 @@ use App\Models\Billets;
 use App\Models\Checks;
 use App\Models\Sales;
 use App\Models\PurchaseOrder;
+use App\Models\Company;
 use App\Models\CashbookRegisters;
+use App\Models\Providers;
 use App\Models\BankAccountTransations;
 use App\Models\SaleInvoice;
 use App\Models\PurshaseInvoice;
@@ -17,7 +19,7 @@ use Auth;
 use URL;
 use DB;
 
-class InvoiceService extends Controller
+class InvoiceServiceController extends Controller
 {
     public function __construct()
     {
@@ -42,18 +44,18 @@ class InvoiceService extends Controller
             'invoice_service_number' => $input['invoice_service_number'],
             'invoice_service_serie' => $input['invoice_service_serie'],
             'invoice_service_access_key' => $input['invoice_service_access_key'],
-            'invoice_service_volume' => $input['invoice_service_volume'],
-            'invoice_service_shipping_price' => $input['invoice_service_shipping_price'],
-            'invoice_service_species' => $input['invoice_service_species'],
-            'invoice_service_brand' => $input['invoice_service_brand'],
-            'invoice_service_numeration' => $input['invoice_service_numeration'],
-            'invoice_service_liquid' => $input['invoice_service_liquid'],
-            'invoice_service_brute' => $input['invoice_service_brute'],
-            'id_shipping' => $input['id_shipping'],
+            'invoice_service_volume' => null,
+            'invoice_service_species' => null,
+            'invoice_service_brand' => null,
+            'invoice_service_numeration' => null,
+            'invoice_service_liquid' => null,
+            'invoice_service_brute' => null,
+            'id_shipping' => null,
             'id_provider' => $input['id_provider'],
         ]);
 
-        $totalervice = $input['invoice_service_shipping_price'];
+
+        $totalervice = 0;
 
         foreach($input['itens'] as $item) {
             InvoiceServiceProducts::Create([
@@ -64,51 +66,51 @@ class InvoiceService extends Controller
                 'invoice_service_product_cfop' => $item['cfop'],
                 'invoice_service_product_cst' => $item['impostos']['icms']['situacaoTributaria'],
                 'invoice_service_product_icms' => $item['impostos']['icms']['aliquota'],
+                'id_invoice_service' => $invoice['id_invoice_service'],
                 'invoice_service_product_ipi' => $item['impostos']['ipi']['porAliquota']['aliquota'],
-                'id_invoice_service' => $invoice->id_invoice_service
             ]);
             $totalervice += ($item['quantidade']*$item['valorUnitario']);
         }
 
         //Financeiro
-        $dias = explode('/',$input['condicaoPagamento']);
+        $dias = explode('/',$input['invoice_service_payment_condition']);
         foreach($dias as $v => $dia){
             $newCashbook = Cashbooks::create([
-                'cashbook_title' => '-R$ '.number_format($totalervice,2,',','.').' / OCS:'.$invoice->id_invoice_service,
+                'cashbook_title' => '-R$ '.number_format($totalervice,2,',','.').' / OCS:'. $invoice['id_invoice_service'],
                 'cashbook_description' => 'PAGAMENTO DA ORDEM DE COMPRA DE SERVIÇO '.$invoice['id_invoice_service']. ' DESTINADO AO FORNECEDOR '.$Provider->provider_name,
                 'cashbook_type' => 1,
-                'cashbook_date' => date('Y-m-d', strtorime('+'.$dia.' days')),
+                'cashbook_date' => date('Y-m-d', strtotime('+'.$dia.' days')),
                 'cashbook_value' => ($totalervice/count($dias)),
                 'cashbook_recurrence' => count($dias),
                 'cashbook_paymentinfo' => 1,
-                'cashbook_paymentinfotype' => $input['formasTipo'],
+                'cashbook_paymentinfotype' => $input['invoice_service_payment_method'],
                 'cashbook_pixkey' => isset($input['invoice_service_pix_key']) ? $input['invoice_service_pix_key'] : null,
                 'cashbook_pibank' => isset($input['invoice_service_paymentbank']) ? $input['invoice_service_paymentbank'] : null,
                 'cashbook_piagency' => isset($input['invoice_service_paymentagency']) ? $input['invoice_service_paymentagency'] : null,
                 'cashbook_piaccount' => isset($input['invoice_service_paymentaccount']) ? $input['invoice_service_paymentaccount'] : null,
-                'id_invoice_service' => $invoice->id_invoice_service
+                'id_invoice_service' =>  $invoice['id_invoice_service']
             ]);
 
-            if($input['formasTipo'] == 2){
+            if($input['invoice_service_payment_method'] == 2){
                 Billets::create([
                     'billet_number' => (isset($input['billets']))? $input['billets'][$v]['billet_number'] : null,
                     'billet_recipient' => $Provider->provider_corporate_name,
                     'billet_payer' => $Company->company_name,
                     'billet_number_barcode' => (isset($input['billets']))? $input['billets'][$v]['billet_number_barcode'] : null,
                     'billet_value' => ($totalervice/count($dias)),
-                    'billet_maxdate' => date('Y-m-d', strtorime('+'.$dia.' days')),
+                    'billet_maxdate' => date('Y-m-d', strtotime('+'.$dia.' days')),
                     'billet_status' => 0,
                     'id_cashbook' => $newCashbook->id_cashbook
                 ]);
             }
-            if($input['formasTipo'] == 6){
+            if($input['invoice_service_payment_method'] == 6){
                 Checks::create([
                     'check_number' => (isset($input['checks']))? $input['checks'][$v]['check_number'] : null,
                     'check_value' => ($totalervice/count($dias)),
                     'check_crossed' => 1,
                     'check_nominal' => 1,
                     'check_person_name' => $Provider->provider_corporate_name,
-                    'check_maxdate' => date('Y-m-d', strtorime('+'.$dia.' days')),
+                    'check_maxdate' => date('Y-m-d', strtotime('+'.$dia.' days')),
                     'check_status' => 0,
                     'id_purchase_order' => $id,
                     'id_cashbook' => $newCashbook->id_cashbook

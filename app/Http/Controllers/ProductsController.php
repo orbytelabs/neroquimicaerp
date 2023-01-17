@@ -170,6 +170,20 @@ class ProductsController extends Controller
         return response()->json($data);
     }
 
+    public function getProductsService(Request $request){ // pegar produtos serviço
+        $data = [];
+        $search = $request->has('q') ? $request->q : '';
+        
+        $data = Products::selectRaw('sys_products.id_product as id, CONCAT( product_sku, " - ", product_name) as name')
+        ->whereRaw('CONCAT(product_sku, " - ", product_name) like "%'.$search.'%"')
+        ->join('sys_product_types','sys_product_types.id_product_type', '=', 'sys_products.id_product_type')
+        ->where('product_active', 1)
+        ->where('sys_product_types.is_service', 1)
+        ->get()->toArray();
+        
+        return response()->json($data);
+    }
+
     public function getByPurchaseRequest(Request $request, $purchase_request_id){ // pegar produtos que estejam na solicitação de compra
         $data = [];
         $search = $request->has('q') ? $request->q : '';

@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('invoice_service_product_cst');
             $table->float('invoice_service_product_icms', 21,2)->nullable();
             $table->float('invoice_service_product_ipi', 21,2)->nullable();
-            $table->integer('id_invoice_service')->unsigned();
+            $table->integer('id_invoice_service')->unsigned()->nullable();
 
             $table->foreign('id_product')->references('id_product')->on('sys_products');
             $table->foreign('id_invoice_service')->references('id_invoice_service')->on('sys_invoice_service');

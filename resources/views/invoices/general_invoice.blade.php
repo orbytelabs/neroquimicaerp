@@ -42,8 +42,8 @@
                 <div class="controls">
                   <select class="form-select" aria-label="Default select example" name="tipoOperacao" id="tipoOperacao">
                     <option selected>selecione a operação</option>
-                    <option value="1">Saida</option>
-                    <option value="2">Entrada</option>
+                    <option value="Saida">Saida</option>
+                    <option value="Entrada">Entrada</option>
                   </select>
                   <br />
                   {{-- <input autocomplete="off" type="text" name="" id="" class="form-control " required data-validation-required-message="Esse campo é obrigatório"
@@ -56,8 +56,8 @@
                 <div class="controls">
                   <select class="form-select" aria-label="Default select example" name="finalidade" id="finalidade">
                     <option selected>selecione a finalidade</option>
-                    <option value="1">Venda</option>
-                    <option value="2">Compra</option>
+                    <option value="Venda">Venda</option>
+                    <option value="Compra">Compra</option>
                   </select>
                   <br />
                 </div>
@@ -66,7 +66,7 @@
                 <label>Condição de pagamento: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" name="condicaoPagamento" id="condicaoPagamento" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" type="text" onchange="faturas()" name="condicaoPagamento" id="condicaoPagamento" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <div class="col-md-3 mb-2">
@@ -75,12 +75,19 @@
                 <div class="controls">
                   <select class="form-select" aria-label="Default select example" name="formasTipo" id="formasTipo">
                     <option selected>Selecione o método</option>
-                    <option value="1">Dinheiro</option>
-                    <option value="2">Boleto</option>
-                    <option value="3">PIX</option>
-                    <option value="4">Cheque</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="BoletoBancario">Boleto</option>
+                    <option value="Dinheiro">PIX</option>
+                    <option value="Cheque">Cheque</option>
                   </select>
                   <br />
+                </div>
+              </div>
+               <div class="col-md-3 mb-2">
+                <label>Desconto: <span class="text-danger">*</span>
+                </label>
+                <div class="controls">
+                  <input autocomplete="off" type="text" onchange="desconto()" name="desconto" id="desconto" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <br />
@@ -98,17 +105,24 @@
                   <label class="form-check-label" for="flexSwitchCheckDefault">A nero vai entregar?</label>
                 </div>
                 <br />
+              </div>
                 <div class="col-md-3 mb-2" id="transporte1">
                   <label>Modalidade do frete: <span class="text-danger">*</span>
                   </label>
                   <div class="controls">
                     <select class="form-select" aria-label="Default select example" name="modalidade" id="modalidade">
                       <option selected>selecione o tipo</option>
-                      <option value="1">Por conta do emitinte</option>
-                      <option value="2">Por conta do destinatário</option>
+                      <option value="PorCondaDoEmitinte">Por conta do emitinte</option>
+                      <option value="PorContaDoDestinatario">Por conta do destinatário</option>
                     </select>
-                    <br />
                   </div>
+                </div>
+              <div class="col-md-3 mb-2" id="transporte10">
+                <label>Valor do Frete: <span class="text-danger">*</span>
+                </label>
+                <div class="controls">
+                  <input autocomplete="off" type="number" step="0.01" name="valorFrete" id="valorFrete" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <br />
                 </div>
               </div>
               {{-- <div class="col-md-3 mb-2">
@@ -125,11 +139,23 @@
 										</div>
 									</div> --}}
               {{-- Dados transportadora --}}
+              <div class="col-md-6">
+            </div>
+              <div class="col-md-6" id="transporte11">
+                <div class="mb-3 form-group">
+                    <label>Transportadora <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <select id="id_shipping" name="id_shipping" class="form-control">
+                            <option selected value="0">Selecionar</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
               <div class="col-md-3 mb-2" id="transporte2">
                 <label>CNPJ: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" name="transportadoracpfCnpj" id="transportadoracpfCnpj" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" disabled type="text" name="transportadoracpfCnpj" id="transportadoracpfCnpj" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <div class="col-md-3 mb-2" id="transporte3">
@@ -146,21 +172,21 @@
                   <input autocomplete="off" disabled type="text" name="transportadoranome" id="transportadoranome" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
-              <div class="col-md-3 mb-2" id="transporte5">
+              <div class="col-md-6 mb-2" id="transporte5">
                 <label>Endereço completo: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
                   <input autocomplete="off" disabled type="text" name="enderecoCompleto" id="enderecoCompleto" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
-              <div class="col-md-3 mb-2" id="transporte6">
+              <div class="col-md-1 3 mb-2" id="transporte6">
                 <label>UF: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
                   <input autocomplete="off" disabled type="text" name="transportadorauf" id="transportadorauf" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
-              <div class="col-md-3 mb-2" id="transporte7">
+              <div class="col-md-2 mb-2" id="transporte7">
                 <label>Cidade: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
@@ -304,11 +330,21 @@
               <div class="d-flex no-block align-items-center mb-4">
                 <h5 class="card-title">Dados do Cliente</h5>
               </div>
+              <div class="col-md-6" id="transporte11">
+                <div class="mb-3 form-group">
+                    <label>Cliente <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <select id="id_client" name="id_client" class="form-control">
+                            <option selected value="0">Selecionar</option>
+                        </select>
+                    </div>
+                </div>
+              </div>
               <div class="col-md-3 mb-2">
                 <label>CNPJ: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" name="clientecpfCnpj" id="clientecpfCnpj" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" disabled type="text" name="clientecpfCnpj" id="clientecpfCnpj" class="form-control cnpj-inputmask" required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <div class="col-md-3 mb-2">
@@ -318,7 +354,7 @@
                   <input autocomplete="off" type="text" disabled name="clienteinscricaoEstadual" id="clienteinscricaoEstadual" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
-              <div class="col-md-3 mb-2">
+              <div class="col-md-6 mb-2">
                 <label>Nome: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
@@ -350,7 +386,7 @@
                 <label>UF: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" disabled name="clienteuf" id="clienteuf" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" type="text" disabled  name="clienteuf" id="clienteuf" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <div class="col-md-3 mb-2">
@@ -406,7 +442,35 @@
               <br />
               <hr>
               <div class="d-flex no-block align-items-center mb-4">
-                <h5 class="card-title">Itens</h5>
+                <h5 class="card-title">Faturas</h5>
+              </div>
+              <div class="col-md-2 mb-2">
+                <label>Numero da Fatura: <span class="text-danger">*</span>
+                </label>
+                <div class="controls">
+                  <input autocomplete="off" type="number" disabled name="numeroFatura" id="numeroFatura" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                </div>
+              </div>
+
+              <div class="col-md-3 mb-2">
+                <label>Valor: <span class="text-danger">*</span>
+                </label>
+                <div class="controls">
+                  <input autocomplete="off" type="number" step="0.01" name="valorFatura" id="valorFatura" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                </div>
+              </div>
+
+              <div class="col-md-3 mb-2">
+                <label>vencimento: <span class="text-danger">*</span>
+                </label>
+                <div class="controls">
+                  <input autocomplete="off" type="date" name="vencimentoFatura" id="vencimentoFatura" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                </div>
+                <br />
+              </div>
+              <hr>
+              <div class="d-flex no-block align-items-center mb-4">
+                <h5 class="card-title">Produtos</h5>
               </div>
               <div class="col-md-12 mb-2">
                 <table class="table table-striped table-bordered no-wrap" id="tabelaProdutos">
@@ -439,7 +503,7 @@
               <div class="col-12">
                 <label class="control-label "></label>
                 <div class="form-check form-switch">
-                  <input class="form-check-input" onclick="showElement('#check_person')" type="checkbox" id="check_nominal" name="check_nominal" value="1">
+                  <input class="form-check-input" onclick="showElement('#check_person')" type="checkbox" id="enviaNF" name="enviaNF" value="1">
                   <label class="form-check-label" for="flexSwitchCheckDefault">Enviar NF para cliente?</label>
                 </div>
                 <label class="control-label "></label>
@@ -447,8 +511,8 @@
             </div>
         </div>
         <div class="text-xs-right">
-            <button type="submit" class="btn btn-info rounded-pill px-4">
-              Salvar
+            <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
+              Emitir NF-e
             </button>
             <a href="{{route('clients.index')}}">
               <button type="button" class="btn btn-danger rounded-pill px-4">
@@ -462,7 +526,7 @@
 
 {{-- Modal Botão MAIS + --}}
 
-<div id="primary-header-modal" class="modal fade" tabindex="-1" aria-labelledby="primary-header-modalLabel"  aria-modal="true" role="dialog">
+<div id="primary-header-modal" class="modal fade"  aria-labelledby="primary-header-modalLabel"  aria-modal="true" role="dialog">
   <div class="modal-dialog modal-xl">
     <div class="modal-content">
       <div class="modal-header modal-colored-header bg-primary text-white">
@@ -479,17 +543,21 @@
 
 
         <div class="col-md-2 mb-2">
-                    <label>Código: <span class="text-danger">*</span></label>
+          <label>Código: <span class="text-danger">*</span></label>
+          <div class="controls">
+              <input autocomplete="off" disabled type="number" name="produtocodigo" id="produtocodigo" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
+          </div>
+        </div> 
+            <div class="col-md-7">
+                <div class="mb-3 form-group">
+                    <label>Produto <span class="text-danger">*</span></label>
                     <div class="controls">
-                        <input autocomplete="off" type="text" name="produtocodigo" id="produtocodigo" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
+                        <select id="id_product" name="id_product" class="form-control">
+                            <option selected value="0">Selecionar</option>
+                        </select>
                     </div>
-        </div>
-        <div class="col-md-6 mb-3 form-group">
-          <label>Produto</label>
-          <select class="form-control select2" id="id_product" name="id_product">
-              
-          </select>
-        </div>
+                </div>
+            </div>
 
         <div class="col-md-6 mb-2" style="display:none">
                     <label>Descrição: <span class="text-danger">*</span></label>
@@ -508,19 +576,19 @@
         <div class="col-md-4 mb-2">
                     <label>Quantidade: <span class="text-danger">*</span></label>
                     <div class="controls">
-                        <input autocomplete="off" type="number" step="0.000001" name="produtoquantidade" id="produtoquantidade" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
+                        <input autocomplete="off" onchange="calculate()" type="number" step="0.000001" name="produtoquantidade" id="produtoquantidade" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
                     </div>
         </div>
 
         <div class="col-md-4 mb-2">
                     <label>Valor unitário: <span class="text-danger">*</span></label>
                     <div class="controls">
-                        <input autocomplete="off" type="number" step="0.000001" name="produtovalorUnitario" id="produtovalorUnitario" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
+                        <input autocomplete="off" onchange="calculate()" type="number" step="0.000001" name="produtovalorUnitario" id="produtovalorUnitario" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
                     </div>
         </div>
 
         <div class="col-md-4 mb-2">
-                    <label>Valor Total: <span class="text-danger">*</span></label>
+                    <label>Valor Total Produtos: <span class="text-danger">*</span></label>
                     <div class="controls">
                         <input autocomplete="off" type="number" disabled step="0.01" name="produtovalortotal" id="produtovalortotal" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
                     </div>
@@ -578,7 +646,7 @@
         <div class="col-md-3 mb-2">
                     <label>Alic ICMS: <span class="text-danger">*</span></label>
                     <div class="controls">
-                        <input autocomplete="off" type="number" step="0.01" name="produtoicms" id="produtoicms" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
+                        <input autocomplete="off" onchange="calculate()" type="number" step="0.01" name="produtoicms" id="produtoicms" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
                     </div>
         </div>
 
@@ -592,15 +660,22 @@
         <div class="col-md-3 mb-2">
                     <label>ALIC IPI: <span class="text-danger">*</span></label>
                     <div class="controls">
-                        <input autocomplete="off" type="number" step="0.01" name="produtoipi" id="produtoipi" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
+                        <input autocomplete="off" onchange="calculate()" type="number" step="0.01" name="produtoipi" id="produtoipi" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
+                    </div>
+        </div>
+
+         <div class="col-md-3 mb-2">
+                    <label>Total c/ ipi: <span class="text-danger">*</span></label>
+                    <div class="controls">
+                        <input autocomplete="off" type="number" disabled step="0.01" name="produtoImp" id="produtoImp" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
                     </div>
         </div>
 
         <div class="col-12 mt-1">
           <label class="control-label "></label>
           <div class="form-check form-switch">
-            <input class="form-check-input" type="checkbox" id="dadosEnderecoDaEntrega" name="dadosEnderecoDaEntrega" value="1">
-            <label class="form-check-label" for="flexSwitchCheckDefault">Usar IPI na BC do ICMS?</label>
+            <input class="form-check-input" onclick="removerIPI()" type="checkbox" id="usaipi" name="usaipi" value="1">
+            <label class="form-check-label" for="flexSwitchCheckDefault">Remover IPI na BC do ICMS?</label>
           </div>
         </div>
 
@@ -617,7 +692,6 @@
   </div>
   <!-- /.modal-dialog -->
 </div>
-
 
 @endsection
 @push('scripts')
@@ -675,6 +749,8 @@ $("#dadosDoTrasnporte").click(function(){
         $('#transporte7').hide(200);
         $('#transporte8').hide(200);
         $('#transporte9').hide(200);
+        $('#transporte10').hide(200);
+        $('#transporte11').hide(200);
     }else{
         $('#transporte1').show(200);
         $('#transporte2').show(200);
@@ -685,10 +761,12 @@ $("#dadosDoTrasnporte").click(function(){
         $('#transporte7').show(200);
         $('#transporte8').show(200);
         $('#transporte9').show(200);
+        $('#transporte10').show(200);
+        $('#transporte11').show(200);
     }
 })
 
-$("#dadosEnderecoDaEntrega").click(function(){
+{{-- $("#dadosEnderecoDaEntrega").click(function(){
     if($("#dadosEnderecoDaEntrega").is(':checked')){
         $('#entrega1').hide(200);
         $('#entrega2').hide(200);
@@ -698,6 +776,7 @@ $("#dadosEnderecoDaEntrega").click(function(){
         $('#entrega6').hide(200);
         $('#entrega7').hide(200);
         $('#entrega8').hide(200);
+        $('#entrega9').hide(200);
     }else{
         $('#entrega1').show(200);
         $('#entrega2').show(200);
@@ -707,17 +786,15 @@ $("#dadosEnderecoDaEntrega").click(function(){
         $('#entrega6').show(200);
         $('#entrega7').show(200);
         $('#entrega8').show(200);
+        $('#entrega9').show(200);
     }
-})
+}) --}}
 
 $(function(){
-        count = 0;
-        //$("#composition-div").show();
-
         $("#id_product").select2({
             placeholder: 'Escolha um produto',
             ajax: {
-                url: '/products/getProductsToProduction/',
+                url: '/products/getProducts/',
                 type: 'get',
                 dataType: 'json',
                 delay: 250,
@@ -751,14 +828,189 @@ $(function(){
                     // chamar função de erro
                     errormsg();
                 });
+
+          // pegar a taxa icms do produto.
+            var state = $("#clienteuf").val();
+            $.ajax({
+                url : "/products/"+$('#id_product').val()+"/getStateTax/"+state,
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                console.log(data);
+                $("#produtoicms").val(data.product_tax_value);
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
         })
         
+
+        $("#id_shipping").select2({
+            placeholder: 'Escolha uma transportadora',
+            ajax: {
+            url: '{{route("shippings.getShippings")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
+        });
+        $("#id_shipping").on('change', function(){
+            $.ajax({
+                url : "/shippings/"+$(this).val()+"/show",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#transportadoracpfCnpj").val(data.shipping_cnpj).change();
+                $("#transportadorainscricaoEstadual").val(data.shipping_ie).change();
+                $("#transportadoranome").val(data.shipping_corporate_name).change();
+
+                // Endereço
+                $("#enderecoCompleto").val(data.shipping_address_street+", "+data.shipping_address_number+", "+data.shipping_address_district).change();
+                $("#transportadorauf").val(data.shipping_address_state).change();
+                $("#transportadoracidade").val(data.shipping_address_city).change();
+
+
+                $("#shipping_contact_email").val(data.shipping_contact_email).change();
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
+
+        $("#id_client").select2({
+            placeholder: 'Escolha um cliente',
+            ajax: {
+            url: '{{route("clients.getClients")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
+        });
+
+        $("#id_client").on('change', function(){
+            $.ajax({
+                url : "/clients/"+$(this).val()+"/show",
+                type : 'get',
+                beforeSend : function(){
+                    // chamar loading.
+                }
+            })
+            .done(function(data){
+                // chamar função de acerto.
+                $("#clientecpfCnpj").val(data.client_cnpj).change();
+                $("#clienteinscricaoEstadual").val(data.client_ie).change();
+                $("#clientenome").val(data.client_corporate_name).change();
+                $("#email").val(data.client_contact_email).change();
+                $("#telefone").val(data.client_contact_phone).change();
+                $("#clientepais").val(data.client_address_country).change();
+                $("#clientecidade").val(data.client_address_city).change();
+                $("#clientelogadouro").val(data.client_address_street).change();
+                $("#clientenumero").val(data.client_address_number).change();
+                $("#clientebairro").val(data.client_address_district);
+                $("#clientecep").val(data.client_cep);
+                $("#clienteuf").val(data.client_address_state);
+
+                if($('#dadosEnderecoDaEntrega').is(':checked')){
+                  $("#entregapais").val(data.client_address_country).change();
+                  $("#entregacidade").val(data.client_address_city).change();
+                  $("#entregalogadouro").val(data.client_address_street).change();
+                  $("#entreganumero").val(data.client_address_number).change();
+                  $("#entregabairro").val(data.client_address_district);
+                  $("#entregacep").val(data.client_cep);
+                  $("#entregauf").val(data.client_address_state);
+                }
+                
+            })
+            .fail(function(jqXHR, textStatus, msg){
+                // chamar função de erro
+                errormsg();
+            });
+        })
     });
+
+//dados do cliente
+$('#dadosEnderecoDaEntrega').click(function(){
+  if($('#dadosEnderecoDaEntrega').is(':checked')){
+    $("#entregapais").val($('#clientepais').val()).change();
+    $("#entregacidade").val($('#clientecidade').val()).change();
+    $("#entregalogadouro").val($('#clientelogadouro').val()).change();
+    $("#entreganumero").val($('#clientenumero').val()).change();
+    $("#entregabairro").val($('#clientebairro').val());
+    $("#entregacep").val($('#clientecep').val());
+    $("#entregauf").val($('#clienteuf').val());
+  }
+})
+
+//Calculos
+
+function calculate(){
+  qtd = $('#produtoquantidade').val()
+  vu = $('#produtovalorUnitario').val()
+
+
+  vu = vu/(1+($('#produtoipi').val()/100)) // total com ipi
+
+  $('#produtovalorUnitario').val(vu)
+
+  total = qtd*vu
+  
+  $('#produtovalortotal').val(total)
+  $('#produtoImp').val(total)
+  removerIPI()  
+  produtoImp
+}
+
+function removerIPI(){
+
+  qtd = $('#produtoquantidade').val()
+  vu = $('#produtovalorUnitario').val()
+
+  if($('#usaipi').is(':checked')){
+
+     vIPI = (vu*qtd)*($('#produtoipi').val()/100)
+     $('#produtobcicms').val(Number($('#produtobcicms').val())-vIPI)
+     console.log(vIPI)
+
+
+  }else{
+    vIPI = (vu*qtd)*(1+$('#produtoipi').val()/100)
+    $('#produtobcicms').val(vIPI)
+
+  }
+    $('#produtoImp').val((vu*qtd)*(1+($('#produtoipi').val()/100)))
+}
 
 // adiciona produto na variável post
 const itens = [] ;
 
 function adicionaProduto(){
+  $('#primary-header-modal').modal('hide')
   row = $("#tabelaProdutos tr").length;
   row = row - 1;
   body = '<tr id="produto-'+row+'">'
@@ -769,8 +1021,13 @@ function adicionaProduto(){
          +'<td>'+$('#produtocfop').val()+'</td>'
          +'<td>'+$('#produtounidadeMedida').val()+'</td>'
          +'<td>'+$('#produtoquantidade').val()+'</td>'
-         +'<td>'+$('#produtovalorUnitario').val()+'</td>'
-         +'<td>'+$('#produtocodigo').val()+'</td>'
+         +'<td>'+Number($('#produtovalorUnitario').val()).toLocaleString('pt-br',{style: 'currency', currency: 'BRL'})+'</td>'
+         +'<td>'+Number($('#produtovalortotal').val()).toLocaleString('pt-br',{style: 'currency', currency: 'BRL'})+'</td>'
+         +'<td>'
+          +'<a href="javascript:void(0)" onclick="removerProdutos('+row+')" class="text-danger delete ">'
+              +'<i class="mdi mdi-delete"></i>'
+          +'</a>'
+          +'</td>'
          +'</tr>'
 
   $('#table-body').append(body)
@@ -783,24 +1040,24 @@ function adicionaProduto(){
       "sku":  $('#produtosku').val(),
       "ncm":  $('#produtoncm').val(),
       "cest":  $('#produtocest').val(),
-      "quantidade":  $('#produtoquantidade').val(),
+      "quantidade":  Number($('#produtoquantidade').val()),
       "unidadeMedida":  $('#produtounidadeMedida').val(),
-      "valorUnitario":  $('#produtosvalorunitario').val(),
+      "valorUnitario":  Number($('#produtovalorUnitario').val()),
       "frete": 0,
       "impostos": {
         "percentualAproximadoTributos": {
          "detalhado": {
-            "percentualFederal":  $('#produtoipi').val(),
-            "percentualEstadual":  $('#produtoicms').val(),
-            "percentualMunicipal": 0
+            "percentualFederal":  Number($('#produtoipi').val()),
+            "percentualEstadual":  Number($('#produtoicms').val()),
+            "percentualMunicipal": Number(0)
           },
           "fonte": "IBPT"
         },
         "icms": {
-          "situacaoTributaria":  $('#produtocst').val(),
-          "origem": 0,
-          "aliquota":  $('#produtoicms').val(),
-          "baseCalculo":  $('#produtobcicms').val()
+          "situacaoTributaria":  Number($('#produtocst').val().substring(1)),
+          "origem": Number($('#produtocst').val().substring(0,1)),
+          "aliquota":  Number($('#produtoicms').val()),
+          "baseCalculo":  Number($('#produtobcicms').val())
         },
         "pis": {
           "situacaoTributaria": "08"
@@ -811,7 +1068,7 @@ function adicionaProduto(){
           
         },
         "ipi": {
-          "situacaoTributaria": "00",
+          "situacaoTributaria": "50",
           "porAliquota": {
             "aliquota": $('#produtoipi').val()
           }
@@ -819,8 +1076,104 @@ function adicionaProduto(){
       }
     },
   console.log(itens)
+  $('#produtocodigo').val("")
+  $('#produtosku').val("")
+  $('#produtoncm').val("")
+  $('#produtocst').val("")
+  $('#produtocfop').val("")
+  $('#produtounidadeMedida').val("")
+  $('#produtoquantidade').val("")
+  $('#produtovalorUnitario').val("")
+  $('#produtovalortotal').val("")
+  $('#produtoicms').val("")
+  $('#produtobcicms').val("")
+  $('#produtoipi').val("")
+  $('#produtobcipi').val("")
+  $('#produtocest').val("")
 
 }
+
+function removerProdutos(row){
+  $('#produto-'+row).remove()
+
+  itens.splice(row, 1);
+  console.log('#produto-'+row)
+}
+
+function emitirNF(){
+  //teste Backend
+
+  $.ajax({
+    url : "/invoices/nfe/single/gen",
+    type : 'post',
+    data : {
+        '_token': "{{csrf_token()}}",
+        "itens" : itens,
+        "id" : $('#id').val(),
+        "naturezaOperacao" : $('#naturezaOperacao').val(),
+        "tipoOperacao" : $('#tipoOperacao').val(),
+        "finalidade" : $('#finalidade').val(),
+        "condicaoPagamento" : $('#condicaoPagamento').val(),
+        "formasTipo" : $('#formasTipo').val(),
+        "desconto" : $('#desconto').val(),
+        "modalidade" : $('#modalidade').val(),
+        "valorFrete" : $('#valorFrete').val(),
+        "transportadoracpfCnpj" : $('#transportadoracpfCnpj').val(),
+        "transportadorainscricaoEstadual" : $('#transportadorainscricaoEstadual').val(),
+        "transportadoranome" : $('#transportadoranome').val(),
+        "enderecoCompleto" : $('#enderecoCompleto').val(),
+        "transportadorauf" : $('#transportadorauf').val(),
+        "transportadoracidade" : $('#transportadoracidade').val(),
+        "placa" : $('#placa').val(),
+        "veiculouf" : $('#veiculouf').val(),
+        "clientepais" : $('#clientepais').val(),
+        "clienteuf" : $('#clienteuf').val(),
+        "clientecidade" : $('#clientecidade').val(),
+        "clientelogadouro" : $('#clientelogadouro').val(),
+        "clientenumero" : $('#clientenumero').val(),
+        "clientecomplemento" : $('#clientecomplemento').val(),
+        "clientebairro" : $('#clientebairro').val(),
+        "clientecep" : $('#clientecep').val(),
+        "clientecpfCnpj" : $('#clientecpfCnpj').val(),
+        "clienteinscricaoEstadual" : $('#clienteinscricaoEstadual').val(),
+        "clientenome" : $('#clientenome').val(),
+        "email" : $('#email').val(),
+        "telefone" : $('#telefone').val(),
+        "clientecep" : $('#clientecep').val(),
+        "entregapais" : $('#entregapais').val(),
+        "entregauf" : $('#entregauf').val(),
+        "entregacidade" : $('#entregacidade').val(),
+        "entregalogadouro" : $('#entregalogadouro').val(),
+        "entreganumero" : $('#entreganumero').val(),
+        "entregacomplemento" : $('#entregacomplemento').val(),
+        "entregabairro" : $('#entregabairro').val(),
+        "entregacep" : $('#entregacep').val(),
+        "quantidade" : $('#quantidade').val(),
+        "especie" : $('#especie').val(),
+        "marca" : $('#marca').val(),
+        "numeracao" : $('#numeracao').val(),
+        "pesoBruto" : $('#pesoBruto').val(),
+        "pesoLiquido" : $('#pesoLiquido').val(),
+        "informacoesAdicionais" : $('#informacoesAdicionais').val(),
+        "enviaNF" : $('#enviaNF').is(':checked'),
+        "dadosEnderecoDaEntrega" : $('#dadosEnderecoDaEntrega').is(':checked'),
+        "dadosDoTrasnporte" : $('#dadosDoTrasnporte').is(':checked'),
+    },
+    beforeSend : function(){
+        // chamar loading.
+    }
+  })
+  .done(function(data){
+      // chamar função de acerto.
+      console.log(data);
+      $("#produtoicms").val(data.product_tax_value);
+  })
+  .fail(function(jqXHR, textStatus, msg){
+      // chamar função de erro
+      errormsg(msg);
+  });
+
+  }
 
 
 
