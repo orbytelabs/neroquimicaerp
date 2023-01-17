@@ -99,7 +99,11 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.32/vfs_fonts.js"></script>
     <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/1.5.1/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/rowreorder/1.3.1/js/dataTables.rowReorder.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.4.0/js/dataTables.responsive.min.js"></script>
     <script src="{{url('/js/pages/datatable/datatable-advanced.init.js')}}"></script>
+    
+
     <!-- Toast mensages -->
     <script src="{{url('/js/extra-libs/toastr/dist/build/toastr.min.js')}}"></script>
     <script src="{{url('/js/extra-libs/toastr/toastr-init.js')}}"></script>
@@ -115,6 +119,11 @@
               processing: true,
               //serverSide: true,
               autoWidth: true,
+              columnDefs: [
+                { responsivePriority: 1, targets: 0 },
+                { responsivePriority: 2, targets: -1 }
+              ],
+
               responsive: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
@@ -163,7 +172,7 @@
                               +'<a href="users/'+data.id_user+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteUser('+data.id_user+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteUser('+data.id_user+')" class="text-danger delete ">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

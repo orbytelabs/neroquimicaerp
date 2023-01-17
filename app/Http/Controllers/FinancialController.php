@@ -39,17 +39,17 @@ class FinancialController extends Controller
             ->join('sys_clients as c', 'sys_sales.id_client', '=', 'c.id_client')
             ->where('id_sale', $financial->id_sale)->first();
 
-            $financial->client_name = $purchase->client_name;
-            $financial->sale_code = $purchase->sale_code;
+            $financial->client_name = $sales->client_name;
+            $financial->sale_code = $sales->sale_code;
         }
         else if($financial->id_purchase_order){
-            $purchase = PurchaseOrder::selectRaw('provider_name')
+            $purchase = PurchaseOrder::selectRaw('p.provider_corporate_name')
             ->join('sys_purchase_budgets as pb', 'sys_purchase_orders.id_purchase_budget', '=', 'pb.id_purchase_budget')
             ->join('sys_providers as p', 'pb.id_provider', '=', 'p.id_provider')
             ->where('id_purchase_order', $financial->id_purchase_order)
             ->first();
 
-            $financial->provider_name = $purchase->provider_name;
+            $financial->provider_name = $purchase->provider_corporate_name;
         }
         
         $checks = Checks::selectRaw('sys_checks.*, DATE_FORMAT(check_maxdate, "%d/%m/%Y") as check_maxdate_f')
@@ -136,19 +136,6 @@ class FinancialController extends Controller
             "recordsTotal" => count($checks),
             "recordsFiltered" => count($checks),
             'data' => $checks,
-        ];
-
-        return $table; // retornar para a list
-    }
-
-    public function listBillets(Request $request){
-        $cashbooks = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format_create')->get()->toArray();
-
-        $table = [
-            "draw" => $request->input('draw'),
-            "recordsTotal" => count($cashbooks),
-            "recordsFiltered" => count($cashbooks),
-            'data' => $cashbooks,
         ];
 
         return $table; // retornar para a list
@@ -328,4 +315,162 @@ class FinancialController extends Controller
         
     }
 
+    public function editChecks($id){
+        return Checks::find($id);
+    }
+
+    public function editCheckStore(Request $request,$id){
+        $input = $request->all();
+
+        $check = checks::find($id);
+        $check->check_number = $input['check_number'];
+        $check->check_maxdate = $input['check_maxdate'];
+        $check->check_value = $input['check_value'];
+        
+        if(isset($input['check_crossed'])){
+            $check->check_crossed = 1;
+        }else{
+            $check->check_crossed = 0;
+        }
+        if(isset($input['check_nominal'])){
+            $check->check_nominal = 1;
+            $check->check_person_name = $input['check_person_name'];
+        }else{
+            $check->check_nominal = 0;
+            $check->check_person_name = "";
+        }
+
+        $check->save();
+    }
+
+    public function billets(Request $request){
+        return view("financial.billets"); // retornar para a index de users
+    }
+
+    public function listBillets(Request $request){
+        $billets = Billets::selectRaw('sys_billets.*, DATE_FORMAT(sys_billets.billet_maxdate, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_billets.created_at, "%d/%m/%Y") as date_format_create, DATE_FORMAT(sys_billets.updated_at, "%d/%m/%Y") as date_format_updated')->get()->toArray();
+        
+        foreach($billets as $index => $c){
+            $billets[$index]['vinculos'] = null;
+            $registers = CashbookRegisters::selectRaw('DATE_FORMAT(cashbook_register_paymentday, "%d/%m/%Y") as data_baixa')->where('id_billet', $c['id_billet'])->first();
+            if(isset($registers)){
+                $registers->toArray();
+                $billets[$index]['data_baixa'] = $registers['data_baixa'];
+            }else{
+                $billets[$index]['data_baixa'] = null;
+            }
+
+            if(isset($c['id_purchase_order'])){
+                $billets[$index]['vinculos'] .= 'OC:'.$c['id_purchase_order'].' <br />';
+            }
+            if(isset($c['id_sale'])){
+                $billets[$index]['vinculos'] .= 'OC:'.$c['id_sale'].' <br />';
+            }
+            $billets[$index]['vinculos'] .= '<a href="/financial/cashbooks/'.$c['id_cashbook'].'/edit">Lançamento: '.$c['id_cashbook'].' </a><br />';
+        }
+
+        $table = [
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($billets),
+            "recordsFiltered" => count($billets),
+            'data' => $billets,
+        ];
+
+        return $table; // retornar para a list
+    }
+
+    public function removeBillets(Request $request, $id){
+        $input = $request->all();
+
+        $billet = Billets::find($id);
+        
+        $cashbookRegister = CashbookRegisters::where('id_billet',$id)->get();
+
+        $cashbook = Cashbooks::where('id_cashbook', $billet->id_cashbook)->first();
+
+        if($cashbook->cashbook_type == 0){
+            foreach($cashbookRegister as $key => $value){
+                BankAccountTransations::create([
+                    'bank_account_transation_description' => 'Estorno referente ao cancelamento do cheque numero: '.$billet->billet_number,
+                    'bank_account_transation_date' => date('Y-m-d H:i:s'),
+                    'bank_account_transation_value' => (-1 * $billet->billet_value),
+                    'bank_account_transation_type' => 1,
+                    'id_bank_account' => $value->id_bank_account,
+                ]);
+                $value->delete();
+            }
+           
+        }elseif($cashbook->cashbook_type == 1){
+            foreach($cashbookRegister as $key => $value){
+                BankAccountTransations::create([
+                    'bank_account_transation_description' => 'Estorno referente ao cancelamento do cheque numero: '.$billet->billet_number,
+                    'bank_account_transation_date' => date('Y-m-d H:i:s'),
+                    'bank_account_transation_value' =>  $billet->billet_value,
+                    'bank_account_transation_type' => 2,
+                    'id_bank_account' => $value->id_bank_account,
+                ]);
+                $value->delete();
+            }
+        }
+        $billet->delete();
+        $cashbook->delete(); 
+        return true;
+    }
+
+    public function editBillets($id){
+        return Billets::find($id);
+    }
+
+    public function editBilletStore(Request $request,$id){
+        $input = $request->all();
+
+        $billet = Billets::find($id);
+        $billet->billet_number = $input['billet_number'];
+        $billet->billet_maxdate = $input['billet_maxdate'];
+        $billet->billet_value = $input['billet_value'];
+        $billet->billet_payer = $input['billet_payer'];
+        $billet->billet_number_barcode = $input['billet_number_barcode'];
+        $billet->billet_recipient = $input['billet_recipient'];
+        
+        $billet->save();
+    }
+
+    public function StoreBillet(Request $request){
+        $input = $request->all();
+        dd($input);
+        $billet = [
+            'billet_number' => $input['billet_number'],
+            'billet_value' => $input['billet_value'],
+            'billet_payer' => $input['billet_payer'],
+            'billet_recipient' => $input['billet_recipient'],
+            'billet_number_barcode' => $input['billet_number_barcode'],
+            'billet_maxdate' => $input['billet_maxdate'],
+            'billet_status' =>  0,
+            'id_cashbook' => $input['id_cashbook']
+        ];
+        
+        if(isset($input['billet_status'])){
+            $billet['billet_status'] =  1;
+        }
+
+        if(!isset($input['id_cashbook'])){
+            $cashbook = [
+                'cashbook_title' => ($input['cashbook_type'] == 0)? 'R$ '. $input['billet_value']. ' BOLETO MANUAL': '-R$ '. $input['billet_value']. ' BOLETO MANUAL',
+                'cashbook_description' => 'Movimentação do Boleto número: '.$input['billet_number'],
+                'cashbook_type' => $input['cashbook_type'],
+                'cashbook_date' => $input['billet_maxdate'],
+                'cashbook_value' => $input['billet_value'],
+                'cashbook_recurrence' => 0,
+                'cashbook_recurrencetime' => null,
+                'cashbook_paymentinfo' => 0,
+                'cashbook_paymentinfotype' => null,
+                'cashbook_pixkey' => null,
+                'cashbook_pibank' => null,
+            ];
+            $cashbookNew = Cashbooks::create($cashbook);
+            $billet['id_cashbook'] = $cashbookNew->id_cashbook;
+        }
+        billets::create($billet);
+        
+    }
 }

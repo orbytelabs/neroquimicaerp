@@ -80,7 +80,7 @@
                       <div class="modal-content">
                           <div class="modal-header d-flex align-items-center">
                               <h4 class="modal-title" id="title-modal"><strong>Registrar</strong> novo cheque</h4>
-                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="hideModal()"></button>
+                              <button type="button" class="btn-close" data-bs-dismiss="modal" id="close-button" aria-label="Close" onclick="$('#add-new-event').hide()"></button>
                           </div>
                           <div class="modal-body">
                               <form>
@@ -89,7 +89,7 @@
                                     <div class="col-8 mt-4">
                                         <label class="control-label">Numero do Cheque</label>
                                         <input class="form-control form-white"  type="text" id="check_number"  />
-                                        <!-- <input class="form-control form-white"  type="hidden"id="id_cashbook"  /> -->
+                                        <input class="form-control form-white"  type="hidden"id="id_check"  />
                                     </div>
                                     <div class="col-4 mt-4">
                                         <label class="control-label">Bom para</label>
@@ -133,7 +133,7 @@
                                         <label class="control-label">Nome</label>
                                         <input class="form-control form-white"  type="text"id="check_person_name"  />
                                     </div>
-                                    <div class="col-12 mt-4" id="check_crossed">
+                                    <div class="col-12 mt-4" id="check_crossed_menu">
                                       <label class="control-label "></label>
                                       <div class="form-check form-switch">
                                         <input class="form-check-input" type="checkbox" id="check_crossed" name="check_crossed" value="1">
@@ -157,10 +157,13 @@
                             </div>
                             <div class="modal-footer">
                               <button type="button"  id="salvar" class="btn btn-info waves-effect waves-light " 
-                                onclick="storeCheck()">Save
+                                onclick="storeCheck()" >Salvar
+                              </button>
+                              <button type="button"  id="editar" class="btn btn-info waves-effect waves-light " 
+                                onclick="editCheckStore()" >Editar
                               </button>
                               <button type="button" class="btn btn-secondary waves-effect"
-                                data-bs-dismiss="modal" onclick="hideModal()">Close
+                                data-bs-dismiss="modal" onclick="$('#add-new-event').hide()" id="close-button2">Cancelar
                               </button>
                             </div>
                           </div>
@@ -169,6 +172,8 @@
                     </div>
                   </div>
                 <!-- END MODAL -->
+
+               
 
 @endsection 
 @push('scripts')
@@ -201,6 +206,7 @@
 <script>
 $(function(){
     listChecks();
+    $('#editar').hide();
 });
 
 function listChecks(){
@@ -261,10 +267,10 @@ function listChecks(){
           { data:'vinculos'},
           { data: null, render: function(data, idx, tp){
             return '<div class="action-btn" style="float: right; font-size: 22px;">'
-                      +'<a href="cashbooks/'+data.id_cashbook+'/edit" class="text-primary edit">'
+                      +'<a href="#" onclick="editCheck('+data.id_check+')" class="text-primary edit">'
                         +'<i class="mdi mdi-eye"></i>'
                       +'</a>'
-                      +'<a href="javascript:void(0)" onclick="openModalDeleteCheck('+data.id_check+')" class="text-danger delete ms-2">'
+                      +'<a href="javascript:void(0)" onclick="openModalDeleteCheck('+data.id_check+')" class="text-danger delete ">'
                         +'<i class="mdi mdi-delete"></i>'
                       +'</a>'
                     +'</div>';
@@ -368,6 +374,122 @@ function storeCheck(){
       errormsg("Não foi possivel inserir o registro!");
   });
 }
+
+function editCheck(id){
+  $.ajax({
+      url : "{{route('financial.editCheck', '')}}/"+id,
+      type : 'get',
+      data : {'_token': "{{csrf_token()}}"},
+      beforeSend : function(){
+          // chamar loading.
+      }
+  })
+  .done(function(data){
+      $('.preloader').hide()
+      $('#add-new-event').show()
+      $("#salvar").hide();
+      $("#editar").show();
+
+      $('#check_number').val(data.check_number)
+      $('#id_check').val(data.id_check)
+      $('#check_value').val(data.check_value)
+      $('#check_maxdate').val(data.check_maxdate.substr(0,10))
+      $('#tipo').hide();
+      if(data.check_status == 1){
+
+        $('#check_status').click() 
+
+      }
+
+      if(data.check_nominal == 1){
+
+        $('#check_nominal').click() 
+
+        $('#check_person_name').val(data.check_person_name)
+      }
+      if(data.check_crossed == 1){
+
+        $('#check_crossed').click() 
+
+      }
+      $('#vincula').hide()
+  
+  })
+  .fail(function(jqXHR, textStatus, msg){
+      // chamar função de erro
+      errormsg("Não foi possivel editar o registro!");
+  });
+}
+
+function editCheckStore(){
+  $.ajax({
+      url : "{{route('financial.editCheckStore','')}}/"+$('#id_check').val(),
+      type : 'post',
+      data : {
+          '_token': "{{csrf_token()}}",
+          'check_number' : $('#check_number').val(),
+          'check_maxdate' : $('#check_maxdate').val(),
+          'check_value' : $('#check_value').val(),
+          'check_crossed' : $("[name='check_crossed']:checked").val(),
+          'check_nominal' : $("[name='check_nominal']:checked").val(),
+          'check_person_name' : $('#check_person_name').val(),
+      },
+      beforeSend : function(){
+          // chamar loading.
+      }
+  })
+  .done(function(data){
+      successmsg("Registro salvo com sucesso!");
+      setTimeout(() => {
+          window.location.replace("{{route('financial.Checks')}}")
+      }, 1500);
+  })
+  .fail(function(jqXHR, textStatus, msg){
+      // chamar função de erro
+      errormsg("Não foi possivel inserir o registro!");
+  });
+}
+
+$("#close-button").on("click",function(){
+  $("#salvar").show();
+  $("#editar").hide();
+  $('#check_number').val("")
+  $('#check_value').val("")
+  $('#check_maxdate').val("")
+  $('#tipo').show();
+  if($('#check_nominal').is(':checked') == true){
+
+    $('#check_nominal').click();
+
+  }
+  
+  $('#check_status').prop("checked", false);
+  $('#check_nominal').prop("checked", false);
+  $('#check_person_name').val("")
+  $('#id_check').val("")
+  $('#check_crossed').prop("checked", false);
+  $('#vincula').show()
+})
+$("#close-button2").on("click",function(){
+  $("#salvar").show();
+  $("#editar").hide();
+  $('#check_number').val("")
+  $('#check_value').val("")
+  $('#check_maxdate').val("")
+  $('#tipo').show();
+  if($('#check_nominal').is(':checked') == true){
+
+    $('#check_nominal').click();
+
+  }
+  
+  $('#check_status').prop("checked", false);
+  $('#check_nominal').prop("checked", false);
+  $('#check_person_name').val("")
+  $('#id_check').val("")
+  $('#check_crossed').prop("checked", false);
+  $('#vincula').show()
+})
 </script>
 
 

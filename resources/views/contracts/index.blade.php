@@ -182,6 +182,12 @@
               processing: true,
               //serverSide: true,
               autoWidth: true,
+              columnDefs: [
+                { responsivePriority: 1, targets: 1 },
+                { responsivePriority: 2, targets: -1 }
+              ],
+
+              responsive: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",
@@ -217,10 +223,10 @@
                               +'<a href="/contracts/'+data.id_contract+'/billings" class="text-primary edit">'
                                 +'<i class="mdi mdi-clipboard-check"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" title="Renovar Contrato" onclick="openModalRenewContract('+data.id_contract+')" class="text-success ms-2">'
+                              +'<a href="javascript:void(0)" title="Renovar Contrato" onclick="openModalRenewContract('+data.id_contract+')" class="text-success ">'
                                 +'<i class="mdi mdi-autorenew"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalcloseContract('+data.id_contract+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalcloseContract('+data.id_contract+')" class="text-danger delete ">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

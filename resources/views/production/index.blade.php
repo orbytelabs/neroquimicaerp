@@ -150,7 +150,7 @@
                                 +'<a href="production/viewProduction/'+data.id_production+'" class="text-primary edit">'
                                     +'<i class="mdi mdi-eye"></i>'
                                 +'</a>'
-                                /*+'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_production+')" class="text-danger delete ms-2">'
+                                /*+'<a href="javascript:void(0)" onclick="openModalDeleteClient('+data.id_production+')" class="text-danger delete ">'
                                     +'<i class="mdi mdi-delete"></i>'
                                 +'</a>'*/
                             +'</div>';

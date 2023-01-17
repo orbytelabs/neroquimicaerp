@@ -12,7 +12,7 @@ class Cashbooks extends Model
     use HasFactory, SoftDeletes;
 
     public $table = 'sys_cashbooks';
-    
+
     protected $primaryKey = 'id_cashbook';
 
     protected $fillable = [
@@ -34,7 +34,8 @@ class Cashbooks extends Model
         'updated_at',
         'deleted_at',
         'id_sale',
-        'id_purchase_order'
+        'id_purchase_order',
+        'id_invoice_service'
     ];
 
      /**
@@ -61,6 +62,7 @@ class Cashbooks extends Model
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime',
         'id_sale' => 'integer',
-        'id_purchase_order' => 'integer'
+        'id_purchase_order' => 'integer',
+        'id_invoice_service' => 'integer'
     ];
 }

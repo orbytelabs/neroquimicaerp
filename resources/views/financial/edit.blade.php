@@ -122,12 +122,12 @@
                                     disabled
                                     type="text"
                                     name="id_purchase_order"
+                                    value="{{$financial->id_purchase_order}}"
                                     id="id_purchase_order"
                                     class="form-control"
                                     />
                                 </div>
                             </div>
-
                             <div class="col-md-4 mb-3 form-group">
                                 <label>Fornecedor <span class="text-danger">*</span></label>
                                 <div class="controls">
@@ -152,6 +152,7 @@
                                     type="text"
                                     name="sale_code"
                                     id="sale_code"
+                                    value="{{$financial->id_sale}}"
                                     class="form-control"
                                     />
                                 </div>
@@ -181,7 +182,7 @@
                                 disabled
                                 type="text"
                                 name="cashbook_value"
-                                value="{{$financial->cashbook_value}}"
+                                value="R$ {{number_format($financial->cashbook_value,2,",",".")}}"
                                 id="cashbook_value"
                                 class="form-control"
                                 />
@@ -481,6 +482,12 @@
               processing: true,
               //serverSide: true,
               autoWidth: true,
+              columnDefs: [
+                { responsivePriority: 1, targets: 1 },
+                { responsivePriority: 2, targets: -1 }
+              ],
+
+              responsive: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",
@@ -517,7 +524,7 @@
                   }},
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="javascript:void(0)" onclick="openModalDeletePayment('+data.id_cashbook_register+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeletePayment('+data.id_cashbook_register+')" class="text-danger delete ">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

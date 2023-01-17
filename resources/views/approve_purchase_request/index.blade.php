@@ -140,7 +140,7 @@
                     { data: 'custom_max_data'},
                     { data: null, render: function(data, idx, tp){
                         return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                                +'<a href="javascript:void(0)" onclick="openModalApprove('+data.id_purchase_request+')" class="text-success delete ms-2">'
+                                +'<a href="javascript:void(0)" onclick="openModalApprove('+data.id_purchase_request+')" class="text-success delete ">'
                                     +'<i class="mdi mdi-check-circle"></i>'
                                 +'</a>'
                                 +'</div>';

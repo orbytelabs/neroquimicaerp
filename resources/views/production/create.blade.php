@@ -48,7 +48,7 @@
                                     <th>UN</th>
                                     <th>Cuidados</th>
                                     <th>
-                                        <a href="javascript:void(0)" onclick="addProduct();" class="btn btn-sm btn-outline-secondary delete ms-2">
+                                        <a href="javascript:void(0)" onclick="addProduct();" class="btn btn-sm btn-outline-secondary delete ">
                                             <i class="mdi mdi-plus"></i>
                                         </a>
                                     </th>
@@ -216,7 +216,7 @@
                         +'<input id="product_description-'+count_products+'" name="product_description[]" type="text" class="form-control" value="">'
                     +'</td>'
                     +'<td>'
-                        +'<a href="javascript:void(0)" onclick="deleteProduct('+count_products+')" style="font-size: 21px;" class="text-danger delete ms-2">'
+                        +'<a href="javascript:void(0)" onclick="deleteProduct('+count_products+')" style="font-size: 21px;" class="text-danger delete ">'
                             +'<i class="mdi mdi-delete"></i>'
                         +'</a>'
                     +'</td>'

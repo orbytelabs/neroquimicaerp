@@ -112,6 +112,12 @@
               processing: true,
               //serverSide: true,
               autoWidth: true,
+              columnDefs: [
+                { responsivePriority: 1, targets: 1 },
+                { responsivePriority: 2, targets: -1 }
+              ],
+
+              responsive: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",
@@ -157,7 +163,7 @@
                               +'<a href="product_type/'+data.id_product_type+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteProductType('+data.id_product_type+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteProductType('+data.id_product_type+')" class="text-danger delete ">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

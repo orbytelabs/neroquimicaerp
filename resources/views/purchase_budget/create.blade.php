@@ -203,7 +203,7 @@
                     +'<div class="row">'
                         +'<input id="id_provider-'+count_provider+'" type="hidden" name="id_provider[]" value="'+$id_provider+'">'
                         +'<h4>Fornecedor: '+$provider_name
-                            +'<a href="javascript:void(0)" onclick="openModalDeleteProvider('+count_provider+')" class="text-danger delete ms-2">'
+                            +'<a href="javascript:void(0)" onclick="openModalDeleteProvider('+count_provider+')" class="text-danger delete ">'
                                 +'<i style="font-size: 21px;" class="mdi mdi-delete"></i>'
                             +'</a>'
                         +'</h4>'
@@ -497,7 +497,7 @@
                     +'<td class="col-md-6">'
                         +'<div class="mb-3 form-group">'
                             +'<div class="controls">'
-                                +'<select id="id_product-'+provider+'-'+count_product[provider]+'" name="id_product['+provider+'][]" class="form-control">'
+                                +'<select required data-id="'+provider+'" data-sub="'+count_product[provider]+'" id="id_product-'+provider+'-'+count_product[provider]+'" name="id_product['+provider+'][]" class="form-control">'
                                     +'<option selected>Selecionar</option>'
                                 +'</select>'
                             +'</div>'
@@ -506,7 +506,7 @@
                     +'<td class="col-md-2">'
                         +'<div class="mb-3 form-group">'
                             +'<div class="controls">'
-                                +'<input class="form-control" name="price['+provider+'][]">'
+                                +'<input class="form-control" type="number" step="0.0001" name="price['+provider+'][]">'
                             +'</div>'
                         +'</div>'
                     +'</td>'
@@ -561,8 +561,8 @@
                 }
             })
             .done(function(data){
-                $('#qtd_solicitated-'+$id+'-'+$sub).val(data['purchase_request_qty'])
-                $('#quantity-'+$id+'-'+$sub).attr({"data-max": data['purchase_request_qty']});
+                $('#qtd_solicitated-'+$id+'-'+$sub).val(data['purchase_request_product_qty'])
+                $('#quantity-'+$id+'-'+$sub).attr({"data-max": data['purchase_request_product_qty']});
             })
             .fail(function(jqXHR, textStatus, msg){
                 // chamar função de erro

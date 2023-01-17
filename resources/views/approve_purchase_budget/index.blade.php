@@ -140,7 +140,7 @@
                     { data: 'custom_max_data'},
                     { data: null, render: function(data, idx, tp){
                         return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                                    +'<a href="/purchase_budget/'+data.id_purchase_request+'/createApprovementBudget" class="text-success delete ms-2">'
+                                    +'<a href="/purchase_budget/'+data.id_purchase_request+'/createApprovementBudget" class="text-success delete ">'
                                         +'<i class="mdi mdi-check-circle"></i>'
                                     +'</a>'
                                 +'</div>';

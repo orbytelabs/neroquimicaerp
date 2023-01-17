@@ -28,6 +28,7 @@
                   <tr>
                     <th>#</th>
                     <th>OC</th>
+                    <th>NF-e</th>
                     <th>Motivo da compra</th>
                     <th>Criado por</th>
                     <th>Comprador</th>
@@ -115,6 +116,12 @@
               processing: true,
               //serverSide: true,
               autoWidth: true,
+              columnDefs: [
+                { responsivePriority: 1, targets: 1 },
+                { responsivePriority: 2, targets: -1 }
+              ],
+
+              responsive: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",
@@ -137,6 +144,7 @@
               columns: [
                   { data: 'id_purchase_request' },
                   { data: 'id_purchase_order'},
+                  { data: 'purchase_invoice_number'},
                   { data: 'purchase_reason_name'},
                   { data: 'u_name' },
                   { data: 'buyer_name'},
@@ -145,11 +153,11 @@
                     if(data.purchase_request_approved == 0)
                       return 'Reprovado';
                     if(data.purchase_request_status == 0)
-                      return 'Aprovar Solicitação';
+                      return 'Aguardando Aprovação';
                     else if(data.purchase_request_status == 1)
                       return 'Aguardando Orçamento';
                     else if(data.purchase_request_status == 2)
-                      return 'Aprovar Orçamento';
+                      return 'Aprovação do Orçamento';
                     else if(data.purchase_request_status == 3)
                       return 'Aguardando Ordem de Compra';
                     else if(data.purchase_request_status == 4)
@@ -158,11 +166,13 @@
                       return 'Aguardando Entrega';
                     else if(data.purchase_request_status == 6)
                       return 'Finalizado';
+                    else if(data.purchase_request_status == 7)
+                      return 'Ordem Cancelada';
                   }},
                   { data: null, render: function(data, idx, tp){
                     if(data.purchase_request_status == 0){
                       return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="javascript:void(0)" onclick="openModalDelete('+data.id_purchase_request+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDelete('+data.id_purchase_request+')" class="text-danger delete ">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

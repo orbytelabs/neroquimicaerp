@@ -18,7 +18,7 @@
             </div>
           </div>
         </div>
-          <table id="list-contacts" class="table table-striped table-responsive table-bordered nowrap display">
+          <table id="list-contacts" class="table table-responsible table-striped table-bordered nowrap display">
             <thead>
               <tr>
                 <th></th>
@@ -108,6 +108,12 @@
               processing: true,
               //serverSide: true,
               autoWidth: true,
+              columnDefs: [
+                { responsivePriority: 1, targets: 1 },
+                { responsivePriority: 2, targets: -1 }
+              ],
+
+              responsive: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",
@@ -143,7 +149,7 @@
                               +'<a href="contacts/'+data.id_provider_contact+'/edit" class="text-primary edit">'
                                 +'<i class="mdi mdi-eye"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteContact('+data.id_provider_contact+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteContact('+data.id_provider_contact+')" class="text-danger delete ">'
                                 +'<i class="mdi mdi-delete"></i>'
                               +'</a>'
                             +'</div>';

@@ -85,7 +85,9 @@ class PurchaseBudgetsController extends Controller
                 ]);
             }
             else{
-                $purchaseRequest->purchase_request_approved = 0;
+                $purchaseRequest->purchase_request_status = 1;
+                PurchaseBudgets::where('id_purchase_request', $request->input('purchase_request_id'))->forceDelete();
+
             }
 
             $purchaseRequest->save();

@@ -137,8 +137,15 @@ class CashbookRegisterController extends Controller
         try{
             BankAccountTransations::where('id_cashbook_register', $register->id_cashbook_register)->delete();
             $Check = Checks::find($register->id_check);
-            $Check->check_status = 0;
-            $Check->save();
+            $billet = Billets::find($register->id_billet);
+            if($Check){
+                $Check->check_status = 0;
+                $Check->save();
+            }
+            if($billet){
+                $billet->billet_status = 0;
+                $billet->save();
+            }
             $register->delete();
         }
         catch(Exception $e){
