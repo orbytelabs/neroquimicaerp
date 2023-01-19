@@ -142,7 +142,7 @@ class WeebhookController extends Controller
             $NewCashbook = Cashbooks::create([
                 'id_sale' => $sale->id_sale,
                 'cashbook_title' => 'OV:'.$sale->sale_code.' / R$ '.number_format($splitPrice,2,',','.'),
-                'cashbook_description' => 'RECEBIMENTO DA VENDA '.$sales->sale_code. ' QUE SERÁ / FOI PAGA PELO CLIENTE '.$Client->client_name,
+                'cashbook_description' => 'RECEBIMENTO DA VENDA '.$sales->sale_code. ' PAGA PELO CLIENTE '.$Client->client_name,
                 'cashbook_type' => 0,
                 'cashbook_date' => $custom_date,
                 'cashbook_value' => $splitPrice,

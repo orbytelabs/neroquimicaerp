@@ -147,7 +147,7 @@
 
 @endsection
 @push('scripts')
-<script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
+ <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
     <script src="{{url('/js/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
     <script src="{{url('/js/app.min.js')}}"></script>
     <script src="{{url('/js/app.init.js')}}"></script>
@@ -219,8 +219,7 @@
 
         function listSales(){
           $('#list-sales').DataTable( {
-              processing: true,
-              serverSide: true,
+             processing: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
@@ -272,7 +271,7 @@
                                   +'</button>'
                                 +'<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">';
                           if(data.sale_status == 'Aguardando NF'){
-                            html += '<a href="/sales/'+data.id_sale+'/createNF" class="dropdown-item text-primary">'
+                            html += '<a href="/invoices/nfe/'+data.id_sale+'/sale" class="dropdown-item text-primary">'
                                       +'<i class="mdi mdi-calendar-text"></i> Emitir NF'
                                     +'</a>'
                           }

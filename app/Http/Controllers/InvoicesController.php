@@ -6,10 +6,16 @@ use App\Models\Cashbooks;
 use App\Models\Billets;
 use App\Models\Checks;
 use App\Models\Sales;
+use App\Models\SaleProducts;
+use App\Models\SaleInvoice;
 use App\Models\PurchaseOrder;
 use App\Models\CashbookRegisters;
+use App\Models\Shippings;
+use App\Models\Company;
+use App\Models\ProductBatches;
+use App\Models\Clients;
 use App\Models\BankAccountTransations;
-use App\Models\SaleInvoice;
+use App\Models\InvoiceSingle;
 use App\Models\PurshaseInvoice;
 use App\Models\Quotations;
 use Auth;
@@ -34,10 +40,13 @@ class InvoicesController extends Controller
     public function nfeSale($id){
 
         $Sale = Sales::find($id);
+        $shipping = Shippings::find($Sale->id_shipping);
+        $client = Clients::find($Sale->id_client);
+        $products = SaleProducts::join('sys_products','sys_products.id_product','=','sys_sale_products.id_product')->where('id_sale',$Sale->id_sale)->get();
         $Quotation = Quotations::find($Sale->id_quotation);
 
 
-        return view("invoices.sale_invoice",compact('Sale','Quotation')); // retornar para a index de invoices
+        return view("invoices.sale_invoice",compact('Sale','Quotation','shipping','client','products')); // retornar para a index de invoices
 
     }
 
@@ -90,7 +99,7 @@ class InvoicesController extends Controller
         return $table;
     }
 
-    public function genSingle(Request $request){
+    public function genPreSingle(Request $request){
 
         $input = $request->all();
 
@@ -109,8 +118,11 @@ class InvoicesController extends Controller
         if(count(explode('/', $input['condicaoPagamento'])) > 1){
             $pagamentoTipo = 'PagamentoAPrazo';
             $dias = explode('/', $input['condicaoPagamento']);
+            
             foreach($dias as $i => $dia){
-                
+                if($dia == 0){
+                    $dia = 1;
+                }
                 $parcelas[$i] = [
                     'numero' => '00'.($i+1),
                     'valor' => (float) number_format(($formasValor - $input['desconto'])/count($dias),2,'.',''),
@@ -130,20 +142,21 @@ class InvoicesController extends Controller
             }
 
         }else{
+            if($input['condicaoPagamento'] == 0){
+                $input['condicaoPagamento'] = 1;
+            }
             $pagamentoTipo = 'PagamentoAVista';
-            $parcelas = [
+            $parcelas = [[
                 'numero' => '001',
                 'valor' => $formasValor - $input['desconto'],
                 'vencimento' => date('Y-m-d', strtotime("+".$input['condicaoPagamento']." days"))
-            ];
+            ]];
         }
 
-
-
-
-
+        //Adiciona dado de Homologacao
+        $homologacao = md5(date('Y-m-d H:i:s'));
         $NFe = [
-            'id' => $input['id'],
+            'id' => $input['id'].$homologacao,
             'ambienteEmissao' => 'Homologacao',
             'naturezaOperacao' => $input['naturezaOperacao'],
             'tipoOperacao' => $input['tipoOperacao'],
@@ -154,25 +167,17 @@ class InvoicesController extends Controller
                 'presencaConsumidor' => 'OperacaoPresencial',
                 'pagamento' => [
                     'tipo' => $pagamentoTipo,
-                    'formas' => [[
-                        'tipo' => $input['formasTipo'],
-                        'valor' =>(float) $formasValor - $input['desconto']
-                    ]
+                    'formas' => [
+                        [
+                            'tipo' => $input['formasTipo'],
+                            'valor' =>(float) $formasValor - $input['desconto']
+                        ]
                     ]
                 ]
             ],
-            "cobranca" => [
-                "fatura" => [
-                    "numero" => "0001",
-                    "desconto" =>(float) $input['desconto'],
-                    "valorOriginal" => (float)$formasValor
-                ],
-                "parcelas" => $parcelas,
-          
-            ],
             'transporte' => [
                 'frete' => [
-                    'modalidade' => $input['modalidade']
+                    'modalidade' => ($input['dadosDoTrasnporte'] != "true")? $input['modalidade'] : 'PorContaDoEmitente'
                 ],
                 'enderecoEntrega' => [
                     'tipoPessoaDestinatario' => 'J',
@@ -181,20 +186,20 @@ class InvoicesController extends Controller
                     "uf"=> $input['entregauf'],
                     "cidade"=> $input['entregacidade'],
                     "logradouro"=> $input['entregalogadouro'],
-                    "numero"=> $input['entreganumero'],
+                    "numero"=>($input['clientenumero'] != null)? $input['clientenumero'] : 'S/N',
                     "complemento"=> $input['entregacomplemento'],
                     "bairro"=> $input['entregabairro'],
                     "cep"=> $input['entregacep']
                 ],
                 "transportadora" => [
-                    "usarDadosEmitente" => ($input['dadosDoTrasnporte'] == 1)? true : false,
-                    "tipoPessoa" => ($input['dadosDoTrasnporte'] == 1)? null : 'J',
-                    "cpfCnpj" => ($input['dadosDoTrasnporte'] == 1)? null : $input['transportadoracpfCnpj'],
-                    "nome"  => ($input['dadosDoTrasnporte'] == 1)? null : $input['transportadoranome'],
+                    "usarDadosEmitente" => ($input['dadosDoTrasnporte'] == "true")? true : false,
+                    "tipoPessoa" => ($input['dadosDoTrasnporte'] == "true")? null : 'J',
+                    "cpfCnpj" => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadoracpfCnpj'],
+                    "nome"  => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadoranome'],
                     "inscricaoEstadual"  =>  ($input['dadosDoTrasnporte'] == 1)? null : $input['transportadorainscricaoEstadual'],
                     "enderecoCompleto"  => ($input['dadosDoTrasnporte'] == 1)? null : $input['enderecoCompleto'],
-                    "uf"  => ($input['dadosDoTrasnporte'] == 1)? null : $input['transportadorauf'],
-                    "cidade"  => ($input['dadosDoTrasnporte'] == 1)? null : $input['transportadoracidade']
+                    "uf"  => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadorauf'],
+                    "cidade"  => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadoracidade']
                 ],
                 "veiculo" => [
                     "placa" => $input['placa'],
@@ -204,7 +209,7 @@ class InvoicesController extends Controller
                     "quantidade" => (float)$input['quantidade'],
                     "especie" => $input['especie'],
                     "marca" => $input['marca'],
-                    "numeracao" => (int) $input['numeracao'],
+                    "numeracao" => $input['numeracao'],
                     "pesoBruto" => (float)$input['pesoBruto'],
                     "pesoLiquido" => (float)$input['pesoLiquido']
                 ]
@@ -215,7 +220,7 @@ class InvoicesController extends Controller
                   "uf"=> $input['clienteuf'],
                   "cidade"=> $input['clientecidade'],
                   "logradouro"=> $input['clientelogadouro'],
-                  "numero"=> $input['clientenumero'],
+                  "numero"=> ($input['clientenumero'] != null)? $input['clientenumero'] : 'S/N',
                   "complemento"=> $input['clientecomplemento'],
                   "bairro"=> $input['clientebairro'],
                   "cep"=> $input['clientecep']
@@ -228,8 +233,16 @@ class InvoicesController extends Controller
                 "indicadorContribuinteICMS"=> (!$input['clienteinscricaoEstadual'])? 'NaoContribuinte': 'Contribuinte',
                 "telefone"=> $input['telefone']
             ],
+            "cobranca" => [
+                "fatura" => [
+                    "numero" => "FAT 002456",
+                    "desconto"=>(float) $input['desconto'],
+                    "valorOriginal"  => (float)$formasValor
+                ],
+                "parcelas" => $parcelas
+            ],
             'itens' => $input['itens'],
-            "informacoesAdicionais" => $input['informacoesAdicionais'] .'\n\n ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
+            "informacoesAdicionais" => PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
         ];
 
         //converte variaveis
@@ -244,19 +257,581 @@ class InvoicesController extends Controller
             $NFe['itens'][$v]['impostos']['icms']['origem'] = (int) $NFe['itens'][$v]['impostos']['icms']['origem'];
             $NFe['itens'][$v]['impostos']['icms']['aliquota'] = (float) $NFe['itens'][$v]['impostos']['icms']['aliquota'];
             $NFe['itens'][$v]['impostos']['icms']['baseCalculo'] = (float) $NFe['itens'][$v]['impostos']['icms']['baseCalculo'];
+            $NFe['itens'][$v]['impostos']['ipi']['porAliquota']['aliquota'] = (float) $NFe['itens'][$v]['impostos']['ipi']['porAliquota']['aliquota'];
 
+        }
+        if($input['dadosDoTrasnporte'] == 'true'){
+            unset($NFe['transporte']['transportadora']['tipoPessoa']);
+            unset($NFe['transporte']['transportadora']['cpfCnpj']);
+            unset($NFe['transporte']['transportadora']['nome']);
+            unset($NFe['transporte']['transportadora']['inscricaoEstadual']);
+            unset($NFe['transporte']['transportadora']['enderecoCompleto']);
+            unset($NFe['transporte']['transportadora']['uf']);
+            unset($NFe['transporte']['transportadora']['cidade']);
         }
         $client = new \GuzzleHttp\Client();
 
-        // $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e', [
-        //     'headers' => [
-        //       'Accept' => 'application/json',
-        //       'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
-        //       'Content-Type' => 'application/json',
-        //     ],
-        //     'body' => json_encode($NFe)
-        // ]);
+        $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e', [
+            'headers' => [
+              'Accept' => 'application/json',
+              'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+              'Content-Type' => 'application/json',
+            ],
+            'body' => json_encode($NFe)
+        ]);
 
-        echo json_encode($NFe);
+        
+        $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'].$homologacao, [
+            'headers' => [
+                'Accept' => 'application/json',
+                'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+                'Content-Type' => 'application/json',
+            ],
+            // 'body' => json_encode($NFe)
+        ]);
+        $data = json_decode( (string) $response2->getBody(), true );
+
+        while($data['status'] != "Autorizada" && $data['status'] != "Negada"){
+            $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'].$homologacao, [
+                'headers' => [
+                    'Accept' => 'application/json',
+                    'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+                    'Content-Type' => 'application/json',
+                ],
+                // 'body' => json_encode($NFe)
+            ]);
+            $data = json_decode( (string) $response2->getBody(), true );
+        }
+        echo json_encode($data);
+    }
+    public function genSingle(Request $request){
+
+        $input = $request->all();
+
+        //formata cnpj
+        $input['clientecpfCnpj'] = str_replace('/','',str_replace('.','',str_replace('-','',$input['clientecpfCnpj'])));
+        $input['transportadoracpfCnpj'] =  str_replace('/','',str_replace('.','',str_replace('-','',$input['transportadoracpfCnpj'])));
+        //Valor formas de pagamento
+        $formasValor = 0;
+        foreach($input['itens'] as $iten){
+            $ipi = $iten['impostos']['ipi']['porAliquota']['aliquota']/100;
+
+            $formasValor = $formasValor + (($iten['valorUnitario'] * $iten['quantidade'])*(1+$ipi));
+
+        }
+        //Verifica se é prazo ou a vista
+        if(count(explode('/', $input['condicaoPagamento'])) > 1){
+            $pagamentoTipo = 'PagamentoAPrazo';
+            $dias = explode('/', $input['condicaoPagamento']);
+            
+            foreach($dias as $i => $dia){
+                if($dia == 0){
+                    $dia = 1;
+                }
+                $parcelas[$i] = [
+                    'numero' => '00'.($i+1),
+                    'valor' => (float) number_format(($formasValor - $input['desconto'])/count($dias),2,'.',''),
+                    'vencimento' => date('Y-m-d', strtotime("+".$dia." days"))
+                ];
+
+            }
+            $total = 0;
+            foreach($dias as $i => $dia){
+                
+                $total = $total + $parcelas[$i]['valor'];
+
+            }
+            if($total < ($formasValor - $input['desconto'])){
+                $resto = ($formasValor - $input['desconto']) - $total;
+                $parcelas[0]['valor'] = $parcelas[0]['valor'] + $resto;
+            }
+
+        }else{
+            if($input['condicaoPagamento'] == 0){
+                $input['condicaoPagamento'] = 1;
+            }
+            $pagamentoTipo = 'PagamentoAVista';
+            $parcelas = [[
+                'numero' => '001',
+                'valor' => $formasValor - $input['desconto'],
+                'vencimento' => date('Y-m-d', strtotime("+".$input['condicaoPagamento']." days"))
+            ]];
+        }
+
+        //Cria Json Para produção
+        $NFe = [
+            'id' => $input['id'],
+            'ambienteEmissao' => 'Homologacao',
+            'naturezaOperacao' => $input['naturezaOperacao'],
+            'tipoOperacao' => $input['tipoOperacao'],
+            'finalidade' => $input['finalidade'],
+            'consumidorFinal' => true,
+            'enviarPorEmail' => ($input['enviaNF'] == "true")? true : false,
+            'pedido' => [
+                'presencaConsumidor' => 'OperacaoPresencial',
+                'pagamento' => [
+                    'tipo' => $pagamentoTipo,
+                    'formas' => [
+                        [
+                            'tipo' => $input['formasTipo'],
+                            'valor' =>(float) $formasValor - $input['desconto']
+                        ]
+                    ]
+                ]
+            ],
+            'transporte' => [
+                'frete' => [
+                    'modalidade' => ($input['dadosDoTrasnporte'] != "true")? $input['modalidade'] : 'PorContaDoEmitente'
+                ],
+                'enderecoEntrega' => [
+                    'tipoPessoaDestinatario' => 'J',
+                    'cpfCnpjDestinatario' => $input['clientecpfCnpj'],
+                    "pais"=> $input['entregapais'],
+                    "uf"=> $input['entregauf'],
+                    "cidade"=> $input['entregacidade'],
+                    "logradouro"=> $input['entregalogadouro'],
+                    "numero"=>($input['clientenumero'] != null)? $input['clientenumero'] : 'S/N',
+                    "complemento"=> $input['entregacomplemento'],
+                    "bairro"=> $input['entregabairro'],
+                    "cep"=> $input['entregacep']
+                ],
+                "transportadora" => [
+                    "usarDadosEmitente" => ($input['dadosDoTrasnporte'] == "true")? true : false,
+                    "tipoPessoa" => ($input['dadosDoTrasnporte'] == "true")? null : 'J',
+                    "cpfCnpj" => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadoracpfCnpj'],
+                    "nome"  => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadoranome'],
+                    "inscricaoEstadual"  =>  ($input['dadosDoTrasnporte'] == 1)? null : $input['transportadorainscricaoEstadual'],
+                    "enderecoCompleto"  => ($input['dadosDoTrasnporte'] == 1)? null : $input['enderecoCompleto'],
+                    "uf"  => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadorauf'],
+                    "cidade"  => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadoracidade']
+                ],
+                "veiculo" => [
+                    "placa" => $input['placa'],
+                    "uf" => $input['veiculouf']
+                ],
+                "volume" => [
+                    "quantidade" => (float)$input['quantidade'],
+                    "especie" => $input['especie'],
+                    "marca" => $input['marca'],
+                    "numeracao" => $input['numeracao'],
+                    "pesoBruto" => (float)$input['pesoBruto'],
+                    "pesoLiquido" => (float)$input['pesoLiquido']
+                ]
+            ],
+            "cliente" => [
+                "endereco" => [
+                  "pais"=> $input['clientepais'],
+                  "uf"=> $input['clienteuf'],
+                  "cidade"=> $input['clientecidade'],
+                  "logradouro"=> $input['clientelogadouro'],
+                  "numero"=> ($input['clientenumero'] != null)? $input['clientenumero'] : 'S/N',
+                  "complemento"=> $input['clientecomplemento'],
+                  "bairro"=> $input['clientebairro'],
+                  "cep"=> $input['clientecep']
+                ],
+                "tipoPessoa"=> "J",
+                "nome"=> $input['clientenome'],
+                "email"=> $input['email'],
+                "cpfCnpj"=> $input['clientecpfCnpj'],
+                "inscricaoEstadual"=> (!$input['clienteinscricaoEstadual'])? null : $input['clienteinscricaoEstadual'],
+                "indicadorContribuinteICMS"=> (!$input['clienteinscricaoEstadual'])? 'NaoContribuinte': 'Contribuinte',
+                "telefone"=> $input['telefone']
+            ],
+            "cobranca" => [
+                "fatura" => [
+                    "numero" => "FAT 002456",
+                    "desconto"=>(float) $input['desconto'],
+                    "valorOriginal"  => (float)$formasValor
+                ],
+                "parcelas" => $parcelas
+            ],
+            'itens' => $input['itens'],
+            "informacoesAdicionais" => PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
+        ];
+
+        //converte variaveis
+        foreach($NFe['itens'] as $v => $i){
+            
+            $NFe['itens'][$v]['quantidade'] = (float) $NFe['itens'][$v]['quantidade'];
+            $NFe['itens'][$v]['valorUnitario'] = (float) $NFe['itens'][$v]['valorUnitario'];
+            $NFe['itens'][$v]['frete'] = (float) $NFe['itens'][$v]['frete'];
+            $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualFederal'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualFederal'];
+            $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualEstadual'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualEstadual'];
+            $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualMunicipal'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualMunicipal'];
+            $NFe['itens'][$v]['impostos']['icms']['origem'] = (int) $NFe['itens'][$v]['impostos']['icms']['origem'];
+            $NFe['itens'][$v]['impostos']['icms']['aliquota'] = (float) $NFe['itens'][$v]['impostos']['icms']['aliquota'];
+            $NFe['itens'][$v]['impostos']['icms']['baseCalculo'] = (float) $NFe['itens'][$v]['impostos']['icms']['baseCalculo'];
+            $NFe['itens'][$v]['impostos']['ipi']['porAliquota']['aliquota'] = (float) $NFe['itens'][$v]['impostos']['ipi']['porAliquota']['aliquota'];
+
+        }
+        if($input['dadosDoTrasnporte'] == 'true'){
+            unset($NFe['transporte']['transportadora']['tipoPessoa']);
+            unset($NFe['transporte']['transportadora']['cpfCnpj']);
+            unset($NFe['transporte']['transportadora']['nome']);
+            unset($NFe['transporte']['transportadora']['inscricaoEstadual']);
+            unset($NFe['transporte']['transportadora']['enderecoCompleto']);
+            unset($NFe['transporte']['transportadora']['uf']);
+            unset($NFe['transporte']['transportadora']['cidade']);
+        }
+        $client = new \GuzzleHttp\Client();
+
+        $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e', [
+            'headers' => [
+              'Accept' => 'application/json',
+              'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+              'Content-Type' => 'application/json',
+            ],
+            'body' => json_encode($NFe)
+        ]);
+
+        
+        $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'], [
+            'headers' => [
+                'Accept' => 'application/json',
+                'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+                'Content-Type' => 'application/json',
+            ],
+            // 'body' => json_encode($NFe)
+        ]);
+        $data = json_decode( (string) $response2->getBody(), true );
+
+        while($data['status'] != "Autorizada" && $data['status'] != "Negada"){
+            $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'], [
+                'headers' => [
+                    'Accept' => 'application/json',
+                    'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+                    'Content-Type' => 'application/json',
+                ],
+                // 'body' => json_encode($NFe)
+            ]);
+            $data = json_decode( (string) $response2->getBody(), true );
+        }
+
+        $invoice = InvoiceSingle::create([
+            'invoice_single_code' => $input['id'],
+            'invoice_single_description' => $input['informacoesAdicionais'],
+            'invoice_single_nature' => $input['naturezaOperacao'],
+            'invoice_single_expenses' => 0,
+            'invoice_single_weight' => $input['pesoBruto'],
+            'invoice_single_liquid_weight' => $input['pesoLiquido'],
+            'invoice_single_nfe_key' => $data['chaveAcesso'],
+            'invoice_single_delivery_method' => ($input['modalidade'] == 'PorContaDoEmitente')? 1 : 2,
+            'invoice_single_volume' => $NFe['transporte']['volume']['quantidade'],
+            'invoice_single_delivery_time' => 0,
+            'invoice_single_payment_terms' => $input['condicaoPagamento'],
+            'invoice_single_status' => $data['status'],
+            'invoice_single_status_desc' => null,
+            'invoice_single_pdf' => $data['linkDanfe'],
+            'invoice_single_xml' => $data['linkDownloadXml'],
+            'invoice_single_number' => $data['numero'],
+            'invoice_single_serie' => $data['serie'],
+            'invoice_single_access_key' => $data['chaveAcesso'],
+            'invoice_single_auth_date' => $data['dataAutorizacao'],
+            'invoice_single_protocol' => $data['protocolo']['numero'],
+            'invoice_single_cst_icms' => $NFe['itens'][$v]['impostos']['icms']['origem'] . $NFe['itens'][$v]['impostos']['icms']['situacaoTributaria'] 
+        ]);
+        
+        echo json_encode($data);
+    }
+
+    public function genSale(Request $request, $id_sale){
+
+        $input = $request->all();
+
+        //formata cnpj
+        $input['clientecpfCnpj'] = str_replace('/','',str_replace('.','',str_replace('-','',$input['clientecpfCnpj'])));
+        $input['transportadoracpfCnpj'] =  str_replace('/','',str_replace('.','',str_replace('-','',$input['transportadoracpfCnpj'])));
+        //Valor formas de pagamento
+        $formasValor = 0;
+        foreach($input['itens'] as $iten){
+            $ipi = $iten['impostos']['ipi']['porAliquota']['aliquota']/100;
+
+            $formasValor = $formasValor + (($iten['valorUnitario'] * $iten['quantidade'])*(1+$ipi));
+
+        }
+        //Verifica se é prazo ou a vista
+        if(count(explode('/', $input['condicaoPagamento'])) > 1){
+            $pagamentoTipo = 'PagamentoAPrazo';
+            $dias = explode('/', $input['condicaoPagamento']);
+            
+            foreach($dias as $i => $dia){
+                if($dia == 0){
+                    $dia = 1;
+                }
+                $parcelas[$i] = [
+                    'numero' => '00'.($i+1),
+                    'valor' => (float) number_format(($formasValor - $input['desconto'])/count($dias),2,'.',''),
+                    'vencimento' => date('Y-m-d', strtotime("+".$dia." days"))
+                ];
+
+            }
+            $total = 0;
+            foreach($dias as $i => $dia){
+                
+                $total = $total + $parcelas[$i]['valor'];
+
+            }
+            if($total < ($formasValor - $input['desconto'])){
+                $resto = ($formasValor - $input['desconto']) - $total;
+                $parcelas[0]['valor'] = $parcelas[0]['valor'] + $resto;
+            }
+
+        }else{
+            if($input['condicaoPagamento'] == 0){
+                $input['condicaoPagamento'] = 1;
+            }
+            $pagamentoTipo = 'PagamentoAVista';
+            $parcelas = [[
+                'numero' => '001',
+                'valor' => $formasValor - $input['desconto'],
+                'vencimento' => date('Y-m-d', strtotime("+".$input['condicaoPagamento']." days"))
+            ]];
+        }
+
+        //Cria Json Para produção
+        $NFe = [
+            'id' => $input['id'],
+            'ambienteEmissao' => 'Homologacao',
+            'naturezaOperacao' => $input['naturezaOperacao'],
+            'tipoOperacao' => $input['tipoOperacao'],
+            'finalidade' => $input['finalidade'],
+            'consumidorFinal' => true,
+            'enviarPorEmail' => ($input['enviaNF'] == "true")? true : false,
+            'pedido' => [
+                'presencaConsumidor' => 'OperacaoPresencial',
+                'pagamento' => [
+                    'tipo' => $pagamentoTipo,
+                    'formas' => [
+                        [
+                            'tipo' => $input['formasTipo'],
+                            'valor' =>(float) $formasValor - $input['desconto']
+                        ]
+                    ]
+                ]
+            ],
+            'transporte' => [
+                'frete' => [
+                    'modalidade' => ($input['dadosDoTrasnporte'] != "true")? $input['modalidade'] : 'PorContaDoEmitente'
+                ],
+                'enderecoEntrega' => [
+                    'tipoPessoaDestinatario' => 'J',
+                    'cpfCnpjDestinatario' => $input['clientecpfCnpj'],
+                    "pais"=> $input['entregapais'],
+                    "uf"=> $input['entregauf'],
+                    "cidade"=> $input['entregacidade'],
+                    "logradouro"=> $input['entregalogadouro'],
+                    "numero"=>($input['clientenumero'] != null)? $input['clientenumero'] : 'S/N',
+                    "complemento"=> $input['entregacomplemento'],
+                    "bairro"=> $input['entregabairro'],
+                    "cep"=> $input['entregacep']
+                ],
+                "transportadora" => [
+                    "usarDadosEmitente" => ($input['dadosDoTrasnporte'] == "true")? true : false,
+                    "tipoPessoa" => ($input['dadosDoTrasnporte'] == "true")? null : 'J',
+                    "cpfCnpj" => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadoracpfCnpj'],
+                    "nome"  => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadoranome'],
+                    "inscricaoEstadual"  =>  ($input['dadosDoTrasnporte'] == 1)? null : $input['transportadorainscricaoEstadual'],
+                    "enderecoCompleto"  => ($input['dadosDoTrasnporte'] == 1)? null : $input['enderecoCompleto'],
+                    "uf"  => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadorauf'],
+                    "cidade"  => ($input['dadosDoTrasnporte'] == "true")? null : $input['transportadoracidade']
+                ],
+                "veiculo" => [
+                    "placa" => $input['placa'],
+                    "uf" => $input['veiculouf']
+                ],
+                "volume" => [
+                    "quantidade" => (float)$input['quantidade'],
+                    "especie" => $input['especie'],
+                    "marca" => $input['marca'],
+                    "numeracao" => $input['numeracao'],
+                    "pesoBruto" => (float)$input['pesoBruto'],
+                    "pesoLiquido" => (float)$input['pesoLiquido']
+                ]
+            ],
+            "cliente" => [
+                "endereco" => [
+                  "pais"=> $input['clientepais'],
+                  "uf"=> $input['clienteuf'],
+                  "cidade"=> $input['clientecidade'],
+                  "logradouro"=> $input['clientelogadouro'],
+                  "numero"=> ($input['clientenumero'] != null)? $input['clientenumero'] : 'S/N',
+                  "complemento"=> $input['clientecomplemento'],
+                  "bairro"=> $input['clientebairro'],
+                  "cep"=> $input['clientecep']
+                ],
+                "tipoPessoa"=> "J",
+                "nome"=> $input['clientenome'],
+                "email"=> $input['email'],
+                "cpfCnpj"=> $input['clientecpfCnpj'],
+                "inscricaoEstadual"=> (!$input['clienteinscricaoEstadual'])? null : $input['clienteinscricaoEstadual'],
+                "indicadorContribuinteICMS"=> (!$input['clienteinscricaoEstadual'])? 'NaoContribuinte': 'Contribuinte',
+                "telefone"=> $input['telefone']
+            ],
+            "cobranca" => [
+                "fatura" => [
+                    "numero" => "FAT 002456",
+                    "desconto"=>(float) $input['desconto'],
+                    "valorOriginal"  => (float)$formasValor
+                ],
+                "parcelas" => $parcelas
+            ],
+            'itens' => $input['itens'],
+            "informacoesAdicionais" => PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
+        ];
+
+        //converte variaveis
+        foreach($NFe['itens'] as $v => $i){
+            
+            $NFe['itens'][$v]['quantidade'] = (float) $NFe['itens'][$v]['quantidade'];
+            $NFe['itens'][$v]['valorUnitario'] = (float) $NFe['itens'][$v]['valorUnitario'];
+            $NFe['itens'][$v]['frete'] = (float) $NFe['itens'][$v]['frete'];
+            $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualFederal'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualFederal'];
+            $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualEstadual'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualEstadual'];
+            $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualMunicipal'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualMunicipal'];
+            $NFe['itens'][$v]['impostos']['icms']['origem'] = (int) $NFe['itens'][$v]['impostos']['icms']['origem'];
+            $NFe['itens'][$v]['impostos']['icms']['aliquota'] = (float) $NFe['itens'][$v]['impostos']['icms']['aliquota'];
+            $NFe['itens'][$v]['impostos']['icms']['baseCalculo'] = (float) $NFe['itens'][$v]['impostos']['icms']['baseCalculo'];
+            $NFe['itens'][$v]['impostos']['ipi']['porAliquota']['aliquota'] = (float) $NFe['itens'][$v]['impostos']['ipi']['porAliquota']['aliquota'];
+
+        }
+        if($input['dadosDoTrasnporte'] == 'true'){
+            unset($NFe['transporte']['transportadora']['tipoPessoa']);
+            unset($NFe['transporte']['transportadora']['cpfCnpj']);
+            unset($NFe['transporte']['transportadora']['nome']);
+            unset($NFe['transporte']['transportadora']['inscricaoEstadual']);
+            unset($NFe['transporte']['transportadora']['enderecoCompleto']);
+            unset($NFe['transporte']['transportadora']['uf']);
+            unset($NFe['transporte']['transportadora']['cidade']);
+        }
+        $client = new \GuzzleHttp\Client();
+
+        $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e', [
+            'headers' => [
+              'Accept' => 'application/json',
+              'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+              'Content-Type' => 'application/json',
+            ],
+            'body' => json_encode($NFe)
+        ]);
+
+        
+        $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'], [
+            'headers' => [
+                'Accept' => 'application/json',
+                'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+                'Content-Type' => 'application/json',
+            ],
+            // 'body' => json_encode($NFe)
+        ]);
+        $data = json_decode( (string) $response2->getBody(), true );
+
+        while($data['status'] != "Autorizada" && $data['status'] != "Negada"){
+            $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'], [
+                'headers' => [
+                    'Accept' => 'application/json',
+                    'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+                    'Content-Type' => 'application/json',
+                ],
+                // 'body' => json_encode($NFe)
+            ]);
+            $data = json_decode( (string) $response2->getBody(), true );
+        }
+
+        if($data['status'] == 'Autorizada'){
+
+            $invoice = SaleInvoice::create([
+                'sale_invoice_code' => $input['id'],
+                'sale_invoice_description' => $input['informacoesAdicionais'],
+                'sale_invoice_nature' => $input['naturezaOperacao'],
+                'sale_invoice_expenses' => 0,
+                'sale_invoice_weight' => $input['pesoBruto'],
+                'sale_invoice_liquid_weight' => $input['pesoLiquido'],
+                'sale_invoice_nfe_key' => $data['chaveAcesso'],
+                'sale_invoice_delivery_method' => ($input['modalidade'] == 'PorContaDoEmitente')? 1 : 2,
+                'sale_invoice_volume' => $NFe['transporte']['volume']['quantidade'],
+                'sale_invoice_delivery_time' => 0,
+                'sale_invoice_payment_terms' => $input['condicaoPagamento'],
+                'sale_invoice_status' => $data['status'],
+                'sale_invoice_status_desc' => null,
+                'sale_invoice_pdf' => $data['linkDanfe'],
+                'sale_invoice_xml' => $data['linkDownloadXml'],
+                'sale_invoice_number' => $data['numero'],
+                'sale_invoice_serie' => $data['serie'],
+                'sale_invoice_access_key' => $data['chaveAcesso'],
+                'sale_invoice_auth_date' => $data['dataAutorizacao'],
+                'sale_invoice_protocol' => $data['protocolo']['numero'],
+                'sale_invoice_cst_icms' => $NFe['itens'][$v]['impostos']['icms']['origem'] . $NFe['itens'][$v]['impostos']['icms']['situacaoTributaria'],
+                'id_sale' => $id_sale
+            ]);
+    
+            $sale = Sales::find($id_sale);
+    
+            $sale->sale_status = 'Aguardando inicio do transporte';
+            $sale->save();
+
+            $SaleProduct = SaleProducts::selectRaw('SUM(sale_product_total_price) as total')->where('id_sale', $sale->id_sale)->first();
+            $splitPrice = $SaleProduct->total/count(explode('/', $sale->sale_payment_terms));
+            $Client = Clients::find($sale->id_client);
+            $Company = Company::find(1);
+
+            if($sale->sale_financial_regime == 0){
+                //Cria registro Financeiros
+                foreach(explode('/', $sale->sale_payment_terms) as $i => $dia){
+
+                    
+                    $NewCashbook = Cashbooks::create([
+                        'id_sale' => $sale->id_sale,
+                        'cashbook_title' => 'OV:'.$sale->sale_code.' / R$ '.number_format($splitPrice,2,',','.'),
+                        'cashbook_description' => 'RECEBIMENTO DA VENDA '.$sale->sale_code. ' PAGA PELO CLIENTE '.$Client->client_name,
+                        'cashbook_type' => 0,
+                        'cashbook_date' => date('Y-m-d', strtotime('+'.$dia.' days')),
+                        'cashbook_value' => $splitPrice,
+                        'cashbook_recurrence' => 0,
+                        'cashbook_paymentinfo' => 0,
+                    ]);
+
+                    if($sale->sale_payment_method == 2){
+                        //Cria Boletos
+                       Billets::create([
+                           'billet_number' => '00'.$i,
+                           'billet_recipient' => $Client->client_name,
+                           'billet_payer' => $Company->company_name,
+                           'billet_number_barcode' => '0',
+                           'billet_value' => $splitPrice,
+                           'billet_maxdate' => date('Y-m-d', strtotime('+'.$dia.' Days')),
+                           'billet_status' => 0,
+                           'id_sale' => $sale->id_sale,
+                           'id_cashbook' => $NewCashbook->id_cashbook
+                       ]);
+                   }
+                   if($sale->sale_payment_method == 6){
+                       //Cria Cheques
+                       Checks::create([
+                           'check_number' => '00'.$i,
+                           'check_value' => $splitPrice,
+                           'check_crossed' => 0,
+                           'check_nominal' => 0,
+                           'check_maxdate' => date('Y-m-d', strtotime('+'.$dia.' Days')),
+                           'check_status' => 0,
+                           'id_sale' => $sale->id_sale,
+                           'id_cashbook' => $NewCashbook->id_cashbook
+                       ]);
+                   }
+                }
+                $SaleProduct = SaleProducts::where('id_sale', $sale->id_sale)->get();
+
+                foreach($SaleProduct as $i => $p){
+
+                    $lote = ProductBatches::find($p->id_product_batch);
+                    $lote->product_batch_act_qty = $lote->product_batch_act_qty - $p->sale_product_quantity;
+                    $lote->save();
+
+                }
+
+            }
+            
+        }
+
+        echo json_encode($data);
     }
 }

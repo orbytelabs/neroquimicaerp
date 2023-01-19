@@ -18,6 +18,7 @@
     // Error Type
     function errormsg(msg = null, title = null){
             toastr.error((msg != null ? msg : 'Ocorreu um erro ao salvar as informações'), (title != null ? title : 'Ocorreu um erro!'));   
+            toastr.error((msg != null ? msg : 'Ocorreu um erro ao salvar as informações'), (title != null ? title : 'Ocorreu um erro!'));   
     }
 
 

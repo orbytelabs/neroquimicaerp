@@ -548,20 +548,21 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/",                                                                 ["as" => "invoices.index","uses" => "InvoicesController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list",                                                             ["as" => "invoices.list","uses" => "InvoicesController@list"]);
         Route::get("/nfe/{id}/sale",                                                    ["as" => "invoices.nfeSale","uses" => "InvoicesController@nfeSale"]);
-        Route::post("/nfe/sale/gen",                                                    ["as" => "invoices.nfeSaleGen","uses" => "InvoicesController@genSale"]);
+        Route::post("/nfe/sale/{id_sale}/gen",                                          ["as" => "invoices.nfeSaleGen","uses" => "InvoicesController@genSale"]);
       
         
         Route::get("/nfe/single",                                                       ["as" => "invoices.nfeSingle","uses" => "InvoicesController@nfeSingle"]);
-        Route::post("/nfe/single/gen",                                                   ["as" => "invoices.nfeSingleGen","uses" => "InvoicesController@genSingle"]);
+        Route::post("/nfe/single/gen",                                                  ["as" => "invoices.nfeSingleGen","uses" => "InvoicesController@genSingle"]);
         
-        Route::get("/nfe/service",                                                       ["as" => "invoices.nfeService","uses" => "InvoiceServiceController@index"]);
-        Route::post("/nfe/service/gen",                                                  ["as" => "invoices.nnfeServiceGen","uses" => "InvoiceServiceController@store"]);
+        Route::get("/nfe/service",                                                      ["as" => "invoices.nfeService","uses" => "InvoiceServiceController@index"]);
+        Route::post("/nfe/single/Pregen",                                               ["as" => "invoices.nfeSinglePreGen","uses" => "InvoicesController@genPreSingle"]);
+        Route::post("/nfe/service/gen",                                                 ["as" => "invoices.nnfeServiceGen","uses" => "InvoiceServiceController@store"]);
         
         Route::get("/nfe/importation",                                                  ["as" => "invoices.nfeImportation","uses" => "InvoicesController@nfeImportation"]);
-        Route::post("/nfe/importation/gen",                                              ["as" => "invoices.nfeImportation","uses" => "InvoicesController@nfeImportation"]);
+        Route::post("/nfe/importation/gen",                                             ["as" => "invoices.nfeImportation","uses" => "InvoicesController@nfeImportation"]);
         
         Route::get("/nfe/devolution",                                                   ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);
-        Route::post("/nfe/devolution/gen",                                               ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);
+        Route::post("/nfe/devolution/gen",                                              ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);
     });
 
 });

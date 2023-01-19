@@ -238,7 +238,7 @@ class SalesController extends Controller
 
     public function list(Request $request){
         $input = $request->all();
-        $search = $request->input('search')['value'];
+        // $search = $request->input('search')['value'];
 
         $data = Sales::selectRaw('sale_code, sale_shipping_code, sale_status, sys_sales.id_sale, client_name, DATE_FORMAT(sale_date, "%d/%m/%Y") as c_sale_date')
                             ->selectRaw('sum(sale_product_quantity * sale_product_sale_price) as total_selling')
