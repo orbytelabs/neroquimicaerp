@@ -15,7 +15,7 @@ class ProductPatrimonyController extends Controller
 
     public function list(Request $request){ // listar produtos patrimoniados
         $input = $request->all();
-        $search = $request->input('search')['value'];
+        // $search = $request->input('search')['value'];
 
         $data = ProductPatrimony::selectRaw('sys_product_patrimony.*, pc.product_category_depreciation, CONCAT(product_sku, " - ", product_name) as p_name, department_name, DATE_FORMAT(product_patrimony_date, "%d/%m/%Y") as patrimony_date, DATE_FORMAT(product_patrimony_acquisition_date, "%d/%m/%Y") as acquisition_date')
                 ->selectRaw('TIMESTAMPDIFF(YEAR, product_patrimony_acquisition_date, CURDATE()) as time_different')

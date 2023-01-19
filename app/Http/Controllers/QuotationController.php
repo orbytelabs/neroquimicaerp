@@ -26,7 +26,7 @@ class QuotationController extends Controller
 
     public function list(Request $request){
         $input = $request->all();
-        $search = $request->input('search')['value'];
+        // $search = $request->input('search')['value'];
 
         $data = Quotations::selectRaw('quotation_status, sys_quotations.id_quotation, client_name, client_cnpj, client_contact_phone, DATE_FORMAT(quotation_date, "%d/%m/%Y") as c_quotation_date, DATE_FORMAT(quotation_validation_date, "%d/%m/%Y") as c_validation_date')
                             ->selectRaw('sum(quotation_product_quantity * quotation_product_sale_price) as total_selling')
