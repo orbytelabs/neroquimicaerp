@@ -769,7 +769,7 @@ class InvoicesController extends Controller
             $sale->sale_status = 'Aguardando inicio do transporte';
             $sale->save();
 
-            $SaleProduct = SaleProducts::selectRaw('SUM(sale_product_total_price) as total')->where('id_sale', $sale->id_sale)->first();
+            $SaleProduct = SaleProducts::selectRaw('(sale_product_sale_price*sale_product_quantity) as total')->where('id_sale', $sale->id_sale)->first();
             $splitPrice = $SaleProduct->total/count(explode('/', $sale->sale_payment_terms));
             $Client = Clients::find($sale->id_client);
             $Company = Company::find(1);
