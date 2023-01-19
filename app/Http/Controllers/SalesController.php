@@ -349,7 +349,7 @@ class SalesController extends Controller
 
     public function cancelNF(Request $request, $id){
         $client = new \GuzzleHttp\Client();
-        $Invoice = SaleInvoice::where('id_sale', $id);
+        $Invoice = SaleInvoice::where('id_sale', $id)->first();
 
         $response = $client->request('DELETE','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$Invoice->sale_invoice_code, [
             'headers' => [
@@ -358,14 +358,35 @@ class SalesController extends Controller
               'Content-Type' => 'application/json',
             ],
         ]);
+        $data = json_decode( (string) $response2->getBody(), true );
 
-        $Sale = Sales::find($id);
 
-        $Sale->sale_status = 'Aguardando Cancelamento da NF';
-        $Sale->save();
+        while($data['status'] != "Cancelada " && $data['status'] != "CancelamentoNegado "){
+            $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'], [
+                'headers' => [
+                    'Accept' => 'application/json',
+                    'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+                    'Content-Type' => 'application/json',
+                ],
+                // 'body' => json_encode($NFe)
+            ]);
+            $data = json_decode( (string) $response2->getBody(), true );
+        }
 
-        $Invoice->sale_invoice_cancel_code = 1;
-        $Invoice->save();
+        if($data['status'] == 'Cancelada'){
+
+            $Sale = Sales::find($id);
+    
+            $Sale->sale_status = 'NF Cancelada';
+            $Sale->save();
+
+            $Invoice->sale_invoice_cancel_code = $data['protocolo']['numero'];
+            $Invoice->sale_invoice_cancel_date = $data['dataAutorizacao'];
+            $Invoice->save();
+        }
+        
+        echo json_encode($data);
+
     }
 
     public function mirrorNF($id){
