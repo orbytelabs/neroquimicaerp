@@ -112,7 +112,7 @@
                   <div class="controls">
                     <select class="form-select" aria-label="Default select example" name="modalidade" id="modalidade">
                       <option selected>selecione o tipo</option>
-                      <option value="PorCondaDoEmitinte">Por conta do emitinte</option>
+                      <option value="PorContaDoEmitente">Por conta do emitinte</option>
                       <option value="PorContaDoDestinatario">Por conta do destinatário</option>
                     </select>
                   </div>
@@ -514,7 +514,7 @@
             <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
               Emitir NF-e
             </button>
-            <a href="{{route('clients.index')}}">
+            <a href="{{route('invoices.index')}}">
               <button type="button" class="btn btn-danger rounded-pill px-4">
                 Cancelar
               </button>
@@ -691,6 +691,63 @@
     <!-- /.modal-content -->
   </div>
   <!-- /.modal-dialog -->
+</div>
+
+
+{{-- Modal Botão MAIS + --}}
+
+<div id="confirmaNfModal" class="modal fade"  aria-labelledby="primary-header-modalLabel"  aria-modal="true" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header modal-colored-header bg-warning text-white">
+        <h4 class="modal-title" id="primary-header-modalLabel">Validação da NF </h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      {{-- body do modal --}}
+      <div class="modal-body">
+
+        {{-- <h5 class="mt-0">Dados do produto</h5> --}}
+        <div class="mb-3 row">
+          <p>Ao clicar em Emitir NF-e, você confirma que validou todos os campos da nota de Homologação e que está pronto para emitir a nota fiscal</p>
+          <p>Caso ainda restem duvidas quanto aos dados da nota, clique em cancelar e verifique novamente os campos</p>
+          <p>Essa ação não poderá ser desfeita e será necessário cancelar a nota</p>
+        </div>
+      </div>
+
+      {{-- Footer do Modal --}}
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" onclick="ConfirmaNF()"class="btn btn-light-primary text-primary font-weight-medium">Emitir NF-e</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id=""  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">
+        <h5 class="modal-title" id="exampleModalLabel">Validação da NF-e</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Ao clicar em Emitir NF-e, você confirma que validou todos os campos da nota de Homologação e que está pronto para emitir a nota fiscal</p>
+        <p>Caso ainda restem duvidas quanto aos dados da nota, clique em cancelar e verifique novamente os campos</p>
+        <p>Essa ação não poderá ser desfeita e será necessário cancelar a nota</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary">Emitir NF-e</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 @endsection
@@ -1054,7 +1111,7 @@ function adicionaProduto(){
           "fonte": "IBPT"
         },
         "icms": {
-          "situacaoTributaria":  Number($('#produtocst').val().substring(1)),
+          "situacaoTributaria":  $('#produtocst').val().substring(1),
           "origem": Number($('#produtocst').val().substring(0,1)),
           "aliquota":  Number($('#produtoicms').val()),
           "baseCalculo":  Number($('#produtobcicms').val())
@@ -1104,6 +1161,95 @@ function emitirNF(){
   //teste Backend
 
   $.ajax({
+    url : "/invoices/nfe/single/Pregen",
+    type : 'post',
+    data : {
+        '_token': "{{csrf_token()}}",
+        "itens" : itens,
+        "id" : $('#id').val(),
+        "naturezaOperacao" : $('#naturezaOperacao').val(),
+        "tipoOperacao" : $('#tipoOperacao').val(),
+        "finalidade" : $('#finalidade').val(),
+        "condicaoPagamento" : $('#condicaoPagamento').val(),
+        "formasTipo" : $('#formasTipo').val(),
+        "desconto" : $('#desconto').val(),
+        "modalidade" : $('#modalidade').val(),
+        "valorFrete" : $('#valorFrete').val(),
+        "transportadoracpfCnpj" : $('#transportadoracpfCnpj').val(),
+        "transportadorainscricaoEstadual" : $('#transportadorainscricaoEstadual').val(),
+        "transportadoranome" : $('#transportadoranome').val(),
+        "enderecoCompleto" : $('#enderecoCompleto').val(),
+        "transportadorauf" : $('#transportadorauf').val(),
+        "transportadoracidade" : $('#transportadoracidade').val(),
+        "placa" : $('#placa').val(),
+        "veiculouf" : $('#veiculouf').val(),
+        "clientepais" : $('#clientepais').val(),
+        "clienteuf" : $('#clienteuf').val(),
+        "clientecidade" : $('#clientecidade').val(),
+        "clientelogadouro" : $('#clientelogadouro').val(),
+        "clientenumero" : $('#clientenumero').val(),
+        "clientecomplemento" : $('#clientecomplemento').val(),
+        "clientebairro" : $('#clientebairro').val(),
+        "clientecep" : $('#clientecep').val(),
+        "clientecpfCnpj" : $('#clientecpfCnpj').val(),
+        "clienteinscricaoEstadual" : $('#clienteinscricaoEstadual').val(),
+        "clientenome" : $('#clientenome').val(),
+        "email" : $('#email').val(),
+        "telefone" : $('#telefone').val(),
+        "clientecep" : $('#clientecep').val(),
+        "entregapais" : $('#entregapais').val(),
+        "entregauf" : $('#entregauf').val(),
+        "entregacidade" : $('#entregacidade').val(),
+        "entregalogadouro" : $('#entregalogadouro').val(),
+        "entreganumero" : $('#entreganumero').val(),
+        "entregacomplemento" : $('#entregacomplemento').val(),
+        "entregabairro" : $('#entregabairro').val(),
+        "entregacep" : $('#entregacep').val(),
+        "quantidade" : $('#quantidade').val(),
+        "especie" : $('#especie').val(),
+        "marca" : $('#marca').val(),
+        "numeracao" : $('#numeracao').val(),
+        "pesoBruto" : $('#pesoBruto').val(),
+        "pesoLiquido" : $('#pesoLiquido').val(),
+        "informacoesAdicionais" : $('#informacoesAdicionais').val(),
+        "enviaNF" : $('#enviaNF').is(':checked'),
+        "dadosEnderecoDaEntrega" : $('#dadosEnderecoDaEntrega').is(':checked'),
+        "dadosDoTrasnporte" : $('#dadosDoTrasnporte').is(':checked'),
+    },
+    beforeSend : function(){
+        // chamar loading.
+        $(".preloader").show()
+    }
+  })
+  .done(function(data){
+      // chamar função de acerto.
+      Json = $.parseJSON(data)
+      console.log(Json);
+      if(Json.status == 'Autorizada'){
+        window.open(Json.linkDanfe, '_blank');
+        $('#confirmaNfModal').modal('show')
+      }
+      if(Json.status == 'Negada'){
+        errormsg(motivoStatus);
+      }
+
+      if(Json.status != 'Negada' && Json.status != 'Autorizada'){
+        errormsg(Json);
+      }
+      
+      $(".preloader").hide()
+  })
+  .fail(function(jqXHR, textStatus, msg){
+      // chamar função de erro
+      $(".preloader").hide()
+      errormsg('Não foi possivel emitir a NF-e. Atualize a pagina e tente novamente');
+  });
+
+  }
+
+function ConfirmaNF(){
+  $('#confirmaNfModal').modal('hide')
+   $.ajax({
     url : "/invoices/nfe/single/gen",
     type : 'post',
     data : {
@@ -1161,21 +1307,34 @@ function emitirNF(){
     },
     beforeSend : function(){
         // chamar loading.
+        $(".preloader").show()
     }
   })
   .done(function(data){
       // chamar função de acerto.
-      console.log(data);
-      $("#produtoicms").val(data.product_tax_value);
+      Json = $.parseJSON(data)
+      console.log(Json);
+       if(Json.status == 'Autorizada'){
+        successmsg('Nota fiscal emitida com sucesso!')
+        setTimeout(() => {
+          window.location.replace("{{route('invoices.index')}}")
+        }, 1500);
+      }
+      if(Json.status == 'Negada'){
+        errormsg(motivoStatus);
+      }
+
+      if(Json.status != 'Negada' && Json.status != 'Autorizada'){
+        errormsg(Json);
+      }
   })
   .fail(function(jqXHR, textStatus, msg){
       // chamar função de erro
-      errormsg(msg);
+      $(".preloader").hide()
+      errormsg(textStatus);
   });
 
-  }
-
-
+}
 
 </script>
 

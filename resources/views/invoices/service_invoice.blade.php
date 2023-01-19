@@ -170,6 +170,33 @@
               <br />
               <hr>
               <div class="d-flex no-block align-items-center mb-4">
+                <h5 class="card-title">Boletos</h5>
+              </div>
+              <div class="col-md-2 mb-2">
+                <label>Numero: <span class="text-danger">*</span>
+                </label>
+                <div class="controls">
+                  <input autocomplete="off" type="number" disabled name="billet_number" id="billet_number" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                </div>
+              </div>
+              
+              <div class="col-md-2 mb-2">
+                <label>Codigo de Barras: <span class="text-danger">*</span>
+                </label>
+                <div class="controls">
+                  <input autocomplete="off" type="number" disabled name="billet_number_barcode" id="billet_number_barcode" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                </div>
+              </div>
+
+              <div class="col-md-3 mb-2">
+                <label>Valor: <span class="text-danger">*</span>
+                </label>
+                <div class="controls">
+                  <input autocomplete="off" type="number" step="0.0001" name="billet_value" id="billet_value" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                </div>
+              </div>
+              <hr>
+              <div class="d-flex no-block align-items-center mb-4">
                 <h5 class="card-title">Serviços</h5>
               </div>
               <div class="col-md-12 mb-2">
@@ -377,6 +404,37 @@
         </div>
 
       </div>
+      </div>
+
+      {{-- Footer do Modal --}}
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Fechar</button>
+        <button type="button" onclick="adicionaProduto()"class="btn btn-light-primary text-primary font-weight-medium">Adicionar</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+
+
+{{-- Modal Botão faturas + --}}
+
+<div id="faturas" class="modal fade"  aria-labelledby="primary-header-modalLabel"  aria-modal="true" role="dialog">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header modal-colored-header bg-primary text-white">
+        <h4 class="modal-title" id="primary-header-modalLabel">Adicionar Serviço </h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      {{-- body do modal --}}
+      <div class="modal-body">
+
+        {{-- <h5 class="mt-0">Dados do produto</h5> --}}
+        <div class="mb-3 row" id="faturasCorpo">
+          
+        </div>
       </div>
 
       {{-- Footer do Modal --}}
@@ -616,9 +674,6 @@ function calculate(){
   qtd = $('#produtoquantidade').val()
   vu = $('#produtovalorUnitario').val()
 
-
-  {{-- vu = vu/(1+($('#produtoipi').val()/100)) // total com ipi --}}
-
   $('#produtovalorUnitario').val(vu)
 
   total = qtd*vu
@@ -758,8 +813,14 @@ function emitirNF(){
 
   }
 
+function faturas(){
 
+  body = '';
 
+  {{-- nFaturas =  --}}
+  console.log($('#invoice_service_payment_condition').split('/').length)
+}
+  
 </script>
 
 

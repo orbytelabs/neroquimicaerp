@@ -124,7 +124,7 @@
 
 @endsection
 @push('scripts')
-<script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
+    <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
     <script src="{{url('/js/libs/bootstrap/dist/js/bootstrap.bundle.min.js')}}"></script>
     <script src="{{url('/js/app.min.js')}}"></script>
     <script src="{{url('/js/app.init.js')}}"></script>
@@ -179,7 +179,7 @@
         function listQuotations(){
           $('#list-quotations').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {

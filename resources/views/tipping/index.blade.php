@@ -76,7 +76,7 @@
         function listTippings(){
           $('#list-tippings').DataTable( {
               processing: true,
-              serverSide: true,
+              //serverSide: true,
               autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {

@@ -26,7 +26,7 @@
                 <label>ID NFe: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" name="id" id="id" class="form-control " required data-validation-required-message="Esse campo é obrigatório" value="{{$Sale->sale_code}}" />
+                  <input autocomplete="off" value="{{$Sale->sale_code}}" type="text" name="id" id="id" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <div class="col-md-3 mb-2">
@@ -66,7 +66,7 @@
                 <label>Condição de pagamento: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" value="{{$Quotation->quotation_payment_terms}}" onchange="faturas()" name="condicaoPagamento" id="condicaoPagamento" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" type="text" value="{{$Sale->sale_payment_terms}}" onchange="faturas()" name="condicaoPagamento" id="condicaoPagamento" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <div class="col-md-3 mb-2">
@@ -74,11 +74,11 @@
                 </label>
                 <div class="controls">
                   <select class="form-select" aria-label="Default select example" name="formasTipo" id="formasTipo">
-                    <option>Selecione o método</option>
-                    <option value="Dinheiro">Dinheiro</option>
-                    <option value="BoletoBancario" selected>Boleto</option>
-                    <option value="Dinheiro">PIX</option>
-                    <option value="Cheque">Cheque</option>
+                    <option selected>Selecione o método</option>
+                    <option value="Dinheiro" {{($Sale->sale_payment_method == 3)? 'Selected': ''}}>Dinheiro</option>
+                    <option value="BoletoBancario"{{($Sale->sale_payment_method == 2)? 'Selected': ''}}>Boleto</option>
+                    <option value="Dinheiro" {{($Sale->sale_payment_method == 5)? 'Selected': ''}}>PIX</option>
+                    <option value="Cheque" {{($Sale->sale_payment_method == 6)? 'Selected': ''}}>Cheque</option>
                   </select>
                   <br />
                 </div>
@@ -87,7 +87,7 @@
                 <label>Desconto: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" value="{{$Quotation->quotation_payment_discont}}" onchange="desconto()" name="desconto" id="desconto" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" type="text" value="{{$Sale->sale_payment_discount}}" onchange="desconto()" name="desconto" id="desconto" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <br />
@@ -98,22 +98,15 @@
                 <h1 class="card-title">Dados do transporte</h1>
               </div>
               {{-- Check boxs  --}}
-              <div class="col-12 mt-1">
-                <label class="control-label "></label>
-                <div class="form-check form-switch">
-                  <input class="form-check-input" type="checkbox" id="dadosDoTrasnporte" name="dadosDoTrasnporte" value="1">
-                  <label class="form-check-label" for="flexSwitchCheckDefault">A nero vai entregar?</label>
-                </div>
-                <br />
-              </div>
+              
                 <div class="col-md-3 mb-2" id="transporte1">
                   <label>Modalidade do frete: <span class="text-danger">*</span>
                   </label>
                   <div class="controls">
                     <select class="form-select" aria-label="Default select example" name="modalidade" id="modalidade">
                       <option selected>selecione o tipo</option>
-                      <option {{($Quotation->quotation_delivery_method == 1)? 'Selected' : ''}} value="PorCondaDoEmitinte">Por conta do emitinte</option>
-                      <option {{($Quotation->quotation_delivery_method == 2)? 'Selected' : ''}} value="PorContaDoDestinatario">Por conta do destinatário</option>
+                      <option value="PorContaDoEmitente" {{($Sale->sale_delivery_method == 2)? 'Selected': ''}}>Por conta do emitinte</option>
+                      <option value="PorContaDoDestinatario" {{($Sale->sale_delivery_method == 1)? 'Selected': ''}}>Por conta do destinatário</option>
                     </select>
                   </div>
                 </div>
@@ -121,7 +114,7 @@
                 <label>Valor do Frete: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="number" value="{{$Quotation->quotation_delivery_price}}" step="0.01" name="valorFrete" id="valorFrete" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" type="number" value="{{$Sale->sale_delivery_price}}" step="0.01" name="valorFrete" id="valorFrete" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                   <br />
                 </div>
               </div>
@@ -146,7 +139,7 @@
                     <label>Transportadora <span class="text-danger">*</span></label>
                     <div class="controls">
                         <select id="id_shipping" name="id_shipping" class="form-control">
-                            <option selected value="0">Selecionar</option>
+                            <option selected value="{{$Sale->id_shipping}}">{{$shipping->shipping_name}}</option>
                         </select>
                     </div>
                 </div>
@@ -335,7 +328,7 @@
                     <label>Cliente <span class="text-danger">*</span></label>
                     <div class="controls">
                         <select id="id_client" name="id_client" class="form-control">
-                            <option selected value="0">Selecionar</option>
+                            <option selected value="{{$Sale->id_client}}">{{$client->client_name}}</option>
                         </select>
                     </div>
                 </div>
@@ -386,7 +379,7 @@
                 <label>UF: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" disabled name="clienteuf" id="clienteuf" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" type="text" disabled  name="clienteuf" id="clienteuf" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <div class="col-md-3 mb-2">
@@ -442,34 +435,6 @@
               <br />
               <hr>
               <div class="d-flex no-block align-items-center mb-4">
-                <h5 class="card-title">Faturas</h5>
-              </div>
-              <div class="col-md-2 mb-2">
-                <label>Numero da Fatura: <span class="text-danger">*</span>
-                </label>
-                <div class="controls">
-                  <input autocomplete="off" type="number" disabled name="numeroFatura" id="numeroFatura" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
-                </div>
-              </div>
-
-              <div class="col-md-3 mb-2">
-                <label>Valor: <span class="text-danger">*</span>
-                </label>
-                <div class="controls">
-                  <input autocomplete="off" type="number" step="0.01" name="valorFatura" id="valorFatura" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
-                </div>
-              </div>
-
-              <div class="col-md-3 mb-2">
-                <label>vencimento: <span class="text-danger">*</span>
-                </label>
-                <div class="controls">
-                  <input autocomplete="off" type="date" name="vencimentoFatura" id="vencimentoFatura" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
-                </div>
-                <br />
-              </div>
-              <hr>
-              <div class="d-flex no-block align-items-center mb-4">
                 <h5 class="card-title">Produtos</h5>
               </div>
               <div class="col-md-12 mb-2">
@@ -512,9 +477,9 @@
         </div>
         <div class="text-xs-right">
             <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
-              Emitir NF-e
+              Emitir Espelho
             </button>
-            <a href="{{route('clients.index')}}">
+            <a href="{{route('invoices.index')}}">
               <button type="button" class="btn btn-danger rounded-pill px-4">
                 Cancelar
               </button>
@@ -553,7 +518,10 @@
                     <label>Produto <span class="text-danger">*</span></label>
                     <div class="controls">
                         <select id="id_product" name="id_product" class="form-control">
-                            <option selected value="0">Selecionar</option>
+                            <option selected>Selecionar</option>
+                          @foreach ($products as $p)
+                            <option value="{{$p->id_product}}" data-pqtd="{{$p->sale_product_quantity}}" data-pvu="{{$p->sale_product_sale_price}}">{{$p->product_sku}} - {{$p->product_name}}</option>
+                          @endforeach
                         </select>
                     </div>
                 </div>
@@ -693,6 +661,63 @@
   <!-- /.modal-dialog -->
 </div>
 
+
+{{-- Modal Botão MAIS + --}}
+
+<div id="confirmaNfModal" class="modal fade"  aria-labelledby="primary-header-modalLabel"  aria-modal="true" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header modal-colored-header bg-warning text-white">
+        <h4 class="modal-title" id="primary-header-modalLabel">Validação da NF </h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      {{-- body do modal --}}
+      <div class="modal-body">
+
+        {{-- <h5 class="mt-0">Dados do produto</h5> --}}
+        <div class="mb-3 row">
+          <p>Ao clicar em Emitir NF-e, você confirma que validou todos os campos da nota de Homologação e que está pronto para emitir a nota fiscal</p>
+          <p>Caso ainda restem duvidas quanto aos dados da nota, clique em cancelar e verifique novamente os campos</p>
+          <p>Essa ação não poderá ser desfeita e será necessário cancelar a nota</p>
+        </div>
+      </div>
+
+      {{-- Footer do Modal --}}
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" onclick="ConfirmaNF()"class="btn btn-light-primary text-primary font-weight-medium">Emitir NF-e</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id=""  role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">
+        <h5 class="modal-title" id="exampleModalLabel">Validação da NF-e</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Ao clicar em Emitir NF-e, você confirma que validou todos os campos da nota de Homologação e que está pronto para emitir a nota fiscal</p>
+        <p>Caso ainda restem duvidas quanto aos dados da nota, clique em cancelar e verifique novamente os campos</p>
+        <p>Essa ação não poderá ser desfeita e será necessário cancelar a nota</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary">Emitir NF-e</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 @endsection
 @push('scripts')
 <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
@@ -735,7 +760,17 @@
 
 !(function (window, document, $) {
         "use strict";
+       
   })(window, document, jQuery);
+
+  $(document).ready(function(){
+       setTimeout(function(){ 
+     //Aqui vem o seu código fantástico
+       $('#id_shipping').trigger('change')
+       $('#id_client').trigger('change')
+   }, 30);
+
+  })
 
 
 $("#dadosDoTrasnporte").click(function(){
@@ -791,29 +826,14 @@ $("#dadosDoTrasnporte").click(function(){
 }) --}}
 
 $(function(){
-        $("#id_product").select2({
-            placeholder: 'Escolha um produto',
-            ajax: {
-                url: '/products/getProducts/',
-                type: 'get',
-                dataType: 'json',
-                delay: 250,
-                processResults: function (data) {
-                    return {
-                        results: $.map(data, function(obj) {
-                            return { id: obj.id, text: obj.name };
-                        })
-                    };
-                },
-                cache: true
-            }
-        });
+        $("#id_product").select2({});
         $("#id_product").on('change', function(){
             $.ajax({
                     url : "/products/"+$(this).val()+"/show",
                     type : 'get',
                 })
                 .done(function(data){
+                  console.log(data)
                     $("#produtocodigo").val(data['id_product']).change();
                     $("#produtounidadeMedida").val(data['product_unit']).change();
                     $("#produtodescricao").val(data['product_name']).change();
@@ -823,6 +843,8 @@ $(function(){
                     $("#produtosku").val(data['product_sku']).change();
                     $("#produtocest").val(data['product_cest']).change();
                     $("#produtoipi").val(data['product_ipi']).change();
+                    $('#produtoquantidade').val($('#id_product').find(':selected').attr('data-pqtd')).change();
+                    $('#produtovalorUnitario').val($('#id_product').find(':selected').attr('data-pvu')).change();
                 })
                 .fail(function(jqXHR, textStatus, msg){
                     // chamar função de erro
@@ -1054,7 +1076,7 @@ function adicionaProduto(){
           "fonte": "IBPT"
         },
         "icms": {
-          "situacaoTributaria":  Number($('#produtocst').val().substring(1)),
+          "situacaoTributaria":  $('#produtocst').val().substring(1),
           "origem": Number($('#produtocst').val().substring(0,1)),
           "aliquota":  Number($('#produtoicms').val()),
           "baseCalculo":  Number($('#produtobcicms').val())
@@ -1091,6 +1113,8 @@ function adicionaProduto(){
   $('#produtobcipi').val("")
   $('#produtocest').val("")
 
+  $('#id_product').find(':selected').remove();
+
 }
 
 function removerProdutos(row){
@@ -1104,7 +1128,7 @@ function emitirNF(){
   //teste Backend
 
   $.ajax({
-    url : "/invoices/nfe/single/gen",
+    url : "/invoices/nfe/single/Pregen",
     type : 'post',
     data : {
         '_token': "{{csrf_token()}}",
@@ -1161,21 +1185,124 @@ function emitirNF(){
     },
     beforeSend : function(){
         // chamar loading.
+        $(".preloader").show()
     }
   })
   .done(function(data){
       // chamar função de acerto.
-      console.log(data);
-      $("#produtoicms").val(data.product_tax_value);
+      Json = $.parseJSON(data)
+      console.log(Json);
+      if(Json.status == 'Autorizada'){
+        window.open(Json.linkDanfe, '_blank');
+        $('#confirmaNfModal').modal('show')
+      }
+      if(Json.status == 'Negada'){
+        errormsg(Json.motivoStatus);
+      }
+
+      if(Json.status != 'Negada' && Json.status != 'Autorizada'){
+        errormsg(Json.motivoStatus);
+      }
+      
+      $(".preloader").hide()
   })
   .fail(function(jqXHR, textStatus, msg){
       // chamar função de erro
-      errormsg(msg);
+      $(".preloader").hide()
+      console.log(jqXHR.responseJSON.message.split(':')[5])
+      errormsg(jqXHR.responseJSON.message.split(':')[5]);
   });
 
   }
 
+function ConfirmaNF(){
+  $('#confirmaNfModal').modal('hide')
+   $.ajax({
+    url : "/invoices/nfe/sale/{{$Sale->id_sale}}/gen",
+    type : 'post',
+    data : {
+        '_token': "{{csrf_token()}}",
+        "itens" : itens,
+        "id" : $('#id').val(),
+        "naturezaOperacao" : $('#naturezaOperacao').val(),
+        "tipoOperacao" : $('#tipoOperacao').val(),
+        "finalidade" : $('#finalidade').val(),
+        "condicaoPagamento" : $('#condicaoPagamento').val(),
+        "formasTipo" : $('#formasTipo').val(),
+        "desconto" : $('#desconto').val(),
+        "modalidade" : $('#modalidade').val(),
+        "valorFrete" : $('#valorFrete').val(),
+        "transportadoracpfCnpj" : $('#transportadoracpfCnpj').val(),
+        "transportadorainscricaoEstadual" : $('#transportadorainscricaoEstadual').val(),
+        "transportadoranome" : $('#transportadoranome').val(),
+        "enderecoCompleto" : $('#enderecoCompleto').val(),
+        "transportadorauf" : $('#transportadorauf').val(),
+        "transportadoracidade" : $('#transportadoracidade').val(),
+        "placa" : $('#placa').val(),
+        "veiculouf" : $('#veiculouf').val(),
+        "clientepais" : $('#clientepais').val(),
+        "clienteuf" : $('#clienteuf').val(),
+        "clientecidade" : $('#clientecidade').val(),
+        "clientelogadouro" : $('#clientelogadouro').val(),
+        "clientenumero" : $('#clientenumero').val(),
+        "clientecomplemento" : $('#clientecomplemento').val(),
+        "clientebairro" : $('#clientebairro').val(),
+        "clientecep" : $('#clientecep').val(),
+        "clientecpfCnpj" : $('#clientecpfCnpj').val(),
+        "clienteinscricaoEstadual" : $('#clienteinscricaoEstadual').val(),
+        "clientenome" : $('#clientenome').val(),
+        "email" : $('#email').val(),
+        "telefone" : $('#telefone').val(),
+        "clientecep" : $('#clientecep').val(),
+        "entregapais" : $('#entregapais').val(),
+        "entregauf" : $('#entregauf').val(),
+        "entregacidade" : $('#entregacidade').val(),
+        "entregalogadouro" : $('#entregalogadouro').val(),
+        "entreganumero" : $('#entreganumero').val(),
+        "entregacomplemento" : $('#entregacomplemento').val(),
+        "entregabairro" : $('#entregabairro').val(),
+        "entregacep" : $('#entregacep').val(),
+        "quantidade" : $('#quantidade').val(),
+        "especie" : $('#especie').val(),
+        "marca" : $('#marca').val(),
+        "numeracao" : $('#numeracao').val(),
+        "pesoBruto" : $('#pesoBruto').val(),
+        "pesoLiquido" : $('#pesoLiquido').val(),
+        "informacoesAdicionais" : $('#informacoesAdicionais').val(),
+        "enviaNF" : $('#enviaNF').is(':checked'),
+        "dadosEnderecoDaEntrega" : $('#dadosEnderecoDaEntrega').is(':checked'),
+        "dadosDoTrasnporte" : $('#dadosDoTrasnporte').is(':checked'),
+    },
+    beforeSend : function(){
+        // chamar loading.
+        $(".preloader").show()
+    }
+  })
+  .done(function(data){
+      // chamar função de acerto.
+      Json = $.parseJSON(data)
+      console.log(Json);
+       if(Json.status == 'Autorizada'){
+        successmsg('Nota fiscal emitida com sucesso!')
+        setTimeout(() => {
+          window.location.replace("{{route('sales.index')}}")
+        }, 1500);
+      }
+      if(Json.status == 'Negada'){
+        errormsg(motivoStatus);
+      }
 
+      if(Json.status != 'Negada' && Json.status != 'Autorizada'){
+        errormsg(Json);
+      }
+  })
+  .fail(function(jqXHR, textStatus, msg){
+      // chamar função de erro
+      $(".preloader").hide()
+      errormsg(textStatus);
+  });
+
+}
 
 </script>
 
