@@ -520,11 +520,11 @@ Route::group(["middleware" => "auth"], function () {
         Route::delete("/{id}/removeCashbook",                                           ["as" => "financial.removeCashbook","uses" => "FinancialController@removeCashbook", 'middleware'   =>  ['hasPermission']]);
 
         Route::get("/checks",                                                           ["as" => "financial.Checks","uses" => "FinancialController@Checks", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/listChecks",                                                       ["as" => "financial.listChecks","uses" => "FinancialController@listChecks", 'middleware'   =>  ['hasPermission']]);
-        Route::get("/checks/{id}",                                                      ["as" => "financial.editCheck","uses" => "FinancialController@editChecks", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/checks/{id}",                                                     ["as" => "financial.editCheckStore","uses" => "FinancialController@editCheckStore", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/storeCheck",                                                      ["as" => "financial.storeCheck","uses" => "FinancialController@storeCheck", 'middleware'   =>  ['hasPermission']]);
-        Route::delete("/{id}/removeChecks",                                             ["as" => "financial.removeChecks","uses" => "FinancialController@removeChecks", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/listChecks",                                                       ["as" => "financial.listChecks","uses" => "FinancialController@listChecks"]);
+        Route::get("/checks/{id}",                                                      ["as" => "financial.editCheck","uses" => "FinancialController@editChecks"]);
+        Route::post("/checks/{id}",                                                     ["as" => "financial.editCheckStore","uses" => "FinancialController@editCheckStore"]);
+        Route::post("/storeCheck",                                                      ["as" => "financial.storeCheck","uses" => "FinancialController@storeCheck"]);
+        Route::delete("/{id}/removeChecks",                                             ["as" => "financial.removeChecks","uses" => "FinancialController@removeChecks"]);
 
         Route::get("/billets",                                                           ["as" => "financial.Billets","uses" => "FinancialController@Billets", 'middleware'   =>  ['hasPermission']]);
         Route::get("/listbillets",                                                       ["as" => "financial.listBillets","uses" => "FinancialController@listBillets"]);
@@ -538,9 +538,9 @@ Route::group(["middleware" => "auth"], function () {
     Route::group(["prefix"=> "cashbook_register"], function(){
         Route::get("/",                                                                 ["as" => "cashbook_register.index","uses" => "CashbookRegisterController@index", 'middleware'   =>  ['hasPermission']]);
         Route::get("/list/{id}",                                                        ["as" => "cashbook_register.list","uses" => "CashbookRegisterController@list"]);
-        Route::get("/create",                                                           ["as" => "cashbook_register.create","uses" => "CashbookRegisterController@create", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/store/{id}",                                                      ["as" => "cashbook_register.store","uses" => "CashbookRegisterController@store", 'middleware'   =>  ['hasPermission']]);
-        Route::delete("/{id}/destroy",                                                  ["as" => "cashbook_register.destroy","uses" => "CashbookRegisterController@destroy", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/create",                                                           ["as" => "cashbook_register.create","uses" => "CashbookRegisterController@create"]);
+        Route::post("/store/{id}",                                                      ["as" => "cashbook_register.store","uses" => "CashbookRegisterController@store"]);
+        Route::delete("/{id}/destroy",                                                  ["as" => "cashbook_register.destroy","uses" => "CashbookRegisterController@destroy"]);
     });
 
     // NF
