@@ -23,15 +23,15 @@ class ProductPatrimonyController extends Controller
                 ->join('sys_departments as d', 'd.id_department', '=', 'sys_product_patrimony.id_department')
                 ->join('sys_product_categorys as pc', 'pc.id_product_category', '=', 'p.id_product_category');
     
-        if($search != ""){
-            $data = $data->where(function($query) use($input, $search){
-                foreach($input['columns'] as $index => $value){
-                    if($value['name'] != null && $value['data'] != null){
-                        $query = $query->orWhereRaw($value["name"].' like "%'.$search.'%"');
-                    }
-                }
-            });
-        }
+        // if($search != ""){
+        //     $data = $data->where(function($query) use($input, $search){
+        //         foreach($input['columns'] as $index => $value){
+        //             if($value['name'] != null && $value['data'] != null){
+        //                 $query = $query->orWhereRaw($value["name"].' like "%'.$search.'%"');
+        //             }
+        //         }
+        //     });
+        // }
 
         $pre_data = $data->get()->toArray();
 

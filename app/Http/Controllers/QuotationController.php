@@ -40,15 +40,15 @@ class QuotationController extends Controller
                             ->groupBy('sys_quotations.id_quotation', 'cc.id_client_contact')
                             ->orderBy('sys_quotations.id_quotation', 'desc', 'client_contact_main', 'desc');
     
-        if($search != ""){
-            $data = $data->where(function($query) use($input, $search){
-                foreach($input['columns'] as $index => $value){
-                    if($value['name'] != null && $value['data'] != null){
-                        $query = $query->orWhereRaw($value["name"].' like "%'.$search.'%"');
-                    }
-                }
-            });
-        }
+        // if($search != ""){
+        //     $data = $data->where(function($query) use($input, $search){
+        //         foreach($input['columns'] as $index => $value){
+        //             if($value['name'] != null && $value['data'] != null){
+        //                 $query = $query->orWhereRaw($value["name"].' like "%'.$search.'%"');
+        //             }
+        //         }
+        //     });
+        // }
 
         $pre_data = $data->get()->toArray();
 
