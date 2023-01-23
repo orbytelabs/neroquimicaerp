@@ -8,6 +8,8 @@ use App\Models\User;
 use App\Models\Company;
 use App\Models\Products;
 use App\Models\Shippings;
+use App\Models\Quotations;
+use App\Models\QuotationProducts;
 use App\Models\Providers;
 use App\Models\Clients;
 use App\Models\MailModelVariables;
@@ -95,8 +97,8 @@ class MailModelsController extends Controller
         $User = User::find($user_id);
         $sendTo = $User->user_email;
 
-        if(!isset($data['product'])){
-            $data['product'] = 9999999;
+        if(!isset($data['quotation'])){
+            $data['quotation'] = 9999999;
         }
         if(!isset($data['client'])){
             $data['client'] = 9999999;
@@ -107,13 +109,13 @@ class MailModelsController extends Controller
         if(!isset($data['shipping'])){
             $data['shipping'] = 9999999;
         }
-        $product = $data['product'];
+        $quotation = $data['quotation'];
         $client = $data['client'];
         $provider = $data['provider'];
         $shipping = $data['shipping'];
 
         //Subistitui variáveis de contexto
-        $message = MailModelsController::findVar($mailModel->mail_model_body, $User, $product, $client, $provider, $shipping);
+        $message = MailModelsController::findVar($mailModel->mail_model_body, $User, $quotation, $client, $provider, $shipping);
         $subject = $mailModel->mail_model_subject;
 
         $mail->Subject = $subject;
@@ -184,7 +186,7 @@ class MailModelsController extends Controller
         return view('mail_model.delete');
     }
 
-    public static function findVar($message = null, $user = null, $product = null, $client = null, $provider = null, $shipping = null){
+    public static function findVar($message = null, $user = null, $quotation = null, $client = null, $provider = null, $shipping = null){
 
         //Busca dados de usuários
         $message = str_replace('**--user_fname--**', $user->user_f_name, $message);
@@ -192,27 +194,57 @@ class MailModelsController extends Controller
         $message = str_replace('**--user_email--**', $user->user_email, $message);
         $message = str_replace('**--user_token--**', $user->user_verify_token, $message);
 
-        //Busca dados de produto
-        $product = Products::find($product);
-        if(isset($product)){
-            $message = str_replace('**--product_name--**', $product->product_name, $message);
+        //Busca dados da cotação
+        $quotation = Quotations::find($quotation);
+        $producs = QuotationProducts::selectRaw('sys_quotation_products.*,CONCAT(p.product_sku," - ", p.product_name) as product_name')
+                                      ->join('sys_products as p', 'p.id_product','=','sys_quotation_products.id_product')
+                                      ->where('id_quotation',$quotation->id_quotation)
+                                      ->get()->toArray();
+        $client = Clients::find($quotation->id_client);
+
+        if(isset($quotation)){
+
+            if(strpos($message,'**--quotation_products_foreach--**') && isset($producs) && $producs){
+                $body = explode('**--quotation_products_foreach--**', $message)[1];
+                $body = explode('**--quotation_products_endforeach--**', $body)[0];
+                $finalBody = '';
+                foreach($producs as $p){
+                    $finalBody .= str_replace('**--quotation_product_name--**', $p['product_name'], $body);
+                    $finalBody = str_replace('**--quotation_product_quantity--**', $p['quotation_product_quantity'], $finalBody);
+                    $finalBody = str_replace('**--quotation_product_price--**', $p['quotation_product_sale_price'], $finalBody);
+                    $finalBody = str_replace('**--quotation_product_total--**', 'R$ '.number_format(($p['quotation_product_sale_price']*$p['quotation_product_quantity']),2,',','.'), $finalBody);
+                }
+                $message = str_replace('**--quotation_products_foreach--**', $finalBody, $message);
+                $message = str_replace('**--quotation_products_endforeach--**','',$message);
+                $message = str_replace('**--quotation_product_name--**','',$message);
+                $message = str_replace('**--quotation_product_quantity--**','',$message);
+                $message = str_replace('**--quotation_product_price--**','',$message);
+                $message = str_replace('**--quotation_product_total--**','',$message);
+            }
+            $message = str_replace('**--client_name--**', $client->client_corporate_name, $message);
+            $message = str_replace('**--client_address--**', $client->client_address_street.', '.$client->client_address_number.', '.$client->client_address_district.', '.$client->client_address_city, $message);
+            $message = str_replace('**--quotation_validt--**', $quotation->quotation_validation_date, $message);
+            $message = str_replace('**--quotation_code--**', $quotation->quotation_code, $message);
+            $client = null;
         }
 
         //Busca dados do cliente
         $client = Clients::find($client);
-        if(isset($product)){
-            $message = str_replace('**--client_name--**', $client->client_name, $message);
+
+        if(isset($client)){
+            $message = str_replace('**--client_name--**', $client->client_corporate_name, $message);
+            $message = str_replace('**--client_address--**', $client->client_address_street.', '.$client->client_address_number.', '.$client->client_address_district.', '.$client->client_address_city, $message);
         }
 
         //Busca dados do Fornecedor
         $provider = Providers::find($provider);
-        if(isset($product)){
+        if(isset($provider)){
             $message = str_replace('**--provider_name--**', $provider->provider_name, $message);
         }
 
         //Busca dados da Transportadora
         $shipping = Shippings::find($shipping);
-        if(isset($product)){
+        if(isset($shipping)){
             $message = str_replace('**--shipping_name--**', $shipping->shipping_name, $message);
         }
 
