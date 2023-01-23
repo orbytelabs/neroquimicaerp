@@ -222,6 +222,9 @@
                                     +'<a href="quotations/'+data.id_quotation+'/copy" class="dropdown-item text-primary edit">'
                                       +'<i class="mdi mdi-content-copy"></i> Copiar'
                                     +'</a>';
+                                    +'<a href="quotations/'+data.id_quotation+'/send" class="dropdown-item text-primary edit">'
+                                      +'<i class="mdi mdi-content-copy"></i> Enviar e-mail'
+                                    +'</a>';
                           if(data.quotation_status == 1){
                             html += '<a href="javascript:void(0)" onclick="openModalStartOrder('+data.id_quotation+')" class="dropdown-item text-primary">'
                                       +'<i class="mdi mdi-calendar-text"></i> Criar ordem de venda'

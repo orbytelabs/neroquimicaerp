@@ -11,6 +11,7 @@ use App\Models\Production;
 use App\Models\ProductionProducts;
 use App\Models\Users;
 use App\Models\QuotationCheck;
+use App\Http\Controllers\MailModelsController;
 use Auth;
 
 class QuotationController extends Controller
@@ -483,4 +484,11 @@ class QuotationController extends Controller
             }
         }
     }
+
+    public function sendQuotationMail($quotation){
+
+        MailModelsController::sendEmail(3, $data = array('quotation'=> $quotation));
+        return redirect(route('quotations.index'));
+        
+    } 
 }
