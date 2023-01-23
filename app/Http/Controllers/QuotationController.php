@@ -10,6 +10,8 @@ use App\Models\QuotationProducts;
 use App\Models\Production;
 use App\Models\ProductionProducts;
 use App\Models\Users;
+use App\Models\Clients;
+use App\Models\ClientContacts;
 use App\Models\QuotationCheck;
 use App\Http\Controllers\MailModelsController;
 use Auth;
@@ -487,8 +489,13 @@ class QuotationController extends Controller
 
     public function sendQuotationMail($quotation){
 
-        MailModelsController::sendEmail(3, $data = array('quotation'=> $quotation));
-        return redirect(route('quotations.index'));
+        $quotation = Quotations::find($quotation);
+        $client = Clients::find($quotation->id_client);
+        $contact = ClientContacts::where('id_client', $client->id_client)->first();
+        // dd($contact);
         
+        MailModelsController::sendEmail($contact->client_contact_email,null,3, $data = array('quotation'=> $quotation->id_quotation));
+        return redirect(route('quotations.index'));
+
     } 
 }
