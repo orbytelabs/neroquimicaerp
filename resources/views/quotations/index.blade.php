@@ -221,7 +221,7 @@
                                   +'<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">'
                                     +'<a href="quotations/'+data.id_quotation+'/copy" class="dropdown-item text-primary edit">'
                                       +'<i class="mdi mdi-content-copy"></i> Copiar'
-                                    +'</a>';
+                                    +'</a>'
                                     +'<a href="quotations/'+data.id_quotation+'/send" class="dropdown-item text-primary edit">'
                                       +'<i class="mdi mdi-content-copy"></i> Enviar e-mail'
                                     +'</a>';

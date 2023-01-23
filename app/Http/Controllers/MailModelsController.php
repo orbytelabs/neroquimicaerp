@@ -91,11 +91,11 @@ class MailModelsController extends Controller
         return view("mail_model.edit", compact('MailModel'));
     }
 
-    public static function sendEmail($user_id, $type, $data){
+    public static function sendEmail($sendTo,$user_id = null, $type, $data){
         $mailModel = MailModels::where('mail_model_type', $type)->first();
         $mail = MailModelsController::connectToSMTP();
         $User = User::find($user_id);
-        $sendTo = $User->user_email;
+        $sendTo = $sendTo;
 
         if(!isset($data['quotation'])){
             $data['quotation'] = 9999999;
@@ -120,7 +120,7 @@ class MailModelsController extends Controller
 
         $mail->Subject = $subject;
         $mail->Body = $message;
-        $mail->addAddress($sendTo, $User->user_f_name);
+        $mail->addAddress($sendTo);
         $mail->send();
 
         /* try{
@@ -189,11 +189,12 @@ class MailModelsController extends Controller
     public static function findVar($message = null, $user = null, $quotation = null, $client = null, $provider = null, $shipping = null){
 
         //Busca dados de usuários
-        $message = str_replace('**--user_fname--**', $user->user_f_name, $message);
-        $message = str_replace('**--user_sname--**', $user->user_s_name, $message);
-        $message = str_replace('**--user_email--**', $user->user_email, $message);
-        $message = str_replace('**--user_token--**', $user->user_verify_token, $message);
-
+        if(isset($user)){
+            $message = str_replace('**--user_fname--**', $user->user_f_name, $message);
+            $message = str_replace('**--user_sname--**', $user->user_s_name, $message);
+            $message = str_replace('**--user_email--**', $user->user_email, $message);
+            $message = str_replace('**--user_token--**', $user->user_verify_token, $message);
+        }
         //Busca dados da cotação
         $quotation = Quotations::find($quotation);
         $producs = QuotationProducts::selectRaw('sys_quotation_products.*,CONCAT(p.product_sku," - ", p.product_name) as product_name')

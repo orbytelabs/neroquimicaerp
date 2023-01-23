@@ -108,7 +108,7 @@ class UserController extends Controller
             ];
             
             $notification = NotificationsController::generateNotifications($notification, $users);
-            MailModelsController::sendEmail($user->id_user, 1, $data = array(''));
+            MailModelsController::sendEmail($input['user_email'],$user->id_user, 1, $data = array(''));
             
         }
         catch(Exception $e){
