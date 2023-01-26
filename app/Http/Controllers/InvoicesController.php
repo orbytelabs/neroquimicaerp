@@ -360,6 +360,7 @@ class InvoicesController extends Controller
 
         //Cria Json Para produção
         $NFe = [
+            'forcarEmissaoContingencia' => true,
             'id' => $input['id'],
             'ambienteEmissao' => 'Producao',
             'naturezaOperacao' => $input['naturezaOperacao'],
