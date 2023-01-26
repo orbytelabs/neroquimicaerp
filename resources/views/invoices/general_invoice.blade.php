@@ -26,14 +26,14 @@
                 <label>ID NFe: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" name="id" id="id" class="form-control " required data-validation-required-message="Esse campo é obrigatório" value="NQNF-{{substr(strtoupper(md5(date('d/m/Y h:i:s'))),0,5)}}" />
+                  <input autocomplete="off" value="NQNF-{{substr(strtoupper(md5(date('d/m/Y h:i:s'))),0,5)}}" type="text" name="id" id="id" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <div class="col-md-3 mb-2">
                 <label>natureza da operação: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" name="naturezaOperacao" id="naturezaOperacao" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" type="text" value="Venda" name="naturezaOperacao" id="naturezaOperacao" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
               </div>
               <div class="col-md-3 mb-2">
@@ -42,7 +42,7 @@
                 <div class="controls">
                   <select class="form-select" aria-label="Default select example" name="tipoOperacao" id="tipoOperacao">
                     <option selected>selecione a operação</option>
-                    <option value="Saida">Saida</option>
+                    <option value="Saida" selected>Saida</option>
                     <option value="Entrada">Entrada</option>
                   </select>
                   <br />
@@ -56,40 +56,40 @@
                 <div class="controls">
                   <select class="form-select" aria-label="Default select example" name="finalidade" id="finalidade">
                     <option selected>selecione a finalidade</option>
-                    <option value="Venda">Venda</option>
+                    <option value="Venda" selected>Venda</option>
                     <option value="Compra">Compra</option>
                   </select>
+                  <input autocomplete="off" type="hidden"  value="0" name="condicaoPagamento" id="condicaoPagamento" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                   <br />
                 </div>
               </div>
-              <div class="col-md-3 mb-2">
+              {{-- <div class="col-md-3 mb-2">
                 <label>Condição de pagamento: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" onchange="faturas()" name="condicaoPagamento" id="condicaoPagamento" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
-              </div>
+              </div> --}}
               <div class="col-md-3 mb-2">
                 <label>Método de pagamento: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
                   <select class="form-select" aria-label="Default select example" name="formasTipo" id="formasTipo">
                     <option selected>Selecione o método</option>
-                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Dinheiro" selected >Dinheiro</option>
                     <option value="BoletoBancario">Boleto</option>
-                    <option value="Dinheiro">PIX</option>
-                    <option value="Cheque">Cheque</option>
+                    <option value="Dinheiro" >PIX</option>
+                    <option value="Cheque" >Cheque</option>
                   </select>
+                  <input autocomplete="off" type="hidden" value="0" name="desconto" id="desconto" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                   <br />
                 </div>
               </div>
-               <div class="col-md-3 mb-2">
+               {{-- <div class="col-md-3 mb-2">
                 <label>Desconto: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" onchange="desconto()" name="desconto" id="desconto" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                 </div>
-              </div>
+              </div> --}}
               <br />
               <hr>
               <br />
@@ -98,22 +98,15 @@
                 <h1 class="card-title">Dados do transporte</h1>
               </div>
               {{-- Check boxs  --}}
-              <div class="col-12 mt-1">
-                <label class="control-label "></label>
-                <div class="form-check form-switch">
-                  <input class="form-check-input" type="checkbox" id="dadosDoTrasnporte" name="dadosDoTrasnporte" value="1">
-                  <label class="form-check-label" for="flexSwitchCheckDefault">A nero vai entregar?</label>
-                </div>
-                <br />
-              </div>
+              
                 <div class="col-md-3 mb-2" id="transporte1">
                   <label>Modalidade do frete: <span class="text-danger">*</span>
                   </label>
                   <div class="controls">
                     <select class="form-select" aria-label="Default select example" name="modalidade" id="modalidade">
                       <option selected>selecione o tipo</option>
-                      <option value="PorContaDoEmitente">Por conta do emitinte</option>
-                      <option value="PorContaDoDestinatario">Por conta do destinatário</option>
+                      <option value="PorContaDoEmitente" >Por conta do emitinte</option>
+                      <option value="PorContaDoDestinatario" >Por conta do destinatário</option>
                     </select>
                   </div>
                 </div>
@@ -121,7 +114,7 @@
                 <label>Valor do Frete: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="number" step="0.01" name="valorFrete" id="valorFrete" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <input autocomplete="off" type="number"  step="0.01" name="valorFrete" id="valorFrete" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
                   <br />
                 </div>
               </div>
@@ -146,7 +139,7 @@
                     <label>Transportadora <span class="text-danger">*</span></label>
                     <div class="controls">
                         <select id="id_shipping" name="id_shipping" class="form-control">
-                            <option selected value="0">Selecionar</option>
+                            <option selected >Selecione a transportadora</option>
                         </select>
                     </div>
                 </div>
@@ -335,7 +328,7 @@
                     <label>Cliente <span class="text-danger">*</span></label>
                     <div class="controls">
                         <select id="id_client" name="id_client" class="form-control">
-                            <option selected value="0">Selecionar</option>
+                            <option selected >Selecione o Cliente</option>
                         </select>
                     </div>
                 </div>
@@ -525,7 +518,7 @@
                     <label>Produto <span class="text-danger">*</span></label>
                     <div class="controls">
                         <select id="id_product" name="id_product" class="form-control">
-                            <option selected value="0">Selecionar</option>
+                            <option selected>Selecionar</option>
                         </select>
                     </div>
                 </div>
