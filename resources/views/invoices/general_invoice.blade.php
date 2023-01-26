@@ -512,7 +512,7 @@
         </div>
         <div class="text-xs-right">
             <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
-              Emitir NF-e
+              Emitir Espelho
             </button>
             <a href="{{route('invoices.index')}}">
               <button type="button" class="btn btn-danger rounded-pill px-4">
@@ -1230,11 +1230,11 @@ function emitirNF(){
         $('#confirmaNfModal').modal('show')
       }
       if(Json.status == 'Negada'){
-        errormsg(motivoStatus);
+        errormsg(Json.motivoStatus);
       }
 
       if(Json.status != 'Negada' && Json.status != 'Autorizada'){
-        errormsg(Json);
+        errormsg(Json.motivoStatus);
       }
       
       $(".preloader").hide()
@@ -1242,7 +1242,8 @@ function emitirNF(){
   .fail(function(jqXHR, textStatus, msg){
       // chamar função de erro
       $(".preloader").hide()
-      errormsg('Não foi possivel emitir a NF-e. Atualize a pagina e tente novamente');
+      console.log(jqXHR.responseJSON.message.split(':')[5])
+      errormsg(jqXHR.responseJSON.message.split(':')[5]);
   });
 
   }
