@@ -564,7 +564,7 @@
         <div class="col-md-6 mb-2" >
                     <label>Numero do Pedido: <span class="text-danger">*</span></label>
                     <div class="controls">
-                        <input autocomplete="off" type="text"  name="produtoNpedido" id="produtoNpedido" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
+                        <input autocomplete="off" type="text"  name="produtoNpedido" id="produtoNpedidog" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
                     </div>
         </div>
         <div class="col-md-6 mb-2">
