@@ -476,7 +476,7 @@
             </div>
         </div>
         <div class="text-xs-right">
-            <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
+            <button type="button" onclick="ConfirmaNF()" class="btn btn-info rounded-pill px-4">
               Emitir Espelho
             </button>
             <a href="{{route('invoices.index')}}">
