@@ -442,34 +442,6 @@
               <br />
               <hr>
               <div class="d-flex no-block align-items-center mb-4">
-                <h5 class="card-title">Faturas</h5>
-              </div>
-              <div class="col-md-2 mb-2">
-                <label>Numero da Fatura: <span class="text-danger">*</span>
-                </label>
-                <div class="controls">
-                  <input autocomplete="off" type="number" disabled name="numeroFatura" id="numeroFatura" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
-                </div>
-              </div>
-
-              <div class="col-md-3 mb-2">
-                <label>Valor: <span class="text-danger">*</span>
-                </label>
-                <div class="controls">
-                  <input autocomplete="off" type="number" step="0.01" name="valorFatura" id="valorFatura" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
-                </div>
-              </div>
-
-              <div class="col-md-3 mb-2">
-                <label>vencimento: <span class="text-danger">*</span>
-                </label>
-                <div class="controls">
-                  <input autocomplete="off" type="date" name="vencimentoFatura" id="vencimentoFatura" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
-                </div>
-                <br />
-              </div>
-              <hr>
-              <div class="d-flex no-block align-items-center mb-4">
                 <h5 class="card-title">Produtos</h5>
               </div>
               <div class="col-md-12 mb-2">
