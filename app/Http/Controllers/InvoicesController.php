@@ -361,7 +361,7 @@ class InvoicesController extends Controller
         //Cria Json Para produção
         $NFe = [
             'id' => $input['id'],
-            'ambienteEmissao' => 'Homologacao',
+            'ambienteEmissao' => 'Producao',
             'naturezaOperacao' => $input['naturezaOperacao'],
             'tipoOperacao' => $input['tipoOperacao'],
             'finalidade' => $input['finalidade'],
@@ -591,7 +591,7 @@ class InvoicesController extends Controller
         //Cria Json Para produção
         $NFe = [
             'id' => $input['id'],
-            'ambienteEmissao' => 'Homologacao',
+            'ambienteEmissao' => 'Producao',
             'naturezaOperacao' => $input['naturezaOperacao'],
             'tipoOperacao' => $input['tipoOperacao'],
             'finalidade' => $input['finalidade'],
