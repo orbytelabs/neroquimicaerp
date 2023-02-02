@@ -62,7 +62,7 @@ class FinancialController extends Controller
         ->where('id_cashbook', $id)->first();
 
         if($total->total != null)
-            $financial->cashbook_value_rest -= $total->total;
+            $financial->cashbook_value_rest =  $financial->cashbook_value - $total->total;
 
         return view('financial.edit', compact('financial', 'checks', 'billets'));
     }
