@@ -27,6 +27,20 @@
                                 />
                             </div>
                         </div>
+                        <div class="col-md-12 mb-3 form-group">
+                            <label>Descrição <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                type="hidden"
+                                name="id_cashbook"
+                                value="{{$financial->id_cashbook}}"
+                                id="id_cashbook"
+                                
+                                class="form-control"
+                                />
+                            </div>
+                        </div>
 
                         <div class="col-md-3 form-group">
                             <label>Tipo <span class="text-danger">*</span></label>
@@ -610,6 +624,7 @@ function storeCashbook(){
         type : 'post',
         data : {
             '_token': "{{csrf_token()}}",
+            'id_cashbook' : $('#id_cashbook').val(),
             'cashbook_description' : $('#cashbook_description').val(),
             'cashbook_date' : $('#cashbook_date').val(),
             'cashbook_value' : $('#cashbook_value').val(),
