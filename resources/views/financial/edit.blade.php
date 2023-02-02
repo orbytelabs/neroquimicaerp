@@ -21,7 +21,7 @@
                                 type="text"
                                 name="cashbook_description"
                                 value="{{$financial->cashbook_description}}"
-                                id="cashbook_title"
+                                id="cashbook_description"
                                 
                                 class="form-control"
                                 />
