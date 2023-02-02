@@ -295,6 +295,8 @@
                   { data: null, render: function(data){
                     if(data['status'] === 'Em aberto'){
                       return '<span class="badge bg-danger">Em aberto</span>'
+                      return '<span class="badge bg-info">Quitado</span>'
+
                     }
                     else if(data['status'] === 'Em abertoA'){
                       return '<span class="badge bg-danger">Em aberto</span>'
