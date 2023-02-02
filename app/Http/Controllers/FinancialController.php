@@ -75,15 +75,15 @@ class FinancialController extends Controller
         $cashbooks = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.created_at, "%d/%m/%Y") as date_format_create, (NOW()-sys_cashbooks.cashbook_date) as diff' )->orderBy('diff', 'ASC')->get()->toArray();
         foreach($cashbooks as $index => $r){
             $CashbookRegisters = CashbookRegisters::selectRaw('SUM(cashbook_register_value) as total')->where('id_cashbook', $r['id_cashbook'])->first();
-            if($CashbookRegisters->total >= $r['cashbook_value'] ){
+            if($CashbookRegisters->total >= $r['cashbook_value'] && $r['cashbook_value'] != 0){
                 $CashbookRegistersD = CashbookRegisters::selectRaw('DATE_FORMAT(cashbook_register_paymentday, "%d/%m/%Y") as paymentdate')->where('id_cashbook', $r['id_cashbook'])->orderBy('cashbook_register_paymentday', 'desc')->first()->toArray();
                 $cashbooks[$index]['data_quitacao'] = $CashbookRegistersD['paymentdate'];
                 $cashbooks[$index]['status'] = 'Quitado';
             }
-            // if($r['cashbook_value'] == 0){
-            //     $cashbooks[$index]['data_quitacao'] = $cashbooks[$index]['date_format'];
-            //     $cashbooks[$index]['status'] = 'Quitado';
-            // }
+            if($r['cashbook_value'] == 0){
+                $cashbooks[$index]['data_quitacao'] = $cashbooks[$index]['date_format'];
+                $cashbooks[$index]['status'] = 'Quitado';
+            }
             elseif($CashbookRegisters->total > 0 && $CashbookRegisters->total < $r['cashbook_value']){
                 $cashbooks[$index]['data_quitacao'] = null;
                 $cashbooks[$index]['status'] = 'Quitação parcial';
@@ -96,12 +96,10 @@ class FinancialController extends Controller
             else{
                 $cashbooks[$index]['data_quitacao'] = null;
                 $cashbooks[$index]['status'] = 'Em aberto';
-                $cashbooks[$index]['status'] = 'Quitado';
 
                 if(date('Y-m-d', strtotime($r['cashbook_date'])) < date('Y-m-d')){
-                    // $cashbooks[$index]['status'] = 'Em abertoA';
-                $cashbooks[$index]['status'] = 'Quitado';
-            }
+                    $cashbooks[$index]['status'] = 'Em abertoA';
+                }
             }
        }
         $table = [
