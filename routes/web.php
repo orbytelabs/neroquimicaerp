@@ -516,6 +516,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/list",                                                             ["as" => "financial.list","uses" => "FinancialController@list", 'middleware'   =>  ['hasPermission']]);
         Route::get("/getAllCashbook",                                                   ["as" => "financial.getAllCashbook","uses" => "FinancialController@getAllCashbook"]);
         Route::get("cashbooks/{id}/edit",                                               ["as" => "financial.editCashbook","uses" => "FinancialController@editCashbook", 'middleware'   =>  ['hasPermission']]);
+        Route::post("cashbooks/edit",                                                   ["as" => "financial.editCashbookStore","uses" => "FinancialController@editCashbookStore"]);
         Route::post("/storeCashbook",                                                   ["as" => "financial.storeCashbook","uses" => "FinancialController@storeCashbook", 'middleware'   =>  ['hasPermission']]);
         Route::post("/getCashbook",                                                     ["as" => "financial.getCashbook","uses" => "FinancialController@getCashbook"]);
         Route::delete("/{id}/removeCashbook",                                           ["as" => "financial.removeCashbook","uses" => "FinancialController@removeCashbook", 'middleware'   =>  ['hasPermission']]);

@@ -19,10 +19,10 @@
                                 <input
                                 autocomplete="off"
                                 type="text"
-                                name="cashbook_title"
+                                name="cashbook_description"
                                 value="{{$financial->cashbook_description}}"
                                 id="cashbook_title"
-                                disabled
+                                
                                 class="form-control"
                                 />
                             </div>
@@ -43,7 +43,7 @@
                             <div class="controls">
                                 <input
                                 autocomplete="off"
-                                disabled
+                                
                                 type="text"
                                 name="cashbook_date"
                                 value="{{$financial->cashbook_date_f}}"
@@ -173,7 +173,21 @@
                                 </div>
                             </div>
                         @endif
-
+                        
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Valor Original<span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <input
+                                autocomplete="off"
+                                
+                                type="text"
+                                name="cashbook_value"
+                                value="R$ {{number_format($financial->cashbook_value,2,",",".")}}"
+                                id="cashbook_value"
+                                class="form-control"
+                                />
+                            </div>
+                        </div>
                         <div class="col-md-3 mb-3 form-group">
                             <label>Valor Restante<span class="text-danger">*</span></label>
                             <div class="controls">
@@ -182,7 +196,7 @@
                                 disabled
                                 type="text"
                                 name="cashbook_value"
-                                value="R$ {{number_format($financial->cashbook_value,2,",",".")}}"
+                                value="R$ {{number_format($financial->cashbook_value_rest,2,",",".")}}"
                                 id="cashbook_value"
                                 class="form-control"
                                 />
@@ -584,6 +598,34 @@
                 errormsg("Não foi possivel deletar o pagamento");
             });
         }
+function storeCashbook(){
+
+    $.ajax({
+        url : "{{route('financial.editCashbookStore')}}",
+        type : 'post',
+        data : {
+            '_token': "{{csrf_token()}}",
+            'cashbook_description' : $('#cashbook_description').val(),
+            'cashbook_date' : $('#cashbook_date').val(),
+            'cashbook_value' : $('#cashbook_value').val(),
+        },
+        beforeSend : function(){
+            // chamar loading.
+            $('.preloader').show()
+        }
+    })
+    .done(function(data){
+        $('.preloader').hide()
+        successmsg("Registro salvo com sucesso!");
+        setTimeout(() => {
+            window.location.replace("{{route('financial.index')}}")
+        }, 1500);
+    })
+    .fail(function(jqXHR, textStatus, msg){
+        // chamar função de erro
+        errormsg("Não foi possivel inserir o registro!");
+    });
+}
 
     </script>
 @endpush

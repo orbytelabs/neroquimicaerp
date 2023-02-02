@@ -62,13 +62,27 @@ class FinancialController extends Controller
         ->where('id_cashbook', $id)->first();
 
         if($total->total != null)
-            $financial->cashbook_value -= $total->total;
+            $financial->cashbook_value_rest -= $total->total;
 
         return view('financial.edit', compact('financial', 'checks', 'billets'));
     }
 
     public function checks(Request $request){
         return view("financial.checks"); // retornar para a index de users
+    }
+
+    public function editCashbookStore(Request $request){
+        $input = $request->all();
+
+        $Cashbook = Cashbooks::find($input['id_cashbook']);
+
+        $Cashbook->cashbook_description = $input['cashbook_description'];
+        $Cashbook->cashbook_value = $input['cashbook_value'];
+        $Cashbook->cashbook_date = $input['cashbook_date'];
+
+        $Cashbook->save();
+
+        return true;
     }
 
     public function list(Request $request){
