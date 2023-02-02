@@ -77,7 +77,7 @@ class FinancialController extends Controller
         $Cashbook = Cashbooks::find($input['id_cashbook']);
 
         $Cashbook->cashbook_description = $input['cashbook_description'];
-        $Cashbook->cashbook_value = $input['cashbook_value'];
+        $Cashbook->cashbook_value = str_replace(',','.',str_replace('.','',str_replace('-','',str_replace('R$', '', $input['cashbook_value']))));
         $Cashbook->cashbook_date = $input['cashbook_date'];
 
         $Cashbook->save();

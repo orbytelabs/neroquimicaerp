@@ -623,7 +623,7 @@ function storeCashbook(){
         type : 'post',
         data : {
             '_token': "{{csrf_token()}}",
-            'id_cashbook' : $('#id_cashbook').val().replace(/[^0-9]/g,''),
+            'id_cashbook' : $('#id_cashbook').val(),
             'cashbook_description' : $('#cashbook_description').val(),
             'cashbook_date' : $('#cashbook_date').val(),
             'cashbook_value' : $('#cashbook_value').val(),
