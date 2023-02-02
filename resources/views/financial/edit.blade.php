@@ -28,7 +28,6 @@
                             </div>
                         </div>
                         <div class="col-md-12 mb-3 form-group">
-                            <label>Descrição <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <input
                                 autocomplete="off"
