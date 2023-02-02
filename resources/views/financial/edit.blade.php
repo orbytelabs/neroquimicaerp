@@ -195,9 +195,9 @@
                                 autocomplete="off"
                                 disabled
                                 type="text"
-                                name="cashbook_value"
+                                name="s"
                                 value="R$ {{number_format($financial->cashbook_value_rest,2,",",".")}}"
-                                id="cashbook_value"
+                                id="c"
                                 class="form-control"
                                 />
                             </div>
@@ -295,6 +295,11 @@
                         <a href="{{route('financial.index')}}">
                             <button type="button" class="btn btn-danger rounded-pill px-4">
                                 Voltar
+                            </button>
+                        </a>
+                        <a href="javascript:void();" onclick="storeCashbook()">
+                            <button type="button" class="btn btn-primary rounded-pill px-4">
+                                Editar
                             </button>
                         </a>
                     </div>
