@@ -12,8 +12,8 @@
             <div class="card-body">
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-register">
                     @csrf
-                    <div class="mb-6 row">
-                        <div class="col-md-6 mb-3 form-group">
+                    <div class="mb-12 row">
+                        <div class="col-md-12 mb-3 form-group">
                             <label>Descrição <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <input
