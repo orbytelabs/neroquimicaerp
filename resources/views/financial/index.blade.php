@@ -299,7 +299,8 @@
 
                     }
                     else if(data['status'] === 'Em abertoA'){
-                      return '<span class="badge bg-danger">Em aberto</span>'
+                      return '<span class="badge bg-info">Quitado</span>'
+                      // return '<span class="badge bg-danger">Em aberto</span>'
                     }
                     else if(data['status'] === 'Quitação parcial'){
                       return '<span class="badge bg-warning">Quitação parcial</span>'
