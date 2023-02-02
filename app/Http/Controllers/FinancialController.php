@@ -96,10 +96,12 @@ class FinancialController extends Controller
             else{
                 $cashbooks[$index]['data_quitacao'] = null;
                 $cashbooks[$index]['status'] = 'Em aberto';
+                $cashbooks[$index]['status'] = 'Quitado';
 
                 if(date('Y-m-d', strtotime($r['cashbook_date'])) < date('Y-m-d')){
                     $cashbooks[$index]['status'] = 'Em abertoA';
-                }
+                $cashbooks[$index]['status'] = 'Quitado';
+            }
             }
        }
         $table = [
