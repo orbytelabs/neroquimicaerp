@@ -13,7 +13,7 @@
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-register">
                     @csrf
                     <div class="mb-6 row">
-                        <div class="col-md-3 mb-3 form-group">
+                        <div class="col-md-6 mb-3 form-group">
                             <label>Descrição <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <input
