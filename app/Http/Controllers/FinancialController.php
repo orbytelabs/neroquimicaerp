@@ -60,7 +60,7 @@ class FinancialController extends Controller
 
         $total = CashbookRegisters::selectRaw('sum(cashbook_register_value) as total')
         ->where('id_cashbook', $id)->first();
-
+        $financial->cashbook_value_rest = $financial->cashbook_value;
         if($total->total != null)
             $financial->cashbook_value_rest =  $financial->cashbook_value - $total->total;
 
