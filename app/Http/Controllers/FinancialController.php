@@ -102,6 +102,8 @@ class FinancialController extends Controller
                 }
             }
        }
+       $cashbooks[$index]['status'] = 'Quitado';
+
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($cashbooks),
