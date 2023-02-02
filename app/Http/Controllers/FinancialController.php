@@ -80,10 +80,10 @@ class FinancialController extends Controller
                 $cashbooks[$index]['data_quitacao'] = $CashbookRegistersD['paymentdate'];
                 $cashbooks[$index]['status'] = 'Quitado';
             }
-            elseif($r['cashbook_value'] == 0){
-                $cashbooks[$index]['data_quitacao'] = $cashbooks[$index]['date_format'];
-                $cashbooks[$index]['status'] = 'Quitado';
-            }
+            // elseif($r['cashbook_value'] == 0){
+            //     $cashbooks[$index]['data_quitacao'] = $cashbooks[$index]['date_format'];
+            //     $cashbooks[$index]['status'] = 'Quitado';
+            // }
             elseif($CashbookRegisters->total > 0 && $CashbookRegisters->total < $r['cashbook_value']){
                 $cashbooks[$index]['data_quitacao'] = null;
                 $cashbooks[$index]['status'] = 'Quitação parcial';
