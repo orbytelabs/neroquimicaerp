@@ -271,7 +271,7 @@ class SpedController extends Controller
 
             $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.$data['invoice_single_access_key'].'|'.$data['invoice_single_auth_date'].'||'.round($data['invoice_single_total'], 2).'|0||||1|'.$data['invoice_single_shipping_price'].'||'.$data['invoice_single_expenses'].'|0|0|0|0||||||'.PHP_EOL;
 
-            $nature = str_replace(' ', '_', $data['purchase_invoice_nature']);
+            $nature = str_replace(' ', '_', $data['invoice_single_nature']);
 
             $nf_products = InvoiceSingleProducts::selectRaw('pip.*, product_sku, product_unit')
             ->join('sys_invoice_single_products as pip', 'sys_invoice_single.id_invoice_single', '=', 'pip.id_invoice_single')
