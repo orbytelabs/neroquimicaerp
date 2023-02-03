@@ -269,7 +269,7 @@ class SpedController extends Controller
             $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
             // $metodo = ($data['purchase_budget_paymentterm'] == '' || $data['purchase_budget_paymentterm'] == null ? 0 : 1);
 
-            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.$data['invoice_single_access_key'].'|'.$data['purchase_invoice_emission_date'].'||'.round($data['purchase_invoice_total'], 2).'|0||||1|'.$data['invoice_single_shipping_price'].'||'.$data['invoice_single_expenses'].'|0|0|0|0||||||'.PHP_EOL;
+            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.$data['invoice_single_access_key'].'|'.$data['invoice_single_auth_date'].'||'.round($data['invoice_single_total'], 2).'|0||||1|'.$data['invoice_single_shipping_price'].'||'.$data['invoice_single_expenses'].'|0|0|0|0||||||'.PHP_EOL;
 
             $nature = str_replace(' ', '_', $data['purchase_invoice_nature']);
 
