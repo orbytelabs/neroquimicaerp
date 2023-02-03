@@ -257,7 +257,7 @@ class SpedController extends Controller
         }
         // Pega notas avulsas
         $SingleInvoices = InvoiceSingle::selectRaw('sys_invoice_single.*, client_cnpj')
-        ->join('sys_clients as c', 'c.id_client', '=', 'sys_purchase_invoice.id_client')
+        ->join('sys_clients as c', 'c.id_client', '=', 'sys_invoice_single.id_client')
         //->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
         ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"')
         ->get()->toArray();
