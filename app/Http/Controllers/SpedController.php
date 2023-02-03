@@ -419,14 +419,14 @@ class SpedController extends Controller
     }
 
     private function getNature($mes){
-        $saleInvoice = SaleInvoice::selectRaw('distinct(sale_invoice_nature) as UPPER(nature)')
+        $saleInvoice = SaleInvoice::selectRaw('distinct(sale_invoice_nature) as nature')
         ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"')->get()->toArray();
 
         $PurchaseInvoice = PurchaseInvoice::selectRaw('distinct(purchase_invoice_nature) as nature')
         ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m") = "'.$mes.'"')->get()->toArray();
 
         $data = array_merge($saleInvoice, $PurchaseInvoice);
-        
+        $data = array_change_key_case($data, CASE_UPPER);
         return array_map("unserialize", array_unique(array_map("serialize", $data)));
     }
 
