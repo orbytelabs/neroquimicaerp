@@ -11,6 +11,8 @@ use App\Models\Sales;
 use App\Models\PurchaseInvoice;
 use App\Models\Products;
 use App\Models\ProductionComposition;
+use App\Models\InvoiceSingle;
+use App\Models\InvoiceSingleProducts;
 use File;
 use Response;
 
@@ -245,6 +247,43 @@ class SpedController extends Controller
                     $block_c++;
                     $count_C170++;
                     $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['purchase_invoice_product_qty'].'|'.$val['product_unit'].'|'.round($val['purchase_invoice_product_total'], 2).'||0|'.$val['purchase_invoice_product_cst'].'|'.$val['purchase_invoice_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                    $cfop = $val['purchase_invoice_product_cfop'];
+                }
+                
+            }
+
+            $text .= '|C190|000|'.$cfop.'||'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_val_icms'], 2).'|0|0|0|0||'.PHP_EOL;
+            $block_c++;
+        }
+        // Pega notas avulsas
+        $SingleInvoices = InvoiceSingle::selectRaw('sys_invoice_single.*, client_cnpj')
+        ->join('sys_clients as c', 'c.id_client', '=', 'sys_purchase_invoice.id_client')
+        //->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
+        ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"')
+        ->get()->toArray();
+
+        foreach($SingleInvoices as $index => $data){
+            $block_c++;
+            $count_C100++;
+            $count_C190++;
+            $cnpj = $this->limpaCPF_CNPJ($data['provider_cnpj']);
+            // $metodo = ($data['purchase_budget_paymentterm'] == '' || $data['purchase_budget_paymentterm'] == null ? 0 : 1);
+
+            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.$data['invoice_single_access_key'].'|'.$data['purchase_invoice_emission_date'].'||'.round($data['purchase_invoice_total'], 2).'|0||||1|'.$data['invoice_single_shipping_price'].'||'.$data['invoice_single_expenses'].'|0|0|0|0||||||'.PHP_EOL;
+
+            $nature = str_replace(' ', '_', $data['purchase_invoice_nature']);
+
+            $nf_products = InvoiceSingleProducts::selectRaw('pip.*, product_sku, product_unit')
+            ->join('sys_invoice_single_products as pip', 'sys_invoice_single.id_invoice_single', '=', 'pip.id_invoice_single')
+            ->leftJoin('sys_products as p', 'pip.id_product', '=', 'p.id_product')
+            ->where('sys_invoice_single.invoice_single_auth_date', $data['invoice_single_auth_date'])
+            ->orderBy('pip.id_invoice_single_product', 'asc')
+            ->get()->toArray();
+            if(count($nf_products) > 0){
+                foreach($nf_products as $i => $val){
+                    $block_c++;
+                    $count_C170++;
+                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['invoice_single_product_qty'].'|'.$val['product_unit'].'|'.round($val['invoice_single_product_total'], 2).'||0|'.$val['invoice_single_product_cst'].'|'.$val['invoice_single_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
                     $cfop = $val['purchase_invoice_product_cfop'];
                 }
                 
