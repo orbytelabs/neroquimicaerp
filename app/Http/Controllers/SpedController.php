@@ -240,12 +240,15 @@ class SpedController extends Controller
             ->where('sys_purchase_invoice.deleted_at', Null)
             ->orderBy('pip.id_purchase_invoice_product', 'asc')
             ->get()->toArray();
+            if(count(nf_products) > 0){
 
-            foreach($nf_products as $i => $val){
-                $block_c++;
-                $count_C170++;
-                $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['purchase_invoice_product_qty'].'|'.$val['product_unit'].'|'.round($val['purchase_invoice_product_total'], 2).'||0|'.$val['purchase_invoice_product_cst'].'|'.$val['purchase_invoice_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
-                $cfop = $val['purchase_invoice_product_cfop'];
+                foreach($nf_products as $i => $val){
+                    $block_c++;
+                    $count_C170++;
+                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['purchase_invoice_product_qty'].'|'.$val['product_unit'].'|'.round($val['purchase_invoice_product_total'], 2).'||0|'.$val['purchase_invoice_product_cst'].'|'.$val['purchase_invoice_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                    $cfop = $val['purchase_invoice_product_cfop'];
+                }
+                
             }
 
             $text .= '|C190|000|'.$cfop.'||'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_val_icms'], 2).'|0|0|0|0||'.PHP_EOL;
