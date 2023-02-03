@@ -237,6 +237,7 @@ class SpedController extends Controller
             ->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
             ->leftJoin('sys_products as p', 'pip.id_product', '=', 'p.id_product')
             ->where('sys_purchase_invoice.id_purchase_invoice', $data['id_purchase_invoice'])
+            ->where('sys_purchase_invoice.deleted_at', Null)
             ->orderBy('pip.id_purchase_invoice_product', 'asc')
             ->get()->toArray();
 
