@@ -241,6 +241,7 @@ class SpedController extends Controller
             ->orderBy('pip.id_purchase_invoice_product', 'asc')
             ->get()->toArray();
             if(count($nf_products) > 0){
+                dd($array_natures);
                 foreach($nf_products as $i => $val){
                     $block_c++;
                     $count_C170++;
