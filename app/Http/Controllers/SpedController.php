@@ -240,7 +240,7 @@ class SpedController extends Controller
             ->where('sys_purchase_invoice.deleted_at', Null)
             ->orderBy('pip.id_purchase_invoice_product', 'asc')
             ->get()->toArray();
-            if(count(nf_products) > 0){
+            if(count($nf_products) > 0){
 
                 foreach($nf_products as $i => $val){
                     $block_c++;
