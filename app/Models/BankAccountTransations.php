@@ -26,6 +26,8 @@ class BankAccountTransations extends Model
         'bank_account_transation_type',
         'id_bank_account',
         'id_cashbook_register',
+        'updated_at',
+        'created_at',
     ];
 
     /**
@@ -36,6 +38,8 @@ class BankAccountTransations extends Model
     protected $casts = [
         'bank_account_transation_description' => 'string',
         'bank_account_transation_date' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
         'bank_account_transation_value' => 'float',
         'bank_account_transation_type' => 'integer',
         'id_bank_account' => 'integer',
