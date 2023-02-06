@@ -160,7 +160,7 @@ class SpedController extends Controller
             $block_0++;
             $count_0400++;
             $code = substr(md5($data['nature']), 0, 10);
-            $nature = str_replace(' ', '_', $data['nature']);
+            $nature = strtoupper(str_replace(' ', '_', $data['nature']));
             $text .= '|0400|'.$code.'|'.$data['nature'].'|'.PHP_EOL;
 
             $array_natures[$nature] = $code;
@@ -196,7 +196,7 @@ class SpedController extends Controller
 
             $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.$data['sale_invoice_access_key'].'|'.$data['sale_invoice_auth_date'].'||'.round($data['total'], 2).'|'.$metodo.'||||1|'.$data['sale_delivery_price'].'||'.$data['sale_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
 
-            $nature = str_replace(' ', '_', $data['sale_invoice_nature']);
+            $nature = strtoupper(str_replace(' ', '_', $data['sale_invoice_nature']));
 
             $nf_products = Sales::selectRaw('sp.*, product_sku, product_unit')
             ->leftJoin('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
@@ -233,7 +233,7 @@ class SpedController extends Controller
 
             $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['purchase_invoice_serie'].'|'.$data['purchase_invoice_number'].'|'.$data['purchase_invoice_access_key'].'|'.$data['purchase_invoice_emission_date'].'||'.round($data['purchase_invoice_total'], 2).'|'.$metodo.'||||1|'.$data['purchase_invoice_shipping_price'].'||'.$data['purchase_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
 
-            $nature = str_replace(' ', '_', $data['purchase_invoice_nature']);
+            $nature = strtoupper(str_replace(' ', '_', $data['purchase_invoice_nature']));
 
             $nf_products = PurchaseInvoice::selectRaw('pip.*, product_sku, product_unit')
             ->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
@@ -271,12 +271,12 @@ class SpedController extends Controller
 
             $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.$data['invoice_single_access_key'].'|'.$data['invoice_single_auth_date'].'||'.round($data['invoice_single_total'], 2).'|0||||1|'.$data['invoice_single_shipping_price'].'||'.$data['invoice_single_expenses'].'|0|0|0|0||||||'.PHP_EOL;
 
-            $nature = str_replace(' ', '_', $data['invoice_single_nature']);
+            $nature = strtoupper(str_replace(' ', '_', $data['invoice_single_nature']));
 
-            $nf_products = InvoiceSingle::selectRaw('pip.*, p.product_sku, product_unit')
+            $nf_products = InvoiceSingle::selectRaw('pip.*, p.product_sku, p.product_unit')
             ->join('sys_invoice_single_products as pip', 'sys_invoice_single.id_invoice_single', '=', 'pip.id_invoice_single')
             ->leftJoin('sys_products as p', 'pip.id_product', '=', 'p.id_product')
-            ->where('sys_invoice_single.invoice_single_auth_date', $data['invoice_single_auth_date'])
+            // ->where('sys_invoice_single.invoice_single_auth_date', $data['invoice_single_auth_date'])
             ->orderBy('pip.id_invoice_single_product', 'asc')
             ->get()->toArray();
             if(count($nf_products) > 0){
@@ -284,7 +284,7 @@ class SpedController extends Controller
                     $block_c++;
                     $count_C170++;
                     $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['invoice_single_product_qty'].'|'.$val['product_unit'].'|'.round($val['invoice_single_product_total'], 2).'||0|'.$val['invoice_single_product_cst'].'|'.$val['invoice_single_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
-                    $cfop = $val['purchase_invoice_product_cfop'];
+                    $cfop = $val['invoice_single_product_cfop'];
                 }
                 
             }
@@ -457,14 +457,17 @@ class SpedController extends Controller
     }
 
     private function getNature($mes){
-        $saleInvoice = SaleInvoice::selectRaw('distinct(sale_invoice_nature) as nature')
+        $saleInvoice = SaleInvoice::selectRaw('distinct(UPPER(sale_invoice_nature)) as nature')
         ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"')->get()->toArray();
 
-        $PurchaseInvoice = PurchaseInvoice::selectRaw('distinct(purchase_invoice_nature) as nature')
+        $PurchaseInvoice = PurchaseInvoice::selectRaw('distinct(UPPER(purchase_invoice_nature)) as nature')
         ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m") = "'.$mes.'"')->get()->toArray();
 
-        $data = array_merge($saleInvoice, $PurchaseInvoice);
-        $data = array_change_key_case($data, CASE_UPPER);
+        $SingleInvoice = InvoiceSingle::selectRaw('distinct(UPPER(invoice_single_nature)) as nature')
+        ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"')->get()->toArray();
+
+        
+        $data = array_merge($saleInvoice, $PurchaseInvoice, $SingleInvoice);
         return array_map("unserialize", array_unique(array_map("serialize", $data)));
     }
 
