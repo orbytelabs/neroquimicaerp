@@ -289,7 +289,7 @@ class SpedController extends Controller
                 
             }
 
-            $text .= '|C190|000|'.$cfop.'||'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_val_icms'], 2).'|0|0|0|0||'.PHP_EOL;
+            $text .= '|C190|000|'.$cfop.'||'.round($data['invoice_single_total'], 2).'|'.round($data['invoice_single_total'], 2).'|'.round($data['invoice_single_val_icms'], 2).'|0|0|0|0||'.PHP_EOL;
             $block_c++;
         }
 
