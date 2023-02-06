@@ -273,7 +273,7 @@ class SpedController extends Controller
 
             $nature = str_replace(' ', '_', $data['invoice_single_nature']);
 
-            $nf_products = InvoiceSingleProducts::selectRaw('pip.*, product_sku, product_unit')
+            $nf_products = InvoiceSingle::selectRaw('pip.*, p.product_sku, product_unit')
             ->join('sys_invoice_single_products as pip', 'sys_invoice_single.id_invoice_single', '=', 'pip.id_invoice_single')
             ->leftJoin('sys_products as p', 'pip.id_product', '=', 'p.id_product')
             ->where('sys_invoice_single.invoice_single_auth_date', $data['invoice_single_auth_date'])
