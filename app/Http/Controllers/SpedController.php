@@ -283,7 +283,7 @@ class SpedController extends Controller
                 foreach($nf_products as $i => $val){
                     $block_c++;
                     $count_C170++;
-                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' $val['product_name'].'|'.$val['invoice_single_product_qty'].'|'.$val['product_unit'].'|'.round($val['invoice_single_product_total'], 2).'||0|'.$val['invoice_single_product_cst'].'|'.$val['invoice_single_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.$val['invoice_single_product_qty'].'|'.$val['product_unit'].'|'.round($val['invoice_single_product_total'], 2).'||0|'.$val['invoice_single_product_cst'].'|'.$val['invoice_single_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
                     $cfop = $val['invoice_single_product_cfop'];
                 }
                 
