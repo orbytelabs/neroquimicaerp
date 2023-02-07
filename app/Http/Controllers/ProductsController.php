@@ -7,7 +7,9 @@ use App\Models\Products;
 use App\Models\ProductBatches;
 use App\Models\ProductTaxes;
 use App\Models\TaxIcms;
+use App\Models\PurchaseRequestProducts;
 use App\Http\Controllers\Controller;
+
 
 class ProductsController extends Controller
 {
