@@ -194,7 +194,7 @@ class SpedController extends Controller
             $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
             $metodo = ($data['sale_payment_terms'] == '' || $data['sale_payment_terms'] == null ? 0 : 1);
 
-            $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.$data['sale_invoice_access_key'].'|'.$data['sale_invoice_auth_date'].'||'.round($data['total'], 2).'|'.$metodo.'||||1|'.$data['sale_delivery_price'].'||'.$data['sale_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
+            $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.$data['sale_invoice_access_key'].'|'.date('dmY', strtotime($data['sale_invoice_auth_date'])).'||'.round($data['total'], 2).'|'.$metodo.'||||1|'.$data['sale_delivery_price'].'||'.$data['sale_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
 
             $nature = strtoupper(str_replace(' ', '_', $data['sale_invoice_nature']));
 
@@ -448,7 +448,7 @@ class SpedController extends Controller
         .'|9900|9999|1|'.PHP_EOL
         .'|9900|9900|'.($block_9-2).'|'.PHP_EOL
         .'|9990|'.$block_9.'|'.PHP_EOL
-        .'|9999|'.$total_linhas.'|';
+        .'|9999|'.$total_linhas.'|'.PHP_EOL;
 
         $txt_name = 'sped_'.$data_inicial.'.txt';
         File::put(public_path('/uploads/speds/'.$txt_name), $text);
