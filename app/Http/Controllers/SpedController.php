@@ -194,7 +194,7 @@ class SpedController extends Controller
             $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
             $metodo = ($data['sale_payment_terms'] == '' || $data['sale_payment_terms'] == null ? 0 : 1);
 
-            $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.$data['sale_invoice_access_key'].'|'.date('dmY', strtotime($data['sale_invoice_auth_date'])).'||'.number_format($data['total'], 2,',','').'|'.$metodo.'||||1|'.$data['sale_delivery_price'].'||'.$data['sale_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
+            $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.substr($data['sale_invoice_access_key'],0,44).'|'.date('dmY', strtotime($data['sale_invoice_auth_date'])).'||'.number_format($data['total'], 2,',','').'|'.$metodo.'||||1|'.$data['sale_delivery_price'].'||'.$data['sale_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
 
             $nature = strtoupper(str_replace(' ', '_', $data['sale_invoice_nature']));
 
@@ -231,7 +231,7 @@ class SpedController extends Controller
             $cnpj = $this->limpaCPF_CNPJ($data['provider_cnpj']);
             $metodo = ($data['purchase_budget_paymentterm'] == '' || $data['purchase_budget_paymentterm'] == null ? 0 : 1);
 
-            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['purchase_invoice_serie'].'|'.$data['purchase_invoice_number'].'|'.$data['purchase_invoice_access_key'].'|'.date('dmY', strtotime($data['purchase_invoice_emission_date'])).'||'.number_format($data['purchase_invoice_total'], 2,',','').'|'.$metodo.'||||1|'.$data['purchase_invoice_shipping_price'].'||'.$data['purchase_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
+            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['purchase_invoice_serie'].'|'.$data['purchase_invoice_number'].'|'.substr($data['purchase_invoice_access_key'],0,44).'|'.date('dmY', strtotime($data['purchase_invoice_emission_date'])).'||'.number_format($data['purchase_invoice_total'], 2,',','').'|'.$metodo.'||||1|'.$data['purchase_invoice_shipping_price'].'||'.$data['purchase_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
 
             $nature = strtoupper(str_replace(' ', '_', $data['purchase_invoice_nature']));
 
@@ -269,7 +269,7 @@ class SpedController extends Controller
             $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
             // $metodo = ($data['purchase_budget_paymentterm'] == '' || $data['purchase_budget_paymentterm'] == null ? 0 : 1);
 
-            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.$data['invoice_single_access_key'].'|'.date('dmY', strtotime($data['invoice_single_auth_date'])).'||'.number_format($data['invoice_single_total'], 2,',','').'|0||||1|'.$data['invoice_single_shipping_price'].'||'.$data['invoice_single_expenses'].'|0|0|0|0||||||'.PHP_EOL;
+            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.substr($data['invoice_single_access_key'],0,44).'|'.date('dmY', strtotime($data['invoice_single_auth_date'])).'||'.number_format($data['invoice_single_total'], 2,',','').'|0||||1|'.$data['invoice_single_shipping_price'].'||'.$data['invoice_single_expenses'].'|0|0|0|0||||||'.PHP_EOL;
 
             $nature = strtoupper(str_replace(' ', '_', $data['invoice_single_nature']));
 
