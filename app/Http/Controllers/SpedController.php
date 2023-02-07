@@ -273,7 +273,7 @@ class SpedController extends Controller
 
             $nature = strtoupper(str_replace(' ', '_', $data['invoice_single_nature']));
 
-            $nf_products = InvoiceSingle::selectRaw('pip.*, p.product_sku, p.product_unit')
+            $nf_products = InvoiceSingle::selectRaw('pip.*, p.product_sku,p.product_name, p.product_unit')
             ->join('sys_invoice_single_products as pip', 'sys_invoice_single.id_invoice_single', '=', 'pip.id_invoice_single')
             ->leftJoin('sys_products as p', 'pip.id_product', '=', 'p.id_product')
             // ->where('sys_invoice_single.invoice_single_auth_date', $data['invoice_single_auth_date'])
@@ -283,7 +283,7 @@ class SpedController extends Controller
                 foreach($nf_products as $i => $val){
                     $block_c++;
                     $count_C170++;
-                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['invoice_single_product_qty'].'|'.$val['product_unit'].'|'.round($val['invoice_single_product_total'], 2).'||0|'.$val['invoice_single_product_cst'].'|'.$val['invoice_single_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' $val['product_name'].'|'.$val['invoice_single_product_qty'].'|'.$val['product_unit'].'|'.round($val['invoice_single_product_total'], 2).'||0|'.$val['invoice_single_product_cst'].'|'.$val['invoice_single_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
                     $cfop = $val['invoice_single_product_cfop'];
                 }
                 
