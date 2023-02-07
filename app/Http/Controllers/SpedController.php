@@ -198,7 +198,7 @@ class SpedController extends Controller
 
             $nature = strtoupper(str_replace(' ', '_', $data['sale_invoice_nature']));
 
-            $nf_products = Sales::selectRaw('sp.*, product_sku, product_unit')
+            $nf_products = Sales::selectRaw('sp.*, product_sku, product_unit,product_name')
             ->leftJoin('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
             ->leftJoin('sys_products as p', 'sp.id_product', '=', 'p.id_product')
             ->where('sys_sales.id_sale', $data['id_sale'])
@@ -208,7 +208,7 @@ class SpedController extends Controller
             foreach($nf_products as $i => $val){
                 $block_c++;
                 $count_C170++;
-                $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['sale_product_quantity'].'|'.$val['product_unit'].'|'.(round($val['sale_product_sale_price'] * $val['sale_product_quantity'], 2)).'||0|000|'.$val['sale_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.$val['sale_product_quantity'].'|'.$val['product_unit'].'|'.(round($val['sale_product_sale_price'] * $val['sale_product_quantity'], 2)).'||0|000|'.$val['sale_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
                 $cfop = $val['sale_product_cfop'];
             }
 
@@ -235,7 +235,7 @@ class SpedController extends Controller
 
             $nature = strtoupper(str_replace(' ', '_', $data['purchase_invoice_nature']));
 
-            $nf_products = PurchaseInvoice::selectRaw('pip.*, product_sku, product_unit')
+            $nf_products = PurchaseInvoice::selectRaw('pip.*, product_sku, product_unit,product_name')
             ->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
             ->leftJoin('sys_products as p', 'pip.id_product', '=', 'p.id_product')
             ->where('sys_purchase_invoice.id_purchase_invoice', $data['id_purchase_invoice'])
@@ -246,7 +246,7 @@ class SpedController extends Controller
                 foreach($nf_products as $i => $val){
                     $block_c++;
                     $count_C170++;
-                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['purchase_invoice_product_qty'].'|'.$val['product_unit'].'|'.round($val['purchase_invoice_product_total'], 2).'||0|'.$val['purchase_invoice_product_cst'].'|'.$val['purchase_invoice_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.$val['purchase_invoice_product_qty'].'|'.$val['product_unit'].'|'.round($val['purchase_invoice_product_total'], 2).'||0|'.$val['purchase_invoice_product_cst'].'|'.$val['purchase_invoice_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
                     $cfop = $val['purchase_invoice_product_cfop'];
                 }
                 
