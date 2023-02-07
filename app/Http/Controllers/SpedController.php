@@ -371,7 +371,7 @@ class SpedController extends Controller
                 $block_k++;
                 $count_K230++;
 
-                $text .= '|K230|'.date('dmY', strtotime($data['created'])).'|'.($data['status'] == 3 ? date('dmY', strtotime($data['finalize'])) : "").'|'.$data['production_number'].'|'.$data['product_sku'].'|'.($data['status'] == 3 ? $data['production_product_qty'] : "").'|'.PHP_EOL;
+                $text .= '|K230|'.date('dmY', strtotime($data['created'])).'|'.($data['status'] == 3 ? $data['finalize'] : "").'|'.$data['production_number'].'|'.$data['product_sku'].'|'.($data['status'] == 3 ? $data['production_product_qty'] : "").'|'.PHP_EOL;
                 
                 $products_composition = ProductionComposition::selectRaw('product_sku, production_composition_approved_qty as qty, DATE_FORMAT(sys_production_compositions.updated_at, "%d%m%Y") as finalize')
                 ->leftJoin('sys_products as p', 'sys_production_compositions.id_product', '=', 'p.id_product')
@@ -381,7 +381,7 @@ class SpedController extends Controller
                     $block_k++;
                     $count_K235++;
 
-                    $text .= '|K235|'.date('dmY', strtotime($val['finalize'])).'|'.$val['product_sku'].'|'.($val['qty'] == '' || $val['qty'] == null ? 0 : $val['qty']).'||'.PHP_EOL;
+                    $text .= '|K235|'.$val['finalize'].'|'.$val['product_sku'].'|'.($val['qty'] == '' || $val['qty'] == null ? 0 : $val['qty']).'||'.PHP_EOL;
                 }
             }
         }
