@@ -188,8 +188,8 @@ class ProductsController extends Controller
         $data = [];
         $search = $request->has('q') ? $request->q : '';
         
-        $data = Products::selectRaw('sys_products.id_product as id, CONCAT(product_sku, " - ", product_name) as name')
-        ->leftJoin('sys_purchase_request_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
+        $data = PurchaseRequestProducts::selectRaw(' id_purchase_request_product as id, CONCAT(product_sku, " - ", product_name) as name')
+        ->join('sys_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
         ->where('sys_purchase_request_products.id_purchase_request', $purchase_request_id)
         ->whereRaw('CONCAT( product_sku, " - ", product_name) like "%'.$search.'%"')
         ->where('product_active', 1)->get()->toArray();
@@ -198,9 +198,9 @@ class ProductsController extends Controller
     }
 
     public function getProductPurchaseRequest($purchase_id, $product_id){
-        $product = Products::selectRaw('purchase_request_product_qty')
-        ->leftJoin('sys_purchase_request_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
-        ->where('sys_products.id_product', $product_id)
+        $product = PurchaseRequestProducts::selectRaw('purchase_request_product_qty')
+        ->join('sys_products', 'sys_products.id_product', '=', 'sys_purchase_request_products.id_product')
+        ->where('sys_purchase_request_products.id_purchase_request_product', $product_id)
         ->where('id_purchase_request', $purchase_id)
         ->first();
 
