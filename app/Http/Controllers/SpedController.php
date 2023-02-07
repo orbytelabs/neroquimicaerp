@@ -356,7 +356,7 @@ class SpedController extends Controller
                 $block_k++;
                 $count_K200++;
 
-                $text .= '|K200|'.date('dmY', strtotime($data['date'])).'|'.$data['product_sku'].'|'.$data['product_batch_act_qty'].'|0||'.PHP_EOL;
+                $text .= '|K200|'.$data['date'].'|'.$data['product_sku'].'|'.$data['product_batch_act_qty'].'|0||'.PHP_EOL;
             }
 
             $products_production = Products::selectRaw('id_production_product, product_sku, production_product_status as status, production_number, DATE_FORMAT(pdt.created_at, "%d%m%Y") as created, DATE_FORMAT(pp.updated_at, "%d%m%Y") as finalize, production_product_qty')
