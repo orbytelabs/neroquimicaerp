@@ -34,8 +34,8 @@ class ProductionController extends Controller
         selectRaw('sys_productions.*, DATE_FORMAT(production_maxdate, "%d/%m/%Y") as custom_date, stock_name, user_f_name, user_s_name')
         ->join('sys_stock', 'sys_productions.id_stock', '=', 'sys_stock.id_stock')
         ->join('sys_users', 'sys_productions.created_by', '=', 'sys_users.id_user');
+
         $pre_data = $data->get()->toArray();
-        $pre_data['production_description'] = substr($pre_data['production_description'],0,10) . '...';
 
         $table = [
             "draw" => $request->input('draw'),
