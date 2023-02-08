@@ -179,7 +179,7 @@ class PurchaseBudgetsController extends Controller
                 ]);
 
                 foreach($input['id_product'][$index] as $i => $val){
-                    $val = PurchaseBudgetsController::find($val);
+                    $val = PurchaseRequestProducts::find($val);
                     $val = $val->id_product;
                     $purchaseBudget->purchaseBudgetProducts()
                     ->attach($val, [
