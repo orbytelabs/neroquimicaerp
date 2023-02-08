@@ -125,7 +125,7 @@
                 }},
                 { data: 'stock_name' },
                 { data: 'custom_date' },
-                { data: null, render: function(){
+                { data: null, render: function(data){
                     return data.production_description.substr(1, 10)
                 }},
                 { data: null, render: function(data){
