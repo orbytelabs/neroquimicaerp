@@ -35,7 +35,7 @@ class ProductionController extends Controller
         ->join('sys_stock', 'sys_productions.id_stock', '=', 'sys_stock.id_stock')
         ->join('sys_users', 'sys_productions.created_by', '=', 'sys_users.id_user');
         $pre_data = $data->get()->toArray();
-        $pre_data->production_description = substr($pre_data->production_description,0,10) . '...';
+        $pre_data['production_description'] = substr($pre_data['production_description'],0,10) . '...';
 
         $table = [
             "draw" => $request->input('draw'),
