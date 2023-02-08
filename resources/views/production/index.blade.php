@@ -125,7 +125,9 @@
                 }},
                 { data: 'stock_name' },
                 { data: 'custom_date' },
-                { data: 'production_description'},
+                { data: null, render: function(data){
+                   return data.production_description;
+                }},
                 { data: null, render: function(data){
                     var max_date = new Date(data.production_maxdate);
                     max_date.setDate(max_date.getDate() + 1);
