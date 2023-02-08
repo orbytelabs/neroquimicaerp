@@ -25,7 +25,6 @@
                             <th>Solicitante</th>
                             <th>Estoque</th>
                             <th>Data Limite</th>
-                            <th>Descrição</th>
                             <th>Status</th>
                             <th>
                             </th>
@@ -125,10 +124,6 @@
                 }},
                 { data: 'stock_name' },
                 { data: 'custom_date' },
-                { data: null, render: function(data){
-                    var desc = data.production_description
-                   return desc.substring(1,10);
-                }},
                 { data: null, render: function(data){
                     var max_date = new Date(data.production_maxdate);
                     max_date.setDate(max_date.getDate() + 1);
