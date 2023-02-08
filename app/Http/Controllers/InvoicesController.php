@@ -242,7 +242,7 @@ class InvoicesController extends Controller
                 "parcelas" => $parcelas
             ],
             'itens' => $input['itens'],
-            "informacoesAdicionais" => PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
+            "informacoesAdicionais" => 'ID INTERNO DA NF: '.$input['id'].$homologacao.PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
         ];
 
         //converte variaveis
@@ -447,7 +447,7 @@ class InvoicesController extends Controller
                 "parcelas" => $parcelas
             ],
             'itens' => $input['itens'],
-            "informacoesAdicionais" => PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
+            "informacoesAdicionais" => 'ID INTERNO DA NF: '.$input['id'].PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
         ];
 
         //converte variaveis
@@ -677,7 +677,7 @@ class InvoicesController extends Controller
                 "parcelas" => $parcelas
             ],
             'itens' => $input['itens'],
-            "informacoesAdicionais" => PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
+            "informacoesAdicionais" => 'ID INTERNO DA NF: '.$input['id'].PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
         ];
 
         //converte variaveis
