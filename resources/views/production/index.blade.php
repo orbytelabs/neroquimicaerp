@@ -126,8 +126,8 @@
                 { data: 'stock_name' },
                 { data: 'custom_date' },
                 { data: null, render: function(data){
-                    var desc = data.production_description.substring(0,10)
-                   return desc;
+                    var desc = data.production_description
+                   return desc.substring(1,10);
                 }},
                 { data: null, render: function(data){
                     var max_date = new Date(data.production_maxdate);
