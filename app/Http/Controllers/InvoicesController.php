@@ -360,9 +360,9 @@ class InvoicesController extends Controller
 
         //Cria Json Para produção
         $NFe = [
-            'forcarEmissaoContingencia' => true,
+            // 'forcarEmissaoContingencia' => true,
             'id' => $input['id'],
-            'ambienteEmissao' => 'Producao',
+            'ambienteEmissao' => 'Homologacao',
             'naturezaOperacao' => $input['naturezaOperacao'],
             'tipoOperacao' => $input['tipoOperacao'],
             'finalidade' => $input['finalidade'],
@@ -529,8 +529,37 @@ class InvoicesController extends Controller
             'invoice_single_access_key' => $data['chaveAcesso'],
             'invoice_single_auth_date' => $data['dataAutorizacao'],
             'invoice_single_protocol' => $data['protocolo']['numero'],
-            'invoice_single_cst_icms' => $NFe['itens'][$v]['impostos']['icms']['origem'] . $NFe['itens'][$v]['impostos']['icms']['situacaoTributaria'] 
+            'invoice_single_cst_icms' => $NFe['itens'][$v]['impostos']['icms']['origem'] . $NFe['itens'][$v]['impostos']['icms']['situacaoTributaria'] ,
+            'invoice_single_cst_ipi' => $NFe['itens'][$v]['impostos']['ipi']['situacaoTributaria'],
+            'invoice_single_shipping_price' => $input['valorFrete'],
+            'id_client' => $input['id_client'],
+            'id_shipping' => $input['id_shipping']
         ]);
+        
+        //Cria Produtos
+        $totalICMS = 0;
+        $totalInvoice = 0;
+
+        foreach($NFe['itens'] as $v => $i){
+            $Products = InvoiceSingleProducts::create([
+                'id_product' => $i['codigo'],
+                'invoice_single_product_qty' => $i['quantidade'],
+                'invoice_single_product_cst' => $i['impostos']['icms']['origem'] . $i['impostos']['icms']['situacaoTributaria'],
+                'invoice_single_product_cfop' => $i['cfop'],
+                'invoice_single_product_price' => $i['valorUnitario'],
+                'invoice_single_product_total' => $i['valorUnitario'] * $i['quantidade'],
+                'id_invoice_single' => $invoice->id_invoice_single
+            ]);
+            $totalICMS = $i['impostos']['icms']['baseCalculo'] * ($i['impostos']['icms']['aliquota']/100);
+            $totalInvoice = $totalInvoice + $products->invoice_single_product_total;
+
+        }
+
+        $invoice->invoice_single_val_icms = $totalICMS;
+        $invoice->invoice_single_total = $totalInvoice;
+
+        $invoice->save();
+        
         
         echo json_encode($data);
     }

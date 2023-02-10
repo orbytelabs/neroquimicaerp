@@ -1222,6 +1222,8 @@ function ConfirmaNF(){
         '_token': "{{csrf_token()}}",
         "itens" : itens,
         "id" : $('#id').val(),
+        "id_client" : $('#id_client').val(),
+        "id_shipping" : $('#id_shipping').val(),
         "naturezaOperacao" : $('#naturezaOperacao').val(),
         "tipoOperacao" : $('#tipoOperacao').val(),
         "finalidade" : $('#finalidade').val(),
