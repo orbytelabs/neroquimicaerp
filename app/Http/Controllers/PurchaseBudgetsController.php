@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\PurchaseRequest;
 use App\Models\PurchaseRequestProducts;
 use App\Models\PurchaseBudgets;
+use App\Models\PurchaseBudgetProducts;
 use App\Models\User;
 use App\Models\Providers;
 use App\Models\PurchaseOrder;
@@ -86,6 +87,10 @@ class PurchaseBudgetsController extends Controller
             }
             else{
                 $purchaseRequest->purchase_request_status = 1;
+                $budgets = PurchaseBudgets::where('id_purchase_request', $request->input('purchase_request_id'))->get();
+                foreach ($budgets as $key => $value) {
+                    PurchaseBudgetsProducts::where('id_purchase_budget', $value['id_purchase_budget'])->forceDelete();
+                }
                 PurchaseBudgets::where('id_purchase_request', $request->input('purchase_request_id'))->forceDelete();
 
             }
