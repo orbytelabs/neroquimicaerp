@@ -363,7 +363,7 @@ class InvoicesController extends Controller
         $NFe = [
             // 'forcarEmissaoContingencia' => true,
             'id' => $input['id'],
-            'ambienteEmissao' => 'Homologacao',
+            'ambienteEmissao' => 'Producao',
             'naturezaOperacao' => $input['naturezaOperacao'],
             'tipoOperacao' => $input['tipoOperacao'],
             'finalidade' => $input['finalidade'],
@@ -765,6 +765,11 @@ class InvoicesController extends Controller
         ]);
         $data = json_decode( (string) $response2->getBody(), true );
 
+        $Queue = QueueInvoices::create([
+            'queue_invoice_id' => $NFe['id'],
+            'queue_invoice_status' => $data['status']
+        ]);
+
         while($data['status'] != "Autorizada" && $data['status'] != "Negada"){
             $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'], [
                 'headers' => [
@@ -775,6 +780,11 @@ class InvoicesController extends Controller
                 // 'body' => json_encode($NFe)
             ]);
             $data = json_decode( (string) $response2->getBody(), true );
+
+            //Atualiza Fila
+            $Queue->queue_invoice_status = $data['status'];
+            $Queue->save();
+            
         }
 
         if($data['status'] == 'Autorizada'){
