@@ -158,7 +158,7 @@
                                 <div class="col-md-3">
                                     <div class="mb-3 form-group">
                                         <label>Total</label>
-                                        <p>R${{number_format($budget['budget_product_total'], 6, ',', '.')}}</p>
+                                        <p>R${{number_format($budget['budget_product_total'], 2, ',', '.')}}</p>
                                     </div>
                                 </div>
                             </div>
@@ -178,9 +178,9 @@
                                             @foreach($budget['products'] as $index => $product)
                                             <tr>
                                                 <td>{{$product['custom_product']}}</td>
-                                                <td>R${{number_format($product['budget_product_price'], 6, ',', '.')}}</td>
+                                                <td>R${{number_format($product['budget_product_price'], 4, ',', '.')}}</td>
                                                 <td>{{$product['budget_product_qty']}}</td>
-                                                <td>R${{number_format($product['budget_product_qty'] * $product['budget_product_price'], 6, ',', '.')}}</td>
+                                                <td>R${{number_format($product['budget_product_qty'] * $product['budget_product_price'], 4, ',', '.')}}</td>
                                             </tr>
                                             @endforeach
                                         </tbody>
