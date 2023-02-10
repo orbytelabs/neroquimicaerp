@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 
-class Checks extends Model
+class QueueInvoices extends Model
 {
     use HasFactory, SoftDeletes;
     
