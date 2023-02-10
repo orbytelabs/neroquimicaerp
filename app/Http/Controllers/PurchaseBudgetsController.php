@@ -89,7 +89,7 @@ class PurchaseBudgetsController extends Controller
                 $purchaseRequest->purchase_request_status = 1;
                 $budgets = PurchaseBudgets::where('id_purchase_request', $request->input('purchase_request_id'))->get();
                 foreach ($budgets as $key => $value) {
-                    PurchaseBudgetsProducts::where('id_purchase_budget', $value['id_purchase_budget'])->forceDelete();
+                    PurchaseBudgetProducts::where('id_purchase_budget', $value['id_purchase_budget'])->forceDelete();
                 }
                 PurchaseBudgets::where('id_purchase_request', $request->input('purchase_request_id'))->forceDelete();
 
