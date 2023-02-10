@@ -178,9 +178,9 @@
                                             @foreach($budget['products'] as $index => $product)
                                             <tr>
                                                 <td>{{$product['custom_product']}}</td>
-                                                <td>R${{number_format($product['budget_product_price'], 2, ',', '.')}}</td>
+                                                <td>R${{number_format($product['budget_product_price'], 6, ',', '.')}}</td>
                                                 <td>{{$product['budget_product_qty']}}</td>
-                                                <td>R${{number_format($product['budget_product_qty'] * $product['budget_product_price'], 2, ',', '.')}}</td>
+                                                <td>R${{number_format($product['budget_product_qty'] * $product['budget_product_price'], 6, ',', '.')}}</td>
                                             </tr>
                                             @endforeach
                                         </tbody>
