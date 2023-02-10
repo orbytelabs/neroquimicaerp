@@ -18,6 +18,7 @@ use App\Models\BankAccountTransations;
 use App\Models\InvoiceSingle;
 use App\Models\PurshaseInvoice;
 use App\Models\Quotations;
+use App\Models\QueueInvoices;
 use Auth;
 use URL;
 use DB;
@@ -496,6 +497,11 @@ class InvoicesController extends Controller
         ]);
         $data = json_decode( (string) $response2->getBody(), true );
 
+        $Queue = QueueInvoices::create([
+            'queue_invoice_id' => $NFe['id'],
+            'queue_invoice_status' => $data['status']
+        ]);
+
         while($data['status'] != "Autorizada" && $data['status'] != "Negada"){
             $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'], [
                 'headers' => [
@@ -506,6 +512,10 @@ class InvoicesController extends Controller
                 // 'body' => json_encode($NFe)
             ]);
             $data = json_decode( (string) $response2->getBody(), true );
+
+            //Atualiza Fila
+            $Queue->queue_invoice_status = $data['status'];
+            $Queue->save();
         }
 
         $invoice = InvoiceSingle::create([
