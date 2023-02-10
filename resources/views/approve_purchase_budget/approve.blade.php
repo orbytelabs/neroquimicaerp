@@ -158,7 +158,7 @@
                                 <div class="col-md-3">
                                     <div class="mb-3 form-group">
                                         <label>Total</label>
-                                        <p>R${{substr($budget['budget_product_total'], 0,-8)}}</p>
+                                        <p>R${{number_format($budget['budget_product_total'], 2, ',', '.')}}</p>
                                     </div>
                                 </div>
                             </div>
