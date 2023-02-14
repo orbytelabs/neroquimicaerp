@@ -238,7 +238,7 @@ class InvoicesController extends Controller
                 "fatura" => [
                     "numero" => "FAT 002456",
                     "desconto"=>(float) $input['desconto'],
-                    "valorOriginal"  => (float)$formasValor
+                    "valorOriginal"  => (float)$formasValor - $input['desconto']  + $input['valorFrete']
                 ],
                 "parcelas" => $parcelas
             ],
@@ -443,7 +443,7 @@ class InvoicesController extends Controller
                 "fatura" => [
                     "numero" => "FAT 002456",
                     "desconto"=>(float) $input['desconto'],
-                    "valorOriginal"  => (float)$formasValor
+                    "valorOriginal"  => (float)$formasValor - $input['desconto']  + $input['valorFrete']
                 ],
                 "parcelas" => $parcelas
             ],
@@ -711,7 +711,7 @@ class InvoicesController extends Controller
                 "fatura" => [
                     "numero" => "FAT 002456",
                     "desconto"=>(float) $input['desconto'],
-                    "valorOriginal"  => (float)$formasValor
+                    "valorOriginal"  => (float)$formasValor - $input['desconto']  + $input['valorFrete']
                 ],
                 "parcelas" => $parcelas
             ],
