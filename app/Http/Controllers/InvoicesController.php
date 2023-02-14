@@ -236,7 +236,7 @@ class InvoicesController extends Controller
             ],
             "cobranca" => [
                 "fatura" => [
-                    "numero" => "FAT 002456",
+                    "numero" => "FAT ".md5(date('d/m/Y H:i:s')),
                     "desconto"=>(float) $input['desconto'],
                     "valorOriginal"  => (float)$formasValor - $input['desconto']  + $input['valorFrete']
                 ],
@@ -441,7 +441,7 @@ class InvoicesController extends Controller
             ],
             "cobranca" => [
                 "fatura" => [
-                    "numero" => "FAT 002456",
+                    "numero" => "FAT ".md5(date('d/m/Y H:i:s')),
                     "desconto"=>(float) $input['desconto'],
                     "valorOriginal"  => (float)$formasValor - $input['desconto']  + $input['valorFrete']
                 ],
@@ -709,7 +709,7 @@ class InvoicesController extends Controller
             ],
             "cobranca" => [
                 "fatura" => [
-                    "numero" => "FAT 002456",
+                    "numero" => "FAT ".md5(date('d/m/Y H:i:s')),
                     "desconto"=>(float) $input['desconto'],
                     "valorOriginal"  => (float)$formasValor - $input['desconto']  + $input['valorFrete']
                 ],
