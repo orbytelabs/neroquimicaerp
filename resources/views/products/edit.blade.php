@@ -20,7 +20,7 @@
                           type="text"
                           value="{{$product->product_name}}"
                           class="form-control"
-                          disabled
+                          
                         />
                       </div>
                     </div>
@@ -34,7 +34,7 @@
                               autocomplete="off"
                               type="text"
                               maxlength="8"
-                              disabled
+                              
                               value="{{$product->product_ncm}}"
                               class="form-control"
                             />
@@ -47,7 +47,7 @@
                           autocomplete="off"
                           type="text"
                           maxlength="7"
-                          disabled
+                          
                           value="{{$product->product_cest}}"
                           class="form-control"
                         />
@@ -61,7 +61,7 @@
                           type="text"
                           value="{{$product->product_sku}}"
                           class="form-control"
-                          disabled
+                          
                         />
                         </div>
                     </div>
@@ -71,7 +71,7 @@
                     <div class="col-md-4 form-group">
                         <label>Unidade<span class="text-danger">*</span></label>
                         <div class="controls">
-                          <select autocomplete="off" id="product_unit" disabled class="form-control">
+                          <select autocomplete="off" id="product_unit"  class="form-control">
                             </option>
                             <option {{$product->product_unit == "AMPOLA" ? 'selected' : ''}} value="AMPOLA">AMPOLA
                             <option {{$product->product_unit == "BALDE" ? 'selected' : ''}} value="BALDE">BALDE
@@ -177,7 +177,7 @@
                           value="{{$product->product_pis}}"
                           class="form-control"
                           step="0.01"
-                          readonly
+                          
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
@@ -192,7 +192,7 @@
                           class="form-control"
                           value="{{$product->product_cofins}}"
                           step="0.01"
-                          readonly
+                          
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
@@ -207,7 +207,7 @@
                           value="{{$product->product_cfop}}"
                           class="form-control"
                           step="0"
-                          readonly
+                          
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
@@ -224,7 +224,7 @@
                           class="form-control"
                           step="0"
                           maxlength="3"
-                          readonly
+                          
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
@@ -238,7 +238,7 @@
                           autocomplete="off"
                           type="text"
                           class="form-control"
-                          disabled
+                          
                           rows="3"
                         >{{$product->product_description}}</textarea>
                         </div>
