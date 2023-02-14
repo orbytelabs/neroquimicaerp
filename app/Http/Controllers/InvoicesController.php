@@ -126,7 +126,7 @@ class InvoicesController extends Controller
                 }
                 $parcelas[$i] = [
                     'numero' => '00'.($i+1),
-                    'valor' => (float) number_format(($formasValor - $input['desconto'])/count($dias),2,'.',''),
+                    'valor' => (float) number_format(($formasValor - $input['desconto'] + $input['valorFrete'])/count($dias),2,'.',''),
                     'vencimento' => date('Y-m-d', strtotime("+".$dia." days"))
                 ];
 
@@ -137,8 +137,8 @@ class InvoicesController extends Controller
                 $total = $total + $parcelas[$i]['valor'];
 
             }
-            if($total < ($formasValor - $input['desconto'])){
-                $resto = ($formasValor - $input['desconto']) - $total;
+            if($total < ($formasValor - $input['desconto'] + $input['valorFrete'])){
+                $resto = ($formasValor - $input['desconto'] + $input['valorFrete']) - $total;
                 $parcelas[0]['valor'] = $parcelas[0]['valor'] + $resto;
             }
 
@@ -149,7 +149,7 @@ class InvoicesController extends Controller
             $pagamentoTipo = 'PagamentoAVista';
             $parcelas = [[
                 'numero' => '001',
-                'valor' => $formasValor - $input['desconto'],
+                'valor' => $formasValor - $input['desconto'] + $input['valorFrete'],
                 'vencimento' => date('Y-m-d', strtotime("+".$input['condicaoPagamento']." days"))
             ]];
         }
@@ -171,7 +171,7 @@ class InvoicesController extends Controller
                     'formas' => [
                         [
                             'tipo' => $input['formasTipo'],
-                            'valor' =>(float) $formasValor - $input['desconto']
+                            'valor' =>(float) $formasValor - $input['desconto'] + $input['valorFrete']
                         ]
                     ]
                 ]
@@ -331,7 +331,7 @@ class InvoicesController extends Controller
                 }
                 $parcelas[$i] = [
                     'numero' => '00'.($i+1),
-                    'valor' => (float) number_format(($formasValor - $input['desconto'])/count($dias),2,'.',''),
+                    'valor' => (float) number_format(($formasValor - $input['desconto'] + $input['valorFrete'])/count($dias),2,'.',''),
                     'vencimento' => date('Y-m-d', strtotime("+".$dia." days"))
                 ];
 
@@ -342,8 +342,8 @@ class InvoicesController extends Controller
                 $total = $total + $parcelas[$i]['valor'];
 
             }
-            if($total < ($formasValor - $input['desconto'])){
-                $resto = ($formasValor - $input['desconto']) - $total;
+            if($total < ($formasValor - $input['desconto'] + $input['valorFrete'])){
+                $resto = ($formasValor - $input['desconto'] + $input['valorFrete']) - $total;
                 $parcelas[0]['valor'] = $parcelas[0]['valor'] + $resto;
             }
 
@@ -354,7 +354,7 @@ class InvoicesController extends Controller
             $pagamentoTipo = 'PagamentoAVista';
             $parcelas = [[
                 'numero' => '001',
-                'valor' => $formasValor - $input['desconto'],
+                'valor' => $formasValor - $input['desconto'] + $input['valorFrete'],
                 'vencimento' => date('Y-m-d', strtotime("+".$input['condicaoPagamento']." days"))
             ]];
         }
@@ -376,7 +376,7 @@ class InvoicesController extends Controller
                     'formas' => [
                         [
                             'tipo' => $input['formasTipo'],
-                            'valor' =>(float) $formasValor - $input['desconto']
+                            'valor' =>(float) $formasValor - $input['desconto'] + $input['valorFrete']
                         ]
                     ]
                 ]
@@ -600,7 +600,7 @@ class InvoicesController extends Controller
                 }
                 $parcelas[$i] = [
                     'numero' => '00'.($i+1),
-                    'valor' => (float) number_format(($formasValor - $input['desconto'])/count($dias),2,'.',''),
+                    'valor' => (float) number_format(($formasValor - $input['desconto'] + $input['valorFrete'])/count($dias),2,'.',''),
                     'vencimento' => date('Y-m-d', strtotime("+".$dia." days"))
                 ];
 
@@ -611,8 +611,8 @@ class InvoicesController extends Controller
                 $total = $total + $parcelas[$i]['valor'];
 
             }
-            if($total < ($formasValor - $input['desconto'])){
-                $resto = ($formasValor - $input['desconto']) - $total;
+            if($total < ($formasValor - $input['desconto'] + $input['valorFrete'])){
+                $resto = ($formasValor - $input['desconto'] + $input['valorFrete']) - $total;
                 $parcelas[0]['valor'] = $parcelas[0]['valor'] + $resto;
             }
 
@@ -623,7 +623,7 @@ class InvoicesController extends Controller
             $pagamentoTipo = 'PagamentoAVista';
             $parcelas = [[
                 'numero' => '001',
-                'valor' => $formasValor - $input['desconto'],
+                'valor' => $formasValor - $input['desconto'] + $input['valorFrete'],
                 'vencimento' => date('Y-m-d', strtotime("+".$input['condicaoPagamento']." days"))
             ]];
         }
@@ -644,7 +644,7 @@ class InvoicesController extends Controller
                     'formas' => [
                         [
                             'tipo' => $input['formasTipo'],
-                            'valor' =>(float) $formasValor - $input['desconto']
+                            'valor' =>(float) $formasValor - $input['desconto'] + $input['valorFrete']
                         ]
                     ]
                 ]
