@@ -251,7 +251,7 @@ class InvoicesController extends Controller
             
             $NFe['itens'][$v]['quantidade'] = (float) $NFe['itens'][$v]['quantidade'];
             $NFe['itens'][$v]['valorUnitario'] = (float) $NFe['itens'][$v]['valorUnitario'];
-            $NFe['itens'][$v]['frete'] = (float) $NFe['itens'][$v]['frete'];
+            $NFe['itens'][$v]['frete'] = (float) $input['valorFrete']/count($NFe['itens']);
             $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualFederal'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualFederal'];
             $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualEstadual'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualEstadual'];
             $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualMunicipal'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualMunicipal'];
@@ -724,7 +724,7 @@ class InvoicesController extends Controller
             
             $NFe['itens'][$v]['quantidade'] = (float) $NFe['itens'][$v]['quantidade'];
             $NFe['itens'][$v]['valorUnitario'] = (float) $NFe['itens'][$v]['valorUnitario'];
-            $NFe['itens'][$v]['frete'] = (float) $NFe['itens'][$v]['frete'];
+            $NFe['itens'][$v]['frete'] = (float) $input['valorFrete']/count($NFe['itens']);
             $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualFederal'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualFederal'];
             $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualEstadual'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualEstadual'];
             $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualMunicipal'] = (float) $NFe['itens'][$v]['impostos']['percentualAproximadoTributos']['detalhado']['percentualMunicipal'];
