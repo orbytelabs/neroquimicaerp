@@ -23,6 +23,7 @@
                         <tr>
                             <th>Nª da solicitação</th>
                             <th>Venda</th>
+                            <th>NF-e</th>
                             <th>Cliente</th>
                             <th>Solicitante</th>
                             <th>Estoque</th>
@@ -122,6 +123,13 @@
                 { data: null, render: function(data){
                     if(data.sale_code){
                         return data.sale_code;
+                    }else{
+                        return ' - ';
+                    }
+                }},
+                { data: null, render: function(data){
+                    if(data.sale_invoice_number){
+                        return data.sale_invoice_number;
                     }else{
                         return ' - ';
                     }

@@ -31,10 +31,11 @@ class ProductionController extends Controller
 
     public function list(Request $request){
         $data = Production::
-        selectRaw('sys_productions.*, DATE_FORMAT(production_maxdate, "%d/%m/%Y") as custom_date, stock_name, user_f_name, user_s_name, sale_code, client_corporate_name')
+        selectRaw('sys_productions.*, DATE_FORMAT(production_maxdate, "%d/%m/%Y") as custom_date, stock_name, user_f_name, user_s_name, sale_code, client_corporate_name,sale_invoice_number')
         ->join('sys_stock', 'sys_productions.id_stock', '=', 'sys_stock.id_stock')
         ->leftjoin('sys_sales', 'sys_productions.id_quotation', '=', 'sys_sales.id_quotation')
         ->leftjoin('sys_clients', 'sys_sales.id_client', '=', 'sys_clients.id_client')
+        ->leftjoin('sys_sale_invoice', 'sys_sales.id_sale', '=', 'sys_sale_invoice.id_sale')
         ->join('sys_users', 'sys_productions.created_by', '=', 'sys_users.id_user')
         ->orderBy('id_production', 'DESC');
 
