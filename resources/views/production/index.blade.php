@@ -18,7 +18,7 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <table id="list-productions" class="table table-striped table-bordered no-wrap">
+                <table id="list-productions" class="table table-responsive table-striped table-bordered nowrap display">
                     <thead>
                         <tr>
                             <th>Nª da solicitação</th>
