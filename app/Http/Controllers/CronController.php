@@ -44,9 +44,9 @@ class CronController extends Controller
                     // 'body' => json_encode($NFe)
                 ]);
                 $data = json_decode( (string) $response2->getBody(), true );
+                echo '<br />' . json_encode($data);
             }
 
-            echo '<br />' . json_encode($data);
         }
     }
 
