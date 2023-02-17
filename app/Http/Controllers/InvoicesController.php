@@ -893,4 +893,9 @@ class InvoicesController extends Controller
 
         echo json_encode($data);
     }
+
+    public function checkNFe(){
+        $Queue = QueueInvoices::where('queue_invoice_status', '<>', 'Negada')->where('queue_invoice_status', '<>', 'Autorizada')->get();
+        echo json_encode($Queue);
+    }
 }
