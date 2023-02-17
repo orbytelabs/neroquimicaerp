@@ -29,7 +29,7 @@ Route::get('/resetPassword/{token}', ["as" => 'resetPassword', "uses" => 'Auth\R
 Route::post('/change_password', ["as" => 'changePassword', "uses" => 'Auth\ResetPasswordController@changePassword']);
 Route::get('/alterar_senha', ["as" => 'reset_password_view', "uses" => 'Auth\ResetPasswordController@resetPasswordView']);
 
-Route::get('/sys/inner/invoices/queue', ["as" => 'queueInvoices', "uses" => 'InvoicesController@checkNFe']);
+Route::get('/sys/inner/invoices/queue', ["as" => 'queueInvoices', "uses" => 'CronController@checkNFe']);
 
 // Webhook
 Route::group(["prefix" => "webhook"], function () {
