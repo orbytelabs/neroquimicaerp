@@ -22,6 +22,8 @@
                     <thead>
                         <tr>
                             <th>Nª da solicitação</th>
+                            <th>Venda</th>
+                            <th>Cliente</th>
                             <th>Solicitante</th>
                             <th>Estoque</th>
                             <th>Data Limite</th>
@@ -115,8 +117,21 @@
             },
             columns: [
                 { data: 'production_number', render: function(data){
-                    console.log(data);
                     return data;
+                }},
+                { data: null, render: function(data){
+                    if(data.sale_code){
+                        return data.sale_code;
+                    }else{
+                        return ' - ';
+                    }
+                }},
+                { data: null, render: function(data){
+                    if(data.client_corporate_name){
+                        return data.client_corporate_name;
+                    }else{
+                        return ' - ';
+                    }
                 }},
                 { data: null, render: function(data){
 
