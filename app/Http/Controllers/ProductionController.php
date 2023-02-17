@@ -36,6 +36,7 @@ class ProductionController extends Controller
         ->leftjoin('sys_sales', 'sys_productions.id_quotation', '=', 'sys_sales.id_quotation')
         ->leftjoin('sys_clients', 'sys_sales.id_client', '=', 'sys_clients.id_client')
         ->join('sys_users', 'sys_productions.created_by', '=', 'sys_users.id_user');
+        ->orderBy('id');
 
         $pre_data = $data->get()->toArray();
 
