@@ -29,8 +29,7 @@
                             <th>Estoque</th>
                             <th>Data Limite</th>
                             <th>Status</th>
-                            <th>
-                            </th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody id="table-body">
