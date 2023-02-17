@@ -69,7 +69,7 @@ class QueueInvoices extends Model
         'queue_invoice_number' => 'string',
         'queue_invoice_serie' => 'string',
         'queue_invoice_access_key' => 'string',
-        'queue_invoice_auth_date' => 'datetime'
+        'queue_invoice_auth_date' => 'datetime',
         'queue_invoice_protocol' => 'string',
         'queue_invoice_cst_icms' => 'integer',
         'queue_invoice_cst_ipi' => 'integer',
