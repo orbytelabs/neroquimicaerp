@@ -33,8 +33,7 @@ class ProductionController extends Controller
         $data = Production::
         selectRaw('sys_productions.*, DATE_FORMAT(production_maxdate, "%d/%m/%Y") as custom_date, stock_name, user_f_name, user_s_name, sale_code, client_corporate_name')
         ->join('sys_stock', 'sys_productions.id_stock', '=', 'sys_stock.id_stock')
-        ->leftjoin('sys_quotations', 'sys_productions.id_quotation', '=', 'sys_quotations.id_quotation')
-        ->leftjoin('sys_sales', 'sys_quotations.id_sale', '=', 'sys_sales.id_sale')
+        ->leftjoin('sys_sales', 'sys_productions.id_quotation', '=', 'sys_sales.id_quotation')
         ->leftjoin('sys_clients', 'sys_sales.id_client', '=', 'sys_clients.id_client')
         ->join('sys_users', 'sys_productions.created_by', '=', 'sys_users.id_user');
 
