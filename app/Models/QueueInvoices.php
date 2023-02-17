@@ -17,32 +17,32 @@ class QueueInvoices extends Model
 
 
     protected $fillable = [
-        'queue_invoice_id'
-        'queue_invoice_description'
-        'queue_invoice_nature'
-        'queue_invoice_expenses'
-        'queue_invoice_weight'
-        'queue_invoice_liquid_weight'
-        'queue_invoice_nfe_key'
-        'queue_invoice_delivery_method'
-        'queue_invoice_volume'
-        'queue_invoice_delivery_time'
-        'queue_invoice_payment_terms'
-        'queue_invoice_status_desc'
-        'queue_invoice_pdf'
-        'queue_invoice_xml'
-        'queue_invoice_number'
-        'queue_invoice_serie'
-        'queue_invoice_access_key'
-        'queue_invoice_auth_date'
-        'queue_invoice_protocol'
-        'queue_invoice_cst_icms'
-        'queue_invoice_cst_ipi'
-        'queue_invoice_status'
-        'id_sale'
-        'created_at'
-        'updated_at'
-        'deleted_at'
+        'queue_invoice_id',
+        'queue_invoice_description',
+        'queue_invoice_nature',
+        'queue_invoice_expenses',
+        'queue_invoice_weight',
+        'queue_invoice_liquid_weight',
+        'queue_invoice_nfe_key',
+        'queue_invoice_delivery_method',
+        'queue_invoice_volume',
+        'queue_invoice_delivery_time',
+        'queue_invoice_payment_terms',
+        'queue_invoice_status_desc',
+        'queue_invoice_pdf',
+        'queue_invoice_xml',
+        'queue_invoice_number',
+        'queue_invoice_serie',
+        'queue_invoice_access_key',
+        'queue_invoice_auth_date',
+        'queue_invoice_protocol',
+        'queue_invoice_cst_icms',
+        'queue_invoice_cst_ipi',
+        'queue_invoice_status',
+        'id_sale',
+        'created_at',
+        'updated_at',
+        'deleted_at',
     ];
 
 
