@@ -23,7 +23,7 @@
                         <tr>
                             <th>Nª da solicitação</th>
                             <th>Venda</th>
-                            <th>NF-e</th>
+                            <th>NFe</th>
                             <th>Cliente</th>
                             <th>Solicitante</th>
                             <th>Estoque</th>
