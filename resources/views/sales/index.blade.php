@@ -307,7 +307,7 @@
                                     +'</a>';
                             }
 
-                            if(!data.sale_invoice_cancel_code && data.sale_status != 'Finalizado'){
+                            if(!data.sale_invoice_cancel_code){
                               html += '<a href="javascript:void();" onclick="cancelNF('+data.id_sale+')" class="dropdown-item text-danger">'
                                         +'<i class="mdi mdi-close-circle-outline"></i> Cancelar Nota Fiscal'
                                       +'</a>'

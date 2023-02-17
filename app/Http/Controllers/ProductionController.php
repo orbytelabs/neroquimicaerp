@@ -166,10 +166,13 @@ class ProductionController extends Controller
 
             if(!isset($composition_quantity[$data['id_composition']]) || $requested_products != $composition_quantity[$data['id_composition']]){
                 if(isset($composition_quantity[$data['id_composition']]) && $requested_products % $composition_quantity[$data['id_composition']] != 0){
-                    return response()->json([
-                        'code' => 401,
-                        'message' => 'O produto não possui todos os componentes necessários para ser produzido.',
-                    ], 401);
+                    $requested_products = $ProductionProducts->production_product_remaining_qty * $data['product_composition_qty'];
+                    
+                    
+                    // return response()->json([
+                    //     'code' => 401,
+                    //     'message' => 'O produto não possui todos os componentes necessários para ser produzido.',
+                    // ], 401);
                 }
             }
         }
