@@ -29,20 +29,25 @@ class CronController extends Controller
     
 
     public function checkNFe(){
-        $Queue = QueueInvoices::where('queue_invoice_status', '<>', 'Negada')->where('queue_invoice_status', '<>', 'Autorizada')->get();
 
-        foreach ($Queue as $key => $value) {
-            $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$value['queue_invoice_id'], [
-                'headers' => [
-                    'Accept' => 'application/json',
-                    'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
-                    'Content-Type' => 'application/json',
-                ],
-                // 'body' => json_encode($NFe)
-            ]);
-            $data = json_decode( (string) $response2->getBody(), true );
+        $Queue = QueueInvoices::where('queue_invoice_status', '<>', 'Negada')->where('queue_invoice_status', '<>', 'Autorizada')->get();
+        if($Queue){
+
+            foreach ($Queue as $key => $value) {
+                $client = new \GuzzleHttp\Client();
+                $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$value['queue_invoice_id'], [
+                    'headers' => [
+                        'Accept' => 'application/json',
+                        'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+                        'Content-Type' => 'application/json',
+                    ],
+                    // 'body' => json_encode($NFe)
+                ]);
+                $data = json_decode( (string) $response2->getBody(), true );
+            }
+
+            echo '<br />' . json_encode($data);
         }
-        echo '<br />' . json_encode($data);
     }
 
 }
