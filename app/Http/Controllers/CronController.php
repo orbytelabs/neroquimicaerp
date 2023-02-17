@@ -32,9 +32,9 @@ class CronController extends Controller
 
         $Queue = QueueInvoices::where('queue_invoice_status', '<>', 'Negada')->where('queue_invoice_status', '<>', 'Autorizada')->get();
         if($Queue){
+            $client = new \GuzzleHttp\Client();
 
             foreach ($Queue as $key => $value) {
-                $client = new \GuzzleHttp\Client();
                 $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$value['queue_invoice_id'], [
                     'headers' => [
                         'Accept' => 'application/json',
