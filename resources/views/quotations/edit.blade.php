@@ -200,7 +200,7 @@
                                         </div>
                                         <div class="col-md-4 mb-3 form-group">
                                             <label>Desconto</label>
-                                            <input type="number" class="form-control" id="quotation_payment_discount" value="{{$quotation->quotation_payment_discount}}" name="quotation_payment_discount" value="">
+                                            <input type="number"step="0.000001" class="form-control" id="quotation_payment_discount" value="{{$quotation->quotation_payment_discount}}" name="quotation_payment_discount" value="">
                                         </div>
                                     </div>
                                 </div>
