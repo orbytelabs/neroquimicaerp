@@ -325,7 +325,11 @@
                                         <label>Peso Líquido(KG)</label>
                                         <input type="number" required step="0.01" class="form-control" name="purchase_invoice_liquid_weight" id="purchase_invoice_liquid_weight" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
-                                    <button type="button" class="btn btn-info rounded-pill px-4" onclick="nextTab();">Proximo</button>
+
+                                    <div class="col-md-3">
+                                        <label>Conhecimento de transporte </label>
+                                        <button type="button" class="btn btn-info rounded-pill px-4" onclick="nextTab();">Adicionar</button>
+                                    </div>
 
                                 </div>
 
