@@ -1079,7 +1079,7 @@ function adicionaProduto(){
       "valorUnitario":  Number($('#produtovalorUnitario').val()),
       "numeroPedidoCompra":  Number($('#produtoNpedido').val()),
       "itemPedidoCompra":  Number($('#produtoNitem').val()),
-      "desconto":  0,
+      "desconto":  Number($('#desconto').val()),
       "frete": 0,
       "impostos": {
         "percentualAproximadoTributos": {
@@ -1113,7 +1113,7 @@ function adicionaProduto(){
       }
     }
     if(row == 0){
-      itens[row][desconto] = Number($('#desconto').val()) / itens[row][quantidade];
+      // itens[row][desconto] = Number($('#desconto').val()) / itens[row][quantidade];
     } 
   console.log(itens)
   $('#produtocodigo').val("")
@@ -1132,7 +1132,6 @@ function adicionaProduto(){
   $('#produtocest').val("")
 
   $('#id_product').find(':selected').remove();
-  desconto = 0;
 
 }
 
