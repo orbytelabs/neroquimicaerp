@@ -753,7 +753,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="cancelOrder()" class="btn btn-danger font-medium">SIM</button>
+                <button type="button" onclick="fechaCTE();" class="btn btn-danger font-medium">SIM</button>
             </div>
         </div>
         <!-- /.modal-content -->
@@ -961,6 +961,9 @@
 
         function Conhecimento(){
             $("#Conhecimento").modal('show');
+        }
+        function fechaCTE(){
+            $("#Conhecimento").modal('hide');
         }
 
     </script>
