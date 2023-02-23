@@ -328,7 +328,7 @@
 
                                     <div class="col-md-3">
                                         <label>Conhecimento de transporte </label>
-                                        <button type="button" class="btn btn-info rounded-pill px-4" onclick="nextTab();">Adicionar</button>
+                                        <button type="button" class="btn btn-info rounded-pill px-4" onclick="Conhecimento();">Adicionar</button>
                                     </div>
 
                                 </div>
@@ -725,6 +725,43 @@
         </div>
     </div>
 </div>
+
+<!-- Modal delete purchase_request -->
+<div id="Conhecimento" class="modal fade" tabindex="-1"
+    aria-labelledby="success-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="id" value="{{id_purchase_invoice}}">
+            <div class="modal-header modal-colored-header bg-danger text-white">
+                <h4 class="modal-title" id="danger-header-modalLabel">Adicionar Conhecimento de transporte
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">Numero CTE</label>
+                    <input type="text" value="" name="purchase_invoice_product_cson[]" class="form-control">
+                </div>
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">Valor</label>
+                    <input type="text" value="" name="purchase_invoice_product_cson[]" class="form-control">
+                </div>
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">CFOP</label>
+                    <input type="text" value="" name="purchase_invoice_product_cson[]" class="form-control">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="cancelOrder()" class="btn btn-danger font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
 @endsection
 @push('scripts')
     <!-- All Jquery -->
@@ -921,6 +958,10 @@
                 // chamar função de erro
                 errormsg();
             });
+        }
+
+        function Conhecimento(){
+            $("#Conhecimento").modal('show');
         }
 
     </script>
