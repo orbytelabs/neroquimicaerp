@@ -1079,7 +1079,7 @@ function adicionaProduto(){
       "valorUnitario":  Number($('#produtovalorUnitario').val()),
       "numeroPedidoCompra":  Number($('#produtoNpedido').val()),
       "itemPedidoCompra":  Number($('#produtoNitem').val()),
-      "desconto":  Number($('#desconto').val()),
+      "desconto":  Number($('#desconto').val())/Number($('#produtoquantidade').val()),
       "frete": 0,
       "impostos": {
         "percentualAproximadoTributos": {
