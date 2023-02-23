@@ -731,7 +731,7 @@
     aria-labelledby="success-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <input type="hidden" id="id" value="{{id_purchase_invoice}}">
+            <input type="hidden" id="id" value="{{purchase_order_id_purchase_order}}">
             <div class="modal-header modal-colored-header bg-danger text-white">
                 <h4 class="modal-title" id="danger-header-modalLabel">Adicionar Conhecimento de transporte
                 </h4>
