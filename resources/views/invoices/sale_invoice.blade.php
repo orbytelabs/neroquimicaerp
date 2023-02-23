@@ -1113,7 +1113,7 @@ function adicionaProduto(){
       }
     },
     if(row == 0){
-      itens[row][desconto] = Number($('#desconto').val()/$('#produtoquantidade').val());
+      itens[row][desconto] = Number($('#desconto').val())/ itens[row][quantidade];
   } 
   console.log(itens)
   $('#produtocodigo').val("")
