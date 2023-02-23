@@ -1041,6 +1041,7 @@ function removerIPI(){
 
 // adiciona produto na variável post
 const itens = [] ;
+const desconto = $('#desconto').val();
 
 function adicionaProduto(){
   $('#primary-header-modal').modal('hide')
@@ -1078,6 +1079,7 @@ function adicionaProduto(){
       "valorUnitario":  Number($('#produtovalorUnitario').val()),
       "numeroPedidoCompra":  Number($('#produtoNpedido').val()),
       "itemPedidoCompra":  Number($('#produtoNitem').val()),
+      "desconto":  Number(desconto/$('#produtoquantidade').val()),
       "frete": 0,
       "impostos": {
         "percentualAproximadoTributos": {
@@ -1127,6 +1129,7 @@ function adicionaProduto(){
   $('#produtocest').val("")
 
   $('#id_product').find(':selected').remove();
+  desconto = 0;
 
 }
 
