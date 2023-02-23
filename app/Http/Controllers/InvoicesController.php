@@ -234,14 +234,14 @@ class InvoicesController extends Controller
                 "indicadorContribuinteICMS"=> (!$input['clienteinscricaoEstadual'])? 'NaoContribuinte': 'Contribuinte',
                 "telefone"=> $input['telefone']
             ],
-            // "cobranca" => [
-            //     "fatura" => [
-            //         "numero" => "FAT ".md5(date('d/m/Y H:i:s')),
-            //         "desconto"=>(float) $input['desconto'],
-            //         "valorOriginal"  => (float)$formasValor + $input['valorFrete']
-            //     ],
-            //     "parcelas" => $parcelas
-            // ],
+            "cobranca" => [
+                "fatura" => [
+                    "numero" => "FAT ".md5(date('d/m/Y H:i:s')),
+                    "desconto"=>(float) $input['desconto'],
+                    "valorOriginal"  => (float)$formasValor + $input['valorFrete']
+                ],
+                "parcelas" => $parcelas
+            ],
             'itens' => $input['itens'],
             "informacoesAdicionais" => PHP_EOL.'ID INTERNO DA NF: '.$input['id'].$homologacao.PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
         ];
