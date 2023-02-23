@@ -1114,6 +1114,7 @@ function adicionaProduto(){
     }
     if(row == 0){
       itens[row]['descontos'] = Number($('#desconto').val());
+      itens[row]['impostos']['icms']['baseCalculo'] = itens[row]['impostos']['icms']['baseCalculo'] - Number($('#desconto').val());
     } 
   console.log(itens)
   $('#produtocodigo').val("")
