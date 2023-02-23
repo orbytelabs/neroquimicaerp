@@ -166,15 +166,15 @@ class InvoicesController extends Controller
             'enviarPorEmail' => ($input['enviaNF'] == "true")? true : false,
             'pedido' => [
                 'presencaConsumidor' => 'OperacaoPresencial',
-                'pagamento' => [
-                    'tipo' => $pagamentoTipo,
-                    'formas' => [
-                        [
-                            'tipo' => $input['formasTipo'],
-                            'valor' =>(float) $formasValor - $input['desconto'] + $input['valorFrete']
-                        ]
-                    ]
-                ]
+                // 'pagamento' => [
+                //     'tipo' => $pagamentoTipo,
+                //     'formas' => [
+                //         [
+                //             'tipo' => $input['formasTipo'],
+                //             'valor' =>(float) $formasValor - $input['desconto'] + $input['valorFrete']
+                //         ]
+                //     ]
+                // ]
             ],
             'transporte' => [
                 'frete' => [
