@@ -1129,8 +1129,7 @@ function adicionaProduto(){
   $('#produtocest').val("")
 
   $('#id_product').find(':selected').remove();
-  desconto = 0;
-
+  var desconto = 0;
 }
 
 function removerProdutos(row){
