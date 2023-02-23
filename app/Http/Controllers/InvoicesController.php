@@ -107,52 +107,52 @@ class InvoicesController extends Controller
         //formata cnpj
         $input['clientecpfCnpj'] = str_replace('/','',str_replace('.','',str_replace('-','',$input['clientecpfCnpj'])));
         $input['transportadoracpfCnpj'] =  str_replace('/','',str_replace('.','',str_replace('-','',$input['transportadoracpfCnpj'])));
-        // //Valor formas de pagamento
-        // $formasValor = 0;
-        // foreach($input['itens'] as $iten){
-        //     $ipi = $iten['impostos']['ipi']['porAliquota']['aliquota']/100;
+        //Valor formas de pagamento
+        $formasValor = 0;
+        foreach($input['itens'] as $iten){
+            $ipi = $iten['impostos']['ipi']['porAliquota']['aliquota']/100;
 
-        //     $formasValor = $formasValor + (($iten['valorUnitario'] * $iten['quantidade'])*(1+$ipi));
+            $formasValor = $formasValor + (($iten['valorUnitario'] * $iten['quantidade'])*(1+$ipi));
 
-        // }
-        // //Verifica se é prazo ou a vista
-        // if(count(explode('/', $input['condicaoPagamento'])) > 1){
-        //     $pagamentoTipo = 'PagamentoAPrazo';
-        //     $dias = explode('/', $input['condicaoPagamento']);
+        }
+        //Verifica se é prazo ou a vista
+        if(count(explode('/', $input['condicaoPagamento'])) > 1){
+            $pagamentoTipo = 'PagamentoAPrazo';
+            // $dias = explode('/', $input['condicaoPagamento']);
             
-        //     foreach($dias as $i => $dia){
-        //         if($dia == 0){
-        //             $dia = 1;
-        //         }
-        //         $parcelas[$i] = [
-        //             'numero' => '00'.($i+1),
-        //             'valor' => (float) number_format(($formasValor - $input['desconto'] + $input['valorFrete'])/count($dias),2,'.',''),
-        //             'vencimento' => date('Y-m-d', strtotime("+".$dia." days"))
-        //         ];
+            // foreach($dias as $i => $dia){
+            //     if($dia == 0){
+            //         $dia = 1;
+            //     }
+            //     $parcelas[$i] = [
+            //         'numero' => '00'.($i+1),
+            //         'valor' => (float) number_format(($formasValor - $input['desconto'] + $input['valorFrete'])/count($dias),2,'.',''),
+            //         'vencimento' => date('Y-m-d', strtotime("+".$dia." days"))
+            //     ];
 
-        //     }
-        //     $total = 0;
-        //     foreach($dias as $i => $dia){
+            // }
+            // $total = 0;
+            // foreach($dias as $i => $dia){
                 
-        //         $total = $total + $parcelas[$i]['valor'];
+            //     $total = $total + $parcelas[$i]['valor'];
 
-        //     }
-        //     if($total < ($formasValor - $input['desconto'] + $input['valorFrete'])){
-        //         $resto = ($formasValor - $input['desconto'] + $input['valorFrete']) - $total;
-        //         $parcelas[0]['valor'] = $parcelas[0]['valor'] + $resto;
-        //     }
+            // }
+            // if($total < ($formasValor - $input['desconto'] + $input['valorFrete'])){
+            //     $resto = ($formasValor - $input['desconto'] + $input['valorFrete']) - $total;
+            //     $parcelas[0]['valor'] = $parcelas[0]['valor'] + $resto;
+            // }
 
-        // }else{
-        //     if($input['condicaoPagamento'] == 0){
-        //         $input['condicaoPagamento'] = 1;
-        //     }
-        //     $pagamentoTipo = 'PagamentoAVista';
-        //     $parcelas = [[
-        //         'numero' => '001',
-        //         'valor' => $formasValor - $input['desconto'] + $input['valorFrete'],
-        //         'vencimento' => date('Y-m-d', strtotime("+".$input['condicaoPagamento']." days"))
-        //     ]];
-        // }
+        }else{
+            // if($input['condicaoPagamento'] == 0){
+            //     $input['condicaoPagamento'] = 1;
+            // }
+            $pagamentoTipo = 'PagamentoAVista';
+            // $parcelas = [[
+            //     'numero' => '001',
+            //     'valor' => $formasValor - $input['desconto'] + $input['valorFrete'],
+            //     'vencimento' => date('Y-m-d', strtotime("+".$input['condicaoPagamento']." days"))
+            // ]];
+        }
 
         //Adiciona dado de Homologacao
         $homologacao = md5(date('Y-m-d H:i:s'));
