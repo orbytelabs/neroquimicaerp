@@ -475,7 +475,7 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
                                             <label>Desconto</label>
-                                            <input type="number" class="form-control" id="quotation_payment_discount_view" disabled value="">
+                                            <input type="number" step="0.000001" class="form-control" id="quotation_payment_discount_view" disabled value="">
                                         </div>
                                     </div>
                                     <hr>
