@@ -9,6 +9,7 @@ use App\Models\PurchaseOrderPayments;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseRequest;
 use App\Models\ProductBatches;
+use App\Models\CteInvoice;
 use Auth;
 use DB;
 
@@ -100,6 +101,19 @@ class PurchaseInvoiceController extends Controller
                     'id_product_batch' => $batch->id_product_batch,
                 ]);
             }
+            $cte = CteInvoice::create([
+                'cte_invoice_serie' => $input['cte_serie'],
+                'cte_invoice_subserie' => $input['cte_subserie'],
+                'cte_invoice_number' => $input['cte_number'],
+                'cte_invoice_access_key' => $input['cte_access_key'],
+                'cte_invoice_data' => $input['purchase_invoice_emission_date'],
+                'cte_invoice_total' => $input['cte_total'],
+                'cte_invoice_bc_icms' => $input['cte_bc_icms'],
+                'cte_invoice_icms_value' => $input['cte_icms_value'],
+                'cte_invoice_cfop' => $input['cte_cfop'],
+                'id_purchase_invoice' => $invoice->id_purchase_invoice
+
+            ]);
         } catch(Exception $e){
             DB::rollback();
         }

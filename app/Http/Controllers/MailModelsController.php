@@ -197,13 +197,13 @@ class MailModelsController extends Controller
         }
         //Busca dados da cotação
         $quotation = Quotations::find($quotation);
+        if(isset($quotation)){
         $producs = QuotationProducts::selectRaw('sys_quotation_products.*,CONCAT(p.product_sku," - ", p.product_name) as product_name')
                                       ->join('sys_products as p', 'p.id_product','=','sys_quotation_products.id_product')
                                       ->where('id_quotation',$quotation->id_quotation)
                                       ->get()->toArray();
         $client = Clients::find($quotation->id_client);
 
-        if(isset($quotation)){
 
             if(strpos($message,'**--quotation_products_foreach--**') && isset($producs) && $producs){
                 $body = explode('**--quotation_products_foreach--**', $message)[1];

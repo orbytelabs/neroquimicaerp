@@ -75,6 +75,9 @@ class LoginController extends Controller
             ]);
 
         if($User->id_status == 3){
+            
+            $this->mail_model->sendEmail($User->user_email,$User->id_user, 5, $data = array());
+
             return back()->withErrors([
                 'email' => 'Usuario bloqueado por excesso de tentativas.',
             ]);
@@ -99,7 +102,7 @@ class LoginController extends Controller
             $User->user_verify_token = $token_gerado;
             $User->save();
             
-            $this->mail_model->sendEmail($User->id_user, 5, $data = array());
+            $this->mail_model->sendEmail($User->user_email,$User->id_user, 5, $data = array());
 
             return back()->withErrors([
                 'email' => 'Usuario bloqueado por excesso de tentativas. Foi enviado uma e-mail de recuperação de senha para reaver seu acessso!',

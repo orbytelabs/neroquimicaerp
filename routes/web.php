@@ -569,4 +569,10 @@ Route::group(["middleware" => "auth"], function () {
         Route::post("/nfe/devolution/gen",                                              ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);
     });
 
+     // Relatorios
+     Route::group(["prefix"=> "report"], function(){
+        Route::get("/prevision",                                                                 ["as" => "report.prevision","uses" => "ReportController@viewPrevision", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/prevision/do",                                                             ["as" => "report.previsionDo","uses" => "ReportController@prevision", 'middleware'   =>  ['hasPermission']]);
+    });
+
 });

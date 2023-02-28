@@ -21,12 +21,20 @@ class ForgotPasswordController extends Controller
         $user = User::where('user_email', $request->input('email'))->first();
 
         if($user){
+            if($user->id_status == 3){
+                
+                $this->mail_model->sendEmail($user->user_email, $user->id_user, 5, $data = array());
+
+                return back()->withErrors([
+                    'email' => 'Conta bloqueada por excesso de tentativas. Um email com os dados para realizar o desbloqueio foi enviado!',
+                ]);
+            }
             $token_gerado = strtoupper(substr(bin2hex(random_bytes(16)), 1));
 
             $user->user_verify_token = $token_gerado;
             $user->save();
 
-            $this->mail_model->sendEmail($user->id_user, 2, $data = array());
+            $this->mail_model->sendEmail($user->user_email, $user->id_user, 2, $data = array());
 
             return back()->withErrors(['success' => 'Metodo de recuperação de senha enviado para seu email.']);
         }

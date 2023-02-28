@@ -490,6 +490,62 @@
                             </div>
                         </div>
                     </div>
+                    
+<!-- Modal delete purchase_request -->
+<div id="Conhecimento" class="modal fade" tabindex="-1"
+    aria-labelledby="success-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-colored-header bg-danger text-white">
+                <h4 class="modal-title" id="danger-header-modalLabel">Adicionar Conhecimento de transporte
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">Numero CTE</label>
+                    <input type="text" value="" name="cte_number" class="form-control">
+                </div>
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">Chave de acesso CTE</label>
+                    <input type="text" value="" name="cte_access_key" class="form-control">
+                </div>
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">Serie CTE</label>
+                    <input type="text" value="" name="cte_serie" class="form-control">
+                </div>
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">Subserie CTE</label>
+                    <input type="text" value="" name="cte_subserie" class="form-control">
+                </div>
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">Valor</label>
+                    <input type="text" value="" name="cte_total" class="form-control">
+                </div>
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">BC ICMS</label>
+                    <input type="text" value="" name="cte_bc_icms" class="form-control">
+                </div>
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">Valor ICMS</label>
+                    <input type="text" value="" name="cte_icms_value" class="form-control">
+                </div>
+                <div class="col">
+                    <label style="font-size: 13px;" class="control-label">CFOP</label>
+                    <input type="text" value="" name="cte_cfop" class="form-control">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="fechaCTE();" class="btn btn-danger font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
                 </form>
             </div>
             <!--<form class="" novalidate method="post" enctype="multipart/form-data" id="form-generate_nf">
@@ -726,41 +782,6 @@
     </div>
 </div>
 
-<!-- Modal delete purchase_request -->
-<div id="Conhecimento" class="modal fade" tabindex="-1"
-    aria-labelledby="success-header-modalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header modal-colored-header bg-danger text-white">
-                <h4 class="modal-title" id="danger-header-modalLabel">Adicionar Conhecimento de transporte
-                </h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="col">
-                    <label style="font-size: 13px;" class="control-label">Numero CTE</label>
-                    <input type="text" value="" name="purchase_invoice_product_cson[]" class="form-control">
-                </div>
-                <div class="col">
-                    <label style="font-size: 13px;" class="control-label">Valor</label>
-                    <input type="text" value="" name="purchase_invoice_product_cson[]" class="form-control">
-                </div>
-                <div class="col">
-                    <label style="font-size: 13px;" class="control-label">CFOP</label>
-                    <input type="text" value="" name="purchase_invoice_product_cson[]" class="form-control">
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn text-secondary btn-light-secondary"
-                    data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="fechaCTE();" class="btn btn-danger font-medium">SIM</button>
-            </div>
-        </div>
-        <!-- /.modal-content -->
-    </div>
-    <!-- /.modal-dialog -->
-</div>
-<!-- /.modal -->
 @endsection
 @push('scripts')
     <!-- All Jquery -->
