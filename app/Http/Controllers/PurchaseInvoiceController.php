@@ -101,19 +101,31 @@ class PurchaseInvoiceController extends Controller
                     'id_product_batch' => $batch->id_product_batch,
                 ]);
             }
-            $cte = CteInvoice::create([
-                'cte_invoice_serie' => $input['cte_serie'],
-                'cte_invoice_subserie' => $input['cte_subserie'],
-                'cte_invoice_number' => $input['cte_number'],
-                'cte_invoice_access_key' => $input['cte_access_key'],
-                'cte_invoice_data' => $input['purchase_invoice_emission_date'],
-                'cte_invoice_total' => $input['cte_total'],
-                'cte_invoice_bc_icms' => $input['cte_bc_icms'],
-                'cte_invoice_icms_value' => $input['cte_icms_value'],
-                'cte_invoice_cfop' => $input['cte_cfop'],
-                'id_purchase_invoice' => $invoice->id_purchase_invoice
-
-            ]);
+            if($input['cte_serie'])
+            {
+                $cte = CteInvoice::create([
+                    'cte_invoice_serie' => $input['cte_serie'],
+                    'cte_invoice_subserie' => $input['cte_subserie'],
+                    'cte_invoice_number' => $input['cte_number'],
+                    'cte_invoice_access_key' => $input['cte_access_key'],
+                    'cte_invoice_data' => $input['purchase_invoice_emission_date'],
+                    'cte_invoice_total' => $input['cte_total'],
+                    'cte_invoice_bc_icms' => $input['cte_bc_icms'],
+                    'cte_invoice_icms_value' => $input['cte_icms_value'],
+                    'cte_invoice_cfop' => $input['cte_cfop'],
+                    'id_purchase_invoice' => $invoice->id_purchase_invoice
+                ]);
+                $NewCashbook = Cashbooks::create([
+                    'id_purchase_order' => $id,
+                    'cashbook_title' => 'CTE:'.$input['cte_number'].' / R$ '.number_format($splitPrice,2,',','.'),
+                    'cashbook_description' => 'PAGAMENTO DO CTE '.$input['cte_number']. ' REFERENTE A OC: '.$id,
+                    'cashbook_type' => 1,
+                    'cashbook_date' => date(),
+                    'cashbook_value' => $cte['cte_invoice_total'],
+                    'cashbook_recurrence' => 0,
+                    'cashbook_paymentinfo' => 0,
+                ]);
+            }
         } catch(Exception $e){
             DB::rollback();
         }
