@@ -71,52 +71,46 @@
                 <h3 style="margin-left: 94px;">Período: {{date('d/m/Y', strtotime($data_inicial))}} a {{date('d/m/Y', strtotime($data_final))}}</h3>
             </div>
     </div>
+    @foreach($content as $i => $c)
     <table>
       <tr>
         <th style="background-color: #0074b8;"></th>
-        <th style="background-color: #0074b8;">Segunda-feira</th>
-        <th style="background-color: #0074b8;">Terça-feira</th>
-        <th style="background-color: #0074b8;">Quarta-feira</th>
-        <th style="background-color: #0074b8;">Quinta-feira</th>
-        <th style="background-color: #0074b8;">Sexta-feira</th>
-        <th style="background-color: #0074b8;">Sábado</th>
-        <th style="background-color: #0074b8;">Domingo</th>
+        <th style="background-color: #0074b8;">Segunda-feira @isset($c['monday']['data']) {{$c['monday']['data']}} @endisset</th>
+        <th style="background-color: #0074b8;">Terça-feira @isset($c['tuesday']['data']) {{$c['tuesday']['data']}} @endisset</th>
+        <th style="background-color: #0074b8;">Quarta-feira @isset($c['wednesday']['data']) {{$c['wednesday']['data']}} @endisset</th>
+        <th style="background-color: #0074b8;">Quinta-feira @isset($c['thursday']['data']) {{$c['thursday']['data']}} @endisset</th>
+        <th style="background-color: #0074b8;">Sexta-feira @isset($c['friday']['data']) {{$c['friday']['data']}} @endisset</th>
+        <th style="background-color: #0074b8;">Sábado @isset($c['saturday']['data']) {{$c['saturday']['data']}} @endisset</th>
+        <th style="background-color: #0074b8;">Domingo @isset($c['sunday']['data']) {{$c['sunday']['data']}} @endisset</th>
         <th style="background-color: #0074b8;">Previsão de Caixa</th>
       </tr>
       <tr>
         <td style="background-color: #f8f9fa; font-weight: bold;">Entradas</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['monday']['entradas']}}">R$ {{number_format($valor['monday']['entradas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['tuesday']['entradas']}}">R$ {{number_format($valor['tuesday']['entradas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['wednesday']['entradas']}}">R$ {{number_format($valor['wednesday']['entradas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['thursday']['entradas']}}">R$ {{number_format($valor['thursday']['entradas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['friday']['entradas']}}">R$ {{number_format($valor['friday']['entradas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['saturday']['entradas']}}">R$ {{number_format($valor['saturday']['entradas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['sunday']['entradas']}}">R$ {{number_format($valor['sunday']['entradas'],2,",",'.')}}</td>
-        <td rowspan="4" style="background-color: #f8f9fa;font-weight: bold;">R$ {{number_format($saldo['sunday'],2,",",'.')}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['monday']['entradas'])? $c['monday']['entradas'] : ''}}">R$ {{isset($valor[$i]['monday']['entradas'])? number_format($valor[$i]['monday']['entradas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['tuesday']['entradas'])? $c['tuesday']['entradas'] : ''}}">R$ {{isset($valor[$i]['tuesday']['entradas'])? number_format($valor[$i]['tuesday']['entradas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['wednesday']['entradas'])? $c['wednesday']['entradas'] : ''}}">R$ {{isset($valor[$i]['wednesday']['entradas'])? number_format($valor[$i]['wednesday']['entradas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['thursday']['entradas'])? $c['thursday']['entradas'] : ''}}">R$ {{isset($valor[$i]['thursday']['entradas'])? number_format($valor[$i]['thursday']['entradas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['friday']['entradas'])? $c['friday']['entradas'] : ''}}">R$ {{isset($valor[$i]['friday']['entradas'])? number_format($valor[$i]['friday']['entradas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['saturday']['entradas'])? $c['saturday']['entradas'] : ''}}">R$ {{isset($valor[$i]['saturday']['entradas'])? number_format($valor[$i]['saturday']['entradas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['sunday']['entradas'])? $c['sunday']['entradas'] : ''}}">R$ {{isset($valor[$i]['sunday']['entradas'])? number_format($valor[$i]['sunday']['entradas'],2,",",'.') : 0,00}}</td>
       </tr>
       <tr>
       <tr>
         <td style="background-color: #f8f9fa; font-weight: bold;">Saidas</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['monday']['saidas']}}">R$ {{number_format($valor['monday']['saidas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['tuesday']['saidas']}}">R$ {{number_format($valor['tuesday']['saidas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['wednesday']['saidas']}}">R$ {{number_format($valor['wednesday']['saidas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['thursday']['saidas']}}">R$ {{number_format($valor['thursday']['saidas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['friday']['saidas']}}">R$ {{number_format($valor['friday']['saidas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['saturday']['saidas']}}">R$ {{number_format($valor['saturday']['saidas'],2,",",'.')}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{$content['sunday']['saidas']}}">R$ {{number_format($valor['sunday']['saidas'],2,",",'.')}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['monday']['saidas'])? $c['monday']['saidas'] : ''}}">R$ {{isset($valor[$i]['monday']['saidas'])? number_format($valor[$i]['monday']['saidas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['tuesday']['saidas'])? $c['tuesday']['saidas'] : ''}}">R$ {{isset($valor[$i]['tuesday']['saidas'])? number_format($valor[$i]['tuesday']['saidas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['wednesday']['saidas'])? $c['wednesday']['saidas'] : ''}}">R$ {{isset($valor[$i]['wednesday']['saidas'])? number_format($valor[$i]['wednesday']['saidas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['thursday']['saidas'])? $c['thursday']['saidas'] : ''}}">R$ {{isset($valor[$i]['thursday']['saidas'])? number_format($valor[$i]['thursday']['saidas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['friday']['saidas'])? $c['friday']['saidas'] : ''}}">R$ {{isset($valor[$i]['friday']['saidas'])? number_format($valor[$i]['friday']['saidas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['saturday']['saidas'])? $c['saturday']['saidas'] : ''}}">R$ {{isset($valor[$i]['saturday']['saidas'])? number_format($valor[$i]['saturday']['saidas'],2,",",'.') : 0,00}}</td>
+        <td data-toggle="popover" data-html="true" data-content="{{isset($c['sunday']['saidas'])? $c['sunday']['saidas'] : ''}}">R$ {{isset($valor[$i]['sunday']['saidas'])? number_format($valor[$i]['sunday']['saidas'],2,",",'.') : 0,00}}</td>
       </tr>
       <tr>
           <td style="background-color: #f8f9fa; font-weight: bold;">Totais</td>
-          <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($saldo['monday'],2,",",'.')}}</td>
-          <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($saldo['tuesday'],2,",",'.')}}</td>
-          <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($saldo['wednesday'],2,",",'.')}}</td>
-          <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($saldo['thursday'],2,",",'.')}}</td>
-          <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($saldo['friday'],2,",",'.')}}</td>
-          <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($saldo['saturday'],2,",",'.')}}</td>
-          <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($saldo['sunday'],2,",",'.')}}</td>
 
       </tr>
         </table>
+        @endforeach
     <p><strong>Observações:</strong></p>
     <ul>
       <li>O valor de "Entrada" se refere a todos os registros com valor positivo realizados em todas as contas bancárias durante o período especificado.</li>
@@ -125,13 +119,38 @@
     </ul>
     <p>Leia o qrcode abaixo para validar a autenticidade desse relatório</p>
     <p ><img src="https://api.invertexto.com/v1/qrcode?token=2288%7CztK12Qpbuc6zp7MnU408Sr16THtJ9KDN&text=http%3A%2F%2Ferp.neroquimica.com.br%2Freport%2Fvalidator%3Ftoken%3D{{$code['verify_token']}}&scale=4"> </p>
-    <p>Relatório impresso em : {{date('d/m/Y H:i:s', strtotime($code['created_at']))}}</p>
+    <p style="font-size: 0.8em;">Relatório impresso em {{date('d/m/Y H:i:s', strtotime($code['created_at']))}} por {{$code['user_name']}}</p>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            ...
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <script>
         $(document).ready(function() {
-            $('[data-toggle="popover"]').popover({
-            placement: 'top',
-            trigger: 'hover'
+            $('[data-toggle="popover"]').click(function() {
+                var content = $(this).attr('data-content');
+                var colIndex = $(this).index();
+                var colTitle = $('th').eq(colIndex).text();
+                var content = $(this).attr('data-content');
+                $('#exampleModalLong .modal-body').html(content);
+                $('#exampleModalLong .modal-title').html(colTitle);
+                $('#exampleModalLong').modal('show');
             });
         });
     </script>

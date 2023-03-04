@@ -17,11 +17,13 @@ class Verify extends Model
 
     protected $fillable = [
         'verify_token',
+        'created_by'
     ];
 
     protected $casts = [
         
         'verify_code_token' => 'string',
+        'created_by' => 'integer',
 
     ];
 }

@@ -14,12 +14,12 @@
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-3 form-group">
-                      <label>Semana <span class="text-danger">*</span></label>
+                      <label>Selecione o Mês <span class="text-danger">*</span></label>
                       <div class="controls">
                         <input 
-                          type="week" 
-                          id="semana" 
-                          name="semana"
+                          type="month" 
+                          id="mes" 
+                          name="mes"
                           autocomplete="off"
                           class="form-control cnpj-inputmask"
                           required

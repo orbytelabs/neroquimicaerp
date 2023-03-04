@@ -45,7 +45,7 @@ class SpedController extends Controller
         // pegando dados do banco
         $company = Company::find(1);
 
-        $text = '|0000|016|0|'.$data_inicial.'|'.$data_final.'|'.$company->company_name.'|'.$company->company_cnpj.'||'.$company->company_state.'|'.$company->company_ie.'|3140704|||B|1|'.PHP_EOL
+        $text = '|0000|017|0|'.$data_inicial.'|'.$data_final.'|'.$company->company_name.'|'.$company->company_cnpj.'||'.$company->company_state.'|'.$company->company_ie.'|3140704|||B|1|'.PHP_EOL
         .'|0001|0|'.PHP_EOL
         .'|0005|Nero Quimica|'.$company->company_cep.'|'.$company->company_street.'|'.$company->company_number.'||'.$company->company_district.'||||'.PHP_EOL
         .'|0100|Anita Assessoria Contábil|04271307602|MG-071616/O|05988294000125|35675000|AV TANUS SALIBA|487||CENTRO|3135358411||veronica.cardoso@anitacontabil.com.br|3136652|'.PHP_EOL;
