@@ -32,6 +32,7 @@ class SpedController extends Controller
     public function generateSped(Request $request){
         $input = $request->all();
         $gen_k = (isset($input['block_k']) && $input['block_k'] == 'on' ? true : false);
+        $erros = '';
         
         // pegando datas necessarias
         $mes = date('m', strtotime($input['sped_reference_date'])); // Mês desejado
@@ -39,13 +40,15 @@ class SpedController extends Controller
         $ultimo_dia = date("t", mktime(0,0,0,$mes,'01',$ano));
         $data_final = $ultimo_dia.$mes.$ano;
         $data_inicial = '01'.$mes.$ano;
+        $mes_ano = $mes.$ano;
 
         // pegando dados do banco
         $company = Company::find(1);
+        $cep =  str_replace("-", "", $company->company_cep);
 
-        $text = '|0000|016|0|'.$data_inicial.'|'.$data_final.'|'.$company->company_name.'|'.$company->company_cnpj.'||'.$company->company_state.'|'.$company->company_ie.'|3140704|||B|1|'.PHP_EOL
+        $text = '|0000|017|0|'.$data_inicial.'|'.$data_final.'|'.$company->company_name.'|'.$this->limpaCPF_CNPJ($company->company_cnpj).'||'.$company->company_state.'|'.$company->company_ie.'|3140704|||B|1|'.PHP_EOL
         .'|0001|0|'.PHP_EOL
-        .'|0005|Nero Quimica|'.$company->company_cep.'|'.$company->company_street.'|'.$company->company_number.'||'.$company->company_district.'||||'.PHP_EOL
+        .'|0005|Nero Quimica|'.$cep.'|'.$company->company_street.'|'.$company->company_number.'||'.$company->company_district.'||||'.PHP_EOL
         .'|0100|Anita Assessoria Contábil|04271307602|MG-071616/O|05988294000125|35675000|AV TANUS SALIBA|487||CENTRO|3135358411||veronica.cardoso@anitacontabil.com.br|3136652|'.PHP_EOL;
 
         $block_0 = 4;
@@ -98,7 +101,6 @@ class SpedController extends Controller
         $unidades = $unidades->get()->toArray();
 
         $count_0190 = 0;
-
         foreach($unidades as $index => $data){
             $block_0++;
             $count_0190++;
@@ -143,10 +145,19 @@ class SpedController extends Controller
         $products = $products->get()->toArray();
 
         $count_0200 = 0;
-
+        
         foreach($products as $index => $data){
             $block_0++;
             $count_0200++;
+            if(strlen($data['product_ncm']) != 8)
+                $erros .= 'O tamanho do codigo ncm deve ser igual que 8, codigo do produto: '.$data['product_sku'].PHP_EOL;
+
+            if(strlen($data['product_cest']) != 7)
+                $erros .= 'O tamanho do codigo ncm deve ser igual que 7, codigo do produto: '.$data['product_sku'].PHP_EOL;
+
+            if(strlen($data['product_sku']) > 60)
+                $erros .= 'O tamanho do codigo sku deve ser menor que 61, codigo do produto: '.$data['product_sku'].PHP_EOL;
+
             $text .= '|0200|'.$data['product_sku'].'|'.$data['name'].'|||'.$data['product_unit'].'|00|'.$data['product_ncm'].'|||||'.$data['product_cest'].'|'.PHP_EOL;
         }
 
@@ -158,7 +169,7 @@ class SpedController extends Controller
             $block_0++;
             $count_0400++;
             $code = substr(md5($data['nature']), 0, 10);
-            $nature = str_replace(' ', '_', $data['nature']);
+            $nature = $this->tirarAcentos(strtoupper(str_replace(' ', '_', $data['nature'])));
             $text .= '|0400|'.$code.'|'.$data['nature'].'|'.PHP_EOL;
 
             $array_natures[$nature] = $code;
@@ -183,7 +194,7 @@ class SpedController extends Controller
         $count_C100 = 0;
         $count_C170 = 0;
         $count_C190 = 0;
-
+        
         foreach($SaleInvoice as $index => $data){
             $block_c++;
             $count_C100++;
@@ -192,11 +203,16 @@ class SpedController extends Controller
             $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
             $metodo = ($data['sale_payment_terms'] == '' || $data['sale_payment_terms'] == null ? 0 : 1);
 
-            $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.$data['sale_invoice_access_key'].'|'.$data['sale_invoice_auth_date'].'||'.round($data['total'], 2).'|'.$metodo.'||||1|'.$data['sale_delivery_price'].'||'.$data['sale_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
+            $acess_key = substr($data['sale_invoice_access_key'],0,44);
 
-            $nature = str_replace(' ', '_', $data['sale_invoice_nature']);
+            if(strlen($data['sale_invoice_access_key']) < 44)
+                $erros .= 'tamanho da chave da nota fiscal de venda deve ser igual a 44, numero da NF: '.$data['sale_invoice_number'];
 
-            $nf_products = Sales::selectRaw('sp.*, product_sku, product_unit')
+            $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.$acess_key.'|'.date('dmY', strtotime($data['sale_invoice_auth_date'])).'||'.number_format($data['total'], 2,',','').'|'.$metodo.'||||1|'.number_format($data['sale_delivery_price'], 2, ',', '').'||'.number_format($data['sale_invoice_expenses'], 2, ',', '').'|0|0|0|0||||||'.PHP_EOL;
+
+            $nature = $this->tirarAcentos(strtoupper(str_replace(' ', '_', $data['sale_invoice_nature'])));
+            
+            $nf_products = Sales::selectRaw('sp.*, product_sku, product_unit,product_name')
             ->leftJoin('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
             ->leftJoin('sys_products as p', 'sp.id_product', '=', 'p.id_product')
             ->where('sys_sales.id_sale', $data['id_sale'])
@@ -206,7 +222,14 @@ class SpedController extends Controller
             foreach($nf_products as $i => $val){
                 $block_c++;
                 $count_C170++;
-                $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['sale_product_quantity'].'|'.$val['product_unit'].'|'.(round($val['sale_product_sale_price'] * $val['sale_product_quantity'], 2)).'||0|000|'.$val['sale_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+
+                // $cst = strlen($val['sale_product_cst']) == 2 ? '0'.$val['sale_product_cst'] : $val['sale_product_cst'];
+                $cst = str_pad($val['sale_product_cst'] , 3 , '0' , STR_PAD_LEFT);
+
+                if(strlen($val['sale_product_cfop']) != 4)
+                    $erros .= 'O tamanho do cfop deve ser igual a 4, codigo do produto: '.$val['product_sku'].PHP_EOL;
+
+                $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['sale_product_quantity'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['sale_product_sale_price'] * $val['sale_product_quantity'], 2,',','').'||0|'.$cst.'|'.$val['sale_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
                 $cfop = $val['sale_product_cfop'];
             }
 
@@ -221,7 +244,7 @@ class SpedController extends Controller
         ->join('sys_purchase_budgets as pb', 'po.id_purchase_budget', '=', 'pb.id_purchase_budget')
         ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m") = "'.$mes.'"')
         ->get()->toArray();
-
+        
         foreach($PurchaseInvoice as $index => $data){
             $block_c++;
             $count_C100++;
@@ -229,9 +252,14 @@ class SpedController extends Controller
             $cnpj = $this->limpaCPF_CNPJ($data['provider_cnpj']);
             $metodo = ($data['purchase_budget_paymentterm'] == '' || $data['purchase_budget_paymentterm'] == null ? 0 : 1);
 
-            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['purchase_invoice_serie'].'|'.$data['purchase_invoice_number'].'|'.$data['purchase_invoice_access_key'].'|'.$data['purchase_invoice_emission_date'].'||'.round($data['purchase_invoice_total'], 2).'|'.$metodo.'||||1|'.$data['purchase_invoice_shipping_price'].'||'.$data['purchase_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
+            $acess_key = substr($data['purchase_invoice_access_key'],0,44);
 
-            $nature = str_replace(' ', '_', $data['purchase_invoice_nature']);
+            if(strlen($data['purchase_invoice_access_key']) < 44)
+                $erros .= 'tamanho da chave da nota fiscal de compra deve ser igual a 44, numero da NF: '.$data['purchase_invoice_number'];
+
+            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['purchase_invoice_serie'].'|'.$data['purchase_invoice_number'].'|'.$acess_key.'|'.date('dmY', strtotime($data['purchase_invoice_emission_date'])).'|'.date('dmY', strtotime($data['purchase_invoice_exit_date'])).'|'.number_format($data['purchase_invoice_total'], 2,',','').'|'.$metodo.'||||1|'.number_format($data['purchase_invoice_shipping_price'], 2, ',', '').'||'.number_format($data['purchase_invoice_expenses'], 2, ',', '').'|0|0|0|0||||||'.PHP_EOL;
+
+            $nature = $this->tirarAcentos(strtoupper(str_replace(' ', '_', $data['purchase_invoice_nature'])));
 
             $nf_products = PurchaseInvoice::selectRaw('pip.*, product_sku, product_unit')
             ->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
@@ -239,21 +267,79 @@ class SpedController extends Controller
             ->where('sys_purchase_invoice.id_purchase_invoice', $data['id_purchase_invoice'])
             ->orderBy('pip.id_purchase_invoice_product', 'asc')
             ->get()->toArray();
+            
+            if(count($nf_products) > 0){
+                foreach($nf_products as $i => $val){
+                    $block_c++;
+                    $count_C170++;
 
-            foreach($nf_products as $i => $val){
-                $block_c++;
-                $count_C170++;
-                $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'||'.$val['purchase_invoice_product_qty'].'|'.$val['product_unit'].'|'.round($val['purchase_invoice_product_total'], 2).'||0|'.$val['purchase_invoice_product_cst'].'|'.$val['purchase_invoice_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
-                $cfop = $val['purchase_invoice_product_cfop'];
+                    // $cst = strlen($val['purchase_invoice_product_cst']) == 2 ? '0'.$val['purchase_invoice_product_cst'] : $val['purchase_invoice_product_cst'];
+                    $cst = str_pad($val['purchase_invoice_product_cst'] , 3 , '0' , STR_PAD_LEFT);
+
+                    if(strlen($val['purchase_invoice_product_cfop']) != 4)
+                        $erros .= 'O tamanho do cfop deve ser igual a 4, codigo do produto: '.$val['product_sku'].PHP_EOL;
+
+                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['purchase_invoice_product_qty'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['purchase_invoice_product_total'], 2,',','').'||0|'.$cst.'|'.$val['purchase_invoice_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                    $cfop = $val['purchase_invoice_product_cfop'];
+                }
+                
             }
 
-            $text .= '|C190|000|'.$cfop.'||'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_val_icms'], 2).'|0|0|0|0||'.PHP_EOL;
+            $text .= '|C190|000|'.$cfop.'||'.number_format($data['purchase_invoice_total'], 2,',','').'|'.number_format($data['purchase_invoice_total'], 2,',','').'|'.number_format($data['purchase_invoice_val_icms'], 2,',','').'|0|0|0|0||'.PHP_EOL;
+            $block_c++;
+        }
+        // Pega notas avulsas
+        $SingleInvoices = InvoiceSingle::selectRaw('sys_invoice_single.*, client_cnpj')
+        ->join('sys_clients as c', 'c.id_client', '=', 'sys_invoice_single.id_client')
+        //->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
+        ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"')
+        ->get()->toArray();
+
+        foreach($SingleInvoices as $index => $data){
+            $block_c++;
+            $count_C100++;
+            $count_C190++;
+            $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
+            // $metodo = ($data['purchase_budget_paymentterm'] == '' || $data['purchase_budget_paymentterm'] == null ? 0 : 1);
+            $acess_key = substr($data['invoice_single_access_key'],0,44);
+
+            if(strlen($data['invoice_single_access_key']) < 44)
+                $erros .= 'tamanho da chave da nota fiscal unica deve ser igual a 44, numero da NF: '.$data['invoice_single_number'];
+
+            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.$acess_key.'|'.date('dmY', strtotime($data['invoice_single_auth_date'])).'|'.date('dmY', strtotime($data['created_at'])).'|'.number_format($data['invoice_single_total'], 2,',','').'|0||||1|'.number_format($data['invoice_single_shipping_price'], 2,',','').'||'.number_format($data['invoice_single_expenses'], 2,',','').'|0|0|0|0||||||'.PHP_EOL;
+
+            $nature = strtoupper($this->tirarAcentos(str_replace(' ', '_', $data['invoice_single_nature'])));
+
+            $nf_products = InvoiceSingle::selectRaw('pip.*, p.product_sku,p.product_name, p.product_unit')
+            ->join('sys_invoice_single_products as pip', 'sys_invoice_single.id_invoice_single', '=', 'pip.id_invoice_single')
+            ->leftJoin('sys_products as p', 'pip.id_product', '=', 'p.id_product')
+            // ->where('sys_invoice_single.invoice_single_auth_date', $data['invoice_single_auth_date'])
+            ->orderBy('pip.id_invoice_single_product', 'asc')
+            ->get()->toArray();
+            if(count($nf_products) > 0){
+                foreach($nf_products as $i => $val){
+                    $block_c++;
+                    $count_C170++;
+
+                    // $cst = strlen($val['invoice_single_product_cst']) == 2 ? '0'.$val['invoice_single_product_cst'] : $val['invoice_single_product_cst'];
+                    $cst = str_pad($val['invoice_single_product_cst'] , 3 , '0' , STR_PAD_LEFT);
+                    
+                    if(strlen($val['invoice_single_product_cfop']) != 4)
+                        $erros .= 'O tamanho do cfop deve ser igual a 4, codigo do produto: '.$val['product_sku'].PHP_EOL;
+
+                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['invoice_single_product_qty'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['invoice_single_product_total'], 2,',','').'||0|'.$cst.'|'.$val['invoice_single_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                    $cfop = $val['invoice_single_product_cfop'];
+                }
+                
+            }
+
+            $text .= '|C190|000|'.$cfop.'||'.number_format($data['invoice_single_total'], 2,',','').'|'.number_format($data['invoice_single_total'], 2,',','').'|'.number_format($data['invoice_single_val_icms'], 2,',','').'|0|0|0|0||'.PHP_EOL;
             $block_c++;
         }
 
         $block_d = 2;
         $text .= '|C990|'.$block_c.'|'.PHP_EOL
-        .'|D001|0|'.PHP_EOL;
+        .'|D001|1|'.PHP_EOL;
 
         // REVER COM FELIPE
         // $block_d = 2;
@@ -285,8 +371,8 @@ class SpedController extends Controller
         .'|E001|0|'.PHP_EOL
         .'|E100|'.$data_inicial.'|'.$data_final.'|'.PHP_EOL
         .'|E110|0|0|0|0|0|0|0|0|0|0|0|0|0|0|'.PHP_EOL
-        .'|E116|0|0|0|0|0|0|0|0|0|'.PHP_EOL
-        .'|E990|5|'.PHP_EOL
+        // .'|E116|0|0|0|0|0|0|0|0|'.$mes_ano.'|'.PHP_EOL
+        .'|E990|4|'.PHP_EOL // se descomentar a E116 tem que voltar para 5
         .'|G001|1|'.PHP_EOL
         .'|G990|2|'.PHP_EOL
         .'|H001|1|'.PHP_EOL
@@ -299,22 +385,24 @@ class SpedController extends Controller
         $count_K230 = 0;
         $count_K235 = 0;
 
-        $text .= '|K001|1|'.PHP_EOL;
-
+        
         if($gen_k){
+            $text .= '|K001|0|'.PHP_EOL;
             $block_k++;
             $text .= '|K100|'.$data_inicial.'|'.$data_final.'|'.PHP_EOL;
 
             $products_stock = Products::selectRaw('product_sku, product_batch_act_qty, DATE_FORMAT(pb.updated_at, "%d%m%Y") as date')
                             ->join('sys_product_batches as pb', 'sys_products.id_product', '=', 'pb.id_product')
                             ->where('product_batch_act_qty', '>', 0)
+                            ->whereNotNull('pb.updated_at')
+                            ->whereNull('pb.deleted_at')
                             ->get()->toArray();
-
+            
             foreach($products_stock as $index => $data){
                 $block_k++;
                 $count_K200++;
 
-                $text .= '|K200|'.$data['date'].'|'.$data['product_sku'].'|'.$data['product_batch_act_qty'].'|0||'.PHP_EOL;
+                $text .= '|K200|'.$data['date'].'|'.$data['product_sku'].'|'.number_format($data['product_batch_act_qty'], 3,',', '').'|0||'.PHP_EOL;
             }
 
             $products_production = Products::selectRaw('id_production_product, product_sku, production_product_status as status, production_number, DATE_FORMAT(pdt.created_at, "%d%m%Y") as created, DATE_FORMAT(pp.updated_at, "%d%m%Y") as finalize, production_product_qty')
@@ -329,7 +417,10 @@ class SpedController extends Controller
                 $block_k++;
                 $count_K230++;
 
-                $text .= '|K230|'.$data['created'].'|'.($data['status'] == 3 ? $data['finalize'] : "").'|'.$data['production_number'].'|'.$data['product_sku'].'|'.($data['status'] == 3 ? $data['production_product_qty'] : "").'|'.PHP_EOL;
+                if(strlen($data['production_number']) > 30)
+                    $erros .= 'O codigo de produção do produto não pode ter mais que 30 caracteres, produto: '.$data['product_sku'];
+
+                $text .= '|K230|'.date('dmY', strtotime($data['created'])).'|'.($data['status'] == 3 ? $data['finalize'] : "").'|'.$data['production_number'].'|'.$data['product_sku'].'|'.($data['status'] == 3 ? number_format($data['production_product_qty'], 6, ',', '') : 0).'|'.PHP_EOL;
                 
                 $products_composition = ProductionComposition::selectRaw('product_sku, production_composition_approved_qty as qty, DATE_FORMAT(sys_production_compositions.updated_at, "%d%m%Y") as finalize')
                 ->leftJoin('sys_products as p', 'sys_production_compositions.id_product', '=', 'p.id_product')
@@ -339,16 +430,18 @@ class SpedController extends Controller
                     $block_k++;
                     $count_K235++;
 
-                    $text .= '|K235|'.$val['finalize'].'|'.$val['product_sku'].'|'.($val['qty'] == '' || $val['qty'] == null ? 0 : $val['qty']).'||'.PHP_EOL;
+                    $text .= '|K235|'.$val['finalize'].'|'.$val['product_sku'].'|'.($val['qty'] == '' || $val['qty'] == null ? 0 : number_format($val['qty'], 6, ',', '')).'||'.PHP_EOL;
                 }
             }
         }
+        else
+            $text .= '|K001|1|'.PHP_EOL;
 
         $text .= '|K990|'.$block_k.'|'.PHP_EOL;
 
-        $block_9 = 40;
+        $block_9 = 39;
 
-        $total_linhas = $block_0+$block_c+$block_k+$block_d+15;
+        $total_linhas = $block_0+$block_c+$block_k+$block_d+14;
 
         if($gen_k)
             $block_9 += 4;
@@ -368,7 +461,6 @@ class SpedController extends Controller
         .'|9900|0190|'.$count_0190.'|'.PHP_EOL
         .'|9900|0200|'.$count_0200.'|'.PHP_EOL
         .'|9900|0400|'.$count_0400.'|'.PHP_EOL
-        .'|9900|0460|1|'.PHP_EOL
         .'|9900|0990|1|'.PHP_EOL
         .'|9900|B001|1|'.PHP_EOL
         .'|9900|B990|1|'.PHP_EOL
@@ -382,7 +474,7 @@ class SpedController extends Controller
         .'|9900|E001|1|'.PHP_EOL
         .'|9900|E100|1|'.PHP_EOL
         .'|9900|E110|1|'.PHP_EOL
-        .'|9900|E116|1|'.PHP_EOL
+        .'|9900|E116|0|'.PHP_EOL
         .'|9900|E990|1|'.PHP_EOL
         .'|9900|G001|1|'.PHP_EOL
         .'|9900|G990|1|'.PHP_EOL
@@ -404,9 +496,16 @@ class SpedController extends Controller
         .'|9900|9001|1|'.PHP_EOL
         .'|9900|9990|1|'.PHP_EOL
         .'|9900|9999|1|'.PHP_EOL
-        .'|9900|9900|'.($block_9-2).'|'.PHP_EOL
+        .'|9900|9900|'.($block_9-3).'|'.PHP_EOL
         .'|9990|'.$block_9.'|'.PHP_EOL
         .'|9999|'.$total_linhas.'|';
+
+        if($erros != ''){
+            $txt_name = 'erros_sped_'.$data_inicial.'.txt';
+            File::put(public_path('/uploads/speds/'.$txt_name), $erros);
+
+            return ['txt_name' => $txt_name, 'text' => $erros];
+        }
 
         $txt_name = 'sped_'.$data_inicial.'.txt';
         File::put(public_path('/uploads/speds/'.$txt_name), $text);
@@ -563,5 +662,11 @@ class SpedController extends Controller
         $valor = str_replace("-", "", $valor);
         $valor = str_replace("/", "", $valor);
         return $valor;
+    }
+
+    public function tirarAcentos($string){
+        $return = preg_replace(array("/(á|à|ã|â|ä)/","/(Á|À|Ã|Â|Ä)/","/(é|è|ê|ë)/","/(É|È|Ê|Ë)/","/(í|ì|î|ï)/","/(Í|Ì|Î|Ï)/","/(ó|ò|õ|ô|ö)/","/(Ó|Ò|Õ|Ô|Ö)/","/(ú|ù|û|ü)/","/(Ú|Ù|Û|Ü)/","/(ñ)/","/(Ñ)/"),explode(" ","a A e E i I o O u U n N"),$string);
+
+        return str_replace("Ç", "C", str_replace("ç", "C", $return));
     }
 }
