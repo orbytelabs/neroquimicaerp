@@ -777,6 +777,7 @@ class InvoicesController extends Controller
         $Queue = QueueInvoices::create([
             'queue_invoice_id' => $NFe['id'],
             'queue_invoice_status' => $data['status']
+            'id_sale' => $id_sale
         ]);
 
         while($data['status'] != "Autorizada" && $data['status'] != "Negada"){
