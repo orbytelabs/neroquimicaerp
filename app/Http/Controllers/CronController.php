@@ -147,7 +147,6 @@ class CronController extends Controller
                     $NF->save();
                 }
                 if($data['status'] == 'Negada' && $value['id_sale']){
-                    dd($value['id_sale']);
                     $sale = Sales::find($value['id_sale']);
                     $sale->sale_status = 'NF Negada';
                     $sale->save();
