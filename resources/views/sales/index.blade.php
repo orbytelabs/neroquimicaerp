@@ -270,7 +270,7 @@
                                     +'Ações'
                                   +'</button>'
                                 +'<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">';
-                          if(data.sale_status == 'Aguardando NF'){
+                          if(data.sale_status == 'Aguardando NF' || data.sale_status == 'NF Negada'){
                             html += '<a href="/invoices/nfe/'+data.id_sale+'/sale" class="dropdown-item text-primary">'
                                       +'<i class="mdi mdi-calendar-text"></i> Emitir NF'
                                     +'</a>'
