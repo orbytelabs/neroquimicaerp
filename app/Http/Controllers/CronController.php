@@ -37,7 +37,8 @@ class CronController extends Controller
             $client = new \GuzzleHttp\Client();
             
             foreach ($Queue as $key => $value) {
-                echo "<br />Nota: ".$value['queue_invoice_id'];
+                echo "<br />Nota: ".$value['queue_invoice_id']." / Status: ".$value['queue_invoice_status'];
+                
                 $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$value['queue_invoice_id'], [
                     'headers' => [
                         'Accept' => 'application/json',
@@ -140,6 +141,10 @@ class CronController extends Controller
         
                     }
                     echo "<br /> Nota emitida adicionada a venda";
+
+                    $NF = QueueInvoices::find($value['id_queue_invoice']);
+                    $NF->queue_invoice_status = $data['status'];
+                    $NF->save();
                 }
             }
 
