@@ -753,7 +753,6 @@ class InvoicesController extends Controller
             unset($NFe['transporte']['transportadora']['cidade']);
         }
         $client = new \GuzzleHttp\Client();
-        dd($id_sale);
         $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e', [
             'headers' => [
               'Accept' => 'application/json',
