@@ -145,10 +145,18 @@ class CronController extends Controller
                     $NF = QueueInvoices::find($value['id_queue_invoice']);
                     $NF->queue_invoice_status = $data['status'];
                     $NF->save();
-                }else{
+                }
+                if($data['status'] == 'Negada' && $value['id_sale']){
+                    
+                    $sale = Sales::find($value['id_sale']);
+                    $sale->sale_status = 'NF Negada';
+                    $sale->save();
+
                     $NF = QueueInvoices::find($value['id_queue_invoice']);
                     $NF->queue_invoice_status = $data['status'];
                     $NF->save();
+
+                    echo "<br />Informado a negativa da nota: ".$value['id_queue_invoice'];
                 }
             }
 
