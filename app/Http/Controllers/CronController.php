@@ -145,6 +145,10 @@ class CronController extends Controller
                     $NF = QueueInvoices::find($value['id_queue_invoice']);
                     $NF->queue_invoice_status = $data['status'];
                     $NF->save();
+                }else{
+                    $NF = QueueInvoices::find($value['id_queue_invoice']);
+                    $NF->queue_invoice_status = $data['status'];
+                    $NF->save();
                 }
             }
 
