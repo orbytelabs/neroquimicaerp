@@ -74,7 +74,7 @@ class QueueInvoices extends Model
         'queue_invoice_cst_icms' => 'integer',
         'queue_invoice_cst_ipi' => 'integer',
         'queue_invoice_status' => 'string',
-        'id_sale' => 'datetime',
+        'id_sale' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'deleted_at' => 'datetime'
