@@ -773,7 +773,7 @@ class InvoicesController extends Controller
             // 'body' => json_encode($NFe)
         ]);
         $data = json_decode( (string) $response2->getBody(), true );
-
+        dd($id_sale);
         $Queue = QueueInvoices::create([
             'queue_invoice_id' => $NFe['id'],
             'queue_invoice_status' => $data['status'],
