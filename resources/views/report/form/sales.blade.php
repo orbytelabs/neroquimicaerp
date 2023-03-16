@@ -50,7 +50,6 @@
                           <label class="form-check-label text-info" for="block_k">Gerar Bloco K?</label>
                       </div>
                     </div>
-                  </div>
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
                       Imprimir
