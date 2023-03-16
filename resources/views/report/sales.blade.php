@@ -85,7 +85,7 @@
       @foreach($sales as $v => $s)
       <tr>
         <td>{{$s['sale_code']}}</td>
-        <td>{{$s['sale_invoice_number']}}</td>
+        <td><a href="{{$s['sale_invoice_pdf']}}">{{$s['sale_invoice_number']}}</a></td>
         <td>{{$s['client_corporate_name']}}</td>
         <td>{{$s['client_cnpj']}}</td>
         <td>{{date('d/m/Y', strtotime($s['sale_invoice_auth_date']))}}</td>
