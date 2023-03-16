@@ -60,6 +60,12 @@
                       <br />
 
                     </div>
+                    <div class="col-md-4 mb-3 form-group">
+                      <label>Cliente</label>
+                      <select class="form-control select2" id="id_client" name="id_client">
+
+                      </select>
+                    </div>
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
                       Imprimir
@@ -114,96 +120,38 @@
     <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
     <script>
-      !(function (window, document, $) {
-        "use strict";
-        // $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
-        //   preventSubmit: true,
-        //   submitSuccess: function($form, event){
-        //     event.preventDefault();
-        //     print();
-        //   }
-        // });
-      })(window, document, jQuery);
+      $("#by_client").change(function() {
+        // verifica se o switch está ativado
+        if ($(this).is(':checked')) {
+          // se o switch está ativado, chama a função
+          $("#id_client").show(500)
+        }else{
 
-      $(function(){
-        $("#provider_cnpj").on('change', function(){
-          consultCNPJ($(this).val());
-        });
-
-        $('#provider_cep').on('keyup', function(){
-          if($.trim($("#provider_cep").val()) != ""){
-            $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#provider_cep").val(), function(){
-
-              if(resultadoCEP["resultado"]){
-                console.log()
-                $("#provider_address_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
-                $("#provider_address_district").val(unescape(resultadoCEP["bairro"]));
-                $("#provider_address_city").val(unescape(resultadoCEP["cidade"]));
-                $("#provider_address_state").val(unescape(resultadoCEP["uf"]));
-              }
-            });				
-          }
-        });
-      });
-      
-
-      function consultCNPJ(cnpj){
-        $.ajax({
-          url : "{{route('consultar_cnpj')}}",
-          type : 'get',
-          data : {'cnpj': cnpj},
-          beforeSend : function(){
-            // chamar loading.
-          }
-        })
-        .done(function(data){
-          // chamar função de acerto.
-          if(typeof data['razao_social'] !== "undefined" && data['razao_social'] ){
-            $("#provider_corporate_name").val(data['razao_social']);
-            $("#provider_cep").val(data['estabelecimento']['cep']);
-            $("#provider_address_number").val(data['estabelecimento']['numero']);
-            $("#provider_address_street").val(data['estabelecimento']['logradouro']);
-            $("#provider_address_district").val(data['estabelecimento']['bairro']);
-            $("#provider_address_state").val(data['estabelecimento']['estado']['sigla']);
-            $("#provider_address_city").val(data['estabelecimento']['cidade']['nome']);
-            $("#provider_name").val(data['estabelecimento']['nome_fantasia']);
-            $("#provider_address_country").val('Brasil');
-            $("#provider_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
-          }else{
-            errormsg(data['detalhes']);
-            $("#provider_cnpj").val('');
-            $("#provider_cnpj").focus();
-          }
+          $("#id_client").hide(500)
           
-        })
-        .fail(function(jqXHR, textStatus, msg){
-          // chamar função de erro
-          errormsg();
+        }
+      });
+      $(function(){
+        $("#id_client").hide()
+
+        $("#id_client").select2({
+            placeholder: 'Escolha um cliente',
+            ajax: {
+            url: '{{route("clients.getClients")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
         });
-      }
-
-
-    //   function print(){
-    //     $.ajax({
-    //       url : "{{route('report.previsionDo')}}",
-    //       type : 'post',
-    //       data : $("#form-create-providers").serialize(),
-    //       beforeSend : function(){
-    //         // chamar loading.
-    //       }
-    //     })
-    //     .done(function(data){
-    //       // chamar função de acerto.
-    //       successmsg("Fornecedor cadastrado com sucesso!!!");
-    //       setTimeout(() => {
-    //         window.location.replace("/providers/"+data['id_provider']+"/contacts/create")
-    //       }, 1500);
-    //     })
-    //     .fail(function(jqXHR, textStatus, msg){
-    //       // chamar função de erro
-    //       errormsg();
-    //     });
-    //   }
+      })
 
     </script>
 @endpush
