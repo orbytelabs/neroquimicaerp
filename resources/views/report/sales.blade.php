@@ -82,6 +82,7 @@
         <th style="background-color: #0074b8;">Valor</th>
         <th style="background-color: #0074b8;">Condição de pagamento</th>
         <th style="background-color: #0074b8;">Metodo de pagamento<th>
+        <th style="background-color: #0074b8;">Situação<th>
       </tr>
       @php $total = 0; @endphp
       @foreach($sales as $v => $s)
@@ -95,6 +96,7 @@
         <td>R$ {{number_format($s['sale_invoice_total'],2,',','.')}}</td>
         <td>{{$s['sale_payment_terms']}}</td>
         <td>{{$s['pagamento']}}</td>
+        <td>{{$s['sale_invoice_status']}}</td>
       </tr>
       @endforeach
       <tr>
