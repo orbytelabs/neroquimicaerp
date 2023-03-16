@@ -131,8 +131,8 @@
           
         }
       });
+      $("#id_client").hide()
       $(function(){
-        $("#id_client").hide()
 
         $("#id_client").select2({
             placeholder: 'Escolha um cliente',
