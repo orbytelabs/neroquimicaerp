@@ -131,7 +131,7 @@ class ReportController extends Controller
                         // ->where('sale_invoice_status', 'Autorizada')
                         ->groupBy('sys_sales.id_sale','si.id_sale_invoice');
         if(isset($input['id_client'])){
-            $sales->where('id_client', $input['id_client']);
+            $sales->where('sys_sales.id_client', $input['id_client']);
         }
         if(!isset($input['canceladas'])){
             $sales->where('sale_invoice_status', 'Autorizada');
