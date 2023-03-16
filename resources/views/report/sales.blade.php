@@ -96,7 +96,7 @@
       </tr>
       @endforeach
       <tr>
-          <td style="background-color: #f8f9fa; font-weight: bold;">Totais</td>
+          <td style="background-color: #f8f9fa; font-weight: bold;" colspan="7">Totais</td>
       </tr>
         </table>
     <p><strong>Observações:</strong></p>
