@@ -134,7 +134,7 @@ class ReportController extends Controller
             $sales->where('id_client', $input['id_client']);
         }
         if(!isset($input['canceladas'])){
-            $sales->where('sale_invoice_status', '<>', 'Autorizada');
+            $sales->where('sale_invoice_status', 'Autorizada');
         }
           
                    
