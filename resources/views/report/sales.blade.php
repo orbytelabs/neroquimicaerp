@@ -100,8 +100,8 @@
       </tr>
       @endforeach
       <tr>
-        <td style="background-color: #f8f9fa; font-weight: bold;" colspan="7">Total</td>
-        <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($total,2,',','.')}}</td>
+        <td style="background-color: #f8f9fa; font-weight: bold;" colspan="8">Total</td>
+        <!-- <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($total,2,',','.')}}</td> -->
       </tr>
         </table>
     <p><strong>Observações:</strong></p>
