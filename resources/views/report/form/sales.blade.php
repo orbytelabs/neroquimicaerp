@@ -49,6 +49,8 @@
                           <input class="form-check-input" type="checkbox" role="switch" name="block_k" id="block_k">
                           <label class="form-check-label text-info" for="block_k">Gerar Bloco K?</label>
                       </div>
+                      <br />
+
                     </div>
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
