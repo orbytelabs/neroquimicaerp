@@ -178,6 +178,7 @@ class ReportController extends Controller
         if($input['id_client']){
             $sales->where('id_client', $input['id_client']);
         }
+        dd($input);
         if(!$input['canceladas'] == "on"){
             $sales->where('sale_invoice_status', '<>', 'Negada');
         }
