@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
     <title>
-         Relatório de Movimentação Bancária
+          Relatório de Vendas
     </title>
     <style>
       body {
@@ -67,47 +67,36 @@
                 <img src="https://neroquimica.com.br/wp-content/uploads/2022/12/logoAZUL.png" alt="Logo da Empresa">
             </div>
             <div style="margin-right: 300px;">
-                <h1>Relatório de Movimentação Bancária</h1>
+                <h1>Relatório de vendas</h1>
                 <h3 style="margin-left: 94px;">Período: {{date('d/m/Y', strtotime($data_inicial))}} a {{date('d/m/Y', strtotime($data_final))}}</h3>
             </div>
     </div>
     @foreach($content as $i => $c)
     <table>
       <tr>
-        <th style="background-color: #0074b8;"></th>
-        <th style="background-color: #0074b8;">Segunda-feira @isset($c['monday']['data']) {{$c['monday']['data']}} @endisset</th>
-        <th style="background-color: #0074b8;">Terça-feira @isset($c['tuesday']['data']) {{$c['tuesday']['data']}} @endisset</th>
-        <th style="background-color: #0074b8;">Quarta-feira @isset($c['wednesday']['data']) {{$c['wednesday']['data']}} @endisset</th>
-        <th style="background-color: #0074b8;">Quinta-feira @isset($c['thursday']['data']) {{$c['thursday']['data']}} @endisset</th>
-        <th style="background-color: #0074b8;">Sexta-feira @isset($c['friday']['data']) {{$c['friday']['data']}} @endisset</th>
-        <th style="background-color: #0074b8;">Sábado @isset($c['saturday']['data']) {{$c['saturday']['data']}} @endisset</th>
-        <th style="background-color: #0074b8;">Domingo @isset($c['sunday']['data']) {{$c['sunday']['data']}} @endisset</th>
-        <th style="background-color: #0074b8;">Previsão de Caixa</th>
+        <th style="background-color: #0074b8;">Código</th>
+        <th style="background-color: #0074b8;">NF</th>
+        <th style="background-color: #0074b8;">Cliente</th>
+        <th style="background-color: #0074b8;">CNPJ</th>
+        <th style="background-color: #0074b8;">Data</th>
+        <th style="background-color: #0074b8;">Valor</th>
+        <th style="background-color: #0074b8;">Condição de pagamento</th>
+        <th style="background-color: #0074b8;">Metodo de pagamento<th>
       </tr>
+      @foreach($sales as $v => $s)
       <tr>
-        <td style="background-color: #f8f9fa; font-weight: bold;">Entradas</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['monday']['entradas'])? $c['monday']['entradas'] : ''}}">R$ {{isset($valor[$i]['monday']['entradas'])? number_format($valor[$i]['monday']['entradas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['tuesday']['entradas'])? $c['tuesday']['entradas'] : ''}}">R$ {{isset($valor[$i]['tuesday']['entradas'])? number_format($valor[$i]['tuesday']['entradas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['wednesday']['entradas'])? $c['wednesday']['entradas'] : ''}}">R$ {{isset($valor[$i]['wednesday']['entradas'])? number_format($valor[$i]['wednesday']['entradas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['thursday']['entradas'])? $c['thursday']['entradas'] : ''}}">R$ {{isset($valor[$i]['thursday']['entradas'])? number_format($valor[$i]['thursday']['entradas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['friday']['entradas'])? $c['friday']['entradas'] : ''}}">R$ {{isset($valor[$i]['friday']['entradas'])? number_format($valor[$i]['friday']['entradas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['saturday']['entradas'])? $c['saturday']['entradas'] : ''}}">R$ {{isset($valor[$i]['saturday']['entradas'])? number_format($valor[$i]['saturday']['entradas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['sunday']['entradas'])? $c['sunday']['entradas'] : ''}}">R$ {{isset($valor[$i]['sunday']['entradas'])? number_format($valor[$i]['sunday']['entradas'],2,",",'.') : 0,00}}</td>
+        <td>{{$s['sale_code']}}</td>
+        <td>{{$s['sale_invoice_number']}}</td>
+        <td>{{$s['client_corporate_name']}}</td>
+        <td>{{$s['client_cnpj']}}</td>
+        <td>{{date('d/m/Y', strtotime($s['sale_invoice_auth_date']))}}</td>
+        <td>R$ {{number_format($s['total'],2,',','.')}}</td>
+        <td>{{$s['sale_payment_terms']}}</td>
+        <td>{{$s['sale_payment_method']}}</td>
       </tr>
-      <tr>
-      <tr>
-        <td style="background-color: #f8f9fa; font-weight: bold;">Saidas</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['monday']['saidas'])? $c['monday']['saidas'] : ''}}">R$ {{isset($valor[$i]['monday']['saidas'])? number_format($valor[$i]['monday']['saidas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['tuesday']['saidas'])? $c['tuesday']['saidas'] : ''}}">R$ {{isset($valor[$i]['tuesday']['saidas'])? number_format($valor[$i]['tuesday']['saidas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['wednesday']['saidas'])? $c['wednesday']['saidas'] : ''}}">R$ {{isset($valor[$i]['wednesday']['saidas'])? number_format($valor[$i]['wednesday']['saidas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['thursday']['saidas'])? $c['thursday']['saidas'] : ''}}">R$ {{isset($valor[$i]['thursday']['saidas'])? number_format($valor[$i]['thursday']['saidas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['friday']['saidas'])? $c['friday']['saidas'] : ''}}">R$ {{isset($valor[$i]['friday']['saidas'])? number_format($valor[$i]['friday']['saidas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['saturday']['saidas'])? $c['saturday']['saidas'] : ''}}">R$ {{isset($valor[$i]['saturday']['saidas'])? number_format($valor[$i]['saturday']['saidas'],2,",",'.') : 0,00}}</td>
-        <td data-toggle="popover" data-html="true" data-content="{{isset($c['sunday']['saidas'])? $c['sunday']['saidas'] : ''}}">R$ {{isset($valor[$i]['sunday']['saidas'])? number_format($valor[$i]['sunday']['saidas'],2,",",'.') : 0,00}}</td>
-      </tr>
+      @endforeach
       <tr>
           <td style="background-color: #f8f9fa; font-weight: bold;">Totais</td>
-
       </tr>
         </table>
         @endforeach

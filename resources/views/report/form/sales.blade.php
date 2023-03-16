@@ -7,26 +7,37 @@
 <div class="col-12 mx-2">
             <div class="card">
               <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Relatório de previsão de previsão de caixa</h4>
+                <h4 class="card-title mb-0">Relatório de vendas (NF)</h4>
               </div>
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-create-providers" method="post" action="{{route('report.previsionDo')}}">
+                <form autocomplete="off" class="mt-4" novalidate id="form-create-providers" method="post" action="{{route('report.salesDo')}}">
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-3 form-group">
-                      <label>Selecione o Mês <span class="text-danger">*</span></label>
+                      <label>Data inicial<span class="text-danger">*</span></label>
                       <div class="controls">
                         <input 
-                          type="month" 
-                          id="mes" 
-                          name="mes"
+                          type="date" 
+                          id="inicial" 
+                          name="inicial"
                           autocomplete="off"
-                          class="form-control cnpj-inputmask"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
                       <br />
+                      <div class="col-md-3 form-group">
+                      <label>Data final <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input 
+                          type="date" 
+                          id="final" 
+                          name="final"
+                          autocomplete="off"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
                     </div>
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
