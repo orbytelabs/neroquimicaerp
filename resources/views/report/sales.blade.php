@@ -131,17 +131,7 @@
     </div>
 
     <script>
-        $(document).ready(function() {
-            $('[data-toggle="popover"]').click(function() {
-                var content = $(this).attr('data-content');
-                var colIndex = $(this).index();
-                var colTitle = $('th').eq(colIndex).text();
-                var content = $(this).attr('data-content');
-                $('#exampleModalLong .modal-body').html(content);
-                $('#exampleModalLong .modal-title').html(colTitle);
-                $('#exampleModalLong').modal('show');
-            });
-        });
+       
     </script>
   </body>
 </html>
