@@ -21,6 +21,7 @@
                           id="inicial" 
                           name="inicial"
                           autocomplete="off"
+                          class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
@@ -34,6 +35,7 @@
                           id="final" 
                           name="final"
                           autocomplete="off"
+                          class="form-control"
                           required
                           data-validation-required-message="Esse campo é obrigatório"
                         />
