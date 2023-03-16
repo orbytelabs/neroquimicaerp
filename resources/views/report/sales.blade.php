@@ -71,7 +71,6 @@
                 <h3 style="margin-left: 94px;">Período: {{date('d/m/Y', strtotime($data_inicial))}} a {{date('d/m/Y', strtotime($data_final))}}</h3>
             </div>
     </div>
-    @foreach($content as $i => $c)
     <table>
       <tr>
         <th style="background-color: #0074b8;">Código</th>
@@ -99,7 +98,6 @@
           <td style="background-color: #f8f9fa; font-weight: bold;">Totais</td>
       </tr>
         </table>
-        @endforeach
     <p><strong>Observações:</strong></p>
     <ul>
       <li>O valor de "Entrada" se refere a todos os registros com valor positivo realizados em todas as contas bancárias durante o período especificado.</li>
