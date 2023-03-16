@@ -106,7 +106,7 @@
     <ul>
       <li>Somente são exibidas as vendas com NF-e com status Autorizada.</li>
       <li>O valor foi obtido através da formula: Total = ∑(Valor_unitário_produto * qauntidade_produto).</li>
-      <li>Ao clicar no numero da NF-e o DANFE será baixado.</li>
+      <li>Ao clicar no numero da NF-e o DANFE serác baixado.</li>
     </ul>
     <p>Leia o qrcode abaixo para validar a autenticidade desse relatório</p>
     <p ><img src="https://api.invertexto.com/v1/qrcode?token=2288%7CztK12Qpbuc6zp7MnU408Sr16THtJ9KDN&text=http%3A%2F%2Ferp.neroquimica.com.br%2Freport%2Fvalidator%3Ftoken%3D{{$code['verify_token']}}&scale=4"> </p>
