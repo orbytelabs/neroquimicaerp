@@ -157,6 +157,52 @@ class ReportController extends Controller
        
     }
 
+    public function viewPurchases()
+    {
+        return view('report.form.purchases');
+    }
+
+    public function purchases(Request $request)
+    {
+        $input = $request->all();
+
+        $sales = Sales::selectRaw('sys_sales.*,si.*,c.*')
+                        ->selectRaw('SUM(sp.sale_product_quantity * sp.sale_product_sale_price) as sale_invoice_total')
+                        ->selectRaw('CASE sale_payment_method when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
+                        ->join('sys_sale_invoice as si', 'si.id_sale', 'sys_sales.id_sale')
+                        ->join('sys_sale_products as sp', 'sp.id_sale', 'sys_sales.id_sale')
+                        ->join('sys_clients as c', 'c.id_client', 'sys_sales.id_client')
+                        ->where('sale_invoice_auth_date', '>=', $input['inicial'])
+                        ->where('sale_invoice_auth_date', '<=', $input['final'])
+                        ->where('sale_invoice_status', 'Autorizada')
+                        ->groupBy('sys_sales.id_sale','si.id_sale_invoice');
+                        
+        // $sales2 = Sales::selectRaw('sys_sales.*,si.*,c.*')
+        //                 ->selectRaw('SUM(sp.sale_product_quantity * sp.sale_product_sale_price) as sale_invoice_total')
+        //                 ->join('sys_sale_invoice as si', 'si.id_sale', 'sys_sales.id_sale')
+        //                 ->join('sys_sale_products as sp', 'sp.id_sale', 'sys_sales.id_sale')
+        //                 ->join('sys_clients as c', 'c.id_client', 'sys_sales.id_client')
+        //                 ->where('sale_invoice_auth_date', '>=', $input['inicial'])
+        //                 ->where('sale_invoice_auth_date', '<=', $input['final'])
+        //                 ->where('sale_invoice_status', 'Cancelada')
+        //                 ->groupBy('sys_sales.id_sale','si.id_sale_invoice');
+
+        $sales = $sales->get()->toArray();
+        $data_inicial = $input['inicial'];
+        $data_final = $input['final'];
+        $user = User::find(Auth::user()->id_user);
+        $code = md5(date('d/m/Y H:i:s') . $user->user_f_name);
+
+        $code = Verify::create([
+            'verify_token' => $code
+        ]);
+        $code = $code->toArray();
+        $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
+        
+        return view('report.purchases', compact("sales", "data_inicial","data_final", "code"));
+       
+    }
+
     private static function weeksOfMonth($month, $year) {
         $weeks = [];
         $num_days = cal_days_in_month(CAL_GREGORIAN, $month, $year);

@@ -104,9 +104,9 @@
         </table>
     <p><strong>Observações:</strong></p>
     <ul>
-      <li>O valor de "Entrada" se refere a todos os registros com valor positivo realizados em todas as contas bancárias durante o período especificado.</li>
-      <li>O valor de "Saída" se refere a todas as retirada dinheiro realizadas em todas as contas bancária durante o período especificado.</li>
-      <li>Caso não tenha havido movimentação em algum dia, a respectiva célula na tabela repetirá o total anterior.</li>
+      <li>Somente são exibidas as vendas com NF-e com status Autorizada.</li>
+      <li>O valor foi obtido através da formula: Total = ∑(Valor_unitário_produto * qauntidade_produto).</li>
+      <li>Ao clicar no numero da NF-e o DANFE será baixado.</li>
     </ul>
     <p>Leia o qrcode abaixo para validar a autenticidade desse relatório</p>
     <p ><img src="https://api.invertexto.com/v1/qrcode?token=2288%7CztK12Qpbuc6zp7MnU408Sr16THtJ9KDN&text=http%3A%2F%2Ferp.neroquimica.com.br%2Freport%2Fvalidator%3Ftoken%3D{{$code['verify_token']}}&scale=4"> </p>
