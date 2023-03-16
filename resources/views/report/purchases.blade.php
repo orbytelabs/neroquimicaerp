@@ -85,14 +85,14 @@
       </tr>
       @php $total = 0; @endphp
       @foreach($purchases as $v => $s)
-      @php $total = $total + $s['purchase_invoice_product_total']; @endphp
+      @php $total = $total + $s['total']; @endphp
       <tr>
         <td>{{$s['id_purchase_order']}}</td>
         <td>{{$s['purchase_invoice_number']}}</td>
         <td>{{$s['provider_corporate_name']}}</td>
         <td>{{$s['provider_cnpj']}}</td>
         <td>{{date('d/m/Y', strtotime($s['purchase_invoice_emission_date']))}}</td>
-        <td>R$ {{number_format($s['purchase_invoice_product_total'],2,',','.')}}</td>
+        <td>R$ {{number_format($s['total'],2,',','.')}}</td>
         <td>{{$s['purchase_budget_paymentterm']}}</td>
         <td>{{$s['pagamento']}}</td>
       </tr>
@@ -104,7 +104,7 @@
         </table>
     <p><strong>Observações:</strong></p>
     <ul>
-      <li>Somente são exibidas as vendas com NF-e com status Autorizada, exceto quando selecionado para mostrar todas as notas.</li>
+      <li>Todas a NF-e de compra lançadas no sistema são exibidas aqui.</li>
       <li>O valor foi obtido através da formula: Total = ∑(Valor_unitário_produto * qauntidade_produto).</li>
       <li>Ao clicar no numero da NF-e o DANFE serác baixado.</li>
     </ul>
