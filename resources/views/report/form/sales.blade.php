@@ -44,7 +44,7 @@
                         <br />
                       </div>
                     </div>
-                    <div class="col-md-12">
+                    <div class="col-md-12" id="cliente">
                       <div class="form-check form-switch">
                           <input class="form-check-input" type="checkbox" role="switch" id="by_client">
                           <label class="form-check-label text-info" for="by_client">Filtrar Cliente</label>
@@ -125,10 +125,10 @@
         console.log($("#by_client").is(':checked'))
         if ($("#by_client").is(':checked')) {
           // se o switch está ativado, mostra o elemento
-          $("#id_client").show(500);
+          $("#cliente").show(500);
         } else {
           // se o switch não está ativado, oculta o elemento
-          $("#id_client").hide(500);
+          $("#cliente").hide(500);
         }
       });
       $("#id_client").hide()
