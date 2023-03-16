@@ -89,7 +89,7 @@
         <td>{{$s['client_corporate_name']}}</td>
         <td>{{$s['client_cnpj']}}</td>
         <td>{{date('d/m/Y', strtotime($s['sale_invoice_auth_date']))}}</td>
-        <td>R$ {{number_format($s['total'],2,',','.')}}</td>
+        <td>R$ {{number_format($s['sale_invoice_total'],2,',','.')}}</td>
         <td>{{$s['sale_payment_terms']}}</td>
         <td>{{$s['pagamento']}}</td>
       </tr>
