@@ -99,10 +99,10 @@
         <td>{{$s['sale_invoice_status']}}</td>
       </tr>
       @endforeach
-      <tr>
-        <td style="background-color: #f8f9fa; font-weight: bold;" colspan="8">Total</td>
+      <!-- <tr> -->
+        <!-- <td style="background-color: #f8f9fa; font-weight: bold;" colspan="8">Total</td> -->
         <!-- <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($total,2,',','.')}}</td> -->
-      </tr>
+      <!-- </tr> -->
         </table>
     <p><strong>Observações:</strong></p>
     <ul>
