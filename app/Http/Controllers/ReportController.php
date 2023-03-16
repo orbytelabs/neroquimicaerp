@@ -180,7 +180,8 @@ class ReportController extends Controller
                         ->join('sys_purchase_invoice_products as pp', 'pp.id_purchase_invoice', 'sys_purchase_invoice.id_purchase_invoice')
                         ->join('sys_providers as p', 'p.id_provider', 'sys_purchase_invoice.id_provider')
                         ->where('purchase_invoice_emission_date', '>=', $input['inicial'])
-                        ->where('purchase_invoice_emission_date', '<=', $input['final'])
+                        ->where('purchase_invoice_emission_date', '<=', $input['final']);
+                        
         if($input['id_provider']){
             $purchases->where('id_provider', $input['id_provider']);
         }
