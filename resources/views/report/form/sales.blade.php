@@ -46,8 +46,16 @@
                     </div>
                     <div class="col-md-12">
                       <div class="form-check form-switch">
-                          <input class="form-check-input" type="checkbox" role="switch" name="block_k" id="block_k">
-                          <label class="form-check-label text-info" for="block_k">Gerar Bloco K?</label>
+                          <input class="form-check-input" type="checkbox" role="switch" id="by_client">
+                          <label class="form-check-label text-info" for="by_client">Filtrar Cliente</label>
+                      </div>
+                      <br />
+
+                    </div>
+                    <div class="col-md-12">
+                      <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" role="switch" id="canceladas">
+                          <label class="form-check-label text-info" for="canceladas">Mostrar notas Canceladas?</label>
                       </div>
                       <br />
 
