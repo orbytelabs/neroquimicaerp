@@ -174,6 +174,7 @@ class ReportController extends Controller
         $input = $request->all();
 
         $purchases = PurchaseInvoice::selectRaw('sys_purchase_invoice.*,pb.*,p.*,pp.*')
+                        ->selectRaw('SUM(purchase_invoice_product_total) as total')
                         ->selectRaw('CASE purchase_budget_paymentmethod when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
                         ->join('sys_purchase_orders as po', 'po.id_purchase_order', 'sys_purchase_invoice.id_purchase_order')
                         ->join('sys_purchase_budgets as pb', 'pb.id_purchase_budget', 'po.id_purchase_budget')
@@ -223,7 +224,6 @@ class ReportController extends Controller
         $input = $request->all();
 
         $purchases = PurchaseInvoice::selectRaw('sys_purchase_invoice.*,pb.*,p.*,pp.*')
-                        ->selectRaw('SUM(purchase_invoice_product_total) as total')
                         ->selectRaw('CASE purchase_budget_paymentmethod when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
                         ->join('sys_purchase_orders as po', 'po.id_purchase_order', 'sys_purchase_invoice.id_purchase_order')
                         ->join('sys_purchase_budgets as pb', 'pb.id_purchase_budget', 'po.id_purchase_budget')
