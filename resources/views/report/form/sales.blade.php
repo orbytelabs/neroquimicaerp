@@ -122,6 +122,7 @@
     <script>
       $(document).on('change', '#by_client', function() {
         // verifica se o switch está ativado
+        console.log($("#by_client").is(':checked'))
         if ($("#by_client").is(':checked')) {
           // se o switch está ativado, mostra o elemento
           $("#id_client").show(500);
