@@ -126,7 +126,7 @@
       $(function(){
         $("#provider").hide()
 
-        $("#id_client").select2({
+        $("#id_provider").select2({
             placeholder: 'Escolha um Fornecedor',
             ajax: {
             url: '{{route("providers.getProviders")}}',
