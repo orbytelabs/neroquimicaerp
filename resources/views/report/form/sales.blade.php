@@ -59,7 +59,7 @@
                     </div>
                     <div class="col-md-12">
                       <div class="form-check form-switch">
-                          <input class="form-check-input" type="checkbox" role="switch" id="canceladas">
+                          <input class="form-check-input" type="checkbox" role="switch" id="canceladas" name="canceladas">
                           <label class="form-check-label text-info" for="canceladas">Mostrar notas Canceladas?</label>
                       </div>
                       <br />
