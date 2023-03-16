@@ -122,7 +122,7 @@ class ReportController extends Controller
 
         $sales = Sales::selectRaw('sys_sales.*,si.*,c.*')
                         ->selectRaw('SUM(sp.sale_product_quantity * sp.sale_product_sale_price) as sale_invoice_total')
-                        ->selectRaw('CASE sale_payment_method when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque"')
+                        ->selectRaw('CASE sale_payment_method when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
                         ->join('sys_sale_invoice as si', 'si.id_sale', 'sys_sales.id_sale')
                         ->join('sys_sale_products as sp', 'sp.id_sale', 'sys_sales.id_sale')
                         ->join('sys_clients as c', 'c.id_client', 'sys_sales.id_client')

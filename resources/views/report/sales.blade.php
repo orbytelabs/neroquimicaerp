@@ -92,7 +92,7 @@
         <td>{{date('d/m/Y', strtotime($s['sale_invoice_auth_date']))}}</td>
         <td>R$ {{number_format($s['total'],2,',','.')}}</td>
         <td>{{$s['sale_payment_terms']}}</td>
-        <td>{{$s['sale_payment_method']}}</td>
+        <td>{{$s['pagamento']}}</td>
       </tr>
       @endforeach
       <tr>
