@@ -128,13 +128,15 @@ class ReportController extends Controller
                         ->join('sys_clients as c', 'c.id_client', 'sys_sales.id_client')
                         ->where('sale_invoice_auth_date', '>=', $input['inicial'])
                         ->where('sale_invoice_auth_date', '<=', $input['final'])
-                        ->where('sale_invoice_status', 'Autorizada')
                         ->groupBy('sys_sales.id_sale','si.id_sale_invoice');
         if(isset($input['id_client'])){
             $sales->where('id_client', $input['id_client']);
         }
-        if(!$input['canceladas'] == "on"){
+        if(isset($input['canceladas'])){
             $sales->where('sale_invoice_status', '<>', 'Negada');
+        }else{
+            $sales->where('sale_invoice_status', 'Autorizada');
+
         }
                         
         // $sales2 = Sales::selectRaw('sys_sales.*,si.*,c.*')
