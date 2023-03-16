@@ -15,6 +15,7 @@
         align-items: center;
         /* background-color: #f8f9fa; */
         font-family: Arial, sans-serif;
+        font-size: 0.7rem;
       }
       h1, h2, p {
         margin-top: 20px;
