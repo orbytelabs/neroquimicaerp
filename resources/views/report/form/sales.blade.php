@@ -26,8 +26,19 @@
                         />
                       </div>
                       <br />
+                      <div class="col-md-3 form-group">
+                      <label>Data final <span class="text-danger">*</span></label>
+                      <div class="controls">
+                        <input 
+                          type="date" 
+                          id="final" 
+                          name="final"
+                          autocomplete="off"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
+                      </div>
                     </div>
-                  </div>
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
                       Imprimir
