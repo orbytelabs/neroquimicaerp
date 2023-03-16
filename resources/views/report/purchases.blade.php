@@ -84,7 +84,7 @@
         <th style="background-color: #0074b8;">Metodo de pagamento<th>
       </tr>
       @php $total = 0; @endphp
-      @foreach($purcahases as $v => $s)
+      @foreach($purchases as $v => $s)
       @php $total = $total + $s['purchase_invoice_product_total']; @endphp
       <tr>
         <td>{{$s['sale_code']}}</td>
