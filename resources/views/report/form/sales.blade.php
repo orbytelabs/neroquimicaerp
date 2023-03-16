@@ -27,20 +27,6 @@
                       </div>
                       <br />
                     </div>
-                    <div class="col-md-3 form-group">
-                      <label>Data inicial<span class="text-danger">*</span></label>
-                      <div class="controls">
-                        <input 
-                          type="date" 
-                          id="inicial" 
-                          name="inicial"
-                          autocomplete="off"
-                          required
-                          data-validation-required-message="Esse campo é obrigatório"
-                        />
-                      </div>
-                      <br />
-                    </div>
                   </div>
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
