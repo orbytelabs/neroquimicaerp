@@ -26,7 +26,7 @@
       table {
         border-collapse: collapse;
         width: 100%;
-        max-width: 1300px;
+        max-width: 1310px;
         margin-top: 20px;
         margin-bottom: 20px;
         border: 2px solid #0074b8;
@@ -82,7 +82,6 @@
         <th style="background-color: #0074b8;">Valor</th>
         <th style="background-color: #0074b8;">Condição de pagamento</th>
         <th style="background-color: #0074b8;">Metodo de pagamento<th>
-        <th style="background-color: #0074b8;">Situação<th>
       </tr>
       @php $total = 0; @endphp
       @foreach($sales as $v => $s)
@@ -96,12 +95,11 @@
         <td>R$ {{number_format($s['sale_invoice_total'],2,',','.')}}</td>
         <td>{{$s['sale_payment_terms']}}</td>
         <td>{{$s['pagamento']}}</td>
-        <td>{{$s['sale_invoice_status']}}</td>
       </tr>
       @endforeach
       <!-- <tr> -->
-        <!-- <td style="background-color: #f8f9fa; font-weight: bold;" colspan="8">Total</td> -->
-        <!-- <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($total,2,',','.')}}</td> -->
+        <td style="background-color: #f8f9fa; font-weight: bold;" colspan="8">Total</td>
+        <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($total,2,',','.')}}</td>
       <!-- </tr> -->
         </table>
     <p><strong>Observações:</strong></p>
