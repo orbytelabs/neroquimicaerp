@@ -87,7 +87,7 @@
       @foreach($purchases as $v => $s)
       @php $total = $total + $s['purchase_invoice_product_total']; @endphp
       <tr>
-        <td>{{$s['sale_code']}}</td>
+        <td>{{$s['id_purchase_order']}}</td>
         <td>{{$s['purchase_invoice_number']}}</td>
         <td>{{$s['provider_corporate_name']}}</td>
         <td>{{$s['provider_cnpj']}}</td>
