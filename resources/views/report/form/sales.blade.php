@@ -44,7 +44,7 @@
                         <br />
                       </div>
                     </div>
-                    <div class="col-md-12" id="cliente">
+                    <div class="col-md-12" >
                       <div class="form-check form-switch">
                           <input class="form-check-input" type="checkbox" role="switch" id="by_client">
                           <label class="form-check-label text-info" for="by_client">Filtrar Cliente</label>
@@ -60,7 +60,7 @@
                       <br />
 
                     </div>
-                    <div class="col-md-4 mb-3 form-group">
+                    <div class="col-md-4 mb-3 form-group" id="cliente">
                       <label>Cliente</label>
                       <select class="form-control select2" id="id_client" name="id_client">
 
