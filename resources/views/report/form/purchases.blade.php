@@ -10,7 +10,7 @@
                 <h4 class="card-title mb-0">Relatório de Compras (NF)</h4>
               </div>
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-create-providers" method="post" action="{{route('report.salesDo')}}">
+                <form autocomplete="off" class="mt-4" novalidate id="form-create-providers" method="post" action="{{route('report.purchasesDo')}}">
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-3 form-group">
