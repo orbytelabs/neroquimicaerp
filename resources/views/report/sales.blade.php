@@ -106,7 +106,7 @@
         </table>
     <p><strong>Observações:</strong></p>
     <ul>
-      <li>Somente são exibidas as vendas com NF-e com status Autorizada.</li>
+      <li>Somente são exibidas as vendas com NF-e com status Autorizada, exceto quando selecionado para mostrar todas as notas.</li>
       <li>O valor foi obtido através da formula: Total = ∑(Valor_unitário_produto * qauntidade_produto).</li>
       <li>Ao clicar no numero da NF-e o DANFE serác baixado.</li>
     </ul>
