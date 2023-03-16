@@ -120,7 +120,7 @@
     <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
     <script>
-      $("#by_client").change(function() {
+      $("#by_client").on('click',function() {
         // verifica se o switch está ativado
         if ($("#by_client").is(':checked')) {
           // se o switch está ativado, chama a função
