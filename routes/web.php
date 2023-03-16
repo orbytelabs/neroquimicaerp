@@ -576,6 +576,9 @@ Route::group(["middleware" => "auth"], function () {
         
         Route::get("/sales",                                                                     ["as" => "report.sales","uses" => "ReportController@viewSales", 'middleware'   =>  ['hasPermission']]);
         Route::post("/sales/do",                                                                 ["as" => "report.salesDo","uses" => "ReportController@sales", 'middleware'   =>  ['hasPermission']]);
+       
+        Route::get("/purchases",                                                                 ["as" => "report.purchases","uses" => "ReportController@viewPurchases", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/purchases/do",                                                             ["as" => "report.purchasesDo","uses" => "ReportController@purchases", 'middleware'   =>  ['hasPermission']]);
     });
 
 });

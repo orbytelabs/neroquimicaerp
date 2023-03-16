@@ -7,7 +7,7 @@
 <div class="col-12 mx-2">
             <div class="card">
               <div class="border-bottom title-part-padding">
-                <h4 class="card-title mb-0">Relatório de vendas (NF)</h4>
+                <h4 class="card-title mb-0">Relatório de Compras (NF)</h4>
               </div>
               <div class="card-body">
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-providers" method="post" action="{{route('report.salesDo')}}">
@@ -44,8 +44,20 @@
                         <br />
                       </div>
                     </div>
-                  </div>
+                    <div class="col-md-12" >
+                      <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" role="switch" id="by_provider">
+                          <label class="form-check-label text-info" for="by_provider">Filtrar fornecedor</label>
+                      </div>
+                      <br />
+                    </div>
+                    <div class="col-md-4 mb-3 form-group" id="provider">
+                      <label>Cliente</label>
+                      <select class="form-control select2" id="id_provider" name="id_provider">
 
+                      </select>
+                    </div>
+                    
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
                       Imprimir
@@ -100,96 +112,38 @@
     <script src="{{url('/js/pages/forms/select2/select2.js')}}"></script>
 
     <script>
-      !(function (window, document, $) {
-        "use strict";
-        // $("input,select,textarea").not("[type=submit]").jqBootstrapValidation({
-        //   preventSubmit: true,
-        //   submitSuccess: function($form, event){
-        //     event.preventDefault();
-        //     print();
-        //   }
-        // });
-      })(window, document, jQuery);
-
-      $(function(){
-        $("#provider_cnpj").on('change', function(){
-          consultCNPJ($(this).val());
-        });
-
-        $('#provider_cep').on('keyup', function(){
-          if($.trim($("#provider_cep").val()) != ""){
-            $.getScript("http://cep.republicavirtual.com.br/web_cep.php?formato=javascript&cep="+$("#provider_cep").val(), function(){
-
-              if(resultadoCEP["resultado"]){
-                console.log()
-                $("#provider_address_street").val(unescape(resultadoCEP["tipo_logradouro"])+" "+unescape(resultadoCEP["logradouro"]));
-                $("#provider_address_district").val(unescape(resultadoCEP["bairro"]));
-                $("#provider_address_city").val(unescape(resultadoCEP["cidade"]));
-                $("#provider_address_state").val(unescape(resultadoCEP["uf"]));
-              }
-            });				
-          }
-        });
+      $(document).on('change', '#by_provider', function() {
+        // verifica se o switch está ativado
+        console.log($("#by_provider").is(':checked'))
+        if ($("#by_provider").is(':checked')) {
+          // se o switch está ativado, mostra o elemento
+          $("#provider").show(500);
+        } else {
+          // se o switch não está ativado, oculta o elemento
+          $("#provider").hide(500);
+        }
       });
-      
+      $(function(){
+        $("#provider").hide()
 
-      function consultCNPJ(cnpj){
-        $.ajax({
-          url : "{{route('consultar_cnpj')}}",
-          type : 'get',
-          data : {'cnpj': cnpj},
-          beforeSend : function(){
-            // chamar loading.
-          }
-        })
-        .done(function(data){
-          // chamar função de acerto.
-          if(typeof data['razao_social'] !== "undefined" && data['razao_social'] ){
-            $("#provider_corporate_name").val(data['razao_social']);
-            $("#provider_cep").val(data['estabelecimento']['cep']);
-            $("#provider_address_number").val(data['estabelecimento']['numero']);
-            $("#provider_address_street").val(data['estabelecimento']['logradouro']);
-            $("#provider_address_district").val(data['estabelecimento']['bairro']);
-            $("#provider_address_state").val(data['estabelecimento']['estado']['sigla']);
-            $("#provider_address_city").val(data['estabelecimento']['cidade']['nome']);
-            $("#provider_name").val(data['estabelecimento']['nome_fantasia']);
-            $("#provider_address_country").val('Brasil');
-            $("#provider_ie").val(data['estabelecimento']['inscricoes_estaduais'][0]['inscricao_estadual']);
-          }else{
-            errormsg(data['detalhes']);
-            $("#provider_cnpj").val('');
-            $("#provider_cnpj").focus();
-          }
-          
-        })
-        .fail(function(jqXHR, textStatus, msg){
-          // chamar função de erro
-          errormsg();
+        $("#id_client").select2({
+            placeholder: 'Escolha um Fornecedor',
+            ajax: {
+            url: '{{route("providers.getProviders")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function(obj) {
+                        return { id: obj.id, text: obj.name };
+                    })
+                };
+            },
+            cache: true
+            }
         });
-      }
-
-
-    //   function print(){
-    //     $.ajax({
-    //       url : "{{route('report.previsionDo')}}",
-    //       type : 'post',
-    //       data : $("#form-create-providers").serialize(),
-    //       beforeSend : function(){
-    //         // chamar loading.
-    //       }
-    //     })
-    //     .done(function(data){
-    //       // chamar função de acerto.
-    //       successmsg("Fornecedor cadastrado com sucesso!!!");
-    //       setTimeout(() => {
-    //         window.location.replace("/providers/"+data['id_provider']+"/contacts/create")
-    //       }, 1500);
-    //     })
-    //     .fail(function(jqXHR, textStatus, msg){
-    //       // chamar função de erro
-    //       errormsg();
-    //     });
-    //   }
+      })
 
     </script>
 @endpush

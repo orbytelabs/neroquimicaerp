@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
     <title>
-          Relatório de Vendas
+          Relatório de Compras
     </title>
     <style>
       body {
@@ -26,7 +26,7 @@
       table {
         border-collapse: collapse;
         width: 100%;
-        max-width: 1300px;
+        max-width: 1310px;
         margin-top: 20px;
         margin-bottom: 20px;
         border: 2px solid #0074b8;
@@ -76,7 +76,7 @@
       <tr>
         <th style="background-color: #0074b8;">Código</th>
         <th style="background-color: #0074b8;">NF</th>
-        <th style="background-color: #0074b8;">Cliente</th>
+        <th style="background-color: #0074b8;">Fornecedor</th>
         <th style="background-color: #0074b8;">CNPJ</th>
         <th style="background-color: #0074b8;">Data</th>
         <th style="background-color: #0074b8;">Valor</th>
@@ -84,29 +84,29 @@
         <th style="background-color: #0074b8;">Metodo de pagamento<th>
       </tr>
       @php $total = 0; @endphp
-      @foreach($sales as $v => $s)
-      @php $total = $total + $s['sale_invoice_total']; @endphp
+      @foreach($purcahases as $v => $s)
+      @php $total = $total + $s['purchase_invoice_product_total']; @endphp
       <tr>
         <td>{{$s['sale_code']}}</td>
-        <td><a href="{{$s['sale_invoice_pdf']}}">{{$s['sale_invoice_number']}}</a></td>
-        <td>{{$s['client_corporate_name']}}</td>
-        <td>{{$s['client_cnpj']}}</td>
-        <td>{{date('d/m/Y', strtotime($s['sale_invoice_auth_date']))}}</td>
-        <td>R$ {{number_format($s['sale_invoice_total'],2,',','.')}}</td>
-        <td>{{$s['sale_payment_terms']}}</td>
+        <td>{{$s['purchase_invoice_number']}}</td>
+        <td>{{$s['provider_corporate_name']}}</td>
+        <td>{{$s['provider_cnpj']}}</td>
+        <td>{{date('d/m/Y', strtotime($s['purchase_invoice_emission_date']))}}</td>
+        <td>R$ {{number_format($s['purchase_invoice_product_total'],2,',','.')}}</td>
+        <td>{{$s['purchase_budget_paymentterm']}}</td>
         <td>{{$s['pagamento']}}</td>
       </tr>
       @endforeach
-      <tr>
+      <!-- <tr> -->
         <td style="background-color: #f8f9fa; font-weight: bold;" colspan="7">Total</td>
         <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($total,2,',','.')}}</td>
-      </tr>
+      <!-- </tr> -->
         </table>
     <p><strong>Observações:</strong></p>
     <ul>
-      <li>O valor de "Entrada" se refere a todos os registros com valor positivo realizados em todas as contas bancárias durante o período especificado.</li>
-      <li>O valor de "Saída" se refere a todas as retirada dinheiro realizadas em todas as contas bancária durante o período especificado.</li>
-      <li>Caso não tenha havido movimentação em algum dia, a respectiva célula na tabela repetirá o total anterior.</li>
+      <li>Somente são exibidas as vendas com NF-e com status Autorizada, exceto quando selecionado para mostrar todas as notas.</li>
+      <li>O valor foi obtido através da formula: Total = ∑(Valor_unitário_produto * qauntidade_produto).</li>
+      <li>Ao clicar no numero da NF-e o DANFE serác baixado.</li>
     </ul>
     <p>Leia o qrcode abaixo para validar a autenticidade desse relatório</p>
     <p ><img src="https://api.invertexto.com/v1/qrcode?token=2288%7CztK12Qpbuc6zp7MnU408Sr16THtJ9KDN&text=http%3A%2F%2Ferp.neroquimica.com.br%2Freport%2Fvalidator%3Ftoken%3D{{$code['verify_token']}}&scale=4"> </p>
