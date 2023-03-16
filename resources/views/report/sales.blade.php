@@ -42,7 +42,7 @@
         color: #ffffff;
       }
       td:first-child {
-        text-align: left;
+        /* text-align: left; */
         font-weight: bold;
       }
       td:not(:first-child) {
@@ -96,8 +96,8 @@
       </tr>
       @endforeach
       <tr>
-        <td style="background-color: #f8f9fa; font-weight: bold;">Blá</td>
         <td style="background-color: #f8f9fa; font-weight: bold;" colspan="7">Totais</td>
+        <td style="background-color: #f8f9fa; font-weight: bold;">Blá</td>
       </tr>
         </table>
     <p><strong>Observações:</strong></p>
