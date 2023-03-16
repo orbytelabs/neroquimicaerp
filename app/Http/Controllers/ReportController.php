@@ -183,7 +183,7 @@ class ReportController extends Controller
                         ->where('purchase_invoice_emission_date', '<=', $input['final']);
                         
         if($input['id_provider']){
-            $purchases->where('id_provider', $input['id_provider']);
+            $purchases->where('sys_purchase_invoice.id_provider', $input['id_provider']);
         }
                         
         // $sales2 = Sales::selectRaw('sys_sales.*,si.*,c.*')
