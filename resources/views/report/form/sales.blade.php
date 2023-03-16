@@ -50,15 +50,6 @@
                           <label class="form-check-label text-info" for="by_client">Filtrar Cliente</label>
                       </div>
                       <br />
-
-                    </div>
-                    <div class="col-md-12">
-                      <div class="form-check form-switch">
-                          <input class="form-check-input" type="checkbox" role="switch" id="canceladas">
-                          <label class="form-check-label text-info" for="canceladas">Mostrar notas Canceladas?</label>
-                      </div>
-                      <br />
-
                     </div>
                     <div class="col-md-4 mb-3 form-group" id="cliente">
                       <label>Cliente</label>
@@ -66,6 +57,14 @@
 
                       </select>
                     </div>
+                    <div class="col-md-12">
+                      <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" role="switch" id="canceladas">
+                          <label class="form-check-label text-info" for="canceladas">Mostrar notas Canceladas?</label>
+                      </div>
+                      <br />
+                    </div>
+                    
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
                       Imprimir
@@ -131,8 +130,8 @@
           $("#cliente").hide(500);
         }
       });
-      $("#id_client").hide()
       $(function(){
+        $("#cliente").hide()
 
         $("#id_client").select2({
             placeholder: 'Escolha um cliente',
