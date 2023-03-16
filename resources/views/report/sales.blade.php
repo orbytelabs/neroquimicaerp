@@ -83,7 +83,9 @@
         <th style="background-color: #0074b8;">Condição de pagamento</th>
         <th style="background-color: #0074b8;">Metodo de pagamento<th>
       </tr>
+      @php $total = 0; @endphp
       @foreach($sales as $v => $s)
+      @php $total = $total + $s['sale_invoice_total']; @endphp
       <tr>
         <td>{{$s['sale_code']}}</td>
         <td><a href="{{$s['sale_invoice_pdf']}}">{{$s['sale_invoice_number']}}</a></td>
@@ -96,8 +98,8 @@
       </tr>
       @endforeach
       <tr>
-        <td style="background-color: #f8f9fa; font-weight: bold;" colspan="7">Totais</td>
-        <td style="background-color: #f8f9fa; font-weight: bold;">Blá</td>
+        <td style="background-color: #f8f9fa; font-weight: bold;" colspan="7">Total</td>
+        <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($total,2,',','.')}}</td>
       </tr>
         </table>
     <p><strong>Observações:</strong></p>
