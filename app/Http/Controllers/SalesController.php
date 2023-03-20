@@ -358,7 +358,7 @@ class SalesController extends Controller
               'Content-Type' => 'application/json',
             ],
         ]);
-        $data = json_decode( (string) $response2->getBody(), true );
+        $data = json_decode( (string) $response->getBody(), true );
 
 
         while($data['status'] != "Cancelada " && $data['status'] != "CancelamentoNegado "){
