@@ -191,7 +191,7 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/getProductsService",                                           ["as" => "products.getProductsService",    "uses" => "ProductsController@getProductsService"]);
         Route::get("/getFeedstock",                                                 ["as" => "products.getFeedstock",    "uses" => "ProductsController@getFeedstock"]);
         Route::get("/getProductsToSelling",                                         ["as" => "products.getProductsToSelling",    "uses" => "ProductsController@getProductsToSelling"]);
-        Route::get("/{product_id}/getStateTax/{state}",                             ["as" => "products.getStateTax",    "uses" => "ProductsController@getStateTax", 'middleware'    =>  ['hasPermission']]);
+        Route::get("/{product_id}/getStateTax/{state}",                             ["as" => "products.getStateTax",    "uses" => "ProductsController@getStateTax"]);
         Route::get("/getProductPurchaseRequest/{id_request}/{id_product}",          ["as" => "products.getProductPurchaseRequest",    "uses" => "ProductsController@getProductPurchaseRequest"]);
     });
 
