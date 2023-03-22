@@ -70,7 +70,7 @@ class CronController extends Controller
                         'sale_invoice_access_key' => $data['chaveAcesso'],
                         'sale_invoice_auth_date' => $data['dataAutorizacao'],
                         'sale_invoice_protocol' => $data['protocolo']['numero'],
-                        'sale_invoice_cst_icms' => $data['itens'][0]['impostos']['icms']['origem'] . $NFe['itens'][0]['impostos']['icms']['situacaoTributaria'],
+                        'sale_invoice_cst_icms' => $data['itens'][0]['impostos']['icms']['origem'] . $data['itens'][0]['impostos']['icms']['situacaoTributaria'],
                         'id_sale' => $value['id_sale']
                     ]);
             
