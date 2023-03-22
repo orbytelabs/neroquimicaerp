@@ -295,8 +295,8 @@
                                     <div class="col-md-3">
                                         <label>Frete por Conta</label>
                                         <select class="form-control select2" required name="purchase_invoice_type_shipping" id="purchase_invoice_type_shipping" data-validation-required-message="Esse campo é obrigatório">
-                                            <option value="0" {{$nfe["purchase_invoice_type_shipping"] == 0)? "selected" : ''}}>0-Rem (CIF)</option>
-                                            <option value="1" {{$nfe["purchase_invoice_type_shipping"] == 1)? "selected" : ''}}>1-Dest (FOP)</option>
+                                            <option value="0" {{($nfe["purchase_invoice_type_shipping"] == 0)? "selected" : ''}}>0-Rem (CIF)</option>
+                                            <option value="1" {{($nfe["purchase_invoice_type_shipping"] == 1)? "selected" : ''}}>1-Dest (FOP)</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3">
