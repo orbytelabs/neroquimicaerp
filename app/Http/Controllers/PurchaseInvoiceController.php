@@ -12,6 +12,7 @@ use App\Models\PurchaseOrder;
 use App\Models\PurchaseRequest;
 use App\Models\ProductBatches;
 use App\Models\CteInvoice;
+use App\Models\Providers;
 use Auth;
 use DB;
 
