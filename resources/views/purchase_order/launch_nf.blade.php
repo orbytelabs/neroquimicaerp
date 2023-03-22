@@ -984,7 +984,7 @@
 
         function erroNF(){
             $.ajax({
-                url : "{{route('purchase_invoice.generateNF', $PurchaseOrder->id_purchase_order)}}",
+                url : "{{route('purchase_invoice.cancelOrder', $PurchaseOrder->id_purchase_order)}}",
                 type : 'post',
                 data : $("#form-generate_nf").serialize(),
                 beforeSend : function(){
@@ -996,10 +996,6 @@
                 successmsg("NF lançada com sucesso!!!");
 
                 setTimeout(() => {
-                    window.open('{{route("purchase_order.barcode", $PurchaseOrder->id_purchase_order)}}', '_blank');
-                }, 500);
-                
-                setTimeout(() => {
                     
                     window.location.replace("{{route('purchase_order.index')}}")
                 }, 1500);
@@ -1007,7 +1003,6 @@
             .fail(function(jqXHR, textStatus, msg){
                 // chamar função de erro
                 errormsg();
-                erroNF();
                 
             });
         }
