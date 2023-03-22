@@ -25,7 +25,7 @@ class PurchaseInvoiceController extends Controller
     {
         $input = $request->all();
         // Verifica se o arquivo foi enviado
-        if ($request->hasFile('arquivo')) {
+        if ($request->hasFile('xml')) {
 
             // Nome temporário do arquivo
             $nome_temporario = $request->file('arquivo')->getPathName();
