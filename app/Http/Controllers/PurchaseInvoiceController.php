@@ -33,11 +33,31 @@ class PurchaseInvoiceController extends Controller
             // Carrega o arquivo XML usando a biblioteca SimpleXML
             $xml = simplexml_load_file($nome_temporario);
         
-            // Exibe algumas informações da NF-e
-            echo "Número da NF-e: " . $xml->NFe->infNFe->attributes()->Id . "<br>";
-            echo "Data de emissão: " . $xml->NFe->infNFe->ide->dhEmi . "<br>";
-            echo "Valor total da NF-e: " . $xml->NFe->infNFe->total->ICMSTot->vNF . "<br>";
-        
+             // Extrai os dados relevantes do XML
+            $nfe['purchase_invoice_number'] = (int) $xml->NFe->infNFe->ide->nNF;
+            $nfe['purchase_invoice_serie'] = (int) $xml->NFe->infNFe->ide->serie;
+            $nfe['purchase_invoice_access_key'] = (int) str_replace(' ','',$xml->NFe->infNFe->attributes()->Id);
+            $nfe['purchase_invoice_auth_protocol'] = (string) $xml->protNFe->infProt->nProt;
+            $nfe['purchase_invoice_nature'] = 'COMPRA'
+            $nfe['purchase_invoice_emission_date'] = (string) $xml->NFe->infNFe->ide->dhEmi;
+            $nfe['purchase_invoice_bc_icms'] = (float) $xml->NFe->infNFe->total->ICMSTot->vBC;
+            $nfe['purchase_invoice_val_icms'] =  (float) $xml->NFe->infNFe->total->ICMSTot->vICMS;
+            // $nfe['purchase_invoice_bc_icms_st'] = 
+            // $nfe['purchase_invoice_val_icms_st'] = 
+            // $nfe['purchase_invoice_total_products'] = 
+            // $nfe['purchase_invoice_type_shipping'] = 
+            // $nfe['purchase_invoice_shipping_price'] = 
+            // $nfe['purchase_invoice_security_price'] = 
+            // $nfe['purchase_invoice_discount'] = 
+            // $nfe['purchase_invoice_val_ipi'] = 
+            // $nfe['purchase_invoice_expenses'] = 
+            // $nfe['purchase_invoice_security_price'] = 
+            // $nfe['purchase_invoice_volume'] = 
+            // $nfe['purchase_invoice_species'] = 
+            // $nfe['purchase_invoice_gross_weight'] = 
+            // $nfe['purchase_invoice_liquid_weight'] = 
+            $nfe['purchase_invoice_total'] = (float) $xml->NFe->infNFe->total->ICMSTot->vNF;
+            dd($nfe);
             // Loop através dos itens da NF-e
             foreach ($xml->NFe->infNFe->det as $item)
             {
