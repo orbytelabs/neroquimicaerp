@@ -985,7 +985,7 @@
         function erroNF(){
             $.ajax({
                 url : "{{route('purchase_invoice.cancelOrder', $PurchaseOrder->id_purchase_order)}}",
-                type : 'post',
+                type : 'delete',
                 data : $("#form-generate_nf").serialize(),
                 beforeSend : function(){
                     // chamar loading.
