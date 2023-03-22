@@ -28,7 +28,7 @@ class PurchaseInvoiceController extends Controller
         if ($request->hasFile('xml')) {
 
             // Nome temporário do arquivo
-            $nome_temporario = $request->file('arquivo')->getPathName();
+            $nome_temporario = $request->file('xml')->getPathName();
         
             // Carrega o arquivo XML usando a biblioteca SimpleXML
             $xml = simplexml_load_file($nome_temporario);
