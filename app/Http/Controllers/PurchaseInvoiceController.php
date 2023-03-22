@@ -72,7 +72,7 @@ class PurchaseInvoiceController extends Controller
                                         ->selectRaw('sum(budget_product_price * budget_product_qty) * (1 - (purchase_order_discount / 100)) as budget_product_total')
                                         ->leftJoin('sys_purchase_budgets as spb', 'sys_purchase_orders.id_purchase_budget', '=', 'spb.id_purchase_budget')
                                         ->leftJoin('sys_purchase_budget_products', 'spb.id_purchase_budget', '=', 'sys_purchase_budget_products.id_purchase_budget')
-                                        ->where('id_purchase_order', $id)
+                                        ->where('id_purchase_order', $input['id'])
                                         ->groupBy('spb.id_purchase_budget', 'id_purchase_order')
                                         ->first(); // pegar os dados da order
         $PurchaseBudget = PurchaseBudgets::find($PurchaseOrder->id_purchase_budget); // apenas para pegar o fornecedor e transporadora
@@ -84,7 +84,7 @@ class PurchaseInvoiceController extends Controller
         $order_payments = PurchaseOrderPayments::selectRaw('id_purchase_order_payment as id, purchase_order_payment_number as number')
                                                 ->selectRaw('purchase_order_payment_value as value, purchase_order_payment_type as type, purchase_order_payment_user_name as user')
                                                 ->selectRaw('DATE_FORMAT(purchase_order_payment_date, "%d/%m/%Y") as date')
-                                                ->where('id_purchase_order', $id)->get()->toArray(); // pagamentos
+                                                ->where('id_purchase_order', $input['id'])->get()->toArray(); // pagamentos
 
         $products = PurchaseBudgetProducts::selectRaw('sys_products.*')
                                             ->selectRaw('budget_product_price as price, budget_product_qty as quantity, (budget_product_price * budget_product_qty) as total_price')
