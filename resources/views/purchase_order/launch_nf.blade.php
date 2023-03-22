@@ -309,21 +309,21 @@
                                     </div>
                                     <div class="col-md-3">
                                         <label>Volumes</label>
-                                        <input type="number" step="0" required class="form-control" name="purchase_invoice_volume" id="purchase_invoice_volume" data-validation-required-message="Esse campo é obrigatório">
+                                        <input type="number" step="0" required class="form-control" value="{{isset($nfe['purchase_invoice_volume'])? $nfe['purchase_invoice_volume'] : '' }}" name="purchase_invoice_volume" id="purchase_invoice_volume" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-md-3">
                                         <label>Especie</label>
-                                        <input type="text" class="form-control" name="purchase_invoice_species" id="purchase_invoice_species">
+                                        <input type="text" class="form-control" value="{{isset($nfe['purchase_invoice_species'])? $nfe['purchase_invoice_species'] : '' }}" name="purchase_invoice_species" id="purchase_invoice_species">
                                     </div>
                                     <div class="col-md-3">
                                         <label>Peso Bruto(KG)</label>
-                                        <input type="number" required step="0.01" class="form-control" name="purchase_invoice_gross_weight" id="purchase_invoice_gross_weight" data-validation-required-message="Esse campo é obrigatório">
+                                        <input type="number" required step="0.01" class="form-control" value="{{isset($nfe['purchase_invoice_gross_weight'])? $nfe['purchase_invoice_gross_weight'] : '' }}" name="purchase_invoice_gross_weight" id="purchase_invoice_gross_weight" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     <div class="col-md-3">
                                         <label>Peso Líquido(KG)</label>
-                                        <input type="number" required step="0.01" class="form-control" name="purchase_invoice_liquid_weight" id="purchase_invoice_liquid_weight" data-validation-required-message="Esse campo é obrigatório">
+                                        <input type="number" required step="0.01" class="form-control" value="{{isset($nfe['purchase_invoice_liquid_weight'])? $nfe['purchase_invoice_liquid_weight'] : '' }}" name="purchase_invoice_liquid_weight" id="purchase_invoice_liquid_weight" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
 
                                     <div class="col-md-3">
