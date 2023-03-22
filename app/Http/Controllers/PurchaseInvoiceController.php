@@ -41,7 +41,7 @@ class PurchaseInvoiceController extends Controller
             $nfe['purchase_invoice_nature'] = 'COMPRA';
             $nfe['purchase_invoice_emission_date'] = (string) $xml->NFe->infNFe->ide->dhEmi;
             $nfe['purchase_invoice_bc_icms'] = (float) $xml->NFe->infNFe->total->ICMSTot->vBC;
-            $nfe['purchase_invoice_val_icms'] =  (float) $xml->NFe->infNFe->total->ICMSTot->vICMS;
+            // $nfe['purchase_invoice_val_icms'] =  (float) $xml->NFe->infNFe->total->ICMSTot->vICMS;
             $nfe['purchase_invoice_bc_icms_st'] = (string) $xml->total->ICMSTot->vBCST;
             $nfe['purchase_invoice_val_icms_st'] = (string) $xml->total->ICMSTot->vST;
             $nfe['purchase_invoice_total_products'] = (string) $xml->total->ICMSTot->vProd;
