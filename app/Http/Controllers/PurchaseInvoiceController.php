@@ -42,20 +42,19 @@ class PurchaseInvoiceController extends Controller
             $nfe['purchase_invoice_emission_date'] = (string) $xml->NFe->infNFe->ide->dhEmi;
             $nfe['purchase_invoice_bc_icms'] = (float) $xml->NFe->infNFe->total->ICMSTot->vBC;
             $nfe['purchase_invoice_val_icms'] =  (float) $xml->NFe->infNFe->total->ICMSTot->vICMS;
-            // $nfe['purchase_invoice_bc_icms_st'] = 
-            // $nfe['purchase_invoice_val_icms_st'] = 
-            // $nfe['purchase_invoice_total_products'] = 
-            // $nfe['purchase_invoice_type_shipping'] = 
-            // $nfe['purchase_invoice_shipping_price'] = 
-            // $nfe['purchase_invoice_security_price'] = 
-            // $nfe['purchase_invoice_discount'] = 
-            // $nfe['purchase_invoice_val_ipi'] = 
-            // $nfe['purchase_invoice_expenses'] = 
-            // $nfe['purchase_invoice_security_price'] = 
-            // $nfe['purchase_invoice_volume'] = 
-            // $nfe['purchase_invoice_species'] = 
-            // $nfe['purchase_invoice_gross_weight'] = 
-            // $nfe['purchase_invoice_liquid_weight'] = 
+            $nfe['purchase_invoice_bc_icms_st'] = (string) $xml->total->ICMSTot->vBCST;
+            $nfe['purchase_invoice_val_icms_st'] = (string) $xml->total->ICMSTot->vST;
+            $nfe['purchase_invoice_total_products'] = (string) $xml->total->ICMSTot->vProd;
+            $nfe['purchase_invoice_type_shipping'] = (string) $xml->transp->modFrete;
+            $nfe['purchase_invoice_shipping_price'] = (string) $xml->transp->vFrete;
+            $nfe['purchase_invoice_security_price'] = (string) $xml->transp->vSeg;
+            $nfe['purchase_invoice_discount'] = (string) $xml->total->ICMSTot->vDesc;
+            $nfe['purchase_invoice_val_ipi'] = (string) $xml->total->ICMSTot->vIPI;
+            $nfe['purchase_invoice_expenses'] = (string) $xml->total->ICMSTot->vOutro;
+            $nfe['purchase_invoice_volume'] = (string) $xml->transp->vol->qVol;
+            $nfe['purchase_invoice_species'] = (string) $xml->transp->vol->esp;
+            $nfe['purchase_invoice_gross_weight'] = (string) $xml->transp->vol->pesoB;
+            $nfe['purchase_invoice_liquid_weight'] = (string) $xml->transp->vol->pesoL;
             $nfe['purchase_invoice_total'] = (float) $xml->NFe->infNFe->total->ICMSTot->vNF;
             dd($nfe);
             // Loop através dos itens da NF-e
