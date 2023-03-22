@@ -48,8 +48,8 @@ class CronController extends Controller
                     // 'body' => json_encode($NFe)
                 ]);
                 $data = json_decode( (string) $response2->getBody(), true );
-                if($data['status'] == 'Autorizada' && $value['id_sale']){
                     dd($data);
+                if($data['status'] == 'Autorizada' && $value['id_sale']){
                     $invoice = SaleInvoice::create([
                         'sale_invoice_code' => $data['id'],
                         'sale_invoice_description' => $data['informacoesAdicionais'],
