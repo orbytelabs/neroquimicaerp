@@ -215,6 +215,46 @@ class PurchaseInvoiceController extends Controller
         $purchase = PurchaseRequest::find($order->id_purchase_request);
         $payments = PurchaseOrderPayments::where('id_purchase_order', $id)->get();
 
+        //financeiro
+        $Cashbooks = Cashbooks::where('id_purchase_order', $id)->get();
+        if($Cashbooks){
+            foreach ($Cashbooks as $key => $value) {
+
+                //registros
+                $register = CashbookRegisters::where('id_cashbook', $value->id_cashbook)->get();
+                foreach ($register as $key => $value) {
+                    # code...
+                    CashbookRegisters::find($value['id_cashbook_register'])->forceDelete();
+                }
+
+                //boletos
+                $billets = Billets::where('id_cashbook', $value->id_cashbook)->get();
+                foreach ($billets as $key => $value) {
+                    # code...
+                    Billets::find($value['id_billet'])->forceDelete();
+                }
+
+                //checks
+                $checks = Checks::where('id_cashbook', $value->id_cashbook)->get();
+                foreach ($checks as $key => $value) {
+                    # code...
+                    Checks::find($value['id_check'])->forceDelete();
+                }
+
+                Cashbooks::find($value['id_cashbook'])->forceDelete();
+                
+            }
+        }
+
+        //pagamentos
+        $payments = PurchaseOrderPayments::where('id_purchase_order', $id)->get();
+        if($payments){
+            foreach ($payments as $key => $value) {
+                # code...
+                PurchaseOrderPayments::find($value['id_purchase_order_payment'])->forceDelete();
+            }
+        }
+
         //Estoque
         $batch = ProductBatches::where('id_purchase_order', $id)->get();
         if($batch){
