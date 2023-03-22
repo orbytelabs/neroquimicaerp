@@ -220,7 +220,7 @@
                                   +'<i class="mdi mdi-receipt"></i>'
                                 +'</a>';
                         html +=
-                        '<a href="javascript::void();" onclick="openModalXML('+data['id_purchase_order']+')" class="text-info delete">'
+                        '<a href="javascript::void();" onclick="openModalXML('+data['id_purchase_order']+')" class="text-primary delete">'
                           +'<i class="far fa-file-code"></i>'
                         +'</a>';
                       }
