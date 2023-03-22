@@ -103,7 +103,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
                     data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="cancelOrder()" class="btn btn-danger font-medium">SIM</button>
+                <button type="submit" class="btn btn-danger font-medium">Entrada NF</button>
             </div>
         </div>
         <!-- /.modal-content -->
