@@ -15,8 +15,13 @@ use App\Models\PurchaseOrder;
 use App\Models\PurchaseRequest;
 use App\Models\ProductBatches;
 use App\Models\CteInvoice;
+use App\Models\Cashbooks;
+use App\Models\CashbookRegisters;
+use App\Models\Billets;
+use App\Models\Checks;
 use Auth;
 use DB;
+
 
 class PurchaseInvoiceController extends Controller
 {
