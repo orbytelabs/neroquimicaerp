@@ -92,10 +92,13 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <label>Anexar XML<span class="text-danger">*</span></label>
-              <div class="col-md-12">
-                <input id="inputimg" type="file" name="user_img" class="form-control"/>
-              </div>
+              <form method="post" enctype="multipart/form-data" action>
+                <label>Anexar XML<span class="text-danger">*</span></label>
+                <div class="col-md-12">
+                  <input id="xml" type="file" name="xml" class="form-control"/>
+                  <input id="id_xml" type="hidden" name="id" class="form-control"/>
+                </div>
+              <form method="post" enctype="multipart/form-data">
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn text-secondary btn-light-secondary"
@@ -253,8 +256,8 @@
       function openModalXML(id){
         $id = id;
         $("#modal-xml-purchase_order").modal('show');
+        $('#id_xml').val(id);
       }
-
       function cancelOrder(){
         $.ajax({
           url : "/purchase_order/"+$id+"/cancelOrder",
