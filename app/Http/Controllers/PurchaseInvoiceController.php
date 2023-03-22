@@ -21,6 +21,34 @@ class PurchaseInvoiceController extends Controller
     {
         $this->middleware('auth');
     }
+    public function xml(Request $request)
+    {
+        $input = $request->all();
+        // Verifica se o arquivo foi enviado
+        if ($request->hasFile('arquivo')) {
+
+            // Nome temporário do arquivo
+            $nome_temporario = $request->file('arquivo')->getPathName();
+        
+            // Carrega o arquivo XML usando a biblioteca SimpleXML
+            $xml = simplexml_load_file($nome_temporario);
+        
+            // Exibe algumas informações da NF-e
+            echo "Número da NF-e: " . $xml->NFe->infNFe->attributes()->Id . "<br>";
+            echo "Data de emissão: " . $xml->NFe->infNFe->ide->dhEmi . "<br>";
+            echo "Valor total da NF-e: " . $xml->NFe->infNFe->total->ICMSTot->vNF . "<br>";
+        
+            // Loop através dos itens da NF-e
+            foreach ($xml->NFe->infNFe->det as $item) {
+            echo "Descrição do item: " . $item->prod->xProd . "<br>";
+            echo "Quantidade: " . $item->prod->qCom . "<br>";
+            echo "Valor unitário: " . $item->prod->vUnCom . "<br>";
+            }
+        }
+    }
+  
+
+    }
     
     public function generateNF(Request $request, $id){
         $input = $request->all();

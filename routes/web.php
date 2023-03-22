@@ -351,6 +351,7 @@ Route::group(["middleware" => "auth"], function () {
 
     // nota fiscal
     Route::group(["prefix" => "purchase_invoice"], function () {
+        Route::post("/{id_order}/xml",                                                  ["as" => "purchase_invoice.xml",   "uses" => "PurchaseInvoiceController@xml"]);
         Route::post("/{id_order}/generateNF",                                           ["as" => "purchase_invoice.generateNF",   "uses" => "PurchaseInvoiceController@generateNF", 'middleware'   =>  ['hasPermission']]);
     });
 

@@ -92,7 +92,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <form method="post" enctype="multipart/form-data" action>
+              <form method="post" enctype="multipart/form-data" action="{{route('purchase_invoice.xml')}}">
                 <label>Anexar XML<span class="text-danger">*</span></label>
                 <div class="col-md-12">
                   <input id="xml" type="file" name="xml" class="form-control"/>
