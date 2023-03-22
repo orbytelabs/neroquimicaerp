@@ -170,36 +170,36 @@
                                 <div class="row mb-3">
                                     <div class="col-md-3">
                                         <label>Nª NF</label>
-                                        <input type="text" required value="" name="purchase_invoice_number" class="form-control" data-validation-required-message="Esse campo é obrigatório">
+                                        <input type="text" required value="{{isset($nfe['purchase_invoice_number'])? $nfe['purchase_invoice_number'] : '' }}" name="purchase_invoice_number" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     
                                     <div class="col-md-1">
                                         <label>Serie</label>
-                                        <input type="text" required value="" name="purchase_invoice_serie" class="form-control" data-validation-required-message="Esse campo é obrigatório">
+                                        <input type="text" required value="{{isset($nfe['purchase_invoice_serie'])? $nfe['purchase_invoice_serie'] : '' }}" name="purchase_invoice_serie" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
 
                                     <div class="col-md-8">
                                         <label>Chave de Acesso</label>
-                                        <input type="text" required value="" name="purchase_invoice_access_key" class="form-control" data-validation-required-message="Esse campo é obrigatório">
+                                        <input type="text" required value="{{isset($nfe['purchase_invoice_access_key'])? $nfe['purchase_invoice_access_key'] : '' }}" name="purchase_invoice_access_key" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-9">
                                         <label>Protocolo de Autorização de uso</label>
-                                        <input type="text" required value="" name="purchase_invoice_auth_protocol" class="form-control" data-validation-required-message="Esse campo é obrigatório">
+                                        <input type="text" required value="{{isset($nfe['purchase_invoice_auth_protocol'])? $nfe['purchase_invoice_auth_protocol'] : '' }}" name="purchase_invoice_auth_protocol" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                     
                                     <div class="col-md-3">
                                         <label>Natureza da Operação</label>
-                                        <input type="text" required value="" name="purchase_invoice_nature" class="form-control" data-validation-required-message="Esse campo é obrigatório">
+                                        <input type="text" required value="{{isset($nfe['purchase_invoice_nature'])? $nfe['purchase_invoice_nature'] : '' }}" name="purchase_invoice_nature" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
                                 </div>
 
                                 <div class="row mb-3">
                                     <div class="col-md-3">
                                         <label>Data da Emissão</label>
-                                        <input type="date" required value="" name="purchase_invoice_emission_date" class="form-control" data-validation-required-message="Esse campo é obrigatório">
+                                        <input type="date" required value="{{isset($nfe['purchase_invoice_emission_date'])? $nfe['purchase_invoice_emission_date'] : '' }}" name="purchase_invoice_emission_date" class="form-control" data-validation-required-message="Esse campo é obrigatório">
                                     </div>
 
                                     <div class="col-md-3">
