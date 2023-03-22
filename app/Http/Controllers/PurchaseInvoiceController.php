@@ -32,7 +32,6 @@ class PurchaseInvoiceController extends Controller
         
             // Carrega o arquivo XML usando a biblioteca SimpleXML
             $xml = simplexml_load_file($nome_temporario);
-            dd($xml);
              // Extrai os dados relevantes do XML
             $nfe['purchase_invoice_number'] = (int) $xml->NFe->infNFe->ide->nNF;
             $nfe['purchase_invoice_serie'] = (int) $xml->NFe->infNFe->ide->serie;
