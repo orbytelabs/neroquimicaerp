@@ -285,7 +285,7 @@ class PurchaseInvoiceController extends Controller
             }
         }
 
-        $purchase->purchase_request_status = 4;
+        $purchase->purchase_request_status = 5;
         $purchase->save();
     }
 }

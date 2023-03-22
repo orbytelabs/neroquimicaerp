@@ -272,82 +272,82 @@ class PurchaseOrderController extends Controller
         return view('purchase_order.barcode', compact('barcode'));
     }
 
-    // public function cancelOrder($id){
-    //     $order = PurchaseOrder::find($id);
-    //     $purchase = PurchaseRequest::find($order->id_purchase_request);
+    public function cancelOrder($id){
+        $order = PurchaseOrder::find($id);
+        $purchase = PurchaseRequest::find($order->id_purchase_request);
        
 
         
-    //     //financeiro
-    //     $Cashbooks = Cashbooks::where('id_purchase_order', $id)->get();
-    //     if($Cashbooks){
-    //         foreach ($Cashbooks as $key => $value) {
+        //financeiro
+        $Cashbooks = Cashbooks::where('id_purchase_order', $id)->get();
+        if($Cashbooks){
+            foreach ($Cashbooks as $key => $value) {
 
-    //             //registros
-    //             $register = CashbookRegisters::where('id_cashbook', $value->id_cashbook)->get();
-    //             foreach ($register as $key => $value) {
-    //                 # code...
-    //                 CashbookRegisters::find($value['id_cashbook_register'])->forceDelete();
-    //             }
+                //registros
+                $register = CashbookRegisters::where('id_cashbook', $value->id_cashbook)->get();
+                foreach ($register as $key => $value) {
+                    # code...
+                    CashbookRegisters::find($value['id_cashbook_register'])->forceDelete();
+                }
 
-    //             //boletos
-    //             $billets = Billets::where('id_cashbook', $value->id_cashbook)->get();
-    //             foreach ($billets as $key => $value) {
-    //                 # code...
-    //                 Billets::find($value['id_billet'])->forceDelete();
-    //             }
+                //boletos
+                $billets = Billets::where('id_cashbook', $value->id_cashbook)->get();
+                foreach ($billets as $key => $value) {
+                    # code...
+                    Billets::find($value['id_billet'])->forceDelete();
+                }
 
-    //             //checks
-    //             $checks = Checks::where('id_cashbook', $value->id_cashbook)->get();
-    //             foreach ($checks as $key => $value) {
-    //                 # code...
-    //                 Checks::find($value['id_check'])->forceDelete();
-    //             }
+                //checks
+                $checks = Checks::where('id_cashbook', $value->id_cashbook)->get();
+                foreach ($checks as $key => $value) {
+                    # code...
+                    Checks::find($value['id_check'])->forceDelete();
+                }
 
-    //             Cashbooks::find($value['id_cashbook'])->forceDelete();
+                Cashbooks::find($value['id_cashbook'])->forceDelete();
                 
-    //         }
-    //     }
+            }
+        }
 
-    //     //pagamentos
-    //     $payments = PurchaseOrderPayments::where('id_purchase_order', $id)->get();
-    //     if($payments){
-    //         foreach ($payments as $key => $value) {
-    //             # code...
-    //             PurchaseOrderPayments::find($value['id_purchase_order_payment'])->forceDelete();
-    //         }
-    //     }
+        //pagamentos
+        $payments = PurchaseOrderPayments::where('id_purchase_order', $id)->get();
+        if($payments){
+            foreach ($payments as $key => $value) {
+                # code...
+                PurchaseOrderPayments::find($value['id_purchase_order_payment'])->forceDelete();
+            }
+        }
 
-    //     //Estoque
-    //     $batch = ProductBatches::where('id_purchase_order', $id)->get();
-    //     if($batch){
-    //         foreach ($batch as $key => $value) {
-    //             # code...
-    //             ProductBatches::find($value['id_product_batch'])->forceDelete();
-    //         }
-    //     }
+        //Estoque
+        $batch = ProductBatches::where('id_purchase_order', $id)->get();
+        if($batch){
+            foreach ($batch as $key => $value) {
+                # code...
+                ProductBatches::find($value['id_product_batch'])->forceDelete();
+            }
+        }
 
-    //     //NOTA
-    //     $invoice = PurchaseInvoice::where('id_purchase_order', $id)->get();
-    //     if($invoice){
-    //         foreach ($invoice as $key => $value) {
-    //             # code...
-    //             $product = PurchaseInvoiceProducts::where('id_purchase_invoice', $value->id_purchase_invoice)->get();
-    //             foreach ($product as $key => $value) {
-    //                 # code...
-    //                 PurchaseInvoiceProducts::find($value['id_purchase_invoice'])->forceDelete();
-    //             }
+        //NOTA
+        $invoice = PurchaseInvoice::where('id_purchase_order', $id)->get();
+        if($invoice){
+            foreach ($invoice as $key => $value) {
+                # code...
+                $product = PurchaseInvoiceProducts::where('id_purchase_invoice', $value->id_purchase_invoice)->get();
+                foreach ($product as $key => $value) {
+                    # code...
+                    PurchaseInvoiceProducts::find($value['id_purchase_invoice'])->forceDelete();
+                }
 
-    //             invoice::find($value['id_purchase_invoice'])->forceDelete();
+                invoice::find($value['id_purchase_invoice'])->forceDelete();
                 
-    //         }
-    //     }
+            }
+        }
 
-    //     $order->forceDelete();
+        $order->forceDelete();
 
-    //     $purchase->purchase_request_status = 7;
-    //     $purchase->save();
-    // }
+        $purchase->purchase_request_status = 7;
+        $purchase->save();
+    }
  
     ////Define Function
     function generateBarcode($text) { // Part 1, make list of widths
