@@ -47,7 +47,7 @@ class PurchaseInvoiceController extends Controller
             $nfe['purchase_invoice_access_key'] = (string) str_replace(' ','',$xml->protNFe->infProt->chNFe);
             $nfe['purchase_invoice_auth_protocol'] = (string) $xml->protNFe->infProt->nProt;
             $nfe['purchase_invoice_nature'] = 'COMPRA';
-            $nfe['purchase_invoice_emission_date'] = (string) $xml->NFe->infNFe->ide->dhEmi;
+            $nfe['purchase_invoice_emission_date'] = date('Y-m-d', strtotime($xml->NFe->infNFe->ide->dhEmi));
             $nfe['purchase_invoice_bc_icms'] = (float) $xml->NFe->infNFe->total->ICMSTot->vBC;
             $nfe['purchase_invoice_val_icms'] =  (float) $xml->NFe->infNFe->total->ICMSTot->vICMS;
             $nfe['purchase_invoice_bc_icms_st'] = (isset($xml->NFe->infNFe->total->ICMSTot->vBCST))? (string) $xml->NFe->infNFe->total->ICMSTot->vBCST : 0;
