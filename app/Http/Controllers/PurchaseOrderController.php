@@ -282,8 +282,8 @@ class PurchaseOrderController extends Controller
             foreach ($Cashbooks as $key => $value) {
                 # code...
                 $register = CashbookRegisters::where('id_cashbook', $value->id_cashbook)->get();
-                $register->forcedelete();
-                $value->forcedelete();
+                $register->forceDelete();
+                $value->forceDelete();
             }
         }
 
@@ -292,11 +292,11 @@ class PurchaseOrderController extends Controller
         if($batch){
             foreach ($batch as $key => $value) {
                 # code...
-                $value->forcedelete();
+                $value->forceDelete();
             }
         }
 
-        $order->forcedelete();
+        $order->forceDelete();
 
         $purchase->purchase_request_status = 7;
         $purchase->save();
