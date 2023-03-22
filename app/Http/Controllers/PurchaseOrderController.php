@@ -17,6 +17,7 @@ use App\Models\PurchaseInvoice;
 use App\Models\PurchaseInvoiceProducts;
 use App\Models\PurchaseOrderPayments;
 use App\Models\Cashbooks;
+use App\Models\CashbookRegisters;
 use App\Models\Billets;
 use App\Models\Checks;
 use Auth;
