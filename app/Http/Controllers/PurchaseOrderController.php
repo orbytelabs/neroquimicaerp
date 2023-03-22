@@ -283,6 +283,7 @@ class PurchaseOrderController extends Controller
                 $register = CashbookRegisters::where('id_cashbook', $value->id_cashbook)->get();
                 $register->forcedelete();
                 $value->forcedelete();
+                dd($value);
             }
         }
 
