@@ -18,6 +18,7 @@ use App\Models\PurchaseInvoiceProducts;
 use App\Models\PurchaseOrderPayments;
 use App\Models\Cashbooks;
 use App\Models\CashbookRegisters;
+use App\Models\PurchaseInvoiceController;
 use App\Models\Billets;
 use App\Models\Checks;
 use Auth;
@@ -335,7 +336,7 @@ class PurchaseOrderController extends Controller
                 $product = PurchaseInvoiceProducts::where('id_purchase_invoice', $value->id_purchase_invoice)->get();
                 foreach ($product as $key => $value) {
                     # code...
-                    PurchaseInvoiceProducts::find($value['id_purchase_invoice'])->forceDelete();
+                    PurchaseInvoiceProducts::find($value['id_purchase_invoice_product'])->forceDelete();
                 }
 
                 PurchaseInvoice::find($value['id_purchase_invoice'])->forceDelete();

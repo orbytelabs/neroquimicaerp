@@ -277,7 +277,7 @@ class PurchaseInvoiceController extends Controller
                 $product = PurchaseInvoiceProducts::where('id_purchase_invoice', $value->id_purchase_invoice)->get();
                 foreach ($product as $key => $value) {
                     # code...
-                    PurchaseInvoiceProducts::find($value['id_purchase_invoice'])->forceDelete();
+                    PurchaseInvoiceProducts::find($value['id_purchase_invoice_product'])->forceDelete();
                 }
 
                 PurchaseInvoice::find($value['id_purchase_invoice'])->forceDelete();
