@@ -274,7 +274,28 @@ class PurchaseOrderController extends Controller
         $order = PurchaseOrder::find($id);
         $purchase = PurchaseRequest::find($order->id_purchase_request);
 
+        //financeiro
+        $Cashbooks = Cashbooks::where('id_purchase_order', $id)->get();
+        if($Cashbooks){
+            foreach ($Cashbooks as $key => $value) {
+                # code...
+                $register = CashbookRegisters::where('id_cashbook', $value->id_cashbook)->get();
+                $register->forcedelete();
+                $value->forcedelete();
+            }
+        }
+
+        //Estoque
+        $batch = ProductBatches::where('id_purchase_order', $id)->get();
+        if($batch){
+            foreach ($batch as $key => $value) {
+                # code...
+                $value->forcedelete();
+            }
+        }
+
         $order->forcedelete();
+
         $purchase->purchase_request_status = 7;
         $purchase->save();
     }
