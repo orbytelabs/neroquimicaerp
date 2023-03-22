@@ -92,9 +92,8 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <label>Anexar imagem<span class="text-danger">*</span></label>
+              <label>Anexar XML<span class="text-danger">*</span></label>
               <div class="col-md-12">
-                <img id="imginput" src="/images/users/1.jpg" class="img-thumbnail" alt="imagem usuário">
                 <input id="inputimg" type="file" name="user_img" class="form-control"/>
               </div>
             </div>
@@ -221,8 +220,8 @@
                                   +'<i class="mdi mdi-receipt"></i>'
                                 +'</a>';
                         html +=
-                        '<a href="javascript::void();" onclick="openModalXML('+data['id_purchase_order']+')" class="text-danger delete">'
-                          +'<i class="mdi mdi-delete"></i>'
+                        '<a href="javascript::void();" onclick="openModalXML('+data['id_purchase_order']+')" class="text-info delete">'
+                          +'<i class="fa fa-file-code-o"></i>'
                         +'</a>';
                       }
 
