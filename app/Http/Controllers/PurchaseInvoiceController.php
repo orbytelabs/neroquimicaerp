@@ -7,6 +7,7 @@ use App\Models\Company;
 use App\Models\PurchaseBudgets;
 use App\Models\Providers;
 use App\Models\Shippings;
+use App\Models\PurchaseBudgetProducts;
 use App\Models\PurchaseInvoice;
 use App\Models\PurchaseInvoiceProducts;
 use App\Models\PurchaseOrderPayments;
