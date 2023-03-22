@@ -275,9 +275,10 @@ class PurchaseOrderController extends Controller
     public function cancelOrder($id){
         $order = PurchaseOrder::find($id);
         $purchase = PurchaseRequest::find($order->id_purchase_request);
+        $payments = PurchaseOrderPayments::where('id_purchase_order', $id)->get();
+       
         //financeiro
         $Cashbooks = Cashbooks::where('id_purchase_order', $id)->get();
-        
         if($Cashbooks){
             foreach ($Cashbooks as $key => $value) {
                 # code...
@@ -289,6 +290,14 @@ class PurchaseOrderController extends Controller
 
                 Cashbooks::find($value['id_cashbook'])->forceDelete();
                 
+            }
+        }
+
+        //pagamentos
+        if($payments){
+            foreach ($payments as $key => $value) {
+                # code...
+                PurchaseOrderPayments::find($value['id_purchase_order_payment'])->forceDelete();
             }
         }
 
