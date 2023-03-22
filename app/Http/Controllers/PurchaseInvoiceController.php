@@ -66,7 +66,6 @@ class PurchaseInvoiceController extends Controller
             {
                 $PurchaseInvoiceProducts = array($item);
             }
-            dd($PurchaseInvoiceProducts);
         }
 
         $PurchaseOrder = PurchaseOrder::selectRaw('id_purchase_order, spb.id_purchase_budget, purchase_budget_shippingprice, purchase_order_discount')
