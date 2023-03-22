@@ -32,7 +32,7 @@ class PurchaseInvoiceController extends Controller
         
             // Carrega o arquivo XML usando a biblioteca SimpleXML
             $xml = simplexml_load_file($nome_temporario);
-        
+            dd($xml);
              // Extrai os dados relevantes do XML
             $nfe['purchase_invoice_number'] = (int) $xml->NFe->infNFe->ide->nNF;
             $nfe['purchase_invoice_serie'] = (int) $xml->NFe->infNFe->ide->serie;
@@ -56,14 +56,29 @@ class PurchaseInvoiceController extends Controller
             $nfe['purchase_invoice_gross_weight'] =(isset($xml->NFe->infNFe->transp->vol->pesoB))? (string) $xml->NFe->infNFe->transp->vol->pesoB : 0;
             $nfe['purchase_invoice_liquid_weight'] =(isset($xml->NFe->infNFe->transp->vol->pesoL))? (string) $xml->NFe->infNFe->transp->vol->pesoL : 0;
             $nfe['purchase_invoice_total'] = (float) $xml->NFe->infNFe->total->ICMSTot->vNF;
-            dd($nfe);
             // Loop através dos itens da NF-e
             foreach ($xml->NFe->infNFe->det as $item)
             {
-                echo "Descrição do item: " . $item->prod->xProd . "<br>";
-                echo "Quantidade: " . $item->prod->qCom . "<br>";
-                echo "Valor unitário: " . $item->prod->vUnCom . "<br>";
+                $PurchaseInvoiceProducts = array([
+                    'id_purchase_invoice' => $invoice->id_purchase_invoice,
+                    'id_product' => $data,
+                    'purchase_invoice_product_total' => $input['purchase_invoice_product_total'][$index],
+                    'purchase_invoice_product_qty' => $input['purchase_invoice_product_qty'][$index],
+                    'purchase_invoice_product_price' => $input['purchase_invoice_product_price'][$index],
+                    'purchase_invoice_product_ncmsh' => $input['purchase_invoice_product_ncmsh'][$index],
+                    'purchase_invoice_product_cst' => $input['purchase_invoice_product_cst'][$index],
+                    'purchase_invoice_product_cfop' => $input['purchase_invoice_product_cfop'][$index],
+                    'purchase_invoice_product_alq_ipi' => $input['purchase_invoice_product_alq_ipi'][$index],
+                    'purchase_invoice_product_bcicms' => $input['purchase_invoice_product_bcicms'][$index],
+                    'purchase_invoice_product_alq_icms' => $input['purchase_invoice_product_alq_icms'][$index],
+                    'purchase_invoice_product_val_icms' => $input['purchase_invoice_product_val_icms'][$index],
+                    'purchase_invoice_product_bcicms_st' => $input['purchase_invoice_product_bcicms_st'][$index],
+                    'purchase_invoice_product_alq_icms_st' => $input['purchase_invoice_product_alq_icms_st'][$index],
+                    'purchase_invoice_product_val_icms_st' => $input['purchase_invoice_product_val_icms_st'][$index],
+                    'id_product_batch' => $batch->id_product_batch,
+                ]);
             }
+            dd($PurchaseInvoiceProducts);
         }
     }
   
