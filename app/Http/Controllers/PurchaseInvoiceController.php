@@ -209,4 +209,38 @@ class PurchaseInvoiceController extends Controller
             DB::rollback();
         }
     }
+
+    public function cancelOrder($id){
+        $order = PurchaseOrder::find($id);
+        $purchase = PurchaseRequest::find($order->id_purchase_request);
+        $payments = PurchaseOrderPayments::where('id_purchase_order', $id)->get();
+
+        //Estoque
+        $batch = ProductBatches::where('id_purchase_order', $id)->get();
+        if($batch){
+            foreach ($batch as $key => $value) {
+                # code...
+                ProductBatches::find($value['id_product_batch'])->forceDelete();
+            }
+        }
+
+        //NOTA
+        $invoice = PurchaseInvoice::where('id_purchase_order', $id)->get();
+        if($invoice){
+            foreach ($invoice as $key => $value) {
+                # code...
+                $product = PurchaseInvoiceProducts::where('id_purchase_invoice', $value->id_purchase_invoice)->get();
+                foreach ($product as $key => $value) {
+                    # code...
+                    PurchaseInvoiceProducts::find($value['id_purchase_invoice'])->forceDelete();
+                }
+
+                invoice::find($value['id_purchase_invoice'])->forceDelete();
+                
+            }
+        }
+
+        $purchase->purchase_request_status = 4;
+        $purchase->save();
+    }
 }

@@ -353,6 +353,7 @@ Route::group(["middleware" => "auth"], function () {
     Route::group(["prefix" => "purchase_invoice"], function () {
         Route::post("/xml",                                                             ["as" => "purchase_invoice.xml",   "uses" => "PurchaseInvoiceController@xml"]);
         Route::post("/{id_order}/generateNF",                                           ["as" => "purchase_invoice.generateNF",   "uses" => "PurchaseInvoiceController@generateNF", 'middleware'   =>  ['hasPermission']]);
+        Route::delete("/{id_order}/cancelOrder",                                        ["as" => "purchase_invoice.cancelOrder",   "uses" => "PurchaseInvoiceController@cancelOrder"]);
     });
 
     // produção

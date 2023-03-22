@@ -310,6 +310,22 @@ class PurchaseOrderController extends Controller
             }
         }
 
+        //NOTA
+        $invoice = PurchaseInvoice::where('id_purchase_order', $id)->get();
+        if($invoice){
+            foreach ($invoice as $key => $value) {
+                # code...
+                $product = PurchaseInvoiceProducts::where('id_purchase_invoice', $value->id_purchase_invoice)->get();
+                foreach ($product as $key => $value) {
+                    # code...
+                    PurchaseInvoiceProducts::find($value['id_purchase_invoice'])->forceDelete();
+                }
+
+                invoice::find($value['id_purchase_invoice'])->forceDelete();
+                
+            }
+        }
+
         $order->forceDelete();
 
         $purchase->purchase_request_status = 7;
