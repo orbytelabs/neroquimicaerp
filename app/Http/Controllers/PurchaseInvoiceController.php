@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\PurchaseBudgets;
 use App\Models\Company;
+use App\Models\PurchaseBudgets;
+use App\Models\Providers;
 use App\Models\PurchaseInvoice;
 use App\Models\PurchaseInvoiceProducts;
 use App\Models\PurchaseOrderPayments;
@@ -12,7 +13,6 @@ use App\Models\PurchaseOrder;
 use App\Models\PurchaseRequest;
 use App\Models\ProductBatches;
 use App\Models\CteInvoice;
-use App\Models\Providers;
 use Auth;
 use DB;
 
