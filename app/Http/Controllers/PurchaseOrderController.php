@@ -338,7 +338,7 @@ class PurchaseOrderController extends Controller
                     PurchaseInvoiceProducts::find($value['id_purchase_invoice'])->forceDelete();
                 }
 
-                invoice::find($value['id_purchase_invoice'])->forceDelete();
+                PurchaseInvoice::find($value['id_purchase_invoice'])->forceDelete();
                 
             }
         }
