@@ -276,7 +276,6 @@ class PurchaseOrderController extends Controller
         $purchase = PurchaseRequest::find($order->id_purchase_request);
         //financeiro
         $Cashbooks = Cashbooks::where('id_purchase_order', $id)->get();
-        dd($Cashbooks);
         
         if($Cashbooks){
             foreach ($Cashbooks as $key => $value) {
