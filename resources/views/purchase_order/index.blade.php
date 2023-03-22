@@ -221,7 +221,7 @@
                                 +'</a>';
                         html +=
                         '<a href="javascript::void();" onclick="openModalXML('+data['id_purchase_order']+')" class="text-info delete">'
-                          +'<i class="fa fa-file-code-o"></i>'
+                          +'<i class="far fa-file-code"></i>'
                         +'</a>';
                       }
 
