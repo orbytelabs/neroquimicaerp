@@ -80,6 +80,36 @@
 </div>
 <!-- /.modal -->
 
+<!-- Modal xml purchase_request -->
+<div id="modal-xml-purchase_order" class="modal fade" tabindex="-1"
+    aria-labelledby="info-header-modalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <input type="hidden" id="modal-xml-purchase_request-id_purchase_request">
+            <div class="modal-header modal-colored-header bg-info text-white">
+                <h4 class="modal-title" id="danger-header-modalLabel">Importar XML da NF
+                </h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <label>Anexar imagem<span class="text-danger">*</span></label>
+              <div class="col-md-12">
+                <img id="imginput" src="/images/users/1.jpg" class="img-thumbnail" alt="imagem usuário">
+                <input id="inputimg" type="file" name="user_img" class="form-control"/>
+              </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn text-secondary btn-light-secondary"
+                    data-bs-dismiss="modal">VOLTAR</button>
+                <button type="button" onclick="cancelOrder()" class="btn btn-danger font-medium">SIM</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
 @endsection
 @push('scripts')
     <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
@@ -190,6 +220,10 @@
                         html += '<a href="/purchase_order/'+data['id_purchase_order']+'/launch_nf"  class="text-primary delete">'
                                   +'<i class="mdi mdi-receipt"></i>'
                                 +'</a>';
+                        html +=
+                        '<a href="javascript::void();" onclick="openModalXML('+data['id_purchase_order']+')" class="text-danger delete">'
+                          +'<i class="mdi mdi-delete"></i>'
+                        +'</a>';
                       }
 
                       if(data['purchase_request_status'] < 4){
@@ -216,6 +250,10 @@
       function openModalCancelOrder(id){
         $id = id;
         $("#modal-delete-purchase_order").modal('show');
+      }
+      function openModalXML(id){
+        $id = id;
+        $("#modal-xml-purchase_order").modal('show');
       }
 
       function cancelOrder(){
