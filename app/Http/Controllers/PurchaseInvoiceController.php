@@ -39,16 +39,16 @@ class PurchaseInvoiceController extends Controller
             echo "Valor total da NF-e: " . $xml->NFe->infNFe->total->ICMSTot->vNF . "<br>";
         
             // Loop através dos itens da NF-e
-            foreach ($xml->NFe->infNFe->det as $item) {
-            echo "Descrição do item: " . $item->prod->xProd . "<br>";
-            echo "Quantidade: " . $item->prod->qCom . "<br>";
-            echo "Valor unitário: " . $item->prod->vUnCom . "<br>";
+            foreach ($xml->NFe->infNFe->det as $item)
+            {
+                echo "Descrição do item: " . $item->prod->xProd . "<br>";
+                echo "Quantidade: " . $item->prod->qCom . "<br>";
+                echo "Valor unitário: " . $item->prod->vUnCom . "<br>";
             }
         }
     }
   
 
-    }
     
     public function generateNF(Request $request, $id){
         $input = $request->all();
