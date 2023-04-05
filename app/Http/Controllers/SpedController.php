@@ -13,18 +13,28 @@ use App\Models\Products;
 use App\Models\ProductionComposition;
 use App\Models\InvoiceSingle;
 use App\Models\InvoiceSingleProducts;
+use App\Models\InvoiceImportation;
 use File;
 use Response;
+
+// os blocos que tiverem muitos dados foram divididos em controllers para ficar mais facil a manutenção.
+use App\Http\Controllers\BlocosSped\Bloco_0;
+use App\Http\Controllers\BlocosSped\Bloco_C;
+use App\Http\Controllers\BlocosSped\Bloco_D;
+use App\Http\Controllers\BlocosSped\Bloco_E;
+use App\Http\Controllers\BlocosSped\Bloco_K;
 
 class SpedController extends Controller
 {
     public function __construct()
     {
         $this->middleware('auth');
-    }
 
-    public function index(){
-
+        $this->bloco_0 = new Bloco_0();
+        $this->bloco_C = new Bloco_C();
+        $this->bloco_D = new Bloco_D();
+        $this->bloco_E = new Bloco_E();
+        $this->bloco_K = new Bloco_K();
     }
 
     public function create(){
@@ -33,36 +43,123 @@ class SpedController extends Controller
 
     public function generateSped(Request $request){
         $input = $request->all();
+        // verificando se é para gerar bloco K
         $gen_k = (isset($input['block_k']) && $input['block_k'] == 'on' ? true : false);
-        
+
         // pegando datas necessarias
         $mes = date('m', strtotime($input['sped_reference_date'])); // Mês desejado
         $ano = date("Y"); // Ano atual
+        $mes_ano = $mes.$ano;
         $ultimo_dia = date("t", mktime(0,0,0,$mes,'01',$ano));
         $data_final = $ultimo_dia.$mes.$ano;
         $data_inicial = '01'.$mes.$ano;
 
-        // pegando dados do banco
-        $company = Company::find(1);
-
-        $text = '|0000|017|0|'.$data_inicial.'|'.$data_final.'|'.$company->company_name.'|'.$company->company_cnpj.'||'.$company->company_state.'|'.$company->company_ie.'|3140704|||B|1|'.PHP_EOL
-        .'|0001|0|'.PHP_EOL
-        .'|0005|Nero Quimica|'.$company->company_cep.'|'.$company->company_street.'|'.$company->company_number.'||'.$company->company_district.'||||'.PHP_EOL
-        .'|0100|Anita Assessoria Contábil|04271307602|MG-071616/O|05988294000125|35675000|AV TANUS SALIBA|487||CENTRO|3135358411||veronica.cardoso@anitacontabil.com.br|3136652|'.PHP_EOL;
-
-        $block_0 = 4;
-        $count_0150 = 0;
-
-        // pegar todos os participantes
+        // dados necessarios para os blocos
         $participants = $this->participants($mes);
+        $unidades = $this->generateUnits($gen_k, $mes);
+        $products = $this->generateProducts($gen_k, $mes);
+        $SaleInvoice = $this->saleInvoices($mes);
+        $PurchaseInvoice = $this->purchaseInvoices($mes);
+        $SingleInvoices = $this->singleInvoices($mes);
+        $ImportInvoices = $this->importInvoices($mes);
 
-        foreach($participants as $index => $data){
-            $block_0++;
-            $count_0150++;
-            $cnpj = $this->limpaCPF_CNPJ($data['cnpj']);
-            $text .= '|0150|parc-'.$cnpj.'|'.$data['name'].'|1058|'.$cnpj.'||'.$data['ie'].'|||'.$data['street'].'|'.$data['number'].'||'.$data['district'].'|'.PHP_EOL;
-        }
+        $sped = '';
 
+        // iniciando sped.
+        $sped = $this->bloco_0->montarBloco($sped, $input, $participants, $unidades, $products);
+        $sped = $this->B_B($sped);
+        $sped = $this->bloco_C->montarBloco($sped, $input, $SaleInvoice, $PurchaseInvoice, $SingleInvoices, $ImportInvoices, $this->bloco_0->array_natures);
+        $sped = $this->bloco_D->montarBloco($sped, $input, );
+        $sped = $this->bloco_E->montarBloco($sped, $input, );
+        $sped = $this->B_G($sped);
+        $sped = $this->B_H($sped);
+        $sped = $this->bloco_K->montarBloco($sped, $input, $gen_k, $mes, $data_inicial, $data_final);
+        $sped = $this->B_1($sped);
+        $sped = $this->bloco_9->montarBloco($sped, $gen_k, $this->bloco_0, $this->bloco_C, $this->bloco_D, $this->bloco_E, $this->bloco_K);
+        
+        $txt_name = 'sped_'.$data_inicial.'.txt';
+        File::put(public_path('/uploads/speds/'.$txt_name), $sped);
+
+        return ['txt_name' => $txt_name, 'text' => $sped];
+    }
+
+    public function B_B($sped){
+        $sped .= '|B001|1|'.PHP_EOL
+                .'|B990|2|'.PHP_EOL;
+
+        return $sped;
+    }
+
+    public function B_G($sped){
+        $sped .= '|G001|1|'.PHP_EOL.
+                '|G990|2|'.PHP_EOL;
+
+        return $sped;
+    }
+
+    public function B_H($sped){
+        $sped .= '|H001|1|'.PHP_EOL
+                .'|H990|2|'.PHP_EOL;
+
+        return $sped;
+    }
+
+    public function B_1($sped){
+        $sped .= '|1001|0|'.PHP_EOL
+                .'|1010|N|N|N|N|N|N|N|N|N|N|N|N|N|'.PHP_EOL
+                .'|1990|3|'.PHP_EOL;
+
+        return $sped;
+    }
+
+    private function saleInvoices($mes){
+        $SaleInvoice = SaleInvoice::selectRaw('sys_sale_invoice.*, s.*, client_cnpj, (sum(sale_product_sale_price * sale_product_quantity)+sale_delivery_price+(if(sale_invoice_expenses is null, 0, sale_invoice_expenses))) as total')
+        ->selectRaw('sum(sale_product_icms) as total_icms')
+        ->join('sys_sales as s', 'sys_sale_invoice.id_sale', '=', 's.id_sale')
+        ->join('sys_clients as c', 's.id_client', '=', 'c.id_client')
+        ->leftJoin('sys_sale_products as sp', 's.id_sale', '=', 'sp.id_sale')
+        ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"')
+        ->groupBy('s.id_sale', 'sys_sale_invoice.id_sale_invoice')
+        ->get()->toArray();
+
+        return $SaleInvoice;
+    }
+
+    private function purchaseInvoices($mes){
+        $PurchaseInvoice = PurchaseInvoice::selectRaw('sys_purchase_invoice.*, provider_cnpj, pb.purchase_budget_paymentterm')
+        ->join('sys_providers as p', 'p.id_provider', '=', 'sys_purchase_invoice.id_provider')
+        //->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
+        ->join('sys_purchase_orders as po', 'sys_purchase_invoice.id_purchase_order', '=', 'po.id_purchase_order')
+        ->join('sys_purchase_budgets as pb', 'po.id_purchase_budget', '=', 'pb.id_purchase_budget')
+        ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m") = "'.$mes.'"')
+        ->get()->toArray();
+
+        return $PurchaseInvoice;
+    }
+
+    private function singleInvoices($mes){
+        // Pega notas avulsas
+        $SingleInvoices = InvoiceSingle::selectRaw('sys_invoice_single.*, client_cnpj')
+        ->join('sys_clients as c', 'c.id_client', '=', 'sys_invoice_single.id_client')
+        //->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
+        ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"')
+        ->get()->toArray();
+
+        return $SingleInvoices;
+    }
+
+    private function importInvoices($mes){
+        // Pega notas avulsas
+        $importationInvoices = InvoiceImportation::selectRaw('sys_invoice_importation.*, client_cnpj')
+        ->join('sys_clients as c', 'c.id_client', '=', 'sys_invoice_importation.id_client')
+        //->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
+        ->whereRaw('DATE_FORMAT(invoice_importation_auth_date, "%m") = "'.$mes.'"')
+        ->get()->toArray();
+
+        return $importationInvoices;
+    }
+
+    private function generateUnits($gen_k, $mes){
         $unidades = Products::selectRaw('DISTINCT(product_unit) as unit')
         ->leftJoin('sys_purchase_invoice_products as pip', 'sys_products.id_product', '=', 'pip.id_product')
         ->leftJoin('sys_purchase_invoice as pi', 'pip.id_purchase_invoice', '=', 'pi.id_purchase_invoice')
@@ -97,17 +194,10 @@ class SpedController extends Controller
             });
         }
         
-        $unidades = $unidades->get()->toArray();
+        return $unidades->get()->toArray();
+    }
 
-        $count_0190 = 0;
-
-        foreach($unidades as $index => $data){
-            $block_0++;
-            $count_0190++;
-            $unit_desc = $this->unitDesc($data['unit']);
-            $text .= '|0190|'.$data['unit'].'|'.$unit_desc.'|'.PHP_EOL;
-        }
-
+    private function generateProducts($gen_k, $mes){
         $products = Products::selectRaw('DISTINCT(product_name) as name, product_unit, product_sku, product_ncm, product_cest')
         ->leftJoin('sys_purchase_invoice_products as pip', 'sys_products.id_product', '=', 'pip.id_product')
         ->leftJoin('sys_purchase_invoice as pi', 'pip.id_purchase_invoice', '=', 'pi.id_purchase_invoice')
@@ -143,317 +233,6 @@ class SpedController extends Controller
         }
 
         $products = $products->get()->toArray();
-
-        $count_0200 = 0;
-
-        foreach($products as $index => $data){
-            $block_0++;
-            $count_0200++;
-            $text .= '|0200|'.$data['product_sku'].'|'.$data['name'].'|||'.$data['product_unit'].'|00|'.$data['product_ncm'].'|||||'.$data['product_cest'].'|'.PHP_EOL;
-        }
-
-        $natures = $this->getNature($mes);
-        $array_natures = [];
-        $count_0400 = 0;
-
-        foreach($natures as $index => $data){
-            $block_0++;
-            $count_0400++;
-            $code = substr(md5($data['nature']), 0, 10);
-            $nature = strtoupper(str_replace(' ', '_', $data['nature']));
-            $text .= '|0400|'.$code.'|'.$data['nature'].'|'.PHP_EOL;
-
-            $array_natures[$nature] = $code;
-        }
-
-        $text .= '|0990|'.($block_0+1).'|'.PHP_EOL
-        .'|B001|1|'.PHP_EOL
-        .'|B990|2|'.PHP_EOL
-        .'|C001|0|'.PHP_EOL;
-
-        $block_c = 2;
-
-        $SaleInvoice = SaleInvoice::selectRaw('sys_sale_invoice.*, s.*, client_cnpj, (sum(sale_product_sale_price * sale_product_quantity)+sale_delivery_price+(if(sale_invoice_expenses is null, 0, sale_invoice_expenses))) as total')
-        ->selectRaw('sum(sale_product_icms) as total_icms')
-        ->join('sys_sales as s', 'sys_sale_invoice.id_sale', '=', 's.id_sale')
-        ->join('sys_clients as c', 's.id_client', '=', 'c.id_client')
-        ->leftJoin('sys_sale_products as sp', 's.id_sale', '=', 'sp.id_sale')
-        ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"')
-        ->groupBy('s.id_sale', 'sys_sale_invoice.id_sale_invoice')
-        ->get()->toArray();
-
-        $count_C100 = 0;
-        $count_C170 = 0;
-        $count_C190 = 0;
-
-        foreach($SaleInvoice as $index => $data){
-            $block_c++;
-            $count_C100++;
-            $count_C190++;
-            
-            $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
-            $metodo = ($data['sale_payment_terms'] == '' || $data['sale_payment_terms'] == null ? 0 : 1);
-
-            $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.substr($data['sale_invoice_access_key'],0,44).'|'.date('dmY', strtotime($data['sale_invoice_auth_date'])).'||'.number_format($data['total'], 2,',','').'|'.$metodo.'||||1|'.$data['sale_delivery_price'].'||'.$data['sale_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
-
-            $nature = strtoupper(str_replace(' ', '_', $data['sale_invoice_nature']));
-
-            $nf_products = Sales::selectRaw('sp.*, product_sku, product_unit,product_name')
-            ->leftJoin('sys_sale_products as sp', 'sys_sales.id_sale', '=', 'sp.id_sale')
-            ->leftJoin('sys_products as p', 'sp.id_product', '=', 'p.id_product')
-            ->where('sys_sales.id_sale', $data['id_sale'])
-            ->orderBy('sp.id_sale_product', 'asc')
-            ->get()->toArray();
-
-            foreach($nf_products as $i => $val){
-                $block_c++;
-                $count_C170++;
-                $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['sale_product_quantity'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['sale_product_sale_price'] * $val['sale_product_quantity'], 2,',','').'||0|000|'.$val['sale_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
-                $cfop = $val['sale_product_cfop'];
-            }
-
-            $text .= '|C190|000|'.$cfop.'||'.number_format($data['total'], 2,',','').'|'.number_format($data['total'], 2,',','').'|'.number_format($data['total_icms'], 2,',','').'|0|0|0|0||'.PHP_EOL;
-            $block_c++;
-        }
-
-        $PurchaseInvoice = PurchaseInvoice::selectRaw('sys_purchase_invoice.*, provider_cnpj, pb.purchase_budget_paymentterm')
-        ->join('sys_providers as p', 'p.id_provider', '=', 'sys_purchase_invoice.id_provider')
-        //->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
-        ->join('sys_purchase_orders as po', 'sys_purchase_invoice.id_purchase_order', '=', 'po.id_purchase_order')
-        ->join('sys_purchase_budgets as pb', 'po.id_purchase_budget', '=', 'pb.id_purchase_budget')
-        ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m") = "'.$mes.'"')
-        ->get()->toArray();
-
-        foreach($PurchaseInvoice as $index => $data){
-            $block_c++;
-            $count_C100++;
-            $count_C190++;
-            $cnpj = $this->limpaCPF_CNPJ($data['provider_cnpj']);
-            $metodo = ($data['purchase_budget_paymentterm'] == '' || $data['purchase_budget_paymentterm'] == null ? 0 : 1);
-
-            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['purchase_invoice_serie'].'|'.$data['purchase_invoice_number'].'|'.substr($data['purchase_invoice_access_key'],0,44).'|'.date('dmY', strtotime($data['purchase_invoice_emission_date'])).'||'.number_format($data['purchase_invoice_total'], 2,',','').'|'.$metodo.'||||1|'.$data['purchase_invoice_shipping_price'].'||'.$data['purchase_invoice_expenses'].'|0|0|0|0||||||'.PHP_EOL;
-
-            $nature = strtoupper(str_replace(' ', '_', $data['purchase_invoice_nature']));
-
-            $nf_products = PurchaseInvoice::selectRaw('pip.*, product_sku, product_unit,product_name')
-            ->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
-            ->leftJoin('sys_products as p', 'pip.id_product', '=', 'p.id_product')
-            ->where('sys_purchase_invoice.id_purchase_invoice', $data['id_purchase_invoice'])
-            ->where('sys_purchase_invoice.deleted_at', Null)
-            ->orderBy('pip.id_purchase_invoice_product', 'asc')
-            ->get()->toArray();
-            if(count($nf_products) > 0){
-                foreach($nf_products as $i => $val){
-                    $block_c++;
-                    $count_C170++;
-                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['purchase_invoice_product_qty'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['purchase_invoice_product_total'], 2,',','').'||0|'.$val['purchase_invoice_product_cst'].'|'.$val['purchase_invoice_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
-                    $cfop = $val['purchase_invoice_product_cfop'];
-                }
-                
-            }
-
-            $text .= '|C190|000|'.$cfop.'||'.number_format($data['purchase_invoice_total'], 2,',','').'|'.number_format($data['purchase_invoice_total'], 2,',','').'|'.number_format($data['purchase_invoice_val_icms'], 2,',','').'|0|0|0|0||'.PHP_EOL;
-            $block_c++;
-        }
-        // Pega notas avulsas
-        $SingleInvoices = InvoiceSingle::selectRaw('sys_invoice_single.*, client_cnpj')
-        ->join('sys_clients as c', 'c.id_client', '=', 'sys_invoice_single.id_client')
-        //->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
-        ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"')
-        ->get()->toArray();
-
-        foreach($SingleInvoices as $index => $data){
-            $block_c++;
-            $count_C100++;
-            $count_C190++;
-            $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
-            // $metodo = ($data['purchase_budget_paymentterm'] == '' || $data['purchase_budget_paymentterm'] == null ? 0 : 1);
-
-            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.substr($data['invoice_single_access_key'],0,44).'|'.date('dmY', strtotime($data['invoice_single_auth_date'])).'||'.number_format($data['invoice_single_total'], 2,',','').'|0||||1|'.$data['invoice_single_shipping_price'].'||'.$data['invoice_single_expenses'].'|0|0|0|0||||||'.PHP_EOL;
-
-            $nature = strtoupper(str_replace(' ', '_', $data['invoice_single_nature']));
-
-            $nf_products = InvoiceSingle::selectRaw('pip.*, p.product_sku,p.product_name, p.product_unit')
-            ->join('sys_invoice_single_products as pip', 'sys_invoice_single.id_invoice_single', '=', 'pip.id_invoice_single')
-            ->leftJoin('sys_products as p', 'pip.id_product', '=', 'p.id_product')
-            // ->where('sys_invoice_single.invoice_single_auth_date', $data['invoice_single_auth_date'])
-            ->orderBy('pip.id_invoice_single_product', 'asc')
-            ->get()->toArray();
-            if(count($nf_products) > 0){
-                foreach($nf_products as $i => $val){
-                    $block_c++;
-                    $count_C170++;
-                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['invoice_single_product_qty'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['invoice_single_product_total'], 2,',','').'||0|'.$val['invoice_single_product_cst'].'|'.$val['invoice_single_product_cfop'].'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
-                    $cfop = $val['invoice_single_product_cfop'];
-                }
-                
-            }
-
-            $text .= '|C190|000|'.$cfop.'||'.number_format($data['invoice_single_total'], 2,',','').'|'.number_format($data['invoice_single_total'], 2,',','').'|'.number_format($data['invoice_single_val_icms'], 2,',','').'|0|0|0|0||'.PHP_EOL;
-            $block_c++;
-        }
-
-        $block_d = 2;
-        $text .= '|C990|'.$block_c.'|'.PHP_EOL
-        .'|D001|0|'.PHP_EOL;
-
-        // REVER COM FELIPE
-        // $block_d = 2;
-
-        // foreach($SaleInvoice as $index => $data){
-        //     $block_d++;
-        //     $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
-        //     $metodo = ($data['sale_payment_terms'] == '' || $data['sale_payment_terms'] == null ? 0 : 1);
-
-        //     $text .= '|D100|1|0|parc-'.$cnpj.'||||||||||||||||||||||';
-
-        //     $text .= '|D190|000|'.$cfop.'||'.round($data['total'], 2).'|'.round($data['total'], 2).'|'.round($data['total_icms'], 2).'|0|0|0|0||';
-        //     $block_d++;
-        // }
-
-        // foreach($PurchaseInvoice as $index => $data){
-        //     $block_d++;
-        //     $cnpj = $this->limpaCPF_CNPJ($data['provider_cnpj']);
-        //     $metodo = ($data['purchase_budget_paymentterm'] == '' || $data['purchase_budget_paymentterm'] == null ? 0 : 1);
-
-        //     $text .= '|D100|0|1|parc-'.$cnpj.'|55|00|'.$data['purchase_invoice_serie'].'|'.$data['purchase_invoice_number'].'|'.$data['purchase_invoice_access_key'].'|'.$data['purchase_invoice_emission_date'].'||'.round($data['purchase_invoice_total'], 2).'|'.$metodo.'||||1|'.$data['purchase_invoice_shipping_price'].'||'.$data['purchase_invoice_expenses'].'|0|0|0|0||||||';
-
-        //     $text .= '|D190|000|'.$cfop.'||'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_total'], 2).'|'.round($data['purchase_invoice_val_icms'], 2).'|0|0|0|0||';
-        //     $block_d++;
-        // }
-
-        // REVER COM FELIPE (RELACIONADO AO E110 E E116)
-        $text .= '|D990|'.$block_d.'|'.PHP_EOL
-        .'|E001|0|'.PHP_EOL
-        .'|E100|'.$data_inicial.'|'.$data_final.'|'.PHP_EOL
-        .'|E110|0|0|0|0|0|0|0|0|0|0|0|0|0|0|'.PHP_EOL
-        .'|E116|0|0|0|0|0|0|0|0|0|'.PHP_EOL
-        .'|E990|5|'.PHP_EOL
-        .'|G001|1|'.PHP_EOL
-        .'|G990|2|'.PHP_EOL
-        .'|H001|1|'.PHP_EOL
-        .'|H990|2|'.PHP_EOL;
-
-        // fazer o K
-        $block_k = 2;
-        $count_K100 = 1;
-        $count_K200 = 0;
-        $count_K230 = 0;
-        $count_K235 = 0;
-
-        $text .= '|K001|1|'.PHP_EOL;
-
-        if($gen_k){
-            $block_k++;
-            $text .= '|K100|'.$data_inicial.'|'.$data_final.'|'.PHP_EOL;
-
-            $products_stock = Products::selectRaw('product_sku, product_batch_act_qty, DATE_FORMAT(pb.updated_at, "%d%m%Y") as date')
-                            ->join('sys_product_batches as pb', 'sys_products.id_product', '=', 'pb.id_product')
-                            ->where('product_batch_act_qty', '>', 0)
-                            ->get()->toArray();
-
-            foreach($products_stock as $index => $data){
-                $block_k++;
-                $count_K200++;
-
-                $text .= '|K200|'.$data['date'].'|'.$data['product_sku'].'|'.$data['product_batch_act_qty'].'|0||'.PHP_EOL;
-            }
-
-            $products_production = Products::selectRaw('id_production_product, product_sku, production_product_status as status, production_number, DATE_FORMAT(pdt.created_at, "%d%m%Y") as created, DATE_FORMAT(pp.updated_at, "%d%m%Y") as finalize, production_product_qty')
-                                    ->join('sys_production_products as pp', 'sys_products.id_product', '=', 'pp.id_product')
-                                    ->join('sys_productions as pdt', 'pdt.id_production', '=', 'pp.id_production')
-                                    ->whereRaw('(DATE_FORMAT(pdt.created_at, "%m") = "'.$mes.'" or DATE_FORMAT(pp.updated_at, "%m") = "'.$mes.'")')
-                                    ->whereIn('production_status', [2,3])
-                                    ->where('production_product_qty', '>', 0)
-                                    ->get()->toArray();
-
-            foreach($products_production as $index => $data){
-                $block_k++;
-                $count_K230++;
-
-                $text .= '|K230|'.date('dmY', strtotime($data['created'])).'|'.($data['status'] == 3 ? $data['finalize'] : "").'|'.$data['production_number'].'|'.$data['product_sku'].'|'.($data['status'] == 3 ? $data['production_product_qty'] : "").'|'.PHP_EOL;
-                
-                $products_composition = ProductionComposition::selectRaw('product_sku, production_composition_approved_qty as qty, DATE_FORMAT(sys_production_compositions.updated_at, "%d%m%Y") as finalize')
-                ->leftJoin('sys_products as p', 'sys_production_compositions.id_product', '=', 'p.id_product')
-                ->where('id_production_product', $data['id_production_product'])->get()->toArray();
-
-                foreach($products_composition as $i => $val){
-                    $block_k++;
-                    $count_K235++;
-
-                    $text .= '|K235|'.$val['finalize'].'|'.$val['product_sku'].'|'.($val['qty'] == '' || $val['qty'] == null ? 0 : $val['qty']).'||'.PHP_EOL;
-                }
-            }
-        }
-
-        $text .= '|K990|'.$block_k.'|'.PHP_EOL;
-
-        $block_9 = 40;
-
-        $total_linhas = $block_0+$block_c+$block_k+$block_d+15;
-
-        if($gen_k)
-            $block_9 += 4;
-
-        $total_linhas += $block_9;
-
-        $text .=
-        '|1001|0|'.PHP_EOL
-        .'|1010|N|N|N|N|N|N|N|N|N|N|N|N|N|'.PHP_EOL
-        .'|1990|3|'.PHP_EOL
-        .'|9001|0|'.PHP_EOL
-        .'|9900|0000|1|'.PHP_EOL
-        .'|9900|0001|1|'.PHP_EOL
-        .'|9900|0005|1|'.PHP_EOL
-        .'|9900|0100|1|'.PHP_EOL
-        .'|9900|0150|'.$count_0150.'|'.PHP_EOL
-        .'|9900|0190|'.$count_0190.'|'.PHP_EOL
-        .'|9900|0200|'.$count_0200.'|'.PHP_EOL
-        .'|9900|0400|'.$count_0400.'|'.PHP_EOL
-        .'|9900|0460|1|'.PHP_EOL
-        .'|9900|0990|1|'.PHP_EOL
-        .'|9900|B001|1|'.PHP_EOL
-        .'|9900|B990|1|'.PHP_EOL
-        .'|9900|C001|1|'.PHP_EOL
-        .'|9900|C100|'.$count_C100.'|'.PHP_EOL
-        .'|9900|C170|'.$count_C170.'|'.PHP_EOL
-        .'|9900|C190|'.$count_C190.'|'.PHP_EOL
-        .'|9900|C990|1|'.PHP_EOL
-        .'|9900|D001|1|'.PHP_EOL
-        .'|9900|D990|1|'.PHP_EOL
-        .'|9900|E001|1|'.PHP_EOL
-        .'|9900|E100|1|'.PHP_EOL
-        .'|9900|E110|1|'.PHP_EOL
-        .'|9900|E116|1|'.PHP_EOL
-        .'|9900|E990|1|'.PHP_EOL
-        .'|9900|G001|1|'.PHP_EOL
-        .'|9900|G990|1|'.PHP_EOL
-        .'|9900|H001|1|'.PHP_EOL
-        .'|9900|H990|1|'.PHP_EOL
-        .'|9900|K001|1|'.PHP_EOL;
-
-        if($gen_k){
-            $text .= '|9900|K100|'.$count_K100.'|'.PHP_EOL
-            .'|9900|K200|'.$count_K200.'|'.PHP_EOL
-            .'|9900|K230|'.$count_K230.'|'.PHP_EOL
-            .'|9900|K235|'.$count_K235.'|'.PHP_EOL;
-        }
-
-        $text .= '|9900|K990|1|'.PHP_EOL
-        .'|9900|1001|1|'.PHP_EOL
-        .'|9900|1010|1|'.PHP_EOL
-        .'|9900|1990|1|'.PHP_EOL
-        .'|9900|9001|1|'.PHP_EOL
-        .'|9900|9990|1|'.PHP_EOL
-        .'|9900|9999|1|'.PHP_EOL
-        .'|9900|9900|'.($block_9-2).'|'.PHP_EOL
-        .'|9990|'.$block_9.'|'.PHP_EOL
-        .'|9999|'.$total_linhas.'|'.PHP_EOL;
-
-        $txt_name = 'sped_'.$data_inicial.'.txt';
-        File::put(public_path('/uploads/speds/'.$txt_name), $text);
-
-        return ['txt_name' => $txt_name, 'text' => $text];
     }
 
     private function getNature($mes){
@@ -533,80 +312,12 @@ class SpedController extends Controller
         return $data;
     }
 
-    private function unitDesc($unit){
-        $units = [
-            'AMPOLA' => 'AMPOLA',
-            'BALDE' => 'BALDE',
-            'BANDEJ' => 'BANDEJA',
-            'BARRA' => 'BARRA',
-            'BISNAG' => 'BISNAGA',
-            'BLOCO' => 'BLOCO',
-            'BOBINA' => 'BOBINA',
-            'BOMB' => 'BOMBONA',
-            'CAPS' => 'CAPSULA',
-            'CART' => 'CARTELA',
-            'CENTO' => 'CENTO',
-            'CJ' => 'CONJUNTO',
-            'CM' => 'CENTIMETRO',
-            'CM2' => 'CENTIMETRO QUADRADO',
-            'CX' => 'CAIXA',
-            'CX2' => 'CAIXA COM 2 UNIDADES',
-            'CX3' => 'CAIXA COM 3 UNIDADES',
-            'CX5' => 'CAIXA COM 5 UNIDADES',
-            'CX10' => 'CAIXA COM 10 UNIDADES',
-            'CX15' => 'CAIXA COM 15 UNIDADES',
-            'CX20' => 'CAIXA COM 20 UNIDADES',
-            'CX25' => 'CAIXA COM 25 UNIDADES',
-            'CX50' => 'CAIXA COM 50 UNIDADES',
-            'CX100' => 'CAIXA COM 100 UNIDADES',
-            'DISP' => 'DISPLAY',
-            'DUZIA' => 'DUZIA',
-            'EMBAL' => 'EMBALAGEM',
-            'FARDO' => 'FARDO',
-            'FOLHA' => 'FOLHA',
-            'FRASCO' => 'FRASCO',
-            'GALAO' => 'GALÃO',
-            'GF' => 'GARRAFA',
-            'GRAMAS' => 'GRAMAS',
-            'JOGO' => 'JOGO',
-            'KG' => 'QUILOGRAMA',
-            'KIT' => 'KIT',
-            'LATA' => 'LATA',
-            'LITRO' => 'LITRO',
-            'M' => 'METRO',
-            'M2' => 'METRO QUADRADO',
-            'M3' => 'METRO CÚBICO',
-            'MILHEI' => 'MILHEIRO',
-            'ML' => 'MILILITRO',
-            'MWH' => 'MEGAWATT HORA',
-            'PACOTE' => 'PACOTE',
-            'PALETE' => 'PALETE',
-            'PARES' => 'PARES',
-            'PC' => 'PEÇA',
-            'POTE' => 'POTE',
-            'K' => 'QUILATE',
-            'RESMA' => 'RESMA',
-            'ROLO' => 'ROLO',
-            'SACO' => 'SACO',
-            'SACOLA' => 'SACOLA',
-            'TAMBOR' => 'TAMBOR',
-            'TANQUE' => 'TANQUE',
-            'TON' => 'TONELADA',
-            'TUBO' => 'TUBO',
-            'UNID' => 'UNIDADE',
-            'VASIL' => 'VASILHAME',
-            'VIDRO' => 'VIDRO'
-        ];
-
-        return $units[$unit];
-    }
-
-    public function limpaCPF_CNPJ($valor){
-        $valor = trim($valor);
-        $valor = str_replace(".", "", $valor);
-        $valor = str_replace(",", "", $valor);
-        $valor = str_replace("-", "", $valor);
-        $valor = str_replace("/", "", $valor);
-        return $valor;
-    }
+    // public function limpaCPF_CNPJ($valor){
+    //     $valor = trim($valor);
+    //     $valor = str_replace(".", "", $valor);
+    //     $valor = str_replace(",", "", $valor);
+    //     $valor = str_replace("-", "", $valor);
+    //     $valor = str_replace("/", "", $valor);
+    //     return $valor;
+    // }
 }
