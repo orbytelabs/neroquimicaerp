@@ -16,17 +16,18 @@ class Bloco_C extends Controller
     public static $block_C120 = 0;
     public static $block_C170 = 0;
     public static $block_C190 = 0;
+    public static $block_C500 = 0;
+    public static $block_C590 = 0;
 
     public function __construct()
     {
         $this->middleware('auth');
     }
 
-    public static function montarBloco($sped, $input, $SaleInvoice, $PurchaseInvoice, $SingleInvoices, $ImportInvoices, $array_natures){
+    public static function montarBloco($sped, $input, $SaleInvoice, $PurchaseInvoice, $SingleInvoices, $ImportInvoices, $ServiceInvoices, $array_natures){
         $sped .= $this->B_C001($input);
         $sped .= $this->B_C100($input, $SaleInvoice, $PurchaseInvoice, $SingleInvoices, $ImportInvoices, $array_natures);
-        $sped .= $this->B_C500($input);
-        $sped .= $this->B_C590($input);
+        $sped .= $this->B_C500($ServiceInvoices);
         $sped .= $this->B_C990($input);
 
         return $sped;
@@ -37,7 +38,7 @@ class Bloco_C extends Controller
         return '|C001|0|'.PHP_EOL;
     }
 
-    private function B_C100($input, $SaleInvoice, $PurchaseInvoice, $SingleInvoices, $ImportInvoices, $array_natures){
+    private function B_C100($input, $SaleInvoice, $PurchaseInvoice, $SingleInvoices, $ImportInvoices, $ServiceInvoices, $array_natures){
         foreach($SaleInvoice as $index => $data){
             $this->block_c++;
             $this->block_C100++;
@@ -106,7 +107,12 @@ class Bloco_C extends Controller
                 }
             }
 
-            $purchase_products = PurchaseInvoiceProducts::selectRaw('purchase_invoice_product_cst as cst, purchase_invoice_product_cfop as cfop, purchase_invoice_product_alq_icms as icms, purchase_invoice_product_alq_ipi as ipi')
+            $purchase_products = PurchaseInvoiceProducts::selectRaw('
+                sum(purchase_invoice_product_total) as total, sum(purchase_invoice_product_bcicms) val_bcicms, 
+                sum(purchase_invoice_product_val_icms) val_icms, sum(purchase_invoice_product_bcicms_st) val_bcicmsst,
+                sum(purchase_invoice_product_val_icms_st) val_icmsst
+                purchase_invoice_product_cst as cst, purchase_invoice_product_cfop as cfop, purchase_invoice_product_alq_icms as icms, purchase_invoice_product_alq_ipi as ipi
+            ')
             ->where('id_purchase_invoice', $data['id_purchase_invoice'])
             ->groupBy('purchase_invoice_product_cst', 'purchase_invoice_product_cfop', 'purchase_invoice_product_alq_icms', 'purchase_invoice_product_alq_ipi')
             ->get()->toArray();
@@ -114,7 +120,7 @@ class Bloco_C extends Controller
             foreach($purchase_products as $i => $v){
                 $cst = str_pad($v['cst'] , 3 , '0' , STR_PAD_LEFT);
                 $cst = str_pad($v['cfop'] , 4 , '0' , STR_PAD_LEFT);
-                $text .= '|C190|'.$cst.'|'.$cfop.'|'.number_format($v['icms'], 2, ',', '').'|'.number_format($data['purchase_invoice_total'], 2,',','').'|'.number_format($data['purchase_invoice_total'], 2,',','').'|'.number_format($data['purchase_invoice_val_icms'], 2,',','').'|0|0|0|'.number_format($v['ipi'], 2, ',', '').'||'.PHP_EOL;
+                $text .= '|C190|'.$cst.'|'.$cfop.'|'.number_format($v['icms'], 2, ',', '').'|'.number_format($v['total'], 2,',','').'|'.number_format($v['val_bcicms'], 2,',','').'|'.number_format($v['val_icms'], 2,',','').'|'.number_format($v['val_bcicmsst'], 2,',','').'|'.number_format($v['val_icmsst'], 2,',','').'|0|'.number_format($v['ipi'], 2, ',', '').'||'.PHP_EOL;
                 $this->block_c++;
                 $this->block_C190++;
             }
@@ -163,6 +169,8 @@ class Bloco_C extends Controller
                 $this->block_C190++;
             }
         }
+
+        $array_C120 = [];
 
         foreach($ImportInvoices as $index => $data){
             $this->block_c++;
@@ -216,8 +224,18 @@ class Bloco_C extends Controller
         }
     }
 
-    private function B_C500(){
-        $this->block_c++;
+    private function B_C500($ServiceInvoices){
+
+        foreach($ServiceInvoices as $index => $data){
+            $this->block_c++;
+            $this->block_C500++;
+            $this->block_c++;
+
+            $cnpj = $this->limpaCPF_CNPJ($data['client_cnpj']);
+
+            $text .= '|C500|0|1|parc-'.$cnpj.'|06|00|'.$data['invoice_service_serie'].'||01|'.$data['invoice_service_number'].'|'.$data['created_at'].'|'.$data['created_at'].'|||||||||||||||||||||||||||||';
+
+        }
     }
 
     private function B_C590(){

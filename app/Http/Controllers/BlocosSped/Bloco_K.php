@@ -25,10 +25,10 @@ class Bloco_K extends Controller
             $sped .= $this->B_K010($input);
             $sped .= $this->B_K100($data_inicial, $data_final);
             $sped .= $this->B_K200();
-            $sped .= $this->B_K230($input);
+            $sped .= $this->B_K230($mes);
         }
 
-        $sped .= $this->B_K990($input);
+        $sped .= $this->B_K990();
 
         return $sped;
     }
@@ -44,7 +44,7 @@ class Bloco_K extends Controller
 
     public function B_K010($input){
         $this->block_k++;
-        
+        return '|K010|0|'.PHP_EOL;;
     }
 
     public function B_K100($data_inicial, $data_final){
@@ -57,6 +57,7 @@ class Bloco_K extends Controller
 
         $products_stock = Products::selectRaw('product_sku, product_batch_act_qty, DATE_FORMAT(pb.updated_at, "%d%m%Y") as date')
         ->join('sys_product_batches as pb', 'sys_products.id_product', '=', 'pb.id_product')
+        ->whereNotIn('pb.id_stock', [1,2,3])
         ->where('product_batch_act_qty', '>', 0)
         ->get()->toArray();
 

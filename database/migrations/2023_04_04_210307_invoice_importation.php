@@ -50,10 +50,11 @@ return new class extends Migration
 
             $table->string('invoice_importation_cancel_code')->nullable();
 
-            //$table->string('sale_invoice_importation_correction_code')->nullable();
-            //$table->integer('sale_invoice_importation_correction_number')->nullable();
-            //$table->string('sale_invoice_importation_correction_description')->nullable();
-            
+            $table->integer('id_shipping')->unsigned()->nullable();
+            $table->foreign('id_shipping')->references('id_shipping')->on('sys_shippings');
+
+            $table->integer('id_provider')->unsigned();
+            $table->foreign('id_provider')->references('id_provider')->on('sys_providers');
 
             $table->timestamps();
         });

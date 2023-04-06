@@ -40,6 +40,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('sys_invoice_importation');
+        Schema::dropIfExists('sys_invoice_importation_products');
     }
 };

@@ -14,6 +14,7 @@ use App\Models\ProductionComposition;
 use App\Models\InvoiceSingle;
 use App\Models\InvoiceSingleProducts;
 use App\Models\InvoiceImportation;
+use App\Models\CteInvoice;
 use File;
 use Response;
 
@@ -62,15 +63,17 @@ class SpedController extends Controller
         $PurchaseInvoice = $this->purchaseInvoices($mes);
         $SingleInvoices = $this->singleInvoices($mes);
         $ImportInvoices = $this->importInvoices($mes);
+        $serviceInvoices = $this->serviceInvoices($mes);
+        $cteInvoice = $this->cteInvoice($mes);
 
         $sped = '';
 
         // iniciando sped.
         $sped = $this->bloco_0->montarBloco($sped, $input, $participants, $unidades, $products);
         $sped = $this->B_B($sped);
-        $sped = $this->bloco_C->montarBloco($sped, $input, $SaleInvoice, $PurchaseInvoice, $SingleInvoices, $ImportInvoices, $this->bloco_0->array_natures);
-        $sped = $this->bloco_D->montarBloco($sped, $input, );
-        $sped = $this->bloco_E->montarBloco($sped, $input, );
+        $sped = $this->bloco_C->montarBloco($sped, $input, $SaleInvoice, $PurchaseInvoice, $SingleInvoices, $ImportInvoices, $serviceInvoices, $this->bloco_0->array_natures);
+        $sped = $this->bloco_D->montarBloco($sped, $input, $cteInvoice);
+        $sped = $this->bloco_E->montarBloco($sped, $input, $data_inicial, $data_final);
         $sped = $this->B_G($sped);
         $sped = $this->B_H($sped);
         $sped = $this->bloco_K->montarBloco($sped, $input, $gen_k, $mes, $data_inicial, $data_final);
@@ -149,14 +152,30 @@ class SpedController extends Controller
     }
 
     private function importInvoices($mes){
-        // Pega notas avulsas
+        // Pega notas de importação
         $importationInvoices = InvoiceImportation::selectRaw('sys_invoice_importation.*, client_cnpj')
         ->join('sys_clients as c', 'c.id_client', '=', 'sys_invoice_importation.id_client')
-        //->join('sys_purchase_invoice_products as pip', 'sys_purchase_invoice.id_purchase_invoice', '=', 'pip.id_purchase_invoice')
         ->whereRaw('DATE_FORMAT(invoice_importation_auth_date, "%m") = "'.$mes.'"')
         ->get()->toArray();
 
         return $importationInvoices;
+    }
+
+    private function serviceInvoices($mes){
+        // Pega notas de importação
+        $serviceInvoices = InvoiceService::selectRaw('sys_invoice_service.*, provider_cnpj')
+        ->join('sys_providers as p', 'p.id_provider', '=', 'sys_invoice_service.id_provider')
+        ->whereRaw('DATE_FORMAT(sys_invoice_service.created_at, "%m") = "'.$mes.'"')
+        ->get()->toArray();
+
+        return $serviceInvoices;
+    }
+
+    private function cteInvoice($mes){
+        $cteInvoices = CteInvoice::selectRaw('sys_cte_invoice.*, provider_cnpj, purchase_invoice_type_shipping')
+        ->join('sys_purchase_invoice as pi', 'pi.id_purchase_invoice', 'sys_cte_invoice.id_purchase_invoice')
+        ->whereRaw('DATE_FORMAT(sys_cte_invoice.created_at, "%m") = "'.$mes.'"')
+        ->get()->toArray();
     }
 
     private function generateUnits($gen_k, $mes){
@@ -263,53 +282,54 @@ class SpedController extends Controller
         ->selectRaw('shipping_address_street as street, shipping_address_number as number, shipping_address_district as district')
         ->join('sys_sales as s', 'sys_sale_invoice.id_sale', '=', 's.id_sale')
         ->join('sys_shippings as sh', 's.id_shipping', '=', 'sh.id_shipping')
-        ->join('sys_clients as c', 's.id_client', '=', 'c.id_client')
-        ->whereRaw('client_cnpj != shipping_cnpj')
         ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"');
 
         $fornecedor_compra = PurchaseInvoice::selectRaw('provider_corporate_name as name, provider_ie as ie, provider_cnpj as cnpj')
         ->selectRaw('provider_address_street as street, provider_address_number as number, provider_address_district as district')
         ->join('sys_providers as p', 'sys_purchase_invoice.id_provider', '=', 'p.id_provider')
-        ->whereNotIn('p.provider_cnpj', function($query) use ($mes){
-            $query->select('c.client_cnpj')
-            ->from('sys_sale_invoice')
-            ->join('sys_sales as s', 'sys_sale_invoice.id_sale', '=', 's.id_sale')
-            ->join('sys_clients as c', 's.id_client', '=', 'c.id_client')
-            ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"');
-        })
-        ->whereNotIn('p.provider_cnpj', function($query) use ($mes){
-            $query->select('shipping_cnpj')
-            ->from('sys_sale_invoice')
-            ->join('sys_sales as s', 'sys_sale_invoice.id_sale', '=', 's.id_sale')
-            ->join('sys_shippings as sh', 's.id_shipping', '=', 'sh.id_shipping')
-            ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"');
-        })
         ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m") = "'.$mes.'"');   
 
         $transportadora_compra = PurchaseInvoice::selectRaw('shipping_corporate_name as name, shipping_ie as ie, shipping_cnpj as cnpj')
         ->selectRaw('shipping_address_street as street, shipping_address_number as number, shipping_address_district as district')
         ->join('sys_shippings as sh', 'sys_purchase_invoice.id_shipping', '=', 'sh.id_shipping')
-        ->join('sys_providers as p', 'sys_purchase_invoice.id_provider', '=', 'p.id_provider')
-        ->whereNotIn('sh.shipping_cnpj', function($query) use ($mes){
-            $query->select('c.client_cnpj')
-            ->from('sys_sale_invoice')
-            ->join('sys_sales as s', 'sys_sale_invoice.id_sale', '=', 's.id_sale')
-            ->join('sys_clients as c', 's.id_client', '=', 'c.id_client')
-            ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"');
-        })
-        ->whereNotIn('sh.shipping_cnpj', function($query) use ($mes){
-            $query->select('shipping_cnpj')
-            ->from('sys_sale_invoice')
-            ->join('sys_sales as s', 'sys_sale_invoice.id_sale', '=', 's.id_sale')
-            ->join('sys_shippings as sh', 's.id_shipping', '=', 'sh.id_shipping')
-            ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"');
-        })
-        ->whereRaw('shipping_cnpj != provider_cnpj')
+        ->join('sys_cte_invoice as ct', 'sys_purchase_invoice.id_purchase_invoice', '=', 'ct.id_purchase_invoice')
         ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m") = "'.$mes.'"');  
 
-        $data = $clientes_venda->union($transportadora_venda)->union($fornecedor_compra)->union($transportadora_compra)->get()->toArray();
-        
-        return $data;
+        $fornecedor_importation = InvoiceImportation::selectRaw('provider_corporate_name as name, provider_ie as ie, provider_cnpj as cnpj')
+        ->selectRaw('provider_address_street as street, provider_address_number as number, provider_address_district as district')
+        ->join('sys_providers as p', 'sys_invoice_importation.id_provider', '=', 'p.id_provider')
+        ->whereRaw('DATE_FORMAT(invoice_importation_auth_date, "%m") = "'.$mes.'"');   
+
+        $transportadora_importation = InvoiceImportation::selectRaw('shipping_corporate_name as name, shipping_ie as ie, shipping_cnpj as cnpj')
+        ->selectRaw('shipping_address_street as street, shipping_address_number as number, shipping_address_district as district')
+        ->join('sys_shippings as sh', 'sys_invoice_importation.id_shipping', '=', 'sh.id_shipping')
+        ->whereRaw('DATE_FORMAT(invoice_importation_auth_date, "%m") = "'.$mes.'"');  
+
+        $fornecedor_service = InvoiceService::selectRaw('provider_corporate_name as name, provider_ie as ie, provider_cnpj as cnpj')
+        ->selectRaw('provider_address_street as street, provider_address_number as number, provider_address_district as district')
+        ->join('sys_providers as p', 'sys_invoice_service.id_provider', '=', 'p.id_provider')
+        ->whereRaw('DATE_FORMAT(sys_invoice_service.created_at, "%m") = "'.$mes.'"');   
+
+        $transportadora_service = InvoiceService::selectRaw('shipping_corporate_name as name, shipping_ie as ie, shipping_cnpj as cnpj')
+        ->selectRaw('shipping_address_street as street, shipping_address_number as number, shipping_address_district as district')
+        ->join('sys_shippings as sh', 'sys_invoice_service.id_shipping', '=', 'sh.id_shipping')
+        ->whereRaw('DATE_FORMAT(sys_invoice_service.created_at, "%m") = "'.$mes.'"');  
+
+        $clientes_single = InvoiceSingle::selectRaw('c.client_corporate_name as name, client_ie as ie, client_cnpj as cnpj')
+        ->selectRaw('client_address_street as street, client_address_number as number, client_address_district as district')
+        ->join('sys_clients as c', 'sys_invoice_single.id_client', '=', 'c.id_client')
+        ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"');
+
+        $transportadora_single = InvoiceSingle::selectRaw('shipping_corporate_name as name, shipping_ie as ie, shipping_cnpj as cnpj')
+        ->selectRaw('shipping_address_street as street, shipping_address_number as number, shipping_address_district as district')
+        ->join('sys_shippings as sh', 'sys_invoice_single.id_shipping', '=', 'sh.id_shipping')
+        ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"');  
+
+        $data = array_merge($clientes_venda, $transportadora_venda, $fornecedor_compra, 
+        $transportadora_compra, $fornecedor_importation, $transportadora_importation, 
+        $fornecedor_service, $transportadora_service, $clientes_single, $transportadora_single);
+
+        return array_map("unserialize", array_unique(array_map("serialize", $data)));
     }
 
     // public function limpaCPF_CNPJ($valor){
