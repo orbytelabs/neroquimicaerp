@@ -1,0 +1,32 @@
+Chave da nota fiscal de venda com tamanho incorreto, tamanho ideal: 44.Chave da nota fiscal: 31230121959857000103550010000012881016239351
+
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 2, id do produto: 4
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 2, id do produto: 5
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 2
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 9, id do produto: 680
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 9
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123010795632000016955001000003101001160651
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123010795632000016955001000003101001160651
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123010795632000016955001000003101001160651
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123010795632000016955001000003101001160651
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123014283362000150550010000003861109871128
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 16, id do produto: 680
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 16
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 21, id do produto: 726
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 21
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123014457000192550010000007851540007195
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 28, id do produto: 689
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 28
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 33, id do produto: 774
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 33
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 4123012935140200011255003000000772190274358
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123010708424400149550010000155991700541895
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 4123012935140200011255003000000772190274358
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 4123012935140200011255003000000772190274358
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123010795630000169550010000003131008859407
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123010795630000169550010000003131008859407
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 57, id do produto: 799
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 57, id do produto: 800
+CST com tamanho incorreto! tamanho ideal: 3. id da nota fiscal de compra: 57
+Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: 3123010429992500021755000000001761685139335
+Chave da nota fiscal avulsa com tamanho incorreto, tamanho ideal: 44.Chave da nota fiscal: 3123 0121 9598 5700 0103 5500 1000 0012 9811 5231 6490
