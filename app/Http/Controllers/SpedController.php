@@ -190,7 +190,13 @@ class SpedController extends Controller
         ->leftJoin('sys_purchase_invoice_products as pip', 'sys_products.id_product', '=', 'pip.id_product')
         ->leftJoin('sys_purchase_invoice as pi', 'pip.id_purchase_invoice', '=', 'pi.id_purchase_invoice')
         ->leftJoin('sys_sale_products as sp', 'sys_products.id_product', '=', 'sp.id_product')
-        ->leftJoin('sys_sale_invoice as si', 'sp.id_sale', '=', 'si.id_sale');
+        ->leftJoin('sys_sale_invoice as si', 'sp.id_sale', '=', 'si.id_sale')
+        ->leftJoin('sys_invoice_single_products as isp', 'sys_products.id_product', '=', 'isp.id_product')
+        ->leftJoin('sys_invoice_single as isg', 'isp.id_invoice_single', '=', 'isg.id_invoice_single')
+        ->leftJoin('sys_invoice_importation_products as iip', 'sys_products.id_product', '=', 'iip.id_product')
+        ->leftJoin('sys_invoice_importation as iit', 'iip.id_invoice_importation', '=', 'iit.id_invoice_importation')
+        ->leftJoin('sys_invoice_service_products as ispt', 'sys_products.id_product', '=', 'ispt.id_product')
+        ->leftJoin('sys_invoice_service as isv', 'ispt.id_invoice_service', '=', 'isv.id_invoice_service');
 
         if($gen_k){
             $unidades = $unidades->leftJoin('sys_product_batches as pbt', 'pbt.id_product', '=', 'sys_products.id_product')
@@ -201,6 +207,9 @@ class SpedController extends Controller
             (DATE_FORMAT(sale_invoice_auth_date, "%m%Y") = "'.$mes.'" 
             or DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'"
             or DATE_FORMAT(pd.created_at, "%m%Y") = "'.$mes.'"
+            or DATE_FORMAT(iit.invoice_importation_auth_date, "%m%Y") = "'.$mes.'"
+            or DATE_FORMAT(isv.created_at, "%m%Y") = "'.$mes.'"
+            or DATE_FORMAT(isg.invoice_single_auth_date, "%m%Y") = "'.$mes.'"
             or DATE_FORMAT(pd.updated_at, "%m%Y") = "'.$mes.'")
             ')
             ->where(function($query){
@@ -208,15 +217,27 @@ class SpedController extends Controller
                     ->orWhereRaw('sp.id_product = sys_products.id_product')
                     ->orWhereRaw('pbt.id_product = sys_products.id_product')
                     ->orWhereRaw('pp.id_product = sys_products.id_product')
-                    ->orWhereRaw('pct.id_product = sys_products.id_product');
+                    ->orWhereRaw('pct.id_product = sys_products.id_product')
+                    ->orWhereRaw('isp.id_product = sys_products.id_product')
+                    ->orWhereRaw('iip.id_product = sys_products.id_product')
+                    ->orWhereRaw('ispt.id_product = sys_products.id_product');
             })
             ->whereIn('production_status', [2,3]);
         }
         else{
-            $unidades = $unidades->whereRaw('(DATE_FORMAT(sale_invoice_auth_date, "%m%Y") = "'.$mes.'" or DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'")')
+            $unidades = $unidades->whereRaw('
+            (DATE_FORMAT(sale_invoice_auth_date, "%m%Y") = "'.$mes.'" 
+            or DATE_FORMAT(iit.invoice_importation_auth_date, "%m%Y") = "'.$mes.'"
+            or DATE_FORMAT(isv.created_at, "%m%Y") = "'.$mes.'"
+            or DATE_FORMAT(isg.invoice_single_auth_date, "%m%Y") = "'.$mes.'"
+            or DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'")
+            ')
             ->where(function($query){
                 $query->whereRaw('pip.id_product = sys_products.id_product')
-                    ->orWhereRaw('sp.id_product = sys_products.id_product');
+                    ->orWhereRaw('sp.id_product = sys_products.id_product')
+                    ->orWhereRaw('isp.id_product = sys_products.id_product')
+                    ->orWhereRaw('iip.id_product = sys_products.id_product')
+                    ->orWhereRaw('ispt.id_product = sys_products.id_product');
             });
         }
         
@@ -228,7 +249,13 @@ class SpedController extends Controller
         ->leftJoin('sys_purchase_invoice_products as pip', 'sys_products.id_product', '=', 'pip.id_product')
         ->leftJoin('sys_purchase_invoice as pi', 'pip.id_purchase_invoice', '=', 'pi.id_purchase_invoice')
         ->leftJoin('sys_sale_products as sp', 'sys_products.id_product', '=', 'sp.id_product')
-        ->leftJoin('sys_sale_invoice as si', 'sp.id_sale', '=', 'si.id_sale');
+        ->leftJoin('sys_sale_invoice as si', 'sp.id_sale', '=', 'si.id_sale')
+        ->leftJoin('sys_invoice_single_products as isp', 'sys_products.id_product', '=', 'isp.id_product')
+        ->leftJoin('sys_invoice_single as isg', 'isp.id_invoice_single', '=', 'isg.id_invoice_single')
+        ->leftJoin('sys_invoice_importation_products as iip', 'sys_products.id_product', '=', 'iip.id_product')
+        ->leftJoin('sys_invoice_importation as iit', 'iip.id_invoice_importation', '=', 'iit.id_invoice_importation')
+        ->leftJoin('sys_invoice_service_products as ispt', 'sys_products.id_product', '=', 'ispt.id_product')
+        ->leftJoin('sys_invoice_service as isv', 'ispt.id_invoice_service', '=', 'isv.id_invoice_service');
 
         if($gen_k){
             $products = $products->leftJoin('sys_product_batches as pbt', 'pbt.id_product', '=', 'sys_products.id_product')
@@ -236,29 +263,53 @@ class SpedController extends Controller
             ->leftJoin('sys_productions as pd', 'pp.id_production', '=', 'pd.id_production')
             ->leftJoin('sys_production_compositions as pct', 'pp.id_production_product', '=', 'pct.id_production_product')
             ->whereRaw('
-            (DATE_FORMAT(sale_invoice_auth_date, "%m%Y") = "'.$mes.'" 
-            or DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'"
-            or DATE_FORMAT(pd.created_at, "%m%Y") = "'.$mes.'"
-            or DATE_FORMAT(pp.updated_at, "%m%Y") = "'.$mes.'")
+                (DATE_FORMAT(sale_invoice_auth_date, "%m%Y") = "'.$mes.'" 
+                or DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'"
+                or DATE_FORMAT(pd.created_at, "%m%Y") = "'.$mes.'"
+                or DATE_FORMAT(iit.invoice_importation_auth_date, "%m%Y") = "'.$mes.'"
+                or DATE_FORMAT(isv.created_at, "%m%Y") = "'.$mes.'"
+                or DATE_FORMAT(isg.invoice_single_auth_date, "%m%Y") = "'.$mes.'"
+                or pbt.deleted_at is null
+                or pbt.created_at is not null
+                or DATE_FORMAT(pp.updated_at, "%m%Y") = "'.$mes.'")            
             ')
             ->where(function($query){
                 $query->whereRaw('pip.id_product = sys_products.id_product')
                     ->orWhereRaw('sp.id_product = sys_products.id_product')
                     ->orWhereRaw('pbt.id_product = sys_products.id_product')
                     ->orWhereRaw('pp.id_product = sys_products.id_product')
-                    ->orWhereRaw('pct.id_product = sys_products.id_product');
+                    ->orWhereRaw('pct.id_product = sys_products.id_product')
+                    ->orWhereRaw('isp.id_product = sys_products.id_product')
+                    ->orWhereRaw('iip.id_product = sys_products.id_product')
+                    ->orWhereRaw('ispt.id_product = sys_products.id_product');
             })
             ->whereIn('production_status', [2,3]);
         }
         else{
-            $products = $products->whereRaw('(DATE_FORMAT(sale_invoice_auth_date, "%m%Y") = "'.$mes.'" or DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'")')
+            $products = $products->whereRaw('(DATE_FORMAT(sale_invoice_auth_date, "%m%Y") = "'.$mes.'" 
+                    or DATE_FORMAT(iit.invoice_importation_auth_date, "%m%Y") = "'.$mes.'"
+                    or DATE_FORMAT(isv.created_at, "%m%Y") = "'.$mes.'"
+                    or DATE_FORMAT(isg.invoice_single_auth_date, "%m%Y") = "'.$mes.'"
+                    or DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'")
+                ')
             ->where(function($query){
                 $query->whereRaw('pip.id_product = sys_products.id_product')
-                    ->orWhereRaw('sp.id_product = sys_products.id_product');
+                    ->orWhereRaw('sp.id_product = sys_products.id_product')
+                    ->orWhereRaw('isp.id_product = sys_products.id_product')
+                    ->orWhereRaw('iip.id_product = sys_products.id_product')
+                    ->orWhereRaw('ispt.id_product = sys_products.id_product');
             });
         }
 
-        $products = $products->get()->toArray();
+        $products = $products
+        ->whereNull('pip.deleted_at')
+        ->WhereNull('sp.deleted_at')
+        ->WhereNull('pbt.deleted_at')
+        ->WhereNull('pp.deleted_at')
+        ->WhereNull('pct.deleted_at')
+        ->WhereNull('iip.deleted_at')
+        ->WhereNull('ispt.deleted_at')
+        ->get()->toArray();
 
         return $products;
     }
@@ -271,45 +322,49 @@ class SpedController extends Controller
         $PurchaseInvoice = PurchaseInvoice::selectRaw('distinct(UPPER(purchase_invoice_nature)) as nature')
         ->join('sys_purchase_orders as po', 'sys_purchase_invoice.id_purchase_order', '=', 'po.id_purchase_order')
         ->join('sys_purchase_budgets as pb', 'po.id_purchase_budget', '=', 'pb.id_purchase_budget')
+        ->join('sys_purchase_invoice_products as pip', 'pip.id_purchase_invoice', '=', 'sys_purchase_invoice.id_purchase_invoice')
         ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'"')->get()->toArray();
 
         $SingleInvoice = InvoiceSingle::selectRaw('distinct(UPPER(invoice_single_nature)) as nature')
         ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m%Y") = "'.$mes.'"')->get()->toArray();
 
-        $data = array_merge($saleInvoice, $PurchaseInvoice, $SingleInvoice);
+        $ImportInvoice = InvoiceImportation::selectRaw('distinct(UPPER(invoice_importation_nature)) as nature')
+        ->whereRaw('DATE_FORMAT(invoice_importation_auth_date, "%m%Y") = "'.$mes.'"')->get()->toArray();
+
+        $data = array_merge($saleInvoice, $PurchaseInvoice, $SingleInvoice, $ImportInvoice);
         return array_map("unserialize", array_unique(array_map("serialize", $data)));
     }
 
     private function participants($mes){
         // pegar todos os clientes
-        $clientes_venda = SaleInvoice::selectRaw('DISTINCT(client_cnpj) as cnpj, c.client_corporate_name as name, client_ie as ie')
+        $clientes_venda = SaleInvoice::selectRaw('DISTINCT(client_cnpj) as cnpj, client_ibge as ibge, c.client_corporate_name as name, client_ie as ie')
         ->selectRaw('client_address_street as street, client_address_number as number, client_address_district as district')
         ->join('sys_sales as s', 'sys_sale_invoice.id_sale', '=', 's.id_sale')
         ->join('sys_clients as c', 's.id_client', '=', 'c.id_client')
         ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m%Y") = "'.$mes.'"')->get()->toArray();
 
-        $fornecedor_compra = PurchaseInvoice::selectRaw('DISTINCT(provider_cnpj) as cnpj, provider_corporate_name as name, provider_ie as ie')
+        $fornecedor_compra = PurchaseInvoice::selectRaw('DISTINCT(provider_cnpj) as cnpj, provider_ibge as ibge, provider_corporate_name as name, provider_ie as ie')
         ->selectRaw('provider_address_street as street, provider_address_number as number, provider_address_district as district')
         ->join('sys_providers as p', 'sys_purchase_invoice.id_provider', '=', 'p.id_provider')
         ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'"')->get()->toArray();   
 
-        $transportadora_compra = PurchaseInvoice::selectRaw('DISTINCT(shipping_cnpj) as cnpj, shipping_corporate_name as name, shipping_ie as ie')
+        $transportadora_compra = PurchaseInvoice::selectRaw('DISTINCT(shipping_cnpj) as cnpj, shipping_ibge as ibge, shipping_corporate_name as name, shipping_ie as ie')
         ->selectRaw('shipping_address_street as street, shipping_address_number as number, shipping_address_district as district')
         ->join('sys_shippings as sh', 'sys_purchase_invoice.id_shipping', '=', 'sh.id_shipping')
         ->join('sys_cte_invoice as ct', 'sys_purchase_invoice.id_purchase_invoice', '=', 'ct.id_purchase_invoice')
         ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m%Y") = "'.$mes.'"')->get()->toArray();  
 
-        $fornecedor_importation = InvoiceImportation::selectRaw('DISTINCT(provider_cnpj) as cnpj, provider_corporate_name as name, provider_ie as ie')
+        $fornecedor_importation = InvoiceImportation::selectRaw('DISTINCT(provider_cnpj) as cnpj, provider_ibge as ibge, provider_corporate_name as name, provider_ie as ie')
         ->selectRaw('provider_address_street as street, provider_address_number as number, provider_address_district as district')
         ->join('sys_providers as p', 'sys_invoice_importation.id_provider', '=', 'p.id_provider')
         ->whereRaw('DATE_FORMAT(invoice_importation_auth_date, "%m%Y") = "'.$mes.'"')->get()->toArray();   
 
-        $fornecedor_service = InvoiceServices::selectRaw('DISTINCT(provider_cnpj) as cnpj, provider_corporate_name as name, provider_ie as ie')
+        $fornecedor_service = InvoiceServices::selectRaw('DISTINCT(provider_cnpj) as cnpj, provider_ibge as ibge, provider_corporate_name as name, provider_ie as ie')
         ->selectRaw('provider_address_street as street, provider_address_number as number, provider_address_district as district')
         ->join('sys_providers as p', 'sys_invoice_service.id_provider', '=', 'p.id_provider')
         ->whereRaw('DATE_FORMAT(sys_invoice_service.created_at, "%m%Y") = "'.$mes.'"')->get()->toArray();   
 
-        $clientes_single = InvoiceSingle::selectRaw('DISTINCT(client_cnpj) as cnpj, c.client_corporate_name as name, client_ie as ie')
+        $clientes_single = InvoiceSingle::selectRaw('DISTINCT(client_cnpj) as cnpj, client_ibge as ibge, c.client_corporate_name as name, client_ie as ie')
         ->selectRaw('client_address_street as street, client_address_number as number, client_address_district as district')
         ->join('sys_clients as c', 'sys_invoice_single.id_client', '=', 'c.id_client')
         ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m%Y") = "'.$mes.'"')->get()->toArray();

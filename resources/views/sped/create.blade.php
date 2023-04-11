@@ -76,8 +76,8 @@
                             <label>Tipo de atividade <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <select class="form-control" id="activity_type" name="activity_type">
-                                    <option value="0">Industrial ou equiparado a industrial</option>
-                                    <option selected value="1">Outros</option>
+                                    <option selected value="0">Industrial ou equiparado a industrial</option>
+                                    <option value="1">Outros</option>
                                 </select>
                             </div>
                         </div>

@@ -130,7 +130,18 @@ class Bloco_0 extends Controller
             self::$block_0++;
             self::$block_0150++;
             $cnpj = Controller::limpaCPF_CNPJ($data['cnpj']);
-            $text .= '|0150|parc-'.$cnpj.'|'.$data['name'].'|1058|'.$cnpj.'||'.$data['ie'].'|||'.$data['street'].'|'.$data['number'].'||'.$data['district'].'|'.PHP_EOL;
+
+            // $cep = str_replace(array('.','-','/'), "", $data['cep']);
+            
+            // try{
+            //     $data_cep = json_decode(file_get_contents("https://viacep.com.br/ws/".$cep."/json/"));
+            //     $ibge = $data_cep->ibge;
+            // }
+            // catch(\Exception $e){
+            //     $ibge = '';
+            // }
+            
+            $text .= '|0150|parc-'.$cnpj.'|'.$data['name'].'|1058|'.$cnpj.'||'.$data['ie'].'|'.$data['ibge'].'||'.$data['street'].'|'.$data['number'].'||'.$data['district'].'|'.PHP_EOL;
         }
 
         return $text;

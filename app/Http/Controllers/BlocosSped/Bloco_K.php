@@ -35,7 +35,7 @@ class Bloco_K extends Controller
         if($gen_k){
             $sped .= self::B_K010($input);
             $sped .= self::B_K100($data_inicial, $data_final);
-            $sped .= self::B_K200();
+            $sped .= self::B_K200($data_final);
             $sped .= self::B_K230($mes);
         }
 
@@ -63,20 +63,21 @@ class Bloco_K extends Controller
         return '|K100|'.$data_inicial.'|'.$data_final.'|'.PHP_EOL;
     }
 
-    public static function B_K200(){
+    public static function B_K200($data_final){
         $text = '';
 
         $products_stock = Products::selectRaw('product_sku, product_batch_act_qty, DATE_FORMAT(pb.updated_at, "%d%m%Y") as date')
         ->join('sys_product_batches as pb', 'sys_products.id_product', '=', 'pb.id_product')
         ->whereNotIn('pb.id_stock', [1,2,3])
         ->where('product_batch_act_qty', '>', 0)
+        ->whereNull('pb.deleted_at')
         ->get()->toArray();
 
         foreach($products_stock as $index => $data){
             self::$block_K++;
             self::$block_K200++;
 
-            $text .= '|K200|'.$data['date'].'|'.$data['product_sku'].'|'.number_format($data['product_batch_act_qty'], 3, ',', '').'|0||'.PHP_EOL;
+            $text .= '|K200|'.$data_final.'|'.$data['product_sku'].'|'.number_format($data['product_batch_act_qty'], 3, ',', '').'|0||'.PHP_EOL;
         }
 
         return $text;
@@ -96,11 +97,13 @@ class Bloco_K extends Controller
             self::$block_K++;
             self::$block_K230++;
 
-            $text .= '|K230|'.date('dmY', strtotime($data['created'])).'|'.($data['status'] == 3 ? $data['finalize'] : "").'|'.$data['production_number'].'|'.$data['product_sku'].'|'.($data['status'] == 3 ? number_format($data['production_product_qty'], 6, ',', '') : "").'|'.PHP_EOL;
+            $text .= '|K230|'.date('dmY', strtotime($data['created'])).'|'.($data['status'] == 3 ? $data['finalize'] : "").'|'.$data['production_number'].'|'.$data['product_sku'].'|'.($data['status'] == 3 ? number_format($data['production_product_qty'], 6, ',', '') : 0).'|'.PHP_EOL;
             
             $products_composition = ProductionComposition::selectRaw('product_sku, production_composition_approved_qty as qty, DATE_FORMAT(sys_production_compositions.updated_at, "%d%m%Y") as finalize')
             ->leftJoin('sys_products as p', 'sys_production_compositions.id_product', '=', 'p.id_product')
-            ->where('id_production_product', $data['id_production_product'])->get()->toArray();
+            ->where('id_production_product', $data['id_production_product'])
+            ->where('production_composition_approved_qty', '>', 0)
+            ->get()->toArray();
 
             foreach($products_composition as $i => $val){
                 self::$block_K++;
