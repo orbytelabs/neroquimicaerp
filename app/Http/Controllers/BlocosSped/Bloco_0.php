@@ -167,7 +167,8 @@ class Bloco_0 extends Controller
         foreach($products as $index => $data){
             self::$block_0++;
             self::$block_0200++;
-            $text .= '|0200|'.$data['product_sku'].'|'.$data['name'].'|||'.$data['product_unit'].'|00|'.$data['product_ncm'].'|||||'.$data['product_cest'].'|'.PHP_EOL;
+            $cest = str_pad($data['product_cest'] , 7 , '0' , STR_PAD_LEFT);
+            $text .= '|0200|'.$data['id_product'].'|'.$data['name'].'|||'.$data['product_unit'].'|00|'.$data['product_ncm'].'|||||'.$cest.'|'.PHP_EOL;
         }
 
         return $text;

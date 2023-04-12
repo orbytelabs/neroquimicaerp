@@ -245,7 +245,7 @@ class SpedController extends Controller
     }
 
     private function generateProducts($gen_k, $mes){
-        $products = Products::selectRaw('DISTINCT(product_name) as name, product_unit, product_sku, product_ncm, product_cest')
+        $products = Products::selectRaw('DISTINCT(product_name) as name, sys_products.id_product, product_unit, product_sku, product_ncm, product_cest')
         ->leftJoin('sys_purchase_invoice_products as pip', 'sys_products.id_product', '=', 'pip.id_product')
         ->leftJoin('sys_purchase_invoice as pi', 'pip.id_purchase_invoice', '=', 'pi.id_purchase_invoice')
         ->leftJoin('sys_sale_products as sp', 'sys_products.id_product', '=', 'sp.id_product')
@@ -281,9 +281,11 @@ class SpedController extends Controller
                     ->orWhereRaw('pct.id_product = sys_products.id_product')
                     ->orWhereRaw('isp.id_product = sys_products.id_product')
                     ->orWhereRaw('iip.id_product = sys_products.id_product')
-                    ->orWhereRaw('ispt.id_product = sys_products.id_product');
-            })
-            ->whereIn('production_status', [2,3]);
+                    ->orWhereRaw('ispt.id_product = sys_products.id_product')
+                    ->orWhereNotIn('pbt.id_stock', [1,2,3])
+                    ->orWhereIn('production_status', [2,3])
+                    ->orWhere('product_batch_act_qty', '>', 0);
+            });
         }
         else{
             $products = $products->whereRaw('(DATE_FORMAT(sale_invoice_auth_date, "%m%Y") = "'.$mes.'" 

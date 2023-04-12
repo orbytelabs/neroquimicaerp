@@ -130,7 +130,7 @@ class Bloco_C extends Controller
                     if(strlen($cfop) != 4)
                         $erros .= 'CFOP com tamanho incorreto! tamanho ideal: 4. id da nota fiscal de compra: '.$val['id_purchase_invoice'].', id do produto: '.$val['id_product'].PHP_EOL;
                         
-                    $text .= '|C170|'.($i+1).'|'.$val['product_sku'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['purchase_invoice_product_qty'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['purchase_invoice_product_total'], 2,',','').'||0|'.$cst.'|'.$cfop.'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                    $text .= '|C170|'.($i+1).'|'.$val['id_product'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['purchase_invoice_product_qty'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['purchase_invoice_product_total'], 2,',','').'||0|'.$cst.'|'.$cfop.'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
                 }
             }
 

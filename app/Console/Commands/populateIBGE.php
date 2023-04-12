@@ -41,9 +41,9 @@ class populateIBGE extends Command
             $cnpj = str_replace(array('.','-','/'), "", $data['cnpj']);
             try{
                 $data_cnpj = json_decode(file_get_contents("https://api.invertexto.com/v1/cnpj/".$cnpj."?token=".$token));
-
+                
                 try{
-                    $cep = $data->endereco->cep;
+                    $cep = $data_cnpj->endereco->cep;
                     $data_cep = json_decode(file_get_contents("https://viacep.com.br/ws/".$cep."/json/"));
                     $ibge = $data_cep->ibge;
 
@@ -67,7 +67,7 @@ class populateIBGE extends Command
                 $data_cnpj = json_decode(file_get_contents("https://api.invertexto.com/v1/cnpj/".$cnpj."?token=".$token));
 
                 try{
-                    $cep = $data->endereco->cep;
+                    $cep = $data_cnpj->endereco->cep;
                     $data_cep = json_decode(file_get_contents("https://viacep.com.br/ws/".$cep."/json/"));
                     $ibge = $data_cep->ibge;
 
@@ -91,7 +91,7 @@ class populateIBGE extends Command
                 $data_cnpj = json_decode(file_get_contents("https://api.invertexto.com/v1/cnpj/".$cnpj."?token=".$token));
 
                 try{
-                    $cep = $data->endereco->cep;
+                    $cep = $data_cnpj->endereco->cep;
                     $data_cep = json_decode(file_get_contents("https://viacep.com.br/ws/".$cep."/json/"));
                     $ibge = $data_cep->ibge;
 
