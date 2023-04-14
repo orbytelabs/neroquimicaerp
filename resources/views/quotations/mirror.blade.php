@@ -4,7 +4,6 @@
 @endpush
 @section('content')
     {!! $message !!}
-    <!-- {{dd($message)}} -->
 
 @endsection
 @push('scripts')
