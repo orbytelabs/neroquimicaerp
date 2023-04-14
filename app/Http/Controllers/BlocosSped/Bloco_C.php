@@ -75,7 +75,7 @@ class Bloco_C extends Controller
 
             $sale_products = SaleProducts::selectRaw('sale_product_cst as cst, sale_product_cfop as cfop, sale_product_icms as icms, sale_product_ipi as ipi')
             ->where('id_sale', $data['id_sale'])
-            ->groupBy('sale_product_cst', 'sale_product_cfop', 'sale_product_icms', 'sale_product_ipi')
+            ->groupBy('sale_product_cst', 'sale_product_cfop', 'sale_product_icms')
             ->get()->toArray();
 
             foreach($sale_products as $i => $v){
@@ -141,7 +141,7 @@ class Bloco_C extends Controller
                 purchase_invoice_product_cst as cst, purchase_invoice_product_cfop as cfop, purchase_invoice_product_alq_icms as icms, purchase_invoice_product_alq_ipi as ipi
             ')
             ->where('id_purchase_invoice', $data['id_purchase_invoice'])
-            ->groupBy('purchase_invoice_product_cst', 'purchase_invoice_product_cfop', 'purchase_invoice_product_alq_icms', 'purchase_invoice_product_alq_ipi')
+            ->groupBy('purchase_invoice_product_cst', 'purchase_invoice_product_cfop', 'purchase_invoice_product_alq_icms')
             ->get()->toArray();
 
             foreach($purchase_products as $i => $v){

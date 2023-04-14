@@ -122,6 +122,42 @@
 </div>
 <!-- /.modal -->
 
+<!-- Modal start order selling -->
+<div id="modal-send_email-quotation" class="modal fade" tabindex="-1" aria-labelledby="warning-header-modalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      
+      <div class="modal-header modal-colored-header bg-warning text-white">
+        <h4 class="modal-title" id="warning-header-modalLabel">Enviar e-mail da cotação</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <h5 class="mt-0">Atenção</h5>
+        <p>Favor verifique se o e-mail abaixo é o correto antes de realizar o envio! Caso não apareça um e-mail, favor inserir um.</p>
+        <div id="div-send_email-production" class="mb-2">
+          <form id="form-modal-send_email">
+            <input type="hidden" id="modal-send_email-quotation-id_quotation">
+            <div class="row">
+              @csrf
+              <div class="col-md-12 form-group">
+                <label>E-mail cliente</label>
+                <input class="form-control" type="email" id="modal-send_email-client_email" name="email">
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn text-secondary btn-light-secondary" data-bs-dismiss="modal">VOLTAR</button>
+        <button type="button" onclick="sendEmail()" class="btn btn-warning font-medium">ENVIAR</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
 @endsection
 @push('scripts')
     <script src="{{url('/js/libs/jquery/dist/jquery.min.js')}}"></script>
@@ -222,7 +258,11 @@
                                     +'<a href="quotations/'+data.id_quotation+'/copy" class="dropdown-item text-primary edit">'
                                       +'<i class="mdi mdi-content-copy"></i> Copiar'
                                     +'</a>'
-                                    +'<a href="quotations/'+data.id_quotation+'/send" class="dropdown-item text-primary edit">'
+                                    +'<a href="quotations/'+data.id_quotation+'/mirror" target="_blank" class="dropdown-item text-primary edit">'
+                                      +'<i class="mdi mdi-content-copy"></i> Ver espelho da cotação'
+                                    +'</a>'
+                                    // quotations/'+data.id_quotation+'/send
+                                    +'<a href="#" onClick="openModalSendQuotation('+data.id_quotation+')" class="dropdown-item text-primary edit">'
                                       +'<i class="mdi mdi-content-copy"></i> Enviar e-mail'
                                     +'</a>';
                           if(data.quotation_status == 1){
@@ -241,6 +281,48 @@
                     return html;
                   }},
               ]
+          });
+        }
+
+        function openModalSendQuotation(id_quotation){
+          $("#modal-send_email-quotation-id_quotation").val(id_quotation);
+
+          $.ajax({
+            url : "/quotations/"+id_quotation+"/getQuotationClient",
+            type : 'get',
+            data : {'_token': "{{csrf_token()}}"},
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(data){
+            $("#modal-send_email-client_email").val(data['client_contact_email']);
+            $("#modal-send_email-quotation").modal('show');
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("");
+          });
+        }
+
+        function sendEmail(){
+          var quotation_id = $("#modal-send_email-quotation-id_quotation").val();
+
+          $.ajax({
+            url : "/quotations/"+quotation_id+"/send",
+            type : 'get',
+            data : {'_token': "{{csrf_token()}}", 'email': $("#modal-send_email-client_email").val()},
+            beforeSend : function(){
+              // chamar loading.
+            }
+          })
+          .done(function(data){
+            $("#modal-send_email-quotation").modal('hide');
+            successmsg("E-mail enviado com sucesso!");
+          })
+          .fail(function(jqXHR, textStatus, msg){
+            // chamar função de erro
+            errormsg("");
           });
         }
 

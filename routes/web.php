@@ -462,7 +462,9 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/list",                                                             ["as" => "quotations.list",   "uses" => "QuotationController@list"]);
         Route::get("/create/{type}",                                                    ["as" => "quotations.create",   "uses" => "QuotationController@create", "middleware" => ["hasPermission"]]);
         Route::get("{id}/edit",                                                         ["as" => "quotations.edit",   "uses" => "QuotationController@edit", "middleware" => ["hasPermission"]]);
+        Route::get("{id}/getQuotationClient",                                                         ["as" => "quotations.getQuotationClient",   "uses" => "QuotationController@getQuotationClient"]);
         Route::get("{id}/copy",                                                         ["as" => "quotations.copy",   "uses" => "QuotationController@copy", "middleware" => ["hasPermission"]]);
+        Route::get("{id}/mirror",                                                         ["as" => "quotations.mirror",   "uses" => "QuotationController@showQuotationMirror", "middleware" => ["hasPermission"]]);
         Route::get("{id}/send",                                                         ["as" => "quotations.sendQuotationMail",   "uses" => "QuotationController@sendQuotationMail", "middleware" => ["hasPermission"]]);
         Route::post("{id}/update",                                                      ["as" => "quotations.update",   "uses" => "QuotationController@update", "middleware" => ["hasPermission"]]);
         Route::delete("/{id}",                                                          ["as" => "quotations.destroy",   "uses" => "QuotationController@destroy", "middleware" => ["hasPermission"]]);

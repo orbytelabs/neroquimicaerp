@@ -218,43 +218,63 @@
                                             <select class="form-control select2" id="id_product_batch" name="id_product_batch">
                                             </select>
                                         </div>
-                                        <div class="col-md-3 mb-3 form-group">
+                                        <div class="col-md-2 mb-3 form-group">
+                                            <label>Nº Pedido</label>
+                                            <input class="form-control" id="quotation_product_order_number" name="quotation_product_order_number" value="">
+                                        </div>
+                                        <div class="col-md-2 mb-3 form-group">
+                                            <label>Nº Item</label>
+                                            <input class="form-control" id="quotation_product_number" name="quotation_product_number" value="">
+                                        </div>
+                                        <div class="col-md-1 mb-3 form-group">
                                             <label>CEST</label>
                                             <input class="form-control" id="quotation_product_cest" name="quotation_product_cest" value="">
                                         </div>
-                                        <div class="col-md-3 mb-3 form-group">
+                                        <div class="col-md-1 mb-3 form-group">
                                             <label>CFOP</label>
                                             <input class="form-control" id="quotation_product_cfop" name="quotation_product_cfop" value="">
                                         </div>
-                                        <div class="col-md-3 mb-3 form-group">
+                                        <div class="col-md-2 mb-3 form-group">
                                             <label>GTIN</label>
                                             <input class="form-control" id="quotation_product_gtin" name="quotation_product_gtin" value="">
                                         </div>
 
-                                        <div class="col-md-3 mb-3 form-group">
+                                        <div class="col-md-2 mb-3 form-group">
                                             <label>CST</label>
                                             <input class="form-control" id="quotation_product_cst" name="quotation_product_cst" value="">
                                         </div>
-                                        <div class="col-md-3 mb-3 form-group">
-                                            <label>Quantidade</label>
+                                        <div class="col-md-2 mb-3 form-group">
+                                            <label>Qtd</label>
                                             <input class="form-control" type="number" id="quotation_product_quantity" name="quotation_product_quantity" value="">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Vol.</label>
+                                            <input class="form-control" type="number" id="quotation_product_volume" name="quotation_product_volume" value="">
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
                                             <label>Valor de compra</label>
                                             <input class="form-control calculateTotal" type="number" id="quotation_product_purchase_price" name="quotation_product_purchase_price" value="">
                                         </div>
-                                        <div class="col-md-3 mb-3 form-group">
+                                        <div class="col-md-2 mb-3 form-group">
                                             <label>Diluição</label>
                                             <input class="form-control calculateTotal" type="number" id="quotation_product_dilution" name="quotation_product_dilution" value="">
                                         </div>
 
-                                        <div class="col-md-3 mb-3 form-group">
+                                        <div class="col-md-2 mb-3 form-group">
                                             <label>ALIQ ICMS</label>
                                             <input class="form-control" type="number" id="quotation_product_icms" name="quotation_product_icms" value="">
                                         </div>
-                                        <div class="col-md-3 mb-3 form-group">
+                                        <div class="col-md-2 mb-3 form-group">
+                                            <label>Val. ICMS</label>
+                                            <input class="form-control" type="number" id="quotation_product_val_icms" name="quotation_product_val_icms" value="">
+                                        </div>
+                                        <div class="col-md-2 mb-3 form-group">
                                             <label>ALIQ IPI</label>
                                             <input class="form-control" type="number" id="quotation_product_ipi" name="quotation_product_ipi" value="">
+                                        </div>
+                                        <div class="col-md-2 mb-3 form-group">
+                                            <label>Val. IPI</label>
+                                            <input class="form-control" type="number" id="quotation_product_val_ipi" name="quotation_product_val_ipi" value="">
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
                                             <label>Comissão Vendedor</label>
@@ -297,6 +317,10 @@
                                             <label>Valor de Venda</label>
                                             <input class="form-control calculateTotal" type="number" id="quotation_product_sale_price" name="quotation_product_sale_price" value="">
                                         </div>
+                                        <div class="col-md-6 mb-3 form-group">
+                                            <label>Observação</label>
+                                            <input class="form-control calculateTotal" type="text" id="quotation_product_observation" name="quotation_product_observation" value="">
+                                        </div>
                                         <div class="col-md-3 mb-3 form-group">
                                             <button type="button" id="btn-add-product" onclick="addProduct()" class="btn btn-info mt-4 rounded-pill px-4">Adicionar Produto</button>
                                             <button style="display: none;" type="button" id="btn-update-product" onclick="updateProduct()" class="btn btn-info mt-4 rounded-pill px-4">Atualizar Produto</button>
@@ -310,15 +334,20 @@
                                                     <tr>
                                                         <th>Produto</th>
                                                         <th>Lote</th>
+                                                        <th>Nº Pedido</th>
+                                                        <th>Nº Item</th>
                                                         <th>CEST</th>
                                                         <th>CFOP</th>
                                                         <th>GTIN</th>
                                                         <th>CST</th>
-                                                        <th>Quantidade</th>
+                                                        <th>Qtd</th>
+                                                        <th>Vol</th>
                                                         <th>Compra</th>
                                                         <th>Diluição</th>
                                                         <th>ICMS</th>
+                                                        <th>Val. ICMS</th>
                                                         <th>IPI</th>
+                                                        <th>Val. IPI</th>
                                                         <th>Comissão</th>
                                                         <th>Taxa Adm</th>
                                                         <th>Embalagem</th>
@@ -329,6 +358,7 @@
                                                         <th>Lucro</th>
                                                         <th>Venda</th>
                                                         <th>Total</th>
+                                                        <th>Observação</th>
                                                         <th></th>
                                                     </tr>
                                                 </thead>
@@ -337,15 +367,20 @@
                                                         <tr id="tr-'value['id_quotation_product']'">
                                                             <td>{{$data['products']['product_name']}}</td>
                                                             <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
+                                                            <td>{{$data['quotation_product_order_number']}}</td>
+                                                            <td>{{$data['quotation_product_number']}}</td>
                                                             <td>{{$data['quotation_product_cest']}}</td>
                                                             <td>{{$data['quotation_product_cfop']}}</td>
                                                             <td>{{$data['quotation_product_gtin']}}</td>
                                                             <td>{{$data['quotation_product_cst']}}</td>
                                                             <td>{{$data['quotation_product_quantity']}}</td>
+                                                            <td>{{$data['quotation_product_volume']}}</td>
                                                             <td>{{$data['quotation_product_purchase_price']}}</td>
                                                             <td>{{$data['quotation_product_dilution']}}</td>
                                                             <td>{{$data['quotation_product_icms']}}</td>
+                                                            <td>{{$data['quotation_product_val_icms']}}</td>
                                                             <td>{{$data['quotation_product_ipi']}}</td>
+                                                            <td>{{$data['quotation_product_val_ipi']}}</td>
                                                             <td>{{$data['quotation_product_seller_commission']}}</td>
                                                             <td>{{$data['quotation_product_admin_tax']}}</td>
                                                             <td>{{$data['quotation_product_packing_price']}}</td>
@@ -356,6 +391,7 @@
                                                             <td>{{$data['quotation_product_profit']}}</td>
                                                             <td>{{$data['quotation_product_sale_price']}}</td>
                                                             <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
+                                                            <td>{{$data['quotation_product_observation']}}</td>
                                                             <td>
                                                                 <div class="action-btn" style="float: right; font-size: 22px;">
                                                                     <a href="javascript:void(0);" onclick="editProduct({{$data['id_quotation_product']}})" class="text-primary edit">
@@ -463,6 +499,14 @@
                                             <label>Desconto</label>
                                             <input type="number" step="0.000001" class="form-control" id="quotation_payment_discount_view" disabled value="">
                                         </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Peso Liquido</label>
+                                            <input class="form-control" type="number" id="quotation_net_weight" value="{{$quotation->quotation_net_weight}}" name="quotation_net_weight">
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-group">
+                                            <label>Peso Bruto</label>
+                                            <input class="form-control" type="number" id="quotation_gross_weight" value="{{$quotation->quotation_gross_weight}}" name="quotation_gross_weight">
+                                        </div>
                                     </div>
                                     <hr>
                                     
@@ -472,14 +516,20 @@
                                                 <tr>
                                                     <th>Produto</th>
                                                     <th>Lote</th>
+                                                    <th>Nº Pedido</th>
+                                                    <th>Nº Item</th>
                                                     <th>CEST</th>
                                                     <th>CFOP</th>
+                                                    <th>GTIN</th>
                                                     <th>CST</th>
-                                                    <th>Quantidade</th>
+                                                    <th>Qtd</th>
+                                                    <th>Vol</th>
                                                     <th>Compra</th>
                                                     <th>Diluição</th>
                                                     <th>ICMS</th>
+                                                    <th>Val. ICMS</th>
                                                     <th>IPI</th>
+                                                    <th>Val. IPI</th>
                                                     <th>Comissão</th>
                                                     <th>Taxa Adm</th>
                                                     <th>Embalagem</th>
@@ -490,6 +540,7 @@
                                                     <th>Lucro</th>
                                                     <th>Venda</th>
                                                     <th>Total</th>
+                                                    <th>Observação</th>
                                                 </tr>
                                             </thead>
                                             <tbody id="table-products-view">
@@ -497,15 +548,20 @@
                                                     <tr id="tr-'value['id_quotation_product']'">
                                                         <td>{{$data['products']['product_name']}}</td>
                                                         <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
+                                                        <td>{{$data['quotation_product_order_number']}}</td>
+                                                        <td>{{$data['quotation_product_number']}}</td>
                                                         <td>{{$data['quotation_product_cest']}}</td>
                                                         <td>{{$data['quotation_product_cfop']}}</td>
                                                         <td>{{$data['quotation_product_gtin']}}</td>
                                                         <td>{{$data['quotation_product_cst']}}</td>
                                                         <td>{{$data['quotation_product_quantity']}}</td>
+                                                        <td>{{$data['quotation_product_volume']}}</td>
                                                         <td>{{$data['quotation_product_purchase_price']}}</td>
                                                         <td>{{$data['quotation_product_dilution']}}</td>
                                                         <td>{{$data['quotation_product_icms']}}</td>
+                                                        <td>{{$data['quotation_product_val_icms']}}</td>
                                                         <td>{{$data['quotation_product_ipi']}}</td>
+                                                        <td>{{$data['quotation_product_val_ipi']}}</td>
                                                         <td>{{$data['quotation_product_seller_commission']}}</td>
                                                         <td>{{$data['quotation_product_admin_tax']}}</td>
                                                         <td>{{$data['quotation_product_packing_price']}}</td>
@@ -516,6 +572,7 @@
                                                         <td>{{$data['quotation_product_profit']}}</td>
                                                         <td>{{$data['quotation_product_sale_price']}}</td>
                                                         <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
+                                                        <td>{{$data['quotation_product_observation']}}</td>
                                                     </tr>
                                                 @endforeach
                                             </tbody>
@@ -959,19 +1016,26 @@
         embalagem = parseFloat($("#quotation_product_packing_price").val() == '' ? 0 : $("#quotation_product_packing_price").val()),
         extra = parseFloat($("#quotation_product_expenses").val() == '' ? 0 : $("#quotation_product_expenses").val()),
         frete = parseFloat($("#quotation_product_shipping_price").val() == '' ? 0 : $("#quotation_product_shipping_price").val()),
-        v_venda = parseFloat($("#quotation_product_sale_price").val() == '' ? 0 : $("#quotation_product_sale_price").val());
+        v_venda = parseFloat($("#quotation_product_sale_price").val() == '' ? 0 : $("#quotation_product_sale_price").val()),
+        icms = parseFloat($("#quotation_product_icms").val() == '' ? 0 : $("#quotation_product_icms").val()),
+        ipi = parseFloat($("#quotation_product_ipi").val() == '' ? 0 : $("#quotation_product_ipi").val());
 
         var custo = 0;
+        icms = parseFloat(v_venda * (icms / 100));
+        ipi = parseFloat(v_venda * (ipi / 100));
         diluicao = parseFloat(v_compra * (diluicao / 100));
         comissao = parseFloat(v_venda * (comissao / 100));
         adm = parseFloat(v_venda * (adm / 100));
-        custo = parseFloat(embalagem + extra + frete - diluicao + comissao + adm + v_compra);
+        custo = parseFloat(embalagem + extra + frete - diluicao + comissao + adm + v_compra + ipi + icms);
 
         var lucro = v_venda - custo;
         var p_lucro = (lucro / v_venda) * 100;
 
         $("#quotation_product_total_price_view").val(custo);
         $("#quotation_product_total_price").val(custo);
+
+        $("#quotation_product_val_icms").val(icms);
+        $("#quotation_product_val_ipi").val(ipi);
 
         $("#quotation_product_profit_percentage_view").val(p_lucro.toFixed(2));
         $("#quotation_product_profit_percentage").val(p_lucro.toFixed(2));
@@ -1032,15 +1096,20 @@
             html += '<tr id="tr-'+value['id_quotation_product']+'">'
                     +'<td>'+value['products']['product_name']+'</td>'
                     +'<td>'+(value['batchs'] ? value['batchs']['product_batch_name'] : 'Produzir')+'</td>'
+                    +'<td>'+value['quotation_product_order_number']+'</td>'
+                    +'<td>'+value['quotation_product_number']+'</td>'
                     +'<td>'+value['quotation_product_cest']+'</td>'
                     +'<td>'+value['quotation_product_cfop']+'</td>'
                     +'<td>'+value['quotation_product_gtin']+'</td>'
                     +'<td>'+value['quotation_product_cst']+'</td>'
                     +'<td>'+value['quotation_product_quantity']+'</td>'
+                    +'<td>'+value['quotation_product_volume']+'</td>'
                     +'<td>'+value['quotation_product_purchase_price']+'</td>'
                     +'<td>'+value['quotation_product_dilution']+'</td>'
                     +'<td>'+value['quotation_product_icms']+'</td>'
+                    +'<td>'+value['quotation_product_val_icms']+'</td>'
                     +'<td>'+value['quotation_product_ipi']+'</td>'
+                    +'<td>'+value['quotation_product_val_ipi']+'</td>'
                     +'<td>'+value['quotation_product_seller_commission']+'</td>'
                     +'<td>'+value['quotation_product_admin_tax']+'</td>'
                     +'<td>'+value['quotation_product_packing_price']+'</td>'
@@ -1051,6 +1120,7 @@
                     +'<td>'+value['quotation_product_profit']+'</td>'
                     +'<td>'+value['quotation_product_sale_price']+'</td>'
                     +'<td>'+(value['quotation_product_sale_price'] * value['quotation_product_quantity'])+'</td>'
+                    +'<td>'+value['quotation_product_observation']+'</td>'
                     +'<td>'
                         +'<div class="action-btn" style="float: right; font-size: 22px;">'
                             +'<a href="javascript:void(0);" onclick="editProduct('+value['id_quotation_product']+')" class="text-primary edit">'
@@ -1066,15 +1136,20 @@
             html_view += '<tr id="tr-'+value['id_quotation_product']+'">'
                             +'<td>'+value['products']['product_name']+'</td>'
                             +'<td>'+(value['batchs'] ? value['batchs']['product_batch_name'] : 'Produzir')+'</td>'
+                            +'<td>'+value['quotation_product_order_number']+'</td>'
+                            +'<td>'+value['quotation_product_number']+'</td>'
                             +'<td>'+value['quotation_product_cest']+'</td>'
                             +'<td>'+value['quotation_product_cfop']+'</td>'
                             +'<td>'+value['quotation_product_gtin']+'</td>'
                             +'<td>'+value['quotation_product_cst']+'</td>'
                             +'<td>'+value['quotation_product_quantity']+'</td>'
+                            +'<td>'+value['quotation_product_volume']+'</td>'
                             +'<td>'+value['quotation_product_purchase_price']+'</td>'
                             +'<td>'+value['quotation_product_dilution']+'</td>'
                             +'<td>'+value['quotation_product_icms']+'</td>'
+                            +'<td>'+value['quotation_product_val_icms']+'</td>'
                             +'<td>'+value['quotation_product_ipi']+'</td>'
+                            +'<td>'+value['quotation_product_val_ipi']+'</td>'
                             +'<td>'+value['quotation_product_seller_commission']+'</td>'
                             +'<td>'+value['quotation_product_admin_tax']+'</td>'
                             +'<td>'+value['quotation_product_packing_price']+'</td>'
@@ -1085,6 +1160,7 @@
                             +'<td>'+value['quotation_product_profit']+'</td>'
                             +'<td>'+value['quotation_product_sale_price']+'</td>'
                             +'<td>'+(value['quotation_product_sale_price'] * value['quotation_product_quantity'])+'</td>'
+                            +'<td>'+value['quotation_product_observation']+'</td>'
                         +'</tr>';
         });
 
@@ -1098,7 +1174,9 @@
         $("#quotation_product_purchase_price").val("")
         $("#quotation_product_dilution").val("")
         $("#quotation_product_icms").val("");
+        $("#quotation_product_val_icms").val("");
         $("#quotation_product_ipi").val("");
+        $("#quotation_product_val_ipi").val("");
         $("#quotation_product_seller_commission").val("")
         $("#quotation_product_admin_tax").val("")
         $("#quotation_product_packing_price").val("")
@@ -1111,6 +1189,10 @@
         $("#quotation_product_profit").val("")
         $("#quotation_product_profit_view").val("")
         $("#quotation_product_sale_price").val("").change();
+        $("#quotation_product_order_number").val("").change();
+        $("#quotation_product_number").val("").change();
+        $("#quotation_product_volume").val("").change();
+        $("#quotation_product_observation").val("").change();
 
         $("#table-products").html(html);
         $("#table-products-view").html(html_view);
@@ -1162,7 +1244,15 @@
             $("#quotation_product_profit_percentage_view").val(data.quotation_product_profit_percentage)
             $("#quotation_product_profit").val(data.quotation_product_profit)
             $("#quotation_product_profit_view").val(data.quotation_product_profit)
+            $("#quotation_product_icms").val(data.quotation_val_product_icms);
+            $("#quotation_product_ipi").val(data.quotation_val_product_ipi);
+            $("#quotation_product_order_number").val(data.quotation_product_order_number).change();
+            $("#quotation_product_number").val(data.quotation_product_number).change();
+            $("#quotation_product_volume").val(data.quotation_product_volume).change();
+            $("#quotation_product_observation").val(data.quotation_product_observation).change();
+
             $("#quotation_product_sale_price").val(data.quotation_product_sale_price).change();
+
             $("#btn-add-product").hide();
             $("#btn-update-product").show();
 
