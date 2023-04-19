@@ -142,7 +142,7 @@
                                         </div>
                                         <div class="col-md-4 mb-3 form-group">
                                             <label>Valor do Frete</label>
-                                            <input type="number" class="form-control" id="quotation_delivery_price" value="{{$quotation->quotation_delivery_price}}" name="quotation_delivery_price" value="">
+                                            <input type="number" step="0.0001" class="form-control" id="quotation_delivery_price" value="{{$quotation->quotation_delivery_price}}" name="quotation_delivery_price" value="">
                                         </div>
 
                                         <div class="col-md-4 mb-3 form-group">
@@ -357,6 +357,7 @@
                                                         <th>Lucro (%)</th>
                                                         <th>Lucro</th>
                                                         <th>Venda</th>
+                                                        <th>S/IPI</th>
                                                         <th>Total</th>
                                                         <th>Observação</th>
                                                         <th></th>
@@ -390,6 +391,7 @@
                                                             <td>{{$data['quotation_product_profit_percentage']}}'</td>
                                                             <td>{{$data['quotation_product_profit']}}</td>
                                                             <td>{{$data['quotation_product_sale_price']}}</td>
+                                                            <td>{{number_format($data['quotation_product_sale_price'] - $data['quotation_product_val_ipi'],6,',','.')}}</td>
                                                             <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
                                                             <td>{{$data['quotation_product_observation']}}</td>
                                                             <td>
@@ -474,7 +476,7 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
                                             <label>Valor do Frete</label>
-                                            <input type="number" class="form-control" id="quotation_delivery_price_view" disabled value="">
+                                            <input type="number" step="0.0001" class="form-control" id="quotation_delivery_price_view" disabled value="">
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
                                             <label>Transportadora</label>
@@ -539,6 +541,7 @@
                                                     <th>Lucro (%)</th>
                                                     <th>Lucro</th>
                                                     <th>Venda</th>
+                                                    <th>S/IPI</th>
                                                     <th>Total</th>
                                                     <th>Observação</th>
                                                 </tr>
@@ -556,21 +559,22 @@
                                                         <td>{{$data['quotation_product_cst']}}</td>
                                                         <td>{{$data['quotation_product_quantity']}}</td>
                                                         <td>{{$data['quotation_product_volume']}}</td>
-                                                        <td>{{$data['quotation_product_purchase_price']}}</td>
+                                                        <td>{{number_format($data['quotation_product_purchase_price'],6,',','.')}}</td>
                                                         <td>{{$data['quotation_product_dilution']}}</td>
                                                         <td>{{$data['quotation_product_icms']}}</td>
-                                                        <td>{{$data['quotation_product_val_icms']}}</td>
+                                                        <td>{{number_format($data['quotation_product_val_icms'],6,',','.')}}</td>
                                                         <td>{{$data['quotation_product_ipi']}}</td>
-                                                        <td>{{$data['quotation_product_val_ipi']}}</td>
+                                                        <td>{{number_format($data['quotation_product_val_ipi'],6,',','.')}}</td>
                                                         <td>{{$data['quotation_product_seller_commission']}}</td>
                                                         <td>{{$data['quotation_product_admin_tax']}}</td>
-                                                        <td>{{$data['quotation_product_packing_price']}}</td>
-                                                        <td>{{$data['quotation_product_expenses']}}</td>
-                                                        <td>{{$data['quotation_product_shipping_price']}}</td>
-                                                        <td>{{$data['quotation_product_total_price']}}</td>
+                                                        <td>{{number_format($data['quotation_product_packing_price'],6,',','.')}}</td>
+                                                        <td>{{number_format($data['quotation_product_expenses'],6,',','.')}}</td>
+                                                        <td>{{number_format($data['quotation_product_shipping_price'],6,',','.')}}</td>
+                                                        <td>{{number_format($data['quotation_product_total_price'],6,',','.')}}</td>
                                                         <td>{{$data['quotation_product_profit_percentage']}}'</td>
-                                                        <td>{{$data['quotation_product_profit']}}</td>
-                                                        <td>{{$data['quotation_product_sale_price']}}</td>
+                                                        <td>{{number_format($data['quotation_product_profit'],6,',','.')}}</td>
+                                                        <td>{{number_format($data['quotation_product_sale_price'],6,',','.')}}</td>
+                                                        <td>{{number_format($data['quotation_product_sale_price'] - $data['quotation_product_val_ipi'],6,',','.')}}</td>
                                                         <td>{{$data['quotation_product_sale_price'] * $data['quotation_product_quantity']}}</td>
                                                         <td>{{$data['quotation_product_observation']}}</td>
                                                     </tr>
@@ -1042,6 +1046,9 @@
 
         $("#quotation_product_profit_view").val(lucro);
         $("#quotation_product_profit").val(lucro);
+
+        $("#sipi").val(sipi);
+
     }
 
     function storeCheck(){

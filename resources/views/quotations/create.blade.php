@@ -144,7 +144,7 @@
                                         </div>
                                         <div class="col-md-4 mb-3 form-group">
                                             <label>Valor do Frete</label>
-                                            <input type="number" class="form-control" id="quotation_delivery_price" name="quotation_delivery_price" value="">
+                                            <input type="number" step="0.0001" class="form-control" id="quotation_delivery_price" name="quotation_delivery_price" value="">
                                         </div>
 
                                         <div class="col-md-4 mb-3 form-group">
@@ -266,7 +266,7 @@
                                             </div>
                                             <div class="col-md-2 mb-3 form-group">
                                                 <label>Val. ICMS</label>
-                                                <input class="form-control calculateTotal" type="number" id="quotation_product_val_icms" name="quotation_product_val_icms" value="">
+                                                <input class="form-control calculateTotal " type="number" id="quotation_product_val_icms" name="quotation_product_val_icms" disabled value="">
                                             </div>
                                             <div class="col-md-2 mb-3 form-group">
                                                 <label>ALIQ IPI</label>
@@ -274,7 +274,7 @@
                                             </div>
                                             <div class="col-md-2 mb-3 form-group">
                                                 <label>Val. IPI</label>
-                                                <input class="form-control calculateTotal" type="number" id="quotation_product_val_ipi" name="quotation_product_val_ipi" value="">
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_val_ipi" name="quotation_product_val_ipi" disabled value="">
                                             </div>
                                             <div class="col-md-3 mb-3 form-group">
                                                 <label>Comissão Vendedor</label>
@@ -317,6 +317,10 @@
                                                 <label>Valor de Venda</label>
                                                 <input class="form-control calculateTotal" type="number" id="quotation_product_sale_price" name="quotation_product_sale_price" value="">
                                             </div>
+                                            <div class="col-md-3 mb-3 form-group">
+                                                <label>S/IPI</label>
+                                                <input class="form-control calculateTotal" type="number" id="sipi" value="">
+                                            </div>
                                             <div class="col-md-6 mb-3 form-group">
                                                 <label>Observação</label>
                                                 <input class="form-control" type="text" id="quotation_product_observation" name="quotation_product_observation" value="">
@@ -357,6 +361,7 @@
                                                             <th>Lucro (%)</th>
                                                             <th>Lucro</th>
                                                             <th>Venda</th>
+                                                            <th>S/IPI</th>
                                                             <th>Total</th>
                                                             <th>Observação</th>
                                                             <th></th>
@@ -482,7 +487,7 @@
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
                                             <label>Valor do Frete</label>
-                                            <input type="number" class="form-control" id="quotation_delivery_price_view" disabled value="">
+                                            <input type="number" step="0.0001" class="form-control" id="quotation_delivery_price_view" disabled value="">
                                         </div>
                                         <div class="col-md-3 mb-3 form-group">
                                             <label>Transportadora</label>
@@ -547,6 +552,7 @@
                                                     <th>Lucro (%)</th>
                                                     <th>Lucro</th>
                                                     <th>Venda</th>
+                                                    <th>S/IPI</th>
                                                     <th>Total</th>
                                                     <th>Observação</th>
                                                 </tr>
@@ -1181,6 +1187,7 @@
         var custo = 0;
         icms = parseFloat(v_venda * (icms / 100));
         ipi = parseFloat(v_venda * (ipi / 100));
+        sipi = parseFloat(v_venda - ipi);
         diluicao = parseFloat(v_compra * (diluicao / 100));
         comissao = parseFloat(v_venda * (comissao / 100));
         adm = parseFloat(v_venda * (adm / 100));
@@ -1200,6 +1207,8 @@
 
         $("#quotation_product_profit_view").val(lucro);
         $("#quotation_product_profit").val(lucro);
+
+        $("#sipi").val(sipi);
     }
 
     function storeCheck(){
@@ -1284,6 +1293,7 @@
                     +'<td>'+value['quotation_product_profit_percentage']+'%</td>'
                     +'<td>'+value['quotation_product_profit']+'</td>'
                     +'<td>'+value['quotation_product_sale_price']+'</td>'
+                    +'<td>'+(value['quotation_product_sale_price'] - value['quotation_product_val_ipi']) +'</td>'
                     +'<td>'+(value['quotation_product_sale_price'] * value['quotation_product_quantity'])+'</td>'
                     +'<td>'+value['quotation_product_observation']+'</td>'
                     +'<td>'
@@ -1324,6 +1334,7 @@
                             +'<td>'+value['quotation_product_profit_percentage']+'%</td>'
                             +'<td>'+value['quotation_product_profit']+'</td>'
                             +'<td>'+value['quotation_product_sale_price']+'</td>'
+                            +'<td>'+(value['quotation_product_sale_price'] - value['quotation_product_val_ipi']) +'</td>'
                             +'<td>'+(value['quotation_product_sale_price'] * value['quotation_product_quantity'])+'</td>'
                             +'<td>'+value['quotation_product_observation']+'</td>'
                         +'</tr>';
