@@ -554,6 +554,11 @@ class QuotationController extends Controller
         $mailModel = MailModels::where('mail_model_type', 3)->first();
         $message = MailModelsController::findVar($mailModel->mail_model_body, null, $quotation, 9999999, 9999999, 9999999);
 
-        return view('quotations.mirror', compact('message'));
+        $quotation = Quotations::find($quotation);
+        $quotation_id = $quotation->id_quotation;
+        $client = Clients::find($quotation->id_client);
+        $contacts = ClientContacts::where('id_client', $client->id_client)->get();
+        
+        return view('quotations.mirror', compact('message', 'contacts', 'quotation_id'));
     }
 }

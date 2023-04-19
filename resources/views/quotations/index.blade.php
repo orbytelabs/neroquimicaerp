@@ -258,11 +258,11 @@
                                     +'<a href="quotations/'+data.id_quotation+'/copy" class="dropdown-item text-primary edit">'
                                       +'<i class="mdi mdi-content-copy"></i> Copiar'
                                     +'</a>'
-                                    +'<a href="quotations/'+data.id_quotation+'/mirror" target="_blank" class="dropdown-item text-primary edit">'
-                                      +'<i class="mdi mdi-content-copy"></i> Ver espelho da cotação'
-                                    +'</a>'
+                                    // +'<a href="quotations/'+data.id_quotation+'/mirror" target="_blank" class="dropdown-item text-primary edit">'
+                                    //   +'<i class="mdi mdi-content-copy"></i> Ver espelho da cotação'
+                                    // +'</a>'
                                     // quotations/'+data.id_quotation+'/send
-                                    +'<a href="#" onClick="openModalSendQuotation('+data.id_quotation+')" class="dropdown-item text-primary edit">'
+                                    +'<a href="quotations/'+data.id_quotation+'/mirror" class="dropdown-item text-primary edit">'
                                       +'<i class="mdi mdi-content-copy"></i> Enviar e-mail'
                                     +'</a>';
                           if(data.quotation_status == 1){
