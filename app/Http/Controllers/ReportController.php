@@ -19,6 +19,7 @@ use App\Models\InvoiceSingleProducts;
 use App\Models\Verify;
 use App\Models\InvoiceServices;
 use App\Models\Checks;
+use App\Models\ProductBatches;
 use File;
 use Response;
 use Auth;
@@ -423,4 +424,55 @@ class ReportController extends Controller
     
         return $weeks;
     }
+
+    public function viewStock()
+    {
+        return view('report.form.stock');
+    }
+
+    public function stock(Request $request)
+    {
+        $input = $request->all();
+
+        $batches = ProductBatches::selectRaw('sys_product_batches.*,p.*')
+                                 ->join('sys_products as p', 'p.id_product','sys_product_batches.id_product')
+                                 ->join('sys_stock as st', 'st.id_stock', 'sys_product_batches.id_stock')
+                                 ->whereNotIn('sys_product_batches.id_stock', [1,2,3])
+                                 ->orderBy('sys_product_batches.id_product');
+                                //  ->orderBy('p.id_product_type');
+
+        if(isset($input['id_product'])){
+                $batches->whereIn('sys_product_batches.id_product', $input['id_product']);
+        }
+
+        if(!isset($input['zerados'])){
+            $batches->where('sys_product_batches.product_batch_act_qty', '>', 0);
+        }
+
+        $batches = $batches->get()->toArray();
+        $id = 0;
+        $lotes = [];
+
+        foreach($batches as $i => $v){
+            if($id != $v['id_product']){
+                $lotes[$v['id_product']] = [$v];
+            }else{
+                array_push($lotes[$v['id_product']], $v); 
+            }
+            $id= $v['id_product'];
+
+        }
+
+        $user = User::find(Auth::user()->id_user);
+        $code = md5(date('d/m/Y H:i:s') . $user->user_f_name);
+
+        $code = Verify::create([
+            'verify_token' => $code
+        ]);
+        $code = $code->toArray();
+        $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
+        
+        return view('report.stock', compact("lotes", "code"));
+    }
+
 }
