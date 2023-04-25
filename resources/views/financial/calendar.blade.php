@@ -107,7 +107,7 @@
 
                                         </div>
                                         <div class="col-6 mt-4" style="display:none" id="recurrence_number">
-                                                <label class="control-label">Numero de repretições</label>
+                                                <label class="control-label">Numero de repetições</label>
                                                 <input class="form-control form-white"   type="number" id="cashbook_recurrencetime" />
                                         </div>
 

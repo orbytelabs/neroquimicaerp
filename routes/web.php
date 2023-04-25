@@ -586,6 +586,18 @@ Route::group(["middleware" => "auth"], function () {
         
         Route::get("/nfe",                                                                       ["as" => "report.nfe","uses" => "ReportController@viewNfe", 'middleware'   =>  ['hasPermission']]);
         Route::post("/nfe/do",                                                                   ["as" => "report.nfeDo","uses" => "ReportController@nfe", 'middleware'   =>  ['hasPermission']]);
+
+        Route::get("/toPay",                                                                       ["as" => "report.toPay","uses" => "ReportController@viewtoPay", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/toPay/do",                                                                   ["as" => "report.toPayDo","uses" => "ReportController@toPay", 'middleware'   =>  ['hasPermission']]);
+
+        Route::get("/toRecive",                                                                       ["as" => "report.toRecive","uses" => "ReportController@viewtoRecive", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/toRecive/do",                                                                   ["as" => "report.toReciveDo","uses" => "ReportController@toRecive", 'middleware'   =>  ['hasPermission']]);
+
+        Route::get("/bankAccounts",                                                                       ["as" => "report.bankAccounts","uses" => "ReportController@viewbankAccounts", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/bankAccounts/do",                                                                   ["as" => "report.bankAccountsDo","uses" => "ReportController@bankAccounts", 'middleware'   =>  ['hasPermission']]);
+
+        Route::get("/checks",                                                                       ["as" => "report.checks","uses" => "ReportController@viewchecks", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/checks/do",                                                                   ["as" => "report.checksDo","uses" => "ReportController@checks", 'middleware'   =>  ['hasPermission']]);
     });
 
 });

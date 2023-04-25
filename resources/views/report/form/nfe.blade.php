@@ -10,7 +10,7 @@
                 <h4 class="card-title mb-0">Relatório de notas fiscais</h4>
               </div>
               <div class="card-body">
-                <form autocomplete="off" class="mt-4" novalidate id="form-create-providers" method="post" action="{{route('report.purchasesDo')}}">
+                <form autocomplete="off" class="mt-4" novalidate id="form-create-providers" method="post" action="{{route('report.nfeDo')}}">
                   @csrf
                   <div class="mb-3 row">
                     <div class="col-md-3 form-group">
@@ -44,7 +44,7 @@
                         <br />
                       </div>
                     </div>
-                    <div class="col-md-12" >
+                    <!-- <div class="col-md-12" >
                       <div class="form-check form-switch">
                           <input class="form-check-input" type="checkbox" id="nfePurchase" value="1">
                           <label class="form-check-label text-info" for="nfePurchase">NF-e de Compra</label>
@@ -64,7 +64,7 @@
                           <label class="form-check-label text-info" for="nfeSingle">NF-e Avulsa</label>
                       </div>
                       <br />
-                    </div>
+                    </div> -->
                   <div class="text-xs-right">
                     <button type="submit" class="btn btn-info rounded-pill px-4">
                       Imprimir

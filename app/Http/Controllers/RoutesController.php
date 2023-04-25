@@ -23,14 +23,20 @@ class RoutesController extends Controller
     public function generateMenu(){
         //Pega os acessos
         $Access = UsersAccess::select('id_route')->where("id_user", Auth::user()->id_user)->get();
-        
-        //Verifica se tem todos os acessos
-        if($Access[0]->id_route === 1){
 
-            return ['full' => 'yes'];
-        }else{
-            //Configura menu
+        if($Access[0]->id_route === 1)
+            $Routes = Routes::whereNotNull("id_route")->where('route_menu', 1)->orderBy('route_menu_order')->get();
+        else
             $Routes = Routes::whereIn("id_route", $Access)->where('route_menu', 1)->orderBy('route_menu_order')->get();
+
+
+        //Verifica se tem todos os acessos
+        // if($Access[0]->id_route === 1){
+
+        //     return ['full' => 'yes'];
+        // }else{
+            //Configura menu
+            
             $Menu = '<li class="nav-small-cap">
                         <i class="mdi mdi-dots-horizontal"></i>
                         <span class="hide-menu">Acessos Rápidos </span>
@@ -97,7 +103,7 @@ class RoutesController extends Controller
             }
             return $Menu;
 
-        }
-        return $Access;
+        
+        // return $Access;
     }
 }

@@ -17,6 +17,8 @@ use App\Models\ProductionComposition;
 use App\Models\InvoiceSingle;
 use App\Models\InvoiceSingleProducts;
 use App\Models\Verify;
+use App\Models\InvoiceServices;
+use App\Models\Checks;
 use File;
 use Response;
 use Auth;
@@ -39,9 +41,7 @@ class ReportController extends Controller
     {
         $input = $request->all();
         list($ano, $mes) = explode("-", $input['mes']);
-        
-        // $semana = self::weeksOfMonth($mes, $ano);
-        // dd($semana);
+
         // define data inicial e data final
         $data_inicial = new DateTime("$ano-$mes-01");
         $data_final = new DateTime("$ano-$mes-" . $data_inicial->format('t'));
@@ -64,6 +64,12 @@ class ReportController extends Controller
         $semana = 0;
         $saldo[$semana]['ant'] = 0;
         $saldo[$semana]['monday'] = $saldo2['total'];
+        $total_relatorio = 0;
+
+        $total_semana[$semana]['entradas'] = 0;
+        $total_semana[$semana]['saidas'] = 0;
+        $total_semana[$semana]['total'] = 0;
+
         for ($d = 0; $d < $num_days; $d++) {
             $prox_data = date('Y-m-d H:i:s', strtotime($data_inicial . "+$d day"));
             $dia_da_semana = strtolower(date('l', strtotime($prox_data)));
@@ -71,12 +77,17 @@ class ReportController extends Controller
                 $semana++;
                 $saldo[$semana]['ant'] = 0;
                 $saldo[$semana]['monday'] = $saldo[($semana-1)]['sunday'];
+                $total_semana[$semana]['entradas'] = 0;
+                $total_semana[$semana]['saidas'] = 0;
+                $total_semana[$semana-1]['total'] = $total_semana[$semana-1]['entradas'] - $total_semana[$semana-1]['saidas'];
             }
 
             $content[$semana][$dia_da_semana]['entradas'] = '';
             $content[$semana][$dia_da_semana]['saidas'] = '';
+
             $valor[$semana][$dia_da_semana]['entradas'] = 0;
             $valor[$semana][$dia_da_semana]['saidas'] = 0;
+             
             $dia_da_semana == 'monday' ? '' : $saldo[$semana][$dia_da_semana] = 0;
             $content[$semana][$dia_da_semana]['data'] = date('d/m', strtotime($data_inicial . "+$d day"));
             
@@ -95,9 +106,16 @@ class ReportController extends Controller
 
                 }
             }
-            
+
+            $total_relatorio += $valor[$semana][$dia_da_semana]['entradas'] - $valor[$semana][$dia_da_semana]['saidas'];
+            $valor[$semana][$dia_da_semana]['total'] = $total_relatorio;
+
+            $total_semana[$semana]['entradas'] += $valor[$semana][$dia_da_semana]['entradas'];
+            $total_semana[$semana]['saidas'] += $valor[$semana][$dia_da_semana]['saidas']; 
         }
 
+        $total_semana[$semana]['total'] = $total_semana[$semana]['entradas'] - $total_semana[$semana]['saidas'];
+    
         $user = User::find(Auth::user()->id_user);
         $code = md5(date('d/m/Y H:i:s') . $user->user_fname);
 
@@ -107,7 +125,7 @@ class ReportController extends Controller
         ]);
         $code = $code->toArray();
         $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
-        return view('report.prevision', compact("content", "valor", "saldo","data_inicial","data_final","code"));
+        return view('report.prevision', compact("content", "valor", "saldo","data_inicial","data_final","code", "total_semana"));
                         
     }
 
@@ -133,21 +151,11 @@ class ReportController extends Controller
         if(isset($input['id_client'])){
             $sales->where('sys_sales.id_client', $input['id_client']);
         }
-        if(!isset($input['canceladas'])){
+        
+        if(isset($input['canceladas'])){
             $sales->where('sale_invoice_status', 'Autorizada');
         }
           
-                   
-        // $sales2 = Sales::selectRaw('sys_sales.*,si.*,c.*')
-        //                 ->selectRaw('SUM(sp.sale_product_quantity * sp.sale_product_sale_price) as sale_invoice_total')
-        //                 ->join('sys_sale_invoice as si', 'si.id_sale', 'sys_sales.id_sale')
-        //                 ->join('sys_sale_products as sp', 'sp.id_sale', 'sys_sales.id_sale')
-        //                 ->join('sys_clients as c', 'c.id_client', 'sys_sales.id_client')
-        //                 ->where('sale_invoice_auth_date', '>=', $input['inicial'])
-        //                 ->where('sale_invoice_auth_date', '<=', $input['final'])
-        //                 ->where('sale_invoice_status', 'Cancelada')
-        //                 ->groupBy('sys_sales.id_sale','si.id_sale_invoice');
-
         $sales = $sales->get()->toArray();
         $data_inicial = $input['inicial'];
         $data_final = $input['final'];
@@ -173,8 +181,8 @@ class ReportController extends Controller
     {
         $input = $request->all();
 
-        $purchases = PurchaseInvoice::selectRaw('sys_purchase_invoice.*,pb.*,p.*,pp.*')
-                        ->selectRaw('SUM(purchase_invoice_product_total) as total')
+        $purchases = PurchaseInvoice::selectRaw('sys_purchase_invoice.*,pb.*,p.*')
+                        // ->selectRaw('SUM(purchase_invoice_product_total) as total')
                         ->selectRaw('CASE purchase_budget_paymentmethod when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
                         ->join('sys_purchase_orders as po', 'po.id_purchase_order', 'sys_purchase_invoice.id_purchase_order')
                         ->join('sys_purchase_budgets as pb', 'pb.id_purchase_budget', 'po.id_purchase_budget')
@@ -182,21 +190,11 @@ class ReportController extends Controller
                         ->join('sys_providers as p', 'p.id_provider', 'sys_purchase_invoice.id_provider')
                         ->where('purchase_invoice_emission_date', '>=', $input['inicial'])
                         ->where('purchase_invoice_emission_date', '<=', $input['final'])
-                        ->groupBy('sys_purchase_invoice.id_purchase_invoice','id_purchase_invoice_product');
+                        ->groupBy('sys_purchase_invoice.id_purchase_invoice');
                         
         if(isset($input['id_provider'])){
             $purchases->where('sys_purchase_invoice.id_provider', $input['id_provider']);
         }
-                        
-        // $sales2 = Sales::selectRaw('sys_sales.*,si.*,c.*')
-        //                 ->selectRaw('SUM(sp.sale_product_quantity * sp.sale_product_sale_price) as sale_invoice_total')
-        //                 ->join('sys_sale_invoice as si', 'si.id_sale', 'sys_sales.id_sale')
-        //                 ->join('sys_sale_products as sp', 'sp.id_sale', 'sys_sales.id_sale')
-        //                 ->join('sys_clients as c', 'c.id_client', 'sys_sales.id_client')
-        //                 ->where('sale_invoice_auth_date', '>=', $input['inicial'])
-        //                 ->where('sale_invoice_auth_date', '<=', $input['final'])
-        //                 ->where('sale_invoice_status', 'Cancelada')
-        //                 ->groupBy('sys_sales.id_sale','si.id_sale_invoice');
 
         $purchases = $purchases->get()->toArray();
         $data_inicial = $input['inicial'];
@@ -223,30 +221,40 @@ class ReportController extends Controller
     {
         $input = $request->all();
 
-        $purchases = PurchaseInvoice::selectRaw('sys_purchase_invoice.*,pb.*,p.*,pp.*')
+        $purchases = PurchaseInvoice::selectRaw('sys_purchase_invoice.id_purchase_order as code, purchase_invoice_number as number, provider_corporate_name as corporate_name,
+                        provider_cnpj as cnpj ,purchase_invoice_emission_date as date, purchase_invoice_total as total,
+                        purchase_budget_paymentterm as term, "COMPRA" as type')
                         ->selectRaw('CASE purchase_budget_paymentmethod when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
                         ->join('sys_purchase_orders as po', 'po.id_purchase_order', 'sys_purchase_invoice.id_purchase_order')
                         ->join('sys_purchase_budgets as pb', 'pb.id_purchase_budget', 'po.id_purchase_budget')
                         ->join('sys_purchase_invoice_products as pp', 'pp.id_purchase_invoice', 'sys_purchase_invoice.id_purchase_invoice')
                         ->join('sys_providers as p', 'p.id_provider', 'sys_purchase_invoice.id_provider')
                         ->where('purchase_invoice_emission_date', '>=', $input['inicial'])
-                        ->where('purchase_invoice_emission_date', '<=', $input['final']);
-                        
-        if(isset($input['id_provider'])){
-            $purchases->where('sys_purchase_invoice.id_provider', $input['id_provider']);
-        }
-                        
-        // $sales2 = Sales::selectRaw('sys_sales.*,si.*,c.*')
-        //                 ->selectRaw('SUM(sp.sale_product_quantity * sp.sale_product_sale_price) as sale_invoice_total')
-        //                 ->join('sys_sale_invoice as si', 'si.id_sale', 'sys_sales.id_sale')
-        //                 ->join('sys_sale_products as sp', 'sp.id_sale', 'sys_sales.id_sale')
-        //                 ->join('sys_clients as c', 'c.id_client', 'sys_sales.id_client')
-        //                 ->where('sale_invoice_auth_date', '>=', $input['inicial'])
-        //                 ->where('sale_invoice_auth_date', '<=', $input['final'])
-        //                 ->where('sale_invoice_status', 'Cancelada')
-        //                 ->groupBy('sys_sales.id_sale','si.id_sale_invoice');
+                        ->where('purchase_invoice_emission_date', '<=', $input['final'])
+                        ->groupBy('sys_purchase_invoice.id_purchase_invoice')->get()->toArray();
+                             
+        $sales = Sales::selectRaw('sale_code as code, sale_invoice_number as number, client_corporate_name as corporate_name,
+                        client_cnpj as cnpj, sale_invoice_auth_date as date, sale_payment_terms as term')
+                        ->selectRaw('SUM(sp.sale_product_quantity * sp.sale_product_sale_price) as total, "VENDA" as type')
+                        ->selectRaw('CASE sale_payment_method when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
+                        ->join('sys_sale_invoice as si', 'si.id_sale', 'sys_sales.id_sale')
+                        ->join('sys_sale_products as sp', 'sp.id_sale', 'sys_sales.id_sale')
+                        ->join('sys_clients as c', 'c.id_client', 'sys_sales.id_client')
+                        ->where('sale_invoice_auth_date', '>=', $input['inicial'])
+                        ->where('sale_invoice_auth_date', '<=', $input['final'])
+                        // ->where('sale_invoice_status', 'Autorizada')
+                        ->groupBy('sys_sales.id_sale','si.id_sale_invoice')->get()->toArray();
 
-        $purchases = $purchases->get()->toArray();
+        $service = InvoiceServices::selectRaw('invoice_service_code as code, invoice_service_number as number, sys_invoice_service.created_at as date,
+        provider_corporate_name as corporate_name, provider_cnpj as cnpj, invoice_service_payment_condition as term')
+        ->selectRaw('SUM(sis.invoice_service_product_total_price) as total, "SERVIÇO" as type')
+        ->selectRaw('CASE invoice_service_payment_method when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
+        ->join('sys_invoice_service_products as sis', 'sys_invoice_service.id_invoice_service', '=', 'sis.id_invoice_service')
+        ->join('sys_providers as p', 'p.id_provider', 'sys_invoice_service.id_provider')
+        ->groupBy('sys_invoice_service.id_invoice_service')->get()->toArray();
+
+        $nfes = array_merge($service, $sales, $purchases);
+
         $data_inicial = $input['inicial'];
         $data_final = $input['final'];
         $user = User::find(Auth::user()->id_user);
@@ -258,8 +266,147 @@ class ReportController extends Controller
         $code = $code->toArray();
         $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
         
-        return view('report.purchases', compact("purchases", "data_inicial","data_final", "code"));
+        return view('report.nfe', compact("nfes", "data_inicial","data_final", "code"));
        
+    }
+
+    public function viewToRecive(){
+        return view('report.form.to_recive');
+    }
+
+    public function toRecive(Request $request){
+        $input = $request->all();
+
+        $user = User::find(Auth::user()->id_user);
+        $code = md5(date('d/m/Y H:i:s') . $user->user_f_name);
+
+        $code = Verify::create([
+            'verify_token' => $code
+        ]);
+        $code = $code->toArray();
+        $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
+
+        $cashbooks = Cashbooks::select("*")
+        ->selectRaw('CASE cashbook_paymentinfotype when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
+        ->where('cashbook_date', '>=', $input['inicial'])
+        ->where('cashbook_date', '<=', $input['final'])
+        ->where('cashbook_type', 0)
+        ->whereNull('deleted_at')
+        ->orderBy('cashbook_date', 'ASC')->get()->toArray();
+
+        $data_inicial = $input['inicial'];
+        $data_final = $input['final'];
+
+        return view('report.to_recive', compact("cashbooks", "data_inicial","data_final", "code"));
+    }
+
+    public function viewToPay(){
+        return view('report.form.to_pay');
+    }
+
+    public function toPay(Request $request){
+        $input = $request->all();
+
+        $user = User::find(Auth::user()->id_user);
+        $code = md5(date('d/m/Y H:i:s') . $user->user_f_name);
+
+        $code = Verify::create([
+            'verify_token' => $code
+        ]);
+        $code = $code->toArray();
+        $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
+
+        $cashbooks = Cashbooks::select("*")
+        ->selectRaw('CASE cashbook_paymentinfotype when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
+        ->where('cashbook_date', '>=', $input['inicial'])
+        ->where('cashbook_date', '<=', $input['final'])
+        ->where('cashbook_type', 1)
+        ->whereNull('deleted_at')
+        ->orderBy('cashbook_date', 'ASC')->get()->toArray();
+
+        $data_inicial = $input['inicial'];
+        $data_final = $input['final'];
+
+        return view('report.to_pay', compact("cashbooks", "data_inicial","data_final", "code"));
+    }
+
+    public function viewBankAccounts(){
+        return view('report.form.bank_accounts');
+    }
+
+    public function bankAccounts(Request $request){
+        $input = $request->all();
+
+        $user = User::find(Auth::user()->id_user);
+        $code = md5(date('d/m/Y H:i:s') . $user->user_f_name);
+
+        $code = Verify::create([
+            'verify_token' => $code
+        ]);
+        $code = $code->toArray();
+        $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
+
+        $data_inicial = $input['inicial'];
+        $data_final = $input['final'];
+
+        $contas = BankAccounts::selectRaw('sys_bank_accounts.*, bt.*')
+        ->selectRaw('CASE bank_account_transation_type when 0 then "Entrada" when 1 then "Saída" when 2 then "Estorno" END as pagamento')
+        ->join('bank_account_transations as bt', 'sys_bank_accounts.id_bank_account', '=', 'bt.id_bank_account')
+        ->where('bt.bank_account_transation_date', '>=', $data_inicial)
+        ->where('bt.bank_account_transation_date', '<=', $data_final)
+        ->orderBy('bank_account_transation_date')
+        ->get();
+
+        return view('report.bank_accounts', compact("contas", "data_inicial","data_final", "code"));
+    }
+
+    public function viewChecks(){
+        return view('report.form.checks');
+    }
+
+    public function checks(Request $request){
+        $input = $request->all();
+
+        $user = User::find(Auth::user()->id_user);
+        $code = md5(date('d/m/Y H:i:s') . $user->user_f_name);
+
+        $code = Verify::create([
+            'verify_token' => $code
+        ]);
+        $code = $code->toArray();
+        $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
+
+        $data_inicial = $input['inicial'];
+        $data_final = $input['final'];
+
+        $checks = Checks::
+        selectRaw('sys_checks.*, DATE_FORMAT(sys_checks.check_maxdate, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_checks.created_at, "%d/%m/%Y") as date_format_create, DATE_FORMAT(sys_checks.updated_at, "%d/%m/%Y") as date_format_updated')
+        ->where('check_maxdate', '>=', $data_inicial)
+        ->where('check_maxdate', '<=', $data_final)
+        ->whereNull('deleted_at')
+        ->orderBy('check_maxdate')
+        ->get()->toArray();
+        
+        foreach($checks as $index => $c){
+            $checks[$index]['vinculos'] = null;
+            $registers = CashbookRegisters::selectRaw('DATE_FORMAT(cashbook_register_paymentday, "%d/%m/%Y") as data_baixa')->where('id_check', $c['id_check'])->first();
+            if(isset($registers)){
+                $registers->toArray();
+                $checks[$index]['data_baixa'] = $registers['data_baixa'];
+            }else{
+                $checks[$index]['data_baixa'] = null;
+            }
+
+            if(isset($c['id_purchase_order'])){
+                $checks[$index]['vinculos'] .= 'OC:'.$c['id_purchase_order'].' <br />';
+            }
+            if(isset($c['id_sale'])){
+                $checks[$index]['vinculos'] .= 'OC:'.$c['id_sale'].' <br />';
+            }
+            $checks[$index]['vinculos'] .= '<a target="_blank" href="/financial/cashbooks/'.$c['id_cashbook'].'/edit">Lançamento: '.$c['id_cashbook'].' </a><br />';
+        }
+
+        return view('report.checks', compact("checks", "data_inicial","data_final", "code"));
     }
 
     private static function weeksOfMonth($month, $year) {
