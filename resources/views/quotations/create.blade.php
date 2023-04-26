@@ -262,19 +262,21 @@
 
                                             <div class="col-md-2 mb-3 form-group">
                                                 <label>ALIQ ICMS</label>
-                                                <input class="form-control" type="number" id="quotation_product_icms" name="quotation_product_icms" value="">
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_icms" name="quotation_product_icms" value="">
                                             </div>
                                             <div class="col-md-2 mb-3 form-group">
                                                 <label>Val. ICMS</label>
-                                                <input class="form-control calculateTotal " type="number" id="quotation_product_val_icms" name="quotation_product_val_icms" disabled value="">
+                                                <input class="form-control calculateTotal " type="number" id="quotation_product_val_icms_view" disabled value="">
+                                                <input class="form-control " type="hidden" id="quotation_product_val_icms" name="quotation_product_val_icms" value="">
                                             </div>
                                             <div class="col-md-2 mb-3 form-group">
                                                 <label>ALIQ IPI</label>
-                                                <input class="form-control" type="number" id="quotation_product_ipi" name="quotation_product_ipi" value="">
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_ipi" name="quotation_product_ipi" value="">
                                             </div>
                                             <div class="col-md-2 mb-3 form-group">
                                                 <label>Val. IPI</label>
-                                                <input class="form-control calculateTotal" type="number" id="quotation_product_val_ipi" name="quotation_product_val_ipi" disabled value="">
+                                                <input class="form-control calculateTotal" type="number" id="quotation_product_val_ipi_view" disabled value="">
+                                                <input class="form-control" type="hidden" id="quotation_product_val_ipi" name="quotation_product_val_ipi" value="">
                                             </div>
                                             <div class="col-md-3 mb-3 form-group">
                                                 <label>Comissão Vendedor</label>
@@ -1202,6 +1204,9 @@
         $("#quotation_product_val_icms").val(icms);
         $("#quotation_product_val_ipi").val(ipi);
 
+        $("#quotation_product_val_icms_view").val(icms);
+        $("#quotation_product_val_ipi_view").val(ipi);
+
         $("#quotation_product_profit_percentage_view").val(p_lucro.toFixed(2));
         $("#quotation_product_profit_percentage").val(p_lucro.toFixed(2));
 
@@ -1351,8 +1356,9 @@
         $("#quotation_product_dilution").val("")
         $("#quotation_product_icms").val("");
         $("#quotation_product_val_icms").val("");
+        $("#quotation_product_val_icm_views").val("");
         $("#quotation_product_ipi").val("");
-        $("#quotation_product_val_ipi").val("");
+        $("#quotation_product_val_ipi_view").val("");
         $("#quotation_product_seller_commission").val("")
         $("#quotation_product_admin_tax").val("")
         $("#quotation_product_packing_price").val("")
@@ -1420,8 +1426,10 @@
             $("#quotation_product_profit_percentage_view").val(data.quotation_product_profit_percentage)
             $("#quotation_product_profit").val(data.quotation_product_profit)
             $("#quotation_product_profit_view").val(data.quotation_product_profit)
-            $("#quotation_product_icms").val(data.quotation_val_product_icms);
-            $("#quotation_product_ipi").val(data.quotation_val_product_ipi);
+            $("#quotation_product_val_icms").val(data.quotation_product_val_icms);
+            $("#quotation_product_val_ipi").val(data.quotation_product_val_ipi);
+            $("#quotation_product_val_icms_view").val(data.quotation_product_val_icms);
+            $("#quotation_product_val_ipi_view").val(data.quotation_product_val_ipi);
             $("#quotation_product_order_number").val(data.quotation_product_order_number).change();
             $("#quotation_product_number").val(data.quotation_product_number).change();
             $("#quotation_product_volume").val(data.quotation_product_volume).change();

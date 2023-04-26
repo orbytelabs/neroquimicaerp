@@ -31,9 +31,8 @@ class RoutesController extends Controller
 
 
         //Verifica se tem todos os acessos
-        // if($Access[0]->id_route === 1){
-
-        //     return ['full' => 'yes'];
+        if($Access[0]->id_route === 1)
+            return ['full' => 'yes'];
         // }else{
             //Configura menu
             
