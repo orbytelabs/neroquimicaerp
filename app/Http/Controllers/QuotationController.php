@@ -211,12 +211,12 @@ class QuotationController extends Controller
             'quotation_product_gtin' => $input['quotation_product_gtin'],
             'quotation_product_icms' => $input['quotation_product_icms'],
             'quotation_product_ipi' => $input['quotation_product_ipi'],
-            'quotation_product_order_number' => $input['quotation_product_order_number'],
-            'quotation_product_number' => $input['quotation_product_number'],
-            'quotation_product_volume' => $input['quotation_product_volume'],
-            'quotation_product_val_icms' => $input['quotation_product_val_icms'],
-            'quotation_product_val_ipi' => $input['quotation_product_val_ipi'],
-            'quotation_product_observation' => $input['quotation_product_observation'],
+            'quotation_product_order_number' => ($input['quotation_product_order_number'] ? $input['quotation_product_order_number'] : ''),
+            'quotation_product_number' => ($input['quotation_product_number'] ? $input['quotation_product_number'] : ''),
+            'quotation_product_volume' => ($input['quotation_product_volume'] ? $input['quotation_product_volume'] : 0),
+            'quotation_product_val_icms' => ($input['quotation_product_val_icms'] ? $input['quotation_product_val_icms'] : 0),
+            'quotation_product_val_ipi' => ($input['quotation_product_val_ipi'] ? $input['quotation_product_val_ipi'] : 0),
+            'quotation_product_observation' => ($input['quotation_product_observation'] ? $input['quotation_product_observation'] : ''),
             'id_product_batch' => $input['id_product_batch'] == 'produzir' ? null : $input['id_product_batch'],
         ]);
 
@@ -252,6 +252,7 @@ class QuotationController extends Controller
         $QuotationProduct = QuotationProducts::find($id);
 
         $QuotationProduct->update([
+            'id_product' => $input['id_product'],
             'quotation_product_cest' => $input['quotation_product_cest'],
             'quotation_product_cfop' => $input['quotation_product_cfop'],
             'quotation_product_cst' => $input['quotation_product_cst'],
@@ -270,12 +271,12 @@ class QuotationController extends Controller
             'quotation_product_gtin' => $input['quotation_product_gtin'],
             'quotation_product_icms' => $input['quotation_product_icms'],
             'quotation_product_ipi' => $input['quotation_product_ipi'],
-            'quotation_product_order_number' => $input['quotation_product_order_number'],
-            'quotation_product_number' => $input['quotation_product_number'],
-            'quotation_product_volume' => $input['quotation_product_volume'],
-            'quotation_product_val_icms' => $input['quotation_product_val_icms'],
-            'quotation_product_val_ipi' => $input['quotation_product_val_ipi'],
-            'quotation_product_observation' => $input['quotation_product_observation'],
+            'quotation_product_order_number' => ($input['quotation_product_order_number'] ? $input['quotation_product_order_number'] : ''),
+            'quotation_product_number' => ($input['quotation_product_number'] ? $input['quotation_product_number'] : ''),
+            'quotation_product_volume' => ($input['quotation_product_volume'] ? $input['quotation_product_volume'] : 0),
+            'quotation_product_val_icms' => ($input['quotation_product_val_icms'] ? $input['quotation_product_val_icms'] : 0),
+            'quotation_product_val_ipi' => ($input['quotation_product_val_ipi'] ? $input['quotation_product_val_ipi'] : 0),
+            'quotation_product_observation' => ($input['quotation_product_observation'] ? $input['quotation_product_observation'] : ''),
             'id_product_batch' => $input['id_product_batch'] == 'produzir' ? null : $input['id_product_batch'],
         ]);
 

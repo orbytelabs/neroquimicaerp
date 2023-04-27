@@ -77,26 +77,22 @@
         <th style="background-color: #0074b8;">Titulo</th>
         <th style="background-color: #0074b8;">Data</th>
         <th style="background-color: #0074b8;">Recorrencia</th>
-        <th style="background-color: #0074b8;">Metodo de pagamento<th>
+        <th style="background-color: #0074b8;">Status</th>
         <th style="background-color: #0074b8;">Valor</th>
-        <th style="background-color: #0074b8;">PIX</th>
-        <th style="background-color: #0074b8;">Banco</th>
-        <th style="background-color: #0074b8;">Agencia</th>
-        <th style="background-color: #0074b8;">Conta</th>
+        <th style="background-color: #0074b8;">Data Quitação</th>
+        <th></th>
       </tr>
       @php $total = 0; @endphp
       @foreach($cashbooks as $v => $s)
       @php $total = $total + $s['cashbook_value'] @endphp
       <tr>
-        <td>{{$s['cashbook_title']}}</td>
+        <td>{{$s['cashbook_description']}}</td>
         <td>{{date('d/m/Y', strtotime($s['cashbook_date']))}}</td>
         <td>{{$s['cashbook_recurrencetime']}}</td>
-        <td>{{$s['pagamento']}}<td>
+        <td>{{$s['status']}}</td>
         <td>R$ {{number_format($s['cashbook_value'],2,',','.')}}</td>
-        <td>{{$s['cashbook_pixkey']}}</td>
-        <td>{{$s['cashbook_pibank']}}</td>
-        <td>{{$s['cashbook_piagency']}}</td>
-        <td>{{$s['cashbook_piaccount']}}</td>
+        <td>{{$s['data_quitacao']}}</td>
+        <td><a href="{{route('financial.editCashbook', $s['id_cashbook'])}}">Visualizar</a></td>
       </tr>
       @endforeach
       <!-- <tr> -->

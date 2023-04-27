@@ -26,7 +26,6 @@
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
-                      <br />
                     </div>
                     <div class="col-md-3 form-group">
                         <label>Data final <span class="text-danger">*</span></label>
@@ -40,6 +39,19 @@
                             required
                             data-validation-required-message="Esse campo é obrigatório"
                           />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-3 form-group">
+                        <label>Conta Bancaria: <span class="text-danger"></span></label>
+                        <div class="controls">
+                          <select style="background-color: white;" id="id_bank" name="id_bank" class="form-control">
+                            <option value="todas">Todas</option>
+                            @foreach($banks as $i => $data)
+                              <option value="{{$data['id_bank_account']}}">{{$data['bank_account_name']}}</option>
+                            @endforeach
+                          </select>
                         </div>
                         <br />
                       </div>

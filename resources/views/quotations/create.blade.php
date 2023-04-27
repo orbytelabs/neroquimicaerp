@@ -319,11 +319,11 @@
                                                 <label>Valor de Venda</label>
                                                 <input class="form-control calculateTotal" type="number" id="quotation_product_sale_price" name="quotation_product_sale_price" value="">
                                             </div>
-                                            <div class="col-md-3 mb-3 form-group">
+                                            <div class="col-md-2 mb-3 form-group">
                                                 <label>S/IPI</label>
                                                 <input class="form-control calculateTotal" type="number" id="sipi" value="">
                                             </div>
-                                            <div class="col-md-6 mb-3 form-group">
+                                            <div class="col-md-4 mb-3 form-group">
                                                 <label>Observação</label>
                                                 <input class="form-control" type="text" id="quotation_product_observation" name="quotation_product_observation" value="">
                                             </div>
@@ -1184,7 +1184,8 @@
         frete = parseFloat($("#quotation_product_shipping_price").val() == '' ? 0 : $("#quotation_product_shipping_price").val()),
         v_venda = parseFloat($("#quotation_product_sale_price").val() == '' ? 0 : $("#quotation_product_sale_price").val()),
         icms = parseFloat($("#quotation_product_icms").val() == '' ? 0 : $("#quotation_product_icms").val()),
-        ipi = parseFloat($("#quotation_product_ipi").val() == '' ? 0 : $("#quotation_product_ipi").val());
+        ipi = parseFloat($("#quotation_product_ipi").val() == '' ? 0 : $("#quotation_product_ipi").val()),
+        sipi = 0;
 
         var custo = 0;
         icms = parseFloat(v_venda * (icms / 100));
@@ -1273,7 +1274,7 @@
 
         $.each(data, function(index, value){
             html += '<tr id="tr-'+value['id_quotation_product']+'">'
-                    +'<td>'+value['products']['product_name']+'</td>'
+                    +'<td>'+value['products']['product_sku']+'-'+value['products']['product_name']+'</td>'
                     +'<td>'+(value['batchs'] ? value['batchs']['product_batch_name'] : 'Produzir')+'</td>'
                     +'<td>'+value['quotation_product_order_number']+'</td>'
                     +'<td>'+value['quotation_product_number']+'</td>'
@@ -1314,7 +1315,7 @@
                 +'</tr>';
 
             html_view += '<tr id="tr-'+value['id_quotation_product']+'">'
-                            +'<td>'+value['products']['product_name']+'</td>'
+                            +'<td>'+value['products']['product_sku']+'-'+value['products']['product_name']+'</td>'
                             +'<td>'+(value['batchs'] ? value['batchs']['product_batch_name'] : 'Produzir')+'</td>'
                             +'<td>'+value['quotation_product_order_number']+'</td>'
                             +'<td>'+value['quotation_product_number']+'</td>'
@@ -1375,6 +1376,7 @@
         $("#quotation_product_number").val("").change();
         $("#quotation_product_volume").val("").change();
         $("#quotation_product_observation").val("").change();
+        $("#sipi").val("").change();
 
         $("#table-products").html(html);
         $("#table-products-view").html(html_view);

@@ -287,13 +287,57 @@ class ReportController extends Controller
         $code = $code->toArray();
         $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
 
-        $cashbooks = Cashbooks::select("*")
-        ->selectRaw('CASE cashbook_paymentinfotype when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
+        $cashbooks = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.created_at, "%d/%m/%Y") as date_format_create, (NOW()-sys_cashbooks.cashbook_date) as diff' )
+        ->selectRaw('
+            CASE
+                WHEN sys_cashbooks.id_sale is not null then ssi.id_sale_invoice
+                WHEN sys_cashbooks.id_purchase_order is not null then spi.id_purchase_order
+                WHEN sys_cashbooks.id_invoice_service is not null then sys_cashbooks.id_invoice_service
+                ELSE ""
+            END as nf_id
+        ')
+        ->selectRaw('
+            CASE
+                WHEN sys_cashbooks.id_sale is not null then ssi.sale_invoice_pdf
+                ELSE null
+            END as nf_pdf
+        ')
+        ->leftJoin('sys_sale_invoice as ssi', 'sys_cashbooks.id_sale', '=', 'ssi.id_sale')
+        ->leftJoin('sys_purchase_invoice as spi', 'sys_cashbooks.id_purchase_order', '=', 'spi.id_purchase_order')
         ->where('cashbook_date', '>=', $input['inicial'])
         ->where('cashbook_date', '<=', $input['final'])
         ->where('cashbook_type', 0)
-        ->whereNull('deleted_at')
         ->orderBy('cashbook_date', 'ASC')->get()->toArray();
+
+        foreach($cashbooks as $index => $r){
+            $CashbookRegisters = CashbookRegisters::selectRaw('SUM(cashbook_register_value) as total')->where('id_cashbook', $r['id_cashbook'])->first();
+            if($CashbookRegisters->total >= $r['cashbook_value'] && $r['cashbook_value'] != 0){
+                $CashbookRegistersD = CashbookRegisters::selectRaw('DATE_FORMAT(cashbook_register_paymentday, "%d/%m/%Y") as paymentdate')->where('id_cashbook', $r['id_cashbook'])->orderBy('cashbook_register_paymentday', 'desc')->first()->toArray();
+                $cashbooks[$index]['data_quitacao'] = $CashbookRegistersD['paymentdate'];
+                $cashbooks[$index]['status'] = 'Quitado';
+            }
+            elseif($r['cashbook_value'] == 0){
+                $cashbooks[$index]['data_quitacao'] = $cashbooks[$index]['date_format'];
+                $cashbooks[$index]['status'] = 'Quitado';
+            }
+            elseif($CashbookRegisters->total > 0 && $CashbookRegisters->total < $r['cashbook_value']){
+                $cashbooks[$index]['data_quitacao'] = null;
+                $cashbooks[$index]['status'] = 'Quitação parcial';
+
+                if(date('Y-m-d', strtotime($r['cashbook_date'])) < date('Y-m-d')){
+                    $cashbooks[$index]['status'] = 'Quitação parcialA';
+                }
+
+            }
+            else{
+                $cashbooks[$index]['data_quitacao'] = null;
+                $cashbooks[$index]['status'] = 'Em aberto';
+
+                if(date('Y-m-d', strtotime($r['cashbook_date'])) < date('Y-m-d')){
+                    $cashbooks[$index]['status'] = 'Em abertoA';
+                }
+            }
+        }
 
         $data_inicial = $input['inicial'];
         $data_final = $input['final'];
@@ -317,13 +361,42 @@ class ReportController extends Controller
         $code = $code->toArray();
         $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
 
-        $cashbooks = Cashbooks::select("*")
-        ->selectRaw('CASE cashbook_paymentinfotype when 1 then "Cartão" when 2 then "Boleto" when 3 then "Dinheiro" when 4 then "Pix" when 5 then "TED" when 6 then "Cheque" END as pagamento')
+        $cashbooks = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.created_at, "%d/%m/%Y") as date_format_create, (NOW()-sys_cashbooks.cashbook_date) as diff' )
         ->where('cashbook_date', '>=', $input['inicial'])
         ->where('cashbook_date', '<=', $input['final'])
         ->where('cashbook_type', 1)
         ->whereNull('deleted_at')
         ->orderBy('cashbook_date', 'ASC')->get()->toArray();
+
+        foreach($cashbooks as $index => $r){
+            $CashbookRegisters = CashbookRegisters::selectRaw('SUM(cashbook_register_value) as total')->where('id_cashbook', $r['id_cashbook'])->first();
+            if($CashbookRegisters->total >= $r['cashbook_value'] && $r['cashbook_value'] != 0){
+                $CashbookRegistersD = CashbookRegisters::selectRaw('DATE_FORMAT(cashbook_register_paymentday, "%d/%m/%Y") as paymentdate')->where('id_cashbook', $r['id_cashbook'])->orderBy('cashbook_register_paymentday', 'desc')->first()->toArray();
+                $cashbooks[$index]['data_quitacao'] = $CashbookRegistersD['paymentdate'];
+                $cashbooks[$index]['status'] = 'Quitado';
+            }
+            elseif($r['cashbook_value'] == 0){
+                $cashbooks[$index]['data_quitacao'] = $cashbooks[$index]['date_format'];
+                $cashbooks[$index]['status'] = 'Quitado';
+            }
+            elseif($CashbookRegisters->total > 0 && $CashbookRegisters->total < $r['cashbook_value']){
+                $cashbooks[$index]['data_quitacao'] = null;
+                $cashbooks[$index]['status'] = 'Quitação parcial';
+
+                if(date('Y-m-d', strtotime($r['cashbook_date'])) < date('Y-m-d')){
+                    $cashbooks[$index]['status'] = 'Quitação parcialA';
+                }
+
+            }
+            else{
+                $cashbooks[$index]['data_quitacao'] = null;
+                $cashbooks[$index]['status'] = 'Em aberto';
+
+                if(date('Y-m-d', strtotime($r['cashbook_date'])) < date('Y-m-d')){
+                    $cashbooks[$index]['status'] = 'Em abertoA';
+                }
+            }
+        }
 
         $data_inicial = $input['inicial'];
         $data_final = $input['final'];
@@ -332,7 +405,9 @@ class ReportController extends Controller
     }
 
     public function viewBankAccounts(){
-        return view('report.form.bank_accounts');
+        $banks = BankAccounts::whereNull('deleted_at')->get()->toArray();
+
+        return view('report.form.bank_accounts', compact('banks'));
     }
 
     public function bankAccounts(Request $request){
@@ -352,10 +427,33 @@ class ReportController extends Controller
 
         $contas = BankAccounts::selectRaw('sys_bank_accounts.*, bt.*')
         ->selectRaw('CASE bank_account_transation_type when 0 then "Entrada" when 1 then "Saída" when 2 then "Estorno" END as pagamento')
+        ->selectRaw('
+            CASE
+                WHEN sc.id_sale is not null then ssi.id_sale_invoice
+                WHEN sc.id_purchase_order is not null then spi.id_purchase_order
+                WHEN sc.id_invoice_service is not null then sc.id_invoice_service
+                ELSE ""
+            END as nf_id
+        ')
+        ->selectRaw('
+            CASE
+                WHEN sc.id_sale is not null then ssi.sale_invoice_pdf
+                ELSE null
+            END as nf_pdf
+        ')
         ->join('bank_account_transations as bt', 'sys_bank_accounts.id_bank_account', '=', 'bt.id_bank_account')
+        ->leftJoin('sys_cashbook_registers as scr', 'bt.id_cashbook_register', '=', 'scr.id_cashbook_register')
+        ->leftJoin('sys_cashbooks as sc', 'scr.id_cashbook', '=', 'sc.id_cashbook')
+        ->leftJoin('sys_sale_invoice as ssi', 'sc.id_sale', '=', 'ssi.id_sale')
+        ->leftJoin('sys_purchase_invoice as spi', 'sc.id_purchase_order', '=', 'spi.id_purchase_order')
         ->where('bt.bank_account_transation_date', '>=', $data_inicial)
-        ->where('bt.bank_account_transation_date', '<=', $data_final)
-        ->orderBy('bank_account_transation_date')
+        ->where('bt.bank_account_transation_date', '<=', $data_final);
+
+        if($input['id_bank'] != 'todas'){
+            $contas = $contas->where('sys_bank_accounts.id_bank_account', $input['id_bank']);
+        }
+
+        $contas = $contas->orderBy('bank_account_transation_date')
         ->get();
 
         return view('report.bank_accounts', compact("contas", "data_inicial","data_final", "code"));
@@ -384,8 +482,13 @@ class ReportController extends Controller
         selectRaw('sys_checks.*, DATE_FORMAT(sys_checks.check_maxdate, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_checks.created_at, "%d/%m/%Y") as date_format_create, DATE_FORMAT(sys_checks.updated_at, "%d/%m/%Y") as date_format_updated')
         ->where('check_maxdate', '>=', $data_inicial)
         ->where('check_maxdate', '<=', $data_final)
-        ->whereNull('deleted_at')
-        ->orderBy('check_maxdate')
+        ->whereNull('deleted_at');
+
+        if($input['status'] != 'todos'){
+            $checks = $checks->where('check_status', $input['status']);
+        }
+
+        $checks = $checks->orderBy('check_maxdate')
         ->get()->toArray();
         
         foreach($checks as $index => $c){

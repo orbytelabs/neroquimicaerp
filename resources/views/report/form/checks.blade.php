@@ -26,7 +26,6 @@
                           data-validation-required-message="Esse campo é obrigatório"
                         />
                       </div>
-                      <br />
                     </div>
                     <div class="col-md-3 form-group">
                         <label>Data final <span class="text-danger">*</span></label>
@@ -40,6 +39,18 @@
                             required
                             data-validation-required-message="Esse campo é obrigatório"
                           />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-3 form-group">
+                        <label>Conta Bancaria: <span class="text-danger"></span></label>
+                        <div class="controls">
+                          <select style="background-color: white;" id="status" name="status" class="form-control">
+                            <option value="todos">Todos</option>
+                            <option value="0">Em Aberto</option>
+                            <option value="1">Baixado</option>
+                          </select>
                         </div>
                         <br />
                       </div>

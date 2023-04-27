@@ -319,7 +319,11 @@
                                             <label>Valor de Venda</label>
                                             <input class="form-control calculateTotal" type="number" id="quotation_product_sale_price" name="quotation_product_sale_price" value="">
                                         </div>
-                                        <div class="col-md-6 mb-3 form-group">
+                                        <div class="col-md-2 mb-3 form-group">
+                                            <label>S/IPI</label>
+                                            <input class="form-control calculateTotal" type="number" id="sipi" value="">
+                                        </div>
+                                        <div class="col-md-4 mb-3 form-group">
                                             <label>Observação</label>
                                             <input class="form-control calculateTotal" type="text" id="quotation_product_observation" name="quotation_product_observation" value="">
                                         </div>
@@ -368,7 +372,7 @@
                                                 <tbody id="table-products">
                                                     @foreach($products as $index => $data)
                                                         <tr id="tr-'value['id_quotation_product']'">
-                                                            <td>{{$data['products']['product_name']}}</td>
+                                                            <td>{{$data['products']['product_sku']}}-{{$data['products']['product_name']}}</td>
                                                             <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
                                                             <td>{{$data['quotation_product_order_number']}}</td>
                                                             <td>{{$data['quotation_product_number']}}</td>
@@ -551,7 +555,7 @@
                                             <tbody id="table-products-view">
                                                 @foreach($products as $index => $data)
                                                     <tr id="tr-'value['id_quotation_product']'">
-                                                        <td>{{$data['products']['product_name']}}</td>
+                                                        <td>{{$data['products']['product_sku']}}-{{$data['products']['product_name']}}</td>
                                                         <td>{{$data['batchs'] ? $data['batchs']['product_batch_name'] : 'Produzir'}}</td>
                                                         <td>{{$data['quotation_product_order_number']}}</td>
                                                         <td>{{$data['quotation_product_number']}}</td>
@@ -1024,11 +1028,13 @@
         frete = parseFloat($("#quotation_product_shipping_price").val() == '' ? 0 : $("#quotation_product_shipping_price").val()),
         v_venda = parseFloat($("#quotation_product_sale_price").val() == '' ? 0 : $("#quotation_product_sale_price").val()),
         icms = parseFloat($("#quotation_product_icms").val() == '' ? 0 : $("#quotation_product_icms").val()),
-        ipi = parseFloat($("#quotation_product_ipi").val() == '' ? 0 : $("#quotation_product_ipi").val());
+        ipi = parseFloat($("#quotation_product_ipi").val() == '' ? 0 : $("#quotation_product_ipi").val()),
+        sipi = 0;
 
         var custo = 0;
         icms = parseFloat(v_venda * (icms / 100));
         ipi = parseFloat(v_venda * (ipi / 100));
+        sipi = parseFloat(v_venda - ipi);
         diluicao = parseFloat(v_compra * (diluicao / 100));
         comissao = parseFloat(v_venda * (comissao / 100));
         adm = parseFloat(v_venda * (adm / 100));
@@ -1106,7 +1112,7 @@
 
         $.each(data, function(index, value){
             html += '<tr id="tr-'+value['id_quotation_product']+'">'
-                    +'<td>'+value['products']['product_name']+'</td>'
+                    +'<td>'+value['products']['product_sku']+'-'+value['products']['product_name']+'</td>'
                     +'<td>'+(value['batchs'] ? value['batchs']['product_batch_name'] : 'Produzir')+'</td>'
                     +'<td>'+value['quotation_product_order_number']+'</td>'
                     +'<td>'+value['quotation_product_number']+'</td>'
@@ -1131,6 +1137,7 @@
                     +'<td>'+value['quotation_product_profit_percentage']+'%</td>'
                     +'<td>'+value['quotation_product_profit']+'</td>'
                     +'<td>'+value['quotation_product_sale_price']+'</td>'
+                    +'<td>'+(value['quotation_product_sale_price'] - value['quotation_product_val_ipi']) +'</td>'
                     +'<td>'+(value['quotation_product_sale_price'] * value['quotation_product_quantity'])+'</td>'
                     +'<td>'+value['quotation_product_observation']+'</td>'
                     +'<td>'
@@ -1146,7 +1153,7 @@
                 +'</tr>';
 
             html_view += '<tr id="tr-'+value['id_quotation_product']+'">'
-                            +'<td>'+value['products']['product_name']+'</td>'
+                            +'<td>'+value['products']['product_sku']+'-'+value['products']['product_name']+'</td>'
                             +'<td>'+(value['batchs'] ? value['batchs']['product_batch_name'] : 'Produzir')+'</td>'
                             +'<td>'+value['quotation_product_order_number']+'</td>'
                             +'<td>'+value['quotation_product_number']+'</td>'
@@ -1171,6 +1178,7 @@
                             +'<td>'+value['quotation_product_profit_percentage']+'%</td>'
                             +'<td>'+value['quotation_product_profit']+'</td>'
                             +'<td>'+value['quotation_product_sale_price']+'</td>'
+                            +'<td>'+(value['quotation_product_sale_price'] - value['quotation_product_val_ipi']) +'</td>'
                             +'<td>'+(value['quotation_product_sale_price'] * value['quotation_product_quantity'])+'</td>'
                             +'<td>'+value['quotation_product_observation']+'</td>'
                         +'</tr>';
@@ -1207,6 +1215,7 @@
         $("#quotation_product_number").val("").change();
         $("#quotation_product_volume").val("").change();
         $("#quotation_product_observation").val("").change();
+        $("#sipi").val("").change();
 
         $("#table-products").html(html);
         $("#table-products-view").html(html_view);
@@ -1230,7 +1239,7 @@
             // chamar função de acerto.
             $("#id_quotation_product").val(data.id_quotation_product);
             $("#id_product").html("<option value='"+data.products.id_product+"' selected>"+data.products.product_name+"</option>")
-
+            
             if(data.batchs){
                 $("#id_product_batch").html("<option value='"+data.batchs.id_product_batch+"' selected>"+data.batchs.product_batch_name+"</option>")
             }
@@ -1247,10 +1256,6 @@
             $("#quotation_product_dilution").val(data.quotation_product_dilution)
             $("#quotation_product_icms").val(data.quotation_product_icms);
             $("#quotation_product_ipi").val(data.quotation_product_ipi);
-            $("#quotation_product_val_icms").val(data.quotation_product_val_icms);
-            $("#quotation_product_val_ipi").val(data.quotation_product_val_ipi);
-            $("#quotation_product_val_icms_view").val(data.quotation_product_val_icms);
-            $("#quotation_product_val_ipi_view").val(data.quotation_product_val_ipi);
             $("#quotation_product_seller_commission").val(data.quotation_product_seller_commission)
             $("#quotation_product_admin_tax").val(data.quotation_product_admin_tax)
             $("#quotation_product_packing_price").val(data.quotation_product_packing_price)
@@ -1262,8 +1267,10 @@
             $("#quotation_product_profit_percentage_view").val(data.quotation_product_profit_percentage)
             $("#quotation_product_profit").val(data.quotation_product_profit)
             $("#quotation_product_profit_view").val(data.quotation_product_profit)
-            $("#quotation_product_icms").val(data.quotation_val_product_icms);
-            $("#quotation_product_ipi").val(data.quotation_val_product_ipi);
+            $("#quotation_product_val_icms").val(data.quotation_product_val_icms);
+            $("#quotation_product_val_ipi").val(data.quotation_product_val_ipi);
+            $("#quotation_product_val_icms_view").val(data.quotation_product_val_icms);
+            $("#quotation_product_val_ipi_view").val(data.quotation_product_val_ipi);
             $("#quotation_product_order_number").val(data.quotation_product_order_number).change();
             $("#quotation_product_number").val(data.quotation_product_number).change();
             $("#quotation_product_volume").val(data.quotation_product_volume).change();

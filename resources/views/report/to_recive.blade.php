@@ -76,18 +76,25 @@
       <tr>
         <th style="background-color: #0074b8;">Titulo</th>
         <th style="background-color: #0074b8;">Data</th>
+        <th style="background-color: #0074b8;">Recorrencia</th>
+        <th style="background-color: #0074b8;">Status</th>
         <th style="background-color: #0074b8;">Valor</th>
-        <th style="background-color: #0074b8;">Descrição</th>
+        <th style="background-color: #0074b8;">Data Quitação</th>
+        <th style="background-color: #0074b8;">NF</th>
+        <th style="background-color: #0074b8;">Cashbook</th>
       </tr>
       @php $total = 0; @endphp
       @foreach($cashbooks as $v => $s)
-      
       @php $total = $total + $s['cashbook_value'] @endphp
       <tr>
-        <td>{{$s['cashbook_title']}}</td>
-        <td>{{date('d/m/Y', strtotime($s['cashbook_date']))}}</td>
-        <td>R$ {{number_format($s['cashbook_value'],2,',','.')}}</td>
         <td>{{$s['cashbook_description']}}</td>
+        <td>{{date('d/m/Y', strtotime($s['cashbook_date']))}}</td>
+        <td>{{$s['cashbook_recurrencetime']}}</td>
+        <td>{{$s['status']}}</td>
+        <td>R$ {{number_format($s['cashbook_value'],2,',','.')}}</td>
+        <td>{{$s['data_quitacao']}}</td>
+        <td><a target="_blank" href="{{$s['nf_pdf']}}">{{$s['nf_id']}}</a></td>
+        <td><a href="{{route('financial.editCashbook', $s['id_cashbook'])}}">Visualizar</a></td>
       </tr>
       @endforeach
       <!-- <tr> -->

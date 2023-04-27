@@ -68,7 +68,7 @@
                 <img src="https://neroquimica.com.br/wp-content/uploads/2022/12/logoAZUL.png" alt="Logo da Empresa">
             </div>
             <div style="margin-right: 300px;">
-                <h1>Relatório de Lançamentos a Pagar</h1>
+                <h1>Relatório Contas Bancarias</h1>
                 <h3 style="margin-left: 94px;">Período: {{date('d/m/Y', strtotime($data_inicial))}} a {{date('d/m/Y', strtotime($data_final))}}</h3>
             </div>
     </div>
@@ -79,6 +79,7 @@
         <th style="background-color: #0074b8;">Descrição</th>
         <th style="background-color: #0074b8;">Valor</th>
         <th style="background-color: #0074b8;">Data</th>
+        <th style="background-color: #0074b8;">NF</th>
       </tr>
       @php $total = 0; @endphp
       @foreach($contas as $v => $s)
@@ -89,6 +90,7 @@
         <td>{{$s['bank_account_transation_description']}}</td>
         <td>R$ {{number_format($s['bank_account_transation_value'],2,',','.')}}</td>
         <td>{{date('d/m/Y', strtotime($s['bank_account_transation_date']))}}</td>
+        <td><a target="_blank" href="{{$s['nf_pdf']}}">{{$s['nf_id']}}</a></td>
       </tr>
       @endforeach
       <!-- <tr> -->
