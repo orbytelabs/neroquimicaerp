@@ -80,6 +80,7 @@ class QuotationProducts extends Model
         'quotation_product_volume' => 'integer',
         'quotation_product_val_icms' => 'float',
         'quotation_product_val_ipi' => 'float',
+        'quotation_product_observation' => 'string',
         'id_product_batch' => 'integer',
         'id_quotation' => 'integer',
         'id_product' => 'integer',
