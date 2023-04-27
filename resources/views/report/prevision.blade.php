@@ -67,11 +67,12 @@
                 <img src="https://neroquimica.com.br/wp-content/uploads/2022/12/logoAZUL.png" alt="Logo da Empresa">
             </div>
             <div style="margin-right: 300px;">
-                <h1>Relatório de Movimentação Bancária</h1>
+                <h1>Fluxo de Caixa</h1>
                 <h3 style="margin-left: 94px;">Período: {{date('d/m/Y', strtotime($data_inicial))}} a {{date('d/m/Y', strtotime($data_final))}}</h3>
             </div>
     </div>
     @foreach($content as $i => $c)
+    
     <table>
       <tr>
         <th style="background-color: #0074b8;"></th>
@@ -93,6 +94,7 @@
         <td data-toggle="popover" data-html="true" data-content="{{isset($c['friday']['entradas'])? $c['friday']['entradas'] : ''}}">R$ {{isset($valor[$i]['friday']['entradas'])? number_format($valor[$i]['friday']['entradas'],2,",",'.') : 0,00}}</td>
         <td data-toggle="popover" data-html="true" data-content="{{isset($c['saturday']['entradas'])? $c['saturday']['entradas'] : ''}}">R$ {{isset($valor[$i]['saturday']['entradas'])? number_format($valor[$i]['saturday']['entradas'],2,",",'.') : 0,00}}</td>
         <td data-toggle="popover" data-html="true" data-content="{{isset($c['sunday']['entradas'])? $c['sunday']['entradas'] : ''}}">R$ {{isset($valor[$i]['sunday']['entradas'])? number_format($valor[$i]['sunday']['entradas'],2,",",'.') : 0,00}}</td>
+        
       </tr>
       <tr>
       <tr>
@@ -104,10 +106,18 @@
         <td data-toggle="popover" data-html="true" data-content="{{isset($c['friday']['saidas'])? $c['friday']['saidas'] : ''}}">R$ {{isset($valor[$i]['friday']['saidas'])? number_format($valor[$i]['friday']['saidas'],2,",",'.') : 0,00}}</td>
         <td data-toggle="popover" data-html="true" data-content="{{isset($c['saturday']['saidas'])? $c['saturday']['saidas'] : ''}}">R$ {{isset($valor[$i]['saturday']['saidas'])? number_format($valor[$i]['saturday']['saidas'],2,",",'.') : 0,00}}</td>
         <td data-toggle="popover" data-html="true" data-content="{{isset($c['sunday']['saidas'])? $c['sunday']['saidas'] : ''}}">R$ {{isset($valor[$i]['sunday']['saidas'])? number_format($valor[$i]['sunday']['saidas'],2,",",'.') : 0,00}}</td>
+        
       </tr>
       <tr>
-          <td style="background-color: #f8f9fa; font-weight: bold;">Totais</td>
-
+        <td style="background-color: #f8f9fa; font-weight: bold;">Totais</td>
+        <td>R$ {{isset($valor[$i]['monday']['total'])? number_format($valor[$i]['monday']['total'],2,",",'.') : 0,00}}</td>
+        <td>R$ {{isset($valor[$i]['tuesday']['total'])? number_format($valor[$i]['tuesday']['total'],2,",",'.') : 0,00}}</td>
+        <td>R$ {{isset($valor[$i]['wednesday']['total'])? number_format($valor[$i]['wednesday']['total'],2,",",'.') : 0,00}}</td>
+        <td>R$ {{isset($valor[$i]['thursday']['total'])? number_format($valor[$i]['thursday']['total'],2,",",'.') : 0,00}}</td>
+        <td>R$ {{isset($valor[$i]['friday']['total'])? number_format($valor[$i]['friday']['total'],2,",",'.') : 0,00}}</td>
+        <td>R$ {{isset($valor[$i]['saturday']['total'])? number_format($valor[$i]['saturday']['total'],2,",",'.') : 0,00}}</td>
+        <td>R$ {{isset($valor[$i]['sunday']['total'])? number_format($valor[$i]['sunday']['total'],2,",",'.') : 0,00}}</td>
+        <th rowspan="3">R$ {{isset($total_semana[$i]['total'])? number_format($total_semana[$i]['total'],2,",",'.') : 0,00}}</th>
       </tr>
         </table>
         @endforeach

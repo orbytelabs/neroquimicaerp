@@ -25,6 +25,7 @@ class Shippings extends Model
         'shipping_corporate_name',
         'shipping_ie',
         'shipping_cep',
+        'shipping_ibge',
         'shipping_address_street',
         'shipping_address_number',
         'shipping_address_district',

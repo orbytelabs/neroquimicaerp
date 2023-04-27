@@ -19,6 +19,7 @@ class Clients extends Model
         'client_corporate_name',
         'client_ie',
         'client_cep',
+        'client_ibge',
         'client_address_street',
         'client_address_number',
         'client_address_district',

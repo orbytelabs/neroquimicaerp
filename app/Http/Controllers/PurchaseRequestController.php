@@ -19,7 +19,7 @@ class PurchaseRequestController extends Controller
     
     public function index(){
         // puxar os dados necessarios para retornar junta da tela de usuarios (possivelmente um datatable)
-
+        
         return view("purchase_request.index"); // retornar para a index de users
     }
 
@@ -28,6 +28,7 @@ class PurchaseRequestController extends Controller
     }
 
     public function list(Request $request){
+        
         $data = PurchaseRequest::selectRaw('sys_purchase_requests.*,spi.purchase_invoice_number ,spo.id_purchase_order, spr.purchase_reason_name, DATE_FORMAT(sys_purchase_requests.purchase_request_maxdate, "%d/%m/%Y") as custom_max_data, stock_name, CONCAT(buyer.user_f_name, " ", buyer.user_s_name) as buyer_name, CONCAT(u.user_f_name, " ", u.user_s_name) as u_name')
                             ->join('sys_stock_user_accesses as ssua', 'sys_purchase_requests.id_stock', '=', 'ssua.id_stock')
                             ->join('sys_stock', 'sys_purchase_requests.id_stock', '=', 'sys_stock.id_stock')
@@ -35,9 +36,12 @@ class PurchaseRequestController extends Controller
                             ->leftJoin('sys_users as buyer', 'sys_purchase_requests.purchase_request_buyer', '=', 'buyer.id_user')
                             ->leftJoin('sys_users as u', 'sys_purchase_requests.created_by', '=', 'u.id_user')
                             ->leftJoin('sys_purchase_orders as spo', 'spo.id_purchase_request', '=', 'sys_purchase_requests.id_purchase_request')
-                            ->leftJoin('sys_purchase_invoice as spi', 'spi.id_purchase_order', '=', 'spo.id_purchase_order')
-                            ->where('sys_purchase_requests.created_by', Auth::user()->id_user)
-                            ->where('ssua.id_user', Auth::user()->id_user)
+                            ->leftJoin('sys_purchase_invoice as spi', 'spi.id_purchase_order', '=', 'spo.id_purchase_order');
+
+                            if(Auth::user()->id_user != 1)
+                                $data = $data->where('sys_purchase_requests.created_by', Auth::user()->id_user);
+
+                            $data = $data->where('ssua.id_user', Auth::user()->id_user)
                             ->whereIn('ssua.stock_user_access_permission', [1,3]);
         
         $pre_data = $data->get()->toArray();

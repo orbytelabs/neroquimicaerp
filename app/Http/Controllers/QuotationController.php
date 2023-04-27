@@ -13,6 +13,8 @@ use App\Models\Users;
 use App\Models\Clients;
 use App\Models\ClientContacts;
 use App\Models\QuotationCheck;
+use App\Models\SellerCommission;
+use App\Models\MailModels;
 use App\Http\Controllers\MailModelsController;
 use Auth;
 
@@ -104,6 +106,8 @@ class QuotationController extends Controller
                 'quotation_payment_terms' => $input['quotation_payment_terms'],
                 'quotation_payment_method' => $input['quotation_payment_method'],
                 'quotation_payment_discount' => $input['quotation_payment_discount'],
+                'quotation_net_weight' => $input['quotation_net_weight'],
+                'quotation_gross_weight' => $input['quotation_gross_weight'],
                 'id_shipping' => isset($input['id_shipping']) ? $input['id_shipping'] : null,
             ]);
         }
@@ -122,6 +126,8 @@ class QuotationController extends Controller
                 'quotation_payment_terms' => $input['quotation_payment_terms'],
                 'quotation_payment_method' => $input['quotation_payment_method'],
                 'quotation_payment_discount' => $input['quotation_payment_discount'],
+                'quotation_net_weight' => $input['quotation_net_weight'],
+                'quotation_gross_weight' => $input['quotation_gross_weight'],
                 'quotation_status' => 1,
                 'id_shipping' => isset($input['id_shipping']) ? $input['id_shipping'] : null,
                 'quotation_type' => $input['quotation_type'],
@@ -205,6 +211,12 @@ class QuotationController extends Controller
             'quotation_product_gtin' => $input['quotation_product_gtin'],
             'quotation_product_icms' => $input['quotation_product_icms'],
             'quotation_product_ipi' => $input['quotation_product_ipi'],
+            'quotation_product_order_number' => ($input['quotation_product_order_number'] ? $input['quotation_product_order_number'] : ''),
+            'quotation_product_number' => ($input['quotation_product_number'] ? $input['quotation_product_number'] : ''),
+            'quotation_product_volume' => ($input['quotation_product_volume'] ? $input['quotation_product_volume'] : 0),
+            'quotation_product_val_icms' => ($input['quotation_product_val_icms'] ? $input['quotation_product_val_icms'] : 0),
+            'quotation_product_val_ipi' => ($input['quotation_product_val_ipi'] ? $input['quotation_product_val_ipi'] : 0),
+            'quotation_product_observation' => ($input['quotation_product_observation'] ? $input['quotation_product_observation'] : ''),
             'id_product_batch' => $input['id_product_batch'] == 'produzir' ? null : $input['id_product_batch'],
         ]);
 
@@ -240,6 +252,7 @@ class QuotationController extends Controller
         $QuotationProduct = QuotationProducts::find($id);
 
         $QuotationProduct->update([
+            'id_product' => $input['id_product'],
             'quotation_product_cest' => $input['quotation_product_cest'],
             'quotation_product_cfop' => $input['quotation_product_cfop'],
             'quotation_product_cst' => $input['quotation_product_cst'],
@@ -258,6 +271,12 @@ class QuotationController extends Controller
             'quotation_product_gtin' => $input['quotation_product_gtin'],
             'quotation_product_icms' => $input['quotation_product_icms'],
             'quotation_product_ipi' => $input['quotation_product_ipi'],
+            'quotation_product_order_number' => ($input['quotation_product_order_number'] ? $input['quotation_product_order_number'] : ''),
+            'quotation_product_number' => ($input['quotation_product_number'] ? $input['quotation_product_number'] : ''),
+            'quotation_product_volume' => ($input['quotation_product_volume'] ? $input['quotation_product_volume'] : 0),
+            'quotation_product_val_icms' => ($input['quotation_product_val_icms'] ? $input['quotation_product_val_icms'] : 0),
+            'quotation_product_val_ipi' => ($input['quotation_product_val_ipi'] ? $input['quotation_product_val_ipi'] : 0),
+            'quotation_product_observation' => ($input['quotation_product_observation'] ? $input['quotation_product_observation'] : ''),
             'id_product_batch' => $input['id_product_batch'] == 'produzir' ? null : $input['id_product_batch'],
         ]);
 
@@ -365,6 +384,8 @@ class QuotationController extends Controller
             'quotation_payment_terms' => $input['quotation_payment_terms'],
             'quotation_payment_method' => $input['quotation_payment_method'],
             'quotation_payment_discount' => $input['quotation_payment_discount'],
+            'quotation_net_weight' => $input['quotation_net_weight'],
+            'quotation_gross_weight' => $input['quotation_gross_weight'],
             'id_shipping' => isset($input['id_shipping']) ? $input['id_shipping'] : $Quotation->id_shipping,
         ]);
 
@@ -447,7 +468,32 @@ class QuotationController extends Controller
 
         $products = QuotationProducts::where('id_quotation', $id)->get();
 
+        $specific_date = date('Y-m').'-05';
+
         foreach($products as $index => $data){
+
+            foreach(explode('/', $Sale->sale_payment_terms) as $i => $dia){
+                SellerCommission::create([
+                    'id_sale' => $Sale->id_sale,
+                    'id_product' => $data->id_product,
+                    'id_seller' => $Quotation->id_seller,
+                    'value' => $data->quotation_product_total_price,
+                    'percent' => $data->quotation_product_seller_commission,
+                    'venciment_date' => date('Y-m-d', strtotime('+'.$dia.' days')),
+                    'paid' => 0,
+                ]);
+            }
+
+            SellerCommission::create([
+                'id_sale' => $Sale->id_sale,
+                'id_product' => $data->id_product,
+                'id_seller' => 7,
+                'value' => $data->quotation_product_total_price,
+                'percent' => 5,
+                'venciment_date' => $specific_date,
+                'paid' => 0,
+            ]);
+
             SaleProducts::create([
                 'sale_product_cest' => $data->quotation_product_cest,
                 'sale_product_cfop' => $data->quotation_product_cfop,
@@ -487,15 +533,33 @@ class QuotationController extends Controller
         }
     }
 
-    public function sendQuotationMail($quotation){
+    public function getQuotationClient($quotation){
+        $quotation = Quotations::find($quotation);
+        $client = Clients::find($quotation->id_client);
+        $contact = ClientContacts::where('id_client', $client->id_client)->first();
+        
+        return $contact;
+    }
+
+    public function sendQuotationMail(Request $request, $quotation){
 
         $quotation = Quotations::find($quotation);
         $client = Clients::find($quotation->id_client);
         $contact = ClientContacts::where('id_client', $client->id_client)->first();
-        // dd($contact);
         
-        MailModelsController::sendEmail($contact->client_contact_email,null,3, $data = array('quotation'=> $quotation->id_quotation));
+        MailModelsController::sendEmail($request['email'],null,3, $data = array('quotation'=> $quotation->id_quotation));
         return redirect(route('quotations.index'));
+    }
 
-    } 
+    public function showQuotationMirror($quotation){
+        $mailModel = MailModels::where('mail_model_type', 3)->first();
+        $message = MailModelsController::findVar($mailModel->mail_model_body, null, $quotation, 9999999, 9999999, 9999999);
+
+        $quotation = Quotations::find($quotation);
+        $quotation_id = $quotation->id_quotation;
+        $client = Clients::find($quotation->id_client);
+        $contacts = ClientContacts::where('id_client', $client->id_client)->get();
+        
+        return view('quotations.mirror', compact('message', 'contacts', 'quotation_id'));
+    }
 }

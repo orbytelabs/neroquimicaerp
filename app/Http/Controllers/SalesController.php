@@ -793,14 +793,14 @@ class SalesController extends Controller
         ]);
     }
 
-    public function limpaCPF_CNPJ($valor){
-        $valor = trim($valor);
-        $valor = str_replace(".", "", $valor);
-        $valor = str_replace(",", "", $valor);
-        $valor = str_replace("-", "", $valor);
-        $valor = str_replace("/", "", $valor);
-        return $valor;
-    }
+    // public function limpaCPF_CNPJ($valor){
+    //     $valor = trim($valor);
+    //     $valor = str_replace(".", "", $valor);
+    //     $valor = str_replace(",", "", $valor);
+    //     $valor = str_replace("-", "", $valor);
+    //     $valor = str_replace("/", "", $valor);
+    //     return $valor;
+    // }
 
     public function consultCorrectionNF($id){
         $client = new \GuzzleHttp\Client();
