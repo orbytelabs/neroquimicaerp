@@ -68,7 +68,7 @@
                 <img src="https://neroquimica.com.br/wp-content/uploads/2022/12/logoAZUL.png" alt="Logo da Empresa">
             </div>
             <div style="margin-right: 300px;">
-                <h1>Relatório de vendas</h1>
+                <h1>Relatório de compras</h1>
                 <h3 style="margin-left: 94px;">Período: {{date('d/m/Y', strtotime($data_inicial))}} a {{date('d/m/Y', strtotime($data_final))}}</h3>
             </div>
     </div>
@@ -85,14 +85,14 @@
       </tr>
       @php $total = 0; @endphp
       @foreach($purchases as $v => $s)
-      @php $total = $total + $s['total']; @endphp
+      @php $total = $total + $s['purchase_invoice_total']; @endphp
       <tr>
         <td>{{$s['id_purchase_order']}}</td>
         <td>{{$s['purchase_invoice_number']}}</td>
         <td>{{$s['provider_corporate_name']}}</td>
         <td>{{$s['provider_cnpj']}}</td>
         <td>{{date('d/m/Y', strtotime($s['purchase_invoice_emission_date']))}}</td>
-        <td>R$ {{number_format($s['total'],2,',','.')}}</td>
+        <td>R$ {{number_format($s['purchase_invoice_total'],2,',','.')}}</td>
         <td>{{$s['purchase_budget_paymentterm']}}</td>
         <td>{{$s['pagamento']}}</td>
       </tr>

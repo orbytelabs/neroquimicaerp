@@ -74,31 +74,33 @@
     </div>
     <table>
       <tr>
-        <th style="background-color: #0074b8;">Numero</th>
-        <th style="background-color: #0074b8;">Série</th>
-        <th style="background-color: #0074b8;">Destinatário</th>
+      <th style="background-color: #0074b8;">Tipo</th>
+      <th style="background-color: #0074b8;">Código</th>
+        <th style="background-color: #0074b8;">NF</th>
+        <th style="background-color: #0074b8;">Fornecedor</th>
         <th style="background-color: #0074b8;">CNPJ</th>
         <th style="background-color: #0074b8;">Data</th>
         <th style="background-color: #0074b8;">Valor</th>
-        <th style="background-color: #0074b8;">ICMS<th>
-        <th style="background-color: #0074b8;">IPI<th>
+        <th style="background-color: #0074b8;">Condição de pagamento</th>
+        <th style="background-color: #0074b8;">Metodo de pagamento<th>
       </tr>
       @php $total = 0; @endphp
-      @foreach($purchases as $v => $s)
-      @php $total = $total + $s['purchase_invoice_product_total']; @endphp
+      @foreach($nfes as $v => $s)
+      @php $total = $total + $s['total'] @endphp
       <tr>
-        <td>{{$s['id_purchase_order']}}</td>
-        <td>{{$s['purchase_invoice_number']}}</td>
-        <td>{{$s['provider_corporate_name']}}</td>
-        <td>{{$s['provider_cnpj']}}</td>
-        <td>{{date('d/m/Y', strtotime($s['purchase_invoice_emission_date']))}}</td>
-        <td>R$ {{number_format($s['purchase_invoice_product_total'],2,',','.')}}</td>
-        <td>{{$s['purchase_budget_paymentterm']}}</td>
+        <td>{{$s['type']}}</td>
+        <td>{{$s['code']}}</td>
+        <td>{{$s['number']}}</td>
+        <td>{{$s['corporate_name']}}</td>
+        <td>{{$s['cnpj']}}</td>
+        <td>{{date('d/m/Y', strtotime($s['date']))}}</td>
+        <td>R$ {{number_format($s['total'],2,',','.')}}</td>
+        <td>{{$s['term']}}</td>
         <td>{{$s['pagamento']}}</td>
       </tr>
       @endforeach
       <!-- <tr> -->
-        <td style="background-color: #f8f9fa; font-weight: bold;" colspan="7">Total</td>
+        <td style="background-color: #f8f9fa; font-weight: bold;" colspan="6">Total</td>
         <td style="background-color: #f8f9fa; font-weight: bold;">R$ {{number_format($total,2,',','.')}}</td>
       <!-- </tr> -->
         </table>

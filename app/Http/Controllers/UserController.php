@@ -283,7 +283,7 @@ class UserController extends Controller
             $query->where('route', 'quotations.create')
             ->orWhere('route', 'all')->where('user_f_name','<>','root');
         })
-        // -
+        ->where('sys_users.id_user', '!=', 7)
         ->get();
         
         return response()->json($data);

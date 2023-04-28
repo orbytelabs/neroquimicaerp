@@ -213,6 +213,8 @@ class MailModelsController extends Controller
                     $finalBody .= str_replace('**--quotation_product_name--**', $p['product_name'], $body);
                     $finalBody = str_replace('**--quotation_product_quantity--**', $p['quotation_product_quantity'], $finalBody);
                     $finalBody = str_replace('**--quotation_product_price--**', $p['quotation_product_sale_price'], $finalBody);
+                    $finalBody = str_replace('**--quotation_product_ipi--**', $p['quotation_product_val_ipi'], $finalBody);
+                    $finalBody = str_replace('**--quotation_product_price--**', $p['quotation_product_sale_price'], $finalBody);
                     $finalBody = str_replace('**--quotation_product_total--**', 'R$ '.number_format(($p['quotation_product_sale_price']*$p['quotation_product_quantity']),2,',','.'), $finalBody);
                 }
                 $message = str_replace('**--quotation_products_foreach--**', $finalBody, $message);
@@ -226,6 +228,9 @@ class MailModelsController extends Controller
             $message = str_replace('**--client_address--**', $client->client_address_street.', '.$client->client_address_number.', '.$client->client_address_district.', '.$client->client_address_city, $message);
             $message = str_replace('**--quotation_validt--**', $quotation->quotation_validation_date, $message);
             $message = str_replace('**--quotation_code--**', $quotation->quotation_code, $message);
+            $message = str_replace('**--quotation_payment_term--**', $quotation->quotation_payment_terms, $message);
+            $message = str_replace('**--quotation_shipping_type--**', $quotation->quotation_payment_method, $message);
+            $message = str_replace('**--quotation_obs--**', $quotation->quotation_payment_method, $message);
             $client = null;
         }
 

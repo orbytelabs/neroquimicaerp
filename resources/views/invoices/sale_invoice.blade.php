@@ -479,6 +479,9 @@
             <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
               Emitir Espelho
             </button>
+            <button type="button" style="display: none" id="button-force-nf" onclick="$('#confirmaNfModal').modal('show');" class="btn btn-warning rounded-pill px-4">
+              Forçar Emissão NFe
+            </button>
             <a href="{{route('invoices.index')}}">
               <button type="button" class="btn btn-danger rounded-pill px-4">
                 Cancelar
@@ -1217,10 +1220,12 @@ function emitirNF(){
       }
       if(Json.status == 'Negada'){
         errormsg(Json.motivoStatus);
+        enableForceNF(Json.motivoStatus);
       }
 
       if(Json.status != 'Negada' && Json.status != 'Autorizada'){
         errormsg(Json.motivoStatus);
+        enableForceNF(Json.motivoStatus);
       }
       
       $(".preloader").hide()
@@ -1232,6 +1237,17 @@ function emitirNF(){
       errormsg(jqXHR.responseJSON.message.split(':')[5]);
   });
 
+  }
+
+  function enableForceNF(motivo){
+    var match = motivo.split(" ").every(function (palavra) {
+      var regex = new RegExp(palavra, "i");
+      return regex.test('GW988890');
+    });
+
+    if(match){
+      $("#button-force-nf").show();
+    }
   }
 
 function ConfirmaNF(){

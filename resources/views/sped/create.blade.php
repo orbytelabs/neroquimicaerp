@@ -38,7 +38,7 @@
                 <form autocomplete="off" class="" novalidate id="form-generate-sped">
                     @csrf
                     <div class="mb-1 row">
-                        <div class="col-md-4 mb-3 form-group">
+                        <div class="col-md-3 mb-3 form-group">
                             <label>Mes de Referencia <span class="text-danger">*</span></label>
                             <div class="controls">
                                 <input
@@ -51,6 +51,51 @@
                                 required
                                 data-validation-required-message="Esse campo é obrigatório"
                                 />
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Código da finalidade <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <select class="form-control" id="finaliity_code" name="finaliity_code">
+                                    <option selected value="0">Arquivo Original</option>
+                                    <option value="1">Arquivo Substituto</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Perfil do arquivo fiscal <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <select class="form-control" id="tax_file_profile" name="tax_file_profile">
+                                    <option value="A">Perfil A</option>
+                                    <option selected value="B">Perfil B</option>
+                                    <option value="C">Perfil C</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3 form-group">
+                            <label>Tipo de atividade <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <select class="form-control" id="activity_type" name="activity_type">
+                                    <option selected value="0">Industrial ou equiparado a industrial</option>
+                                    <option value="1">Outros</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 form-group">
+                            <label>Classificação do contribuinte <span class="text-danger">*</span></label>
+                            <div class="controls">
+                                <select class="form-control" id="taxpayer_classification" name="taxpayer_classification">
+                                    <option value="00">Industrial - Transformação</option>
+                                    <option value="01">Industrial - Beneficiamento</option>
+                                    <option value="02">Industrial - Montagem</option>
+                                    <option value="03">Industrial - Acondicionamento ou Reacondicionamento</option>
+                                    <option value="04">Industrial - Renovação ou Recondicionamento</option>
+                                    <option value="05">Equiparado a industrial - Por opção</option>
+                                    <option value="06">Equiparado a industrial - Importação Direta</option>
+                                    <option value="07">Equiparado a industrial - Por lei específica</option>
+                                    <option value="08">Equiparado a industrial - Não enquadrado nos códigos 05, 06 ou 07</option>
+                                    <option value="09">Outros</option>
+                                </select>
                             </div>
                         </div>
                     </div>
