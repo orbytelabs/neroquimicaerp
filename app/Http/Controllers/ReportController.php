@@ -19,6 +19,7 @@ use App\Models\InvoiceSingleProducts;
 use App\Models\Verify;
 use App\Models\InvoiceServices;
 use App\Models\Checks;
+use App\Models\Quotations;
 use App\Models\ProductBatches;
 use File;
 use Response;
@@ -290,9 +291,9 @@ class ReportController extends Controller
         $cashbooks = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.created_at, "%d/%m/%Y") as date_format_create, (NOW()-sys_cashbooks.cashbook_date) as diff' )
         ->selectRaw('
             CASE
-                WHEN sys_cashbooks.id_sale is not null then ssi.id_sale_invoice
-                WHEN sys_cashbooks.id_purchase_order is not null then spi.id_purchase_order
-                WHEN sys_cashbooks.id_invoice_service is not null then sys_cashbooks.id_invoice_service
+                WHEN sys_cashbooks.id_sale is not null then ssi.sale_invoice_number
+                WHEN sys_cashbooks.id_purchase_order is not null then spi.purchase_invoice_number
+                WHEN sys_cashbooks.id_invoice_service is not null then sis.invoice_service_number
                 ELSE ""
             END as nf_id
         ')
@@ -304,6 +305,7 @@ class ReportController extends Controller
         ')
         ->leftJoin('sys_sale_invoice as ssi', 'sys_cashbooks.id_sale', '=', 'ssi.id_sale')
         ->leftJoin('sys_purchase_invoice as spi', 'sys_cashbooks.id_purchase_order', '=', 'spi.id_purchase_order')
+        ->leftJoin('sys_invoice_service as sis', 'sys_cashbooks.id_invoice_service', '=', 'sis.id_invoice_service')
         ->where('cashbook_date', '>=', $input['inicial'])
         ->where('cashbook_date', '<=', $input['final'])
         ->where('cashbook_type', 0)
@@ -429,9 +431,9 @@ class ReportController extends Controller
         ->selectRaw('CASE bank_account_transation_type when 0 then "Entrada" when 1 then "Saída" when 2 then "Estorno" END as pagamento')
         ->selectRaw('
             CASE
-                WHEN sc.id_sale is not null then ssi.id_sale_invoice
-                WHEN sc.id_purchase_order is not null then spi.id_purchase_order
-                WHEN sc.id_invoice_service is not null then sc.id_invoice_service
+                WHEN sc.id_sale is not null then ssi.sale_invoice_number
+                WHEN sc.id_purchase_order is not null then spi.purchase_invoice_number
+                WHEN sc.id_invoice_service is not null then sis.invoice_service_number
                 ELSE ""
             END as nf_id
         ')
@@ -446,6 +448,7 @@ class ReportController extends Controller
         ->leftJoin('sys_cashbooks as sc', 'scr.id_cashbook', '=', 'sc.id_cashbook')
         ->leftJoin('sys_sale_invoice as ssi', 'sc.id_sale', '=', 'ssi.id_sale')
         ->leftJoin('sys_purchase_invoice as spi', 'sc.id_purchase_order', '=', 'spi.id_purchase_order')
+        ->leftJoin('sys_invoice_service as sis', 'sc.id_invoice_service', '=', 'sis.id_invoice_service')
         ->where('bt.bank_account_transation_date', '>=', $data_inicial)
         ->where('bt.bank_account_transation_date', '<=', $data_final);
 
@@ -578,4 +581,95 @@ class ReportController extends Controller
         return view('report.stock', compact("lotes", "code"));
     }
 
+    public function viewQuotations(){
+        return view('report.form.quotations');
+    }
+
+    public function quotations(Request $request)
+    {
+        $input = $request->all();
+
+        $data_inicial = $input['inicial'];
+        $data_final = $input['final'];
+
+        $quotations = Quotations::
+        selectRaw('sys_quotations.*, sqp.*, sp.product_name, sp.product_sku')
+        ->where('id_client', $input['id_client'])->limit(6)
+        ->join('sys_quotation_products as sqp', 'sys_quotations.id_quotation', '=', 'sqp.id_quotation')
+        ->join('sys_products as sp', 'sqp.id_product', '=', 'sp.id_product')
+        ->where('quotation_date', '>=', $data_inicial)
+        ->where('quotation_date', '<=', $data_final)
+        ->orderBy('quotation_date')
+        ->get()->toArray();
+        
+        $id = 0;
+
+        foreach($quotations as $i => $v){
+            if($id != $v['id_product']){
+                $lotes[$v['id_product']] = [$v];
+            }else{
+                array_push($lotes[$v['id_product']], $v); 
+            }
+
+            $id = $v['id_product'];
+        }
+
+        $user = User::find(Auth::user()->id_user);
+        $code = md5(date('d/m/Y H:i:s') . $user->user_f_name);
+
+        $code = Verify::create([
+            'verify_token' => $code
+        ]);
+        $code = $code->toArray();
+        $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
+        
+        return view('report.quotations', compact("lotes", "code"));
+    }
+
+    public function viewSpecificProfit(){
+        return view('report.form.specific_profit');
+    }
+
+    public function specificProfit(Request $request){
+        $input = $request->all();
+
+        $data_inicial = $input['inicial'];
+        $data_final = $input['final'];
+
+        $sales = Sales::selectRaw('sys_sales.id_client,client_name,client_corporate_name,product_name,product_sku,
+            sale_product_quantity,sale_product_total_price,sale_product_sale_price,sale_product_quantity,
+            sale_product_profit,sale_product_profit_percentage,sale_date'
+        )
+        ->join('sys_sale_invoice as ssi', 'sys_sales.id_sale', '=', 'ssi.id_sale')
+        ->join('sys_sale_products as ssp', 'sys_sales.id_sale', '=', 'ssp.id_sale')
+        ->join('sys_clients as sc', 'sys_sales.id_client', '=', 'sc.id_client')
+        ->join('sys_products as sp', 'ssp.id_product', '=', 'sp.id_product')
+        ->where('sale_date', '>=', $data_inicial)
+        ->where('sale_date', '<=', $data_final)
+        ->where('sale_invoice_status', '!=', 'Cancelada')
+        ->whereNull('sale_invoice_cancel_date')
+        ->whereNull('sale_invoice_cancel_code')
+        ->orderBy('sale_date')
+        ->groupBy('sys_sales.id_sale')
+        ->get()->toArray();
+
+        foreach($sales as $i => $v){
+            if(!isset($vendas[$v['id_client']])){
+                $vendas[$v['id_client']] = [$v];
+            }else{
+                array_push($vendas[$v['id_client']], $v); 
+            }
+        }
+
+        $user = User::find(Auth::user()->id_user);
+        $code = md5(date('d/m/Y H:i:s') . $user->user_f_name);
+
+        $code = Verify::create([
+            'verify_token' => $code
+        ]);
+        $code = $code->toArray();
+        $code['user_name'] = $user->user_f_name . ' ' . $user->user_s_name;
+        
+        return view('report.specific_profit', compact("vendas", "code"));
+    }
 }

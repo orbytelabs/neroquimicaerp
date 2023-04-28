@@ -601,6 +601,12 @@ Route::group(["middleware" => "auth"], function () {
         
         Route::get("/stock",                                                                     ["as" => "report.stock","uses" => "ReportController@viewStock", 'middleware'   =>  ['hasPermission']]);
         Route::post("/stock/do",                                                                 ["as" => "report.stockDo","uses" => "ReportController@stock", 'middleware'   =>  ['hasPermission']]);
+
+        Route::get("/quotations",                                                                     ["as" => "report.quotations","uses" => "ReportController@viewQuotations", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/quotations/do",                                                                 ["as" => "report.quotationsDo","uses" => "ReportController@quotations", 'middleware'   =>  ['hasPermission']]);
+
+        Route::get("/specificProfit",                                                                     ["as" => "report.specificProfit","uses" => "ReportController@viewSpecificProfit", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/specificProfit/do",                                                                 ["as" => "report.specificProfitDo","uses" => "ReportController@specificProfit", 'middleware'   =>  ['hasPermission']]);
        
     });
 

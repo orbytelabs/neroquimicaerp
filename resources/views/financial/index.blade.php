@@ -28,6 +28,7 @@
               <tr>
                 <th></th>
                 <th>Descrição</th>
+                <th>NFE</th>
                 <th>Data da criação</th>
                 <th>Data referência</th>
                 <th>Valor</th>
@@ -271,6 +272,9 @@
               columns: [
                   { data: 'id_cashbook' },
                   { data: 'cashbook_description' },
+                  { data: null, render: function(data) {
+                    return '<a target="_blank" href="'+data['nf_pdf']+'">'+data['nf_id']+'</a>'
+                  }},
                   { data: 'date_format_create' },
                   { data: null, render: function(data){
                     if(data['status'] === 'Em abertoA'){
