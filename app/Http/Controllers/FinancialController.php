@@ -86,7 +86,27 @@ class FinancialController extends Controller
     }
 
     public function list(Request $request){
-        $cashbooks = Cashbooks::selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.created_at, "%d/%m/%Y") as date_format_create, (NOW()-sys_cashbooks.cashbook_date) as diff' )->orderBy('diff', 'ASC')->get()->toArray();
+        $cashbooks = Cashbooks::
+        selectRaw('sys_cashbooks.*, DATE_FORMAT(sys_cashbooks.cashbook_date, "%d/%m/%Y") as date_format, DATE_FORMAT(sys_cashbooks.created_at, "%d/%m/%Y") as date_format_create, (NOW()-sys_cashbooks.cashbook_date) as diff' )
+        ->selectRaw('
+            CASE
+                WHEN sys_cashbooks.id_sale is not null then ssi.sale_invoice_number
+                WHEN sys_cashbooks.id_purchase_order is not null then spi.purchase_invoice_number
+                WHEN sys_cashbooks.id_invoice_service is not null then sis.invoice_service_number
+                ELSE ""
+            END as nf_id
+        ')
+        ->selectRaw('
+            CASE
+                WHEN sys_cashbooks.id_sale is not null then ssi.sale_invoice_pdf
+                ELSE ""
+            END as nf_pdf
+        ')
+        ->leftJoin('sys_sale_invoice as ssi', 'sys_cashbooks.id_sale', '=', 'ssi.id_sale')
+        ->leftJoin('sys_purchase_invoice as spi', 'sys_cashbooks.id_purchase_order', '=', 'spi.id_purchase_order')
+        ->leftJoin('sys_invoice_service as sis', 'sys_cashbooks.id_invoice_service', '=', 'sis.id_invoice_service')
+        ->groupBy('sys_cashbooks.id_cashbook')
+        ->orderBy('diff', 'ASC')->get()->toArray();
         foreach($cashbooks as $index => $r){
             $CashbookRegisters = CashbookRegisters::selectRaw('SUM(cashbook_register_value) as total')->where('id_cashbook', $r['id_cashbook'])->first();
             if($CashbookRegisters->total >= $r['cashbook_value'] && $r['cashbook_value'] != 0){
@@ -455,7 +475,7 @@ class FinancialController extends Controller
 
     public function StoreBillet(Request $request){
         $input = $request->all();
-        dd($input);
+        
         $billet = [
             'billet_number' => $input['billet_number'],
             'billet_value' => $input['billet_value'],
