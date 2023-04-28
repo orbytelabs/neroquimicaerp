@@ -170,33 +170,6 @@
               <br />
               <hr>
               <div class="d-flex no-block align-items-center mb-4">
-                <h5 class="card-title">Boletos</h5>
-              </div>
-              <div class="col-md-2 mb-2">
-                <label>Numero: <span class="text-danger">*</span>
-                </label>
-                <div class="controls">
-                  <input autocomplete="off" type="number" disabled name="billet_number" id="billet_number" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
-                </div>
-              </div>
-              
-              <div class="col-md-2 mb-2">
-                <label>Codigo de Barras: <span class="text-danger">*</span>
-                </label>
-                <div class="controls">
-                  <input autocomplete="off" type="number" disabled name="billet_number_barcode" id="billet_number_barcode" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
-                </div>
-              </div>
-
-              <div class="col-md-3 mb-2">
-                <label>Valor: <span class="text-danger">*</span>
-                </label>
-                <div class="controls">
-                  <input autocomplete="off" type="number" step="0.0001" name="billet_value" id="billet_value" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
-                </div>
-              </div>
-              <hr>
-              <div class="d-flex no-block align-items-center mb-4">
                 <h5 class="card-title">Serviços</h5>
               </div>
               <div class="col-md-12 mb-2">

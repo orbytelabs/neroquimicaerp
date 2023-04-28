@@ -93,10 +93,10 @@ class InvoiceServiceController extends Controller
 
             if($input['invoice_service_payment_method'] == 2){
                 Billets::create([
-                    'billet_number' => (isset($input['billets']))? $input['billets'][$v]['billet_number'] : null,
+                    'billet_number' => (isset($input['billets']))? $input['billets'][$v]['billet_number'] : ($v+1),
                     'billet_recipient' => $Provider->provider_corporate_name,
                     'billet_payer' => $Company->company_name,
-                    'billet_number_barcode' => (isset($input['billets']))? $input['billets'][$v]['billet_number_barcode'] : null,
+                    'billet_number_barcode' => (isset($input['billets']))? $input['billets'][$v]['billet_number_barcode'] : ($v+1),
                     'billet_value' => ($totalervice/count($dias)),
                     'billet_maxdate' => date('Y-m-d', strtotime('+'.$dia.' days')),
                     'billet_status' => 0,
@@ -105,7 +105,7 @@ class InvoiceServiceController extends Controller
             }
             if($input['invoice_service_payment_method'] == 6){
                 Checks::create([
-                    'check_number' => (isset($input['checks']))? $input['checks'][$v]['check_number'] : null,
+                    'check_number' => (isset($input['checks']))? $input['checks'][$v]['check_number'] : ($v+1),
                     'check_value' => ($totalervice/count($dias)),
                     'check_crossed' => 1,
                     'check_nominal' => 1,
