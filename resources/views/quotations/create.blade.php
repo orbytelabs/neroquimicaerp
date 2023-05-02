@@ -1188,13 +1188,17 @@
         sipi = 0;
 
         var custo = 0;
-        icms = parseFloat(v_venda * (icms / 100));
-        ipi = parseFloat(v_venda * (ipi / 100));
-        sipi = parseFloat(v_venda - ipi);
+        icms = parseFloat(v_venda - (v_venda / (1 + (icms / 100))));
+        sipi = parseFloat(v_venda / (1 + (ipi / 100)));
+        ipi = parseFloat(v_venda - sipi);
         diluicao = parseFloat(v_compra * (diluicao / 100));
-        comissao = parseFloat(v_venda * (comissao / 100));
-        adm = parseFloat(v_venda * (adm / 100));
-        custo = parseFloat(embalagem + extra + frete - diluicao + comissao + adm + v_compra + ipi + icms);
+
+        if(comissao != 0)
+            comissao = parseFloat(v_venda - (v_venda / (1 + (comissao / 100))));
+
+        var comissao_2 = parseFloat(v_venda - (v_venda / (1 + (2.5 / 100))));
+        adm = parseFloat(v_venda - (v_venda / (1 + (adm / 100))));
+        custo = parseFloat(embalagem + extra + frete - diluicao + comissao + comissao_2 + adm + v_compra + ipi + icms);
 
         var lucro = v_venda - custo;
         var p_lucro = (lucro / v_venda) * 100;
@@ -1436,6 +1440,7 @@
             $("#quotation_product_number").val(data.quotation_product_number).change();
             $("#quotation_product_volume").val(data.quotation_product_volume).change();
             $("#quotation_product_observation").val(data.quotation_product_observation).change();
+            $("#sipi").val(data.quotation_product_sale_price - data.quotation_product_val_ipi).change();
 
             $("#quotation_product_sale_price").val(data.quotation_product_sale_price).change();
 

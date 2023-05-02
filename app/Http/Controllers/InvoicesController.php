@@ -531,6 +531,7 @@ class InvoicesController extends Controller
             'invoice_single_code' => $input['id'],
             'invoice_single_description' => $input['informacoesAdicionais'],
             'invoice_single_nature' => $input['naturezaOperacao'],
+            'invoice_single_type' => $input['tipoOperacao'] == 'Entrada' ? 0 : 1,
             'invoice_single_expenses' => 0,
             'invoice_single_weight' => $input['pesoBruto'],
             'invoice_single_liquid_weight' => $input['pesoLiquido'],
