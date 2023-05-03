@@ -67,9 +67,9 @@ class Bloco_C extends Controller
             $metodo = ($data['sale_payment_terms'] == '' || $data['sale_payment_terms'] == null ? 0 : 1);
 
             if(strlen($data['sale_invoice_access_key']) != 44)
-                $erros .= 'Chave da nota fiscal de venda com tamanho incorreto, tamanho ideal: 44.Chave da nota fiscal: '.$data['sale_invoice_access_key'].PHP_EOL;;
+                $erros .= 'Chave da nota fiscal de venda com tamanho incorreto, tamanho ideal: 44.Chave da nota fiscal: '.$data['sale_invoice_nfe_key'].PHP_EOL;;
 
-            $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.substr($data['sale_invoice_access_key'],0,44).'|'.date('dmY', strtotime($data['sale_invoice_auth_date'])).'||'.number_format($data['total'], 2,',','').'|'.$metodo.'||||1|'.number_format($data['sale_delivery_price'], 2, ',', '').'||'.number_format($data['sale_invoice_expenses'], 2, ',', '').'|0|'.number_format($data['total_icms'], 2, ',', '').'|0|0||||||'.PHP_EOL;
+            $text .= '|C100|1|0|parc-'.$cnpj.'|55|00|'.$data['sale_invoice_serie'].'|'.$data['sale_invoice_number'].'|'.substr($data['sale_invoice_nfe_key'],0,44).'|'.date('dmY', strtotime($data['sale_invoice_auth_date'])).'|'.date('dmY', strtotime($data['sale_invoice_auth_date'])).'|'.number_format($data['total'], 2,',','').'|'.$metodo.'|||'.number_format($data['total_products'], 2,',','').'|1|'.number_format($data['sale_delivery_price'], 2, ',', '').'||'.number_format($data['sale_invoice_expenses'], 2, ',', '').'|'.number_format($data['total'], 2, ',', '').'|'.number_format($data['total_icms'], 2, ',', '').'|0|0||||||'.PHP_EOL;
 
             $nature = Controller::tirarAcentos(strtoupper(str_replace(' ', '_', $data['sale_invoice_nature'])));
 
@@ -105,7 +105,7 @@ class Bloco_C extends Controller
             if(strlen($data['purchase_invoice_access_key']) != 44)
                 $erros .= 'Chave da nota fiscal de compra com tamanho incorreto, tamanho ideal: 44. Chave da nota fiscal: '.$data['purchase_invoice_access_key'].PHP_EOL;
 
-            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['purchase_invoice_serie'].'|'.$data['purchase_invoice_number'].'|'.substr($data['purchase_invoice_access_key'],0,44).'|'.date('dmY', strtotime($data['purchase_invoice_emission_date'])).'||'.number_format($data['purchase_invoice_total'], 2,',','').'|'.$metodo.'||||1|'.number_format($data['purchase_invoice_shipping_price'], 2, ',', '').'||'.number_format($data['purchase_invoice_expenses'], 2, ',', '').'|0|0|0|0||||||'.PHP_EOL;
+            $text .= '|C100|0|1|parc-'.$cnpj.'|55|00|'.$data['purchase_invoice_serie'].'|'.$data['purchase_invoice_number'].'|'.substr($data['purchase_invoice_access_key'],0,44).'|'.date('dmY', strtotime($data['purchase_invoice_emission_date'])).'|'.date('dmY', strtotime($data['purchase_invoice_exit_date'])).'|'.number_format($data['purchase_invoice_total'], 2,',','').'|'.$metodo.'|||'.number_format($data['purchase_invoice_total_products'], 2,',','').'|1|'.number_format($data['purchase_invoice_shipping_price'], 2, ',', '').'||'.number_format($data['purchase_invoice_expenses'], 2, ',', '').'|'.number_format($data['purchase_invoice_bc_icms'], 2, ',', '').'|'.number_format($data['purchase_invoice_val_icms'], 2, ',', '').'|0|0||||||'.PHP_EOL;
 
             $nature = Controller::tirarAcentos(strtoupper(str_replace(' ', '_', $data['purchase_invoice_nature'])));
 
@@ -130,16 +130,25 @@ class Bloco_C extends Controller
                     if(strlen($cfop) != 4)
                         $erros .= 'CFOP com tamanho incorreto! tamanho ideal: 4. id da nota fiscal de compra: '.$val['id_purchase_invoice'].', id do produto: '.$val['id_product'].PHP_EOL;
                         
-                    $text .= '|C170|'.($i+1).'|'.$val['id_product'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['purchase_invoice_product_qty'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['purchase_invoice_product_total'], 2,',','').'||0|'.$cst.'|'.$cfop.'|'.$array_natures[$nature].'|||||||||||||||||||||||||||'.PHP_EOL;
+                    $text .= '|C170|'.($i+1).'|'.$val['id_product'].'|'.$val['product_sku'].' - ' .$val['product_name'].'|'.number_format($val['purchase_invoice_product_qty'],2,',','').'|'.$val['product_unit'].'|'.number_format($val['purchase_invoice_product_total'], 2,',','').'||0|'.$cst.'|'.$cfop.'|'.$array_natures[$nature].'|'.number_format($val['purchase_invoice_product_bcicms'], 2,',','').'|'.number_format($val['purchase_invoice_product_alq_icms'], 2,',','').'|'.number_format($val['purchase_invoice_product_val_icms'], 2,',','').'||||||||||||||||||||||||'.PHP_EOL;
                 }
             }
 
             $purchase_products = PurchaseInvoiceProducts::selectRaw('
-                sum(purchase_invoice_product_total) as total, sum(purchase_invoice_product_bcicms) val_bcicms, 
+                sum(purchase_invoice_product_bcicms) val_bcicms, 
                 sum(purchase_invoice_product_val_icms) val_icms, sum(purchase_invoice_product_bcicms_st) val_bcicmsst,
                 sum(purchase_invoice_product_val_icms_st) val_icmsst,
                 purchase_invoice_product_cst as cst, purchase_invoice_product_cfop as cfop, purchase_invoice_product_alq_icms as icms, purchase_invoice_product_alq_ipi as ipi
             ')
+            ->where('id_purchase_invoice', $data['id_purchase_invoice'])
+            ->groupBy('purchase_invoice_product_cst', 'purchase_invoice_product_cfop', 'purchase_invoice_product_alq_icms')
+            ->get()->toArray();
+
+            $purchase_products2 = PurchaseInvoiceProducts::selectRaw('
+            sum(purchase_invoice_product_total) as total,sum(purchase_invoice_product_bcicms) val_bcicms, 
+            sum(purchase_invoice_product_val_icms) val_icms, sum(purchase_invoice_product_bcicms_st) val_bcicmsst,
+            sum(purchase_invoice_product_val_icms_st) val_icmsst,
+            purchase_invoice_product_cst as cst, purchase_invoice_product_cfop as cfop, purchase_invoice_product_alq_icms as icms, purchase_invoice_product_alq_ipi as ipi')
             ->where('id_purchase_invoice', $data['id_purchase_invoice'])
             ->groupBy('purchase_invoice_product_cst', 'purchase_invoice_product_cfop', 'purchase_invoice_product_alq_icms')
             ->get()->toArray();
@@ -154,7 +163,7 @@ class Bloco_C extends Controller
                 if(strlen($cfop) != 4)
                     $erros .= 'CFOP com tamanho incorreto! tamanho ideal: 4. id da nota fiscal de compra: '.$data['id_purchase_invoice'].PHP_EOL;
 
-                $text .= '|C190|'.$cst.'|'.$cfop.'|'.number_format($v['icms'], 2, ',', '').'|'.number_format($v['total'], 2,',','').'|'.number_format($v['val_bcicms'], 2,',','').'|'.number_format($v['val_icms'], 2,',','').'|'.number_format($v['val_bcicmsst'], 2,',','').'|'.number_format($v['val_icmsst'], 2,',','').'|0|'.number_format($v['ipi'], 2, ',', '').'||'.PHP_EOL;
+                $text .= '|C190|'.$cst.'|'.$cfop.'|'.number_format($v['icms'], 2, ',', '').'|'.number_format($purchase_products2[$i]['total'], 2,',','').'|'.number_format($v['val_bcicms'], 2,',','').'|'.number_format($v['val_icms'], 2,',','').'|'.number_format($v['val_bcicmsst'], 2,',','').'|'.number_format($v['val_icmsst'], 2,',','').'|0|'.number_format($v['ipi'], 2, ',', '').'||'.PHP_EOL;
                 self::$block_C++;
                 self::$block_C190++;
             }
@@ -167,9 +176,9 @@ class Bloco_C extends Controller
             $cnpj = Controller::limpaCPF_CNPJ($data['client_cnpj']);
 
             if(strlen($data['invoice_single_access_key']) != 44)
-                $erros .= 'Chave da nota fiscal avulsa com tamanho incorreto, tamanho ideal: 44.Chave da nota fiscal: '.$data['invoice_single_access_key'].PHP_EOL;
+                $erros .= 'Chave da nota fiscal avulsa com tamanho incorreto, tamanho ideal: 44.Chave da nota fiscal: '.$data['invoice_single_nfe_key'].PHP_EOL;
 
-            $text .= '|C100|0|0|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.substr($data['invoice_single_access_key'],0,44).'|'.date('dmY', strtotime($data['invoice_single_auth_date'])).'||'.number_format($data['invoice_single_total'], 2,',','').'|0||||1|'.number_format($data['invoice_single_shipping_price'], 2, ',', '').'||'.number_format($data['invoice_single_expenses'], 2, ',', '').'|0|0|0|0||||||'.PHP_EOL;
+            $text .= '|C100|'.$data['invoice_single_type'].'|0|parc-'.$cnpj.'|55|00|'.$data['invoice_single_serie'].'|'.$data['invoice_single_number'].'|'.substr($data['invoice_single_nfe_key'],0,44).'|'.date('dmY', strtotime($data['invoice_single_auth_date'])).'|'.date('dmY', strtotime($data['invoice_single_auth_date'])).'|'.number_format($data['invoice_single_total'], 2,',','').'|0|||'.number_format($data['total_products'], 2, ',', '').'|1|'.number_format($data['invoice_single_shipping_price'], 2, ',', '').'||'.number_format($data['invoice_single_expenses'], 2, ',', '').'|0|0|0|0||||||'.PHP_EOL;
 
             $nature = Controller::tirarAcentos(strtoupper(str_replace(' ', '_', $data['invoice_single_nature'])));
 
@@ -234,7 +243,7 @@ class Bloco_C extends Controller
             if(strlen($data['invoice_importation_access_key']) != 44)
                 $erros .= 'Chave da nota fiscal de importação com tamanho incorreto, tamanho ideal: 44.Chave da nota fiscal: '.$data['invoice_importation_access_key'].PHP_EOL;
 
-            $text .= '|C100|0|0|parc-'.$cnpj.'|55|00|'.$data['invoice_importation_serie'].'|'.$data['invoice_importation_number'].'|'.substr($data['invoice_importation_access_key'],0,44).'|'.date('dmY', strtotime($data['invoice_importation_auth_date'])).'||'.number_format($data['invoice_importation_total'], 2,',','').'|0||||1|'.number_format($data['invoice_importation_shipping_price'], 2, ',', '').'||'.number_format($data['invoice_importation_expenses'], 2, ',', '').'|0|0|0|0||||||'.PHP_EOL;
+            $text .= '|C100|0|0|parc-'.$cnpj.'|55|00|'.$data['invoice_importation_serie'].'|'.$data['invoice_importation_number'].'|'.substr($data['invoice_importation_access_key'],0,44).'|'.date('dmY', strtotime($data['invoice_importation_auth_date'])).'|'.date('dmY', strtotime($data['invoice_importation_auth_date'])).'|'.number_format($data['invoice_importation_total'], 2,',','').'|0|||'.number_format($data['total_products'], 2, ',', '').'|1|'.number_format($data['invoice_importation_shipping_price'], 2, ',', '').'||'.number_format($data['invoice_importation_expenses'], 2, ',', '').'|0|0|0|0||||||'.PHP_EOL;
 
             if(!isset($array_C120[$data['invoice_importation_number']]) || !isset($array_C120[$data['invoice_importation_number']][$data['invoice_importation_acdraw']])){
                 $array_C120[$data['invoice_importation_number']][$data['invoice_importation_acdraw']] = true;

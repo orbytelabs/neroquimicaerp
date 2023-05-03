@@ -71,6 +71,8 @@ class Bloco_K extends Controller
         ->whereNotIn('pb.id_stock', [1,2,3])
         ->where('product_batch_act_qty', '>', 0)
         ->whereNull('pb.deleted_at')
+        ->where('product_active', 1)
+        ->whereNotIn('id_product_type', [3,5,6,8,9])
         ->groupBy('pb.id_product')
         ->get()->toArray();
 
@@ -93,6 +95,7 @@ class Bloco_K extends Controller
         ->whereIn('production_status', [2,3])
         ->where('production_product_qty', '>', 0)
         ->WhereNull('pdt.deleted_at')
+        ->where('product_active', 1)
         ->get()->toArray();
 
         foreach($products_production as $index => $data){
@@ -106,6 +109,7 @@ class Bloco_K extends Controller
             ->where('id_production_product', $data['id_production_product'])
             ->where('production_composition_approved_qty', '>', 0)
             ->WhereNull('sys_production_compositions.deleted_at')
+            ->where('product_active', 1)
             ->get()->toArray();
 
             foreach($products_composition as $i => $val){

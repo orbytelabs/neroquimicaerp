@@ -168,7 +168,7 @@ class Bloco_0 extends Controller
             self::$block_0++;
             self::$block_0200++;
             $cest = str_pad($data['product_cest'] , 7 , '0' , STR_PAD_LEFT);
-            $text .= '|0200|'.$data['id_product'].'|'.$data['name'].'|||'.$data['product_unit'].'|00|'.$data['product_ncm'].'|||||'.$cest.'|'.PHP_EOL;
+            $text .= '|0200|'.$data['id_product'].'|'.$data['name'].'|||'.$data['product_unit'].'|'.$data['product_type'].'|'.$data['product_ncm'].'|||||'.$cest.'|'.PHP_EOL;
         }
 
         return $text;
@@ -201,18 +201,17 @@ class Bloco_0 extends Controller
     }
 
     private static function generateNature($mes){
-        $saleInvoice = SaleInvoice::selectRaw('distinct(UPPER(sale_invoice_nature)) as nature')
-        ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"')->get()->toArray();
+        // $saleInvoice = SaleInvoice::selectRaw('distinct(UPPER(sale_invoice_nature)) as nature')
+        // ->whereRaw('DATE_FORMAT(sale_invoice_auth_date, "%m") = "'.$mes.'"')->get()->toArray();
 
         $PurchaseInvoice = PurchaseInvoice::selectRaw('distinct(UPPER(purchase_invoice_nature)) as nature')
         ->whereRaw('DATE_FORMAT(purchase_invoice_emission_date, "%m") = "'.$mes.'"')->get()->toArray();
 
-        $SingleInvoice = InvoiceSingle::selectRaw('distinct(UPPER(invoice_single_nature)) as nature')
-        ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"')->get()->toArray();
+        // $SingleInvoice = InvoiceSingle::selectRaw('distinct(UPPER(invoice_single_nature)) as nature')
+        // ->whereRaw('DATE_FORMAT(invoice_single_auth_date, "%m") = "'.$mes.'"')->get()->toArray();
 
         
-        $data = array_merge($saleInvoice, $PurchaseInvoice, $SingleInvoice);
-        return array_map("unserialize", array_unique(array_map("serialize", $data)));
+        return $PurchaseInvoice;
     }
 
     private static function unitDesc($unit){
