@@ -73,7 +73,7 @@
                     </div>
                   </div>
                   <div class="mb-3 row">
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-1 form-group">
                         <label>IE <span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
@@ -81,6 +81,18 @@
                               type="text"
                               name="provider_ie"
                               value="{{$provider->provider_ie}}"
+                              class="form-control"
+                            />
+                        </div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>IBGE <span class="text-danger">*</span></label>
+                        <div class="controls">
+                            <input
+                              autocomplete="off"
+                              type="text"
+                              name="provider_ibge"
+                              value="{{$provider->provider_ibge}}"
                               class="form-control"
                             />
                         </div>

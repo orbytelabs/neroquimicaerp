@@ -65,6 +65,7 @@ class ProvidersController extends Controller
             $client = [
                 'client_name' => isset($input['provider_name']) ? $input['provider_name'] : null,
                 'client_cnpj' => isset($input['provider_cnpj']) ? $input['provider_cnpj'] : null,
+                'client_ibge' => isset($input['provider_ibge']) ? $input['provider_ibge'] : null,
                 'client_corporate_name' => isset($input['provider_corporate_name']) ? $input['provider_corporate_name'] : null,
                 'client_ie' => isset($input['provider_ie']) ? $input['provider_ie'] : null,
                 'client_cep' => isset($input['provider_cep']) ? $input['provider_cep'] : null,

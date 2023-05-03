@@ -57,7 +57,7 @@
                     </div>
                   </div>
                   <div class="mb-3 row">
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-1 form-group">
                         <label>IE <span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
@@ -65,6 +65,18 @@
                               type="text"
                               name="shipping_ie"
                               id="shipping_ie"
+                              class="form-control"
+                            />
+                        </div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>IBGE <span class="text-danger">*</span></label>
+                        <div class="controls">
+                            <input
+                              autocomplete="off"
+                              type="text"
+                              name="shipping_ibge"
+                              id="shipping_ibge"
                               class="form-control"
                             />
                         </div>

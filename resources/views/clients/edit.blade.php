@@ -50,7 +50,7 @@
                     </div>
                   </div>
                   <div class="mb-3 row">
-                    <div class="col-md-4 form-group">
+                    <div class="col-md-1 form-group">
                         <label>IE <span class="text-danger">*</span></label>
                         <div class="controls">
                             <input
@@ -60,6 +60,21 @@
                               value="{{$client->client_ie}}"
                               class="form-control"
                             />
+                        </div>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label>IBGE <span class="text-danger">*</span></label>
+                        <div class="controls">
+                        <input
+                          autocomplete="off"
+                          type="text"
+                          id="client_ibge"
+                          name="client_ibge"
+                          value="{{$client->client_ibge}}"
+                          class="form-control"
+                          required
+                          data-validation-required-message="Esse campo é obrigatório"
+                        />
                         </div>
                     </div>
                     <div class="col-md-4 form-group">
