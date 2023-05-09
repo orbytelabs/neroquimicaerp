@@ -576,37 +576,37 @@ Route::group(["middleware" => "auth"], function () {
      // Relatorios
      Route::group(["prefix"=> "report"], function(){
         Route::get("/prevision",                                                                 ["as" => "report.prevision","uses" => "ReportController@viewPrevision", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/prevision/do",                                                             ["as" => "report.previsionDo","uses" => "ReportController@prevision", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/prevision/do",                                                             ["as" => "report.previsionDo","uses" => "ReportController@prevision"]);
         
         Route::get("/sales",                                                                     ["as" => "report.sales","uses" => "ReportController@viewSales", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/sales/do",                                                                 ["as" => "report.salesDo","uses" => "ReportController@sales", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/sales/do",                                                                 ["as" => "report.salesDo","uses" => "ReportController@sales"]);
        
         Route::get("/purchases",                                                                 ["as" => "report.purchases","uses" => "ReportController@viewPurchases", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/purchases/do",                                                             ["as" => "report.purchasesDo","uses" => "ReportController@purchases", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/purchases/do",                                                             ["as" => "report.purchasesDo","uses" => "ReportController@purchases"]);
         
         Route::get("/nfe",                                                                       ["as" => "report.nfe","uses" => "ReportController@viewNfe", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/nfe/do",                                                                   ["as" => "report.nfeDo","uses" => "ReportController@nfe", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/nfe/do",                                                                   ["as" => "report.nfeDo","uses" => "ReportController@nfe"]);
 
-        Route::get("/toPay",                                                                       ["as" => "report.toPay","uses" => "ReportController@viewtoPay", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/toPay/do",                                                                   ["as" => "report.toPayDo","uses" => "ReportController@toPay", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/toPay",                                                                     ["as" => "report.toPay","uses" => "ReportController@viewtoPay", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/toPay/do",                                                                 ["as" => "report.toPayDo","uses" => "ReportController@toPay"]);
 
-        Route::get("/toRecive",                                                                       ["as" => "report.toRecive","uses" => "ReportController@viewtoRecive", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/toRecive/do",                                                                   ["as" => "report.toReciveDo","uses" => "ReportController@toRecive", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/toRecive",                                                                  ["as" => "report.toRecive","uses" => "ReportController@viewtoRecive", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/toRecive/do",                                                              ["as" => "report.toReciveDo","uses" => "ReportController@toRecive"]);
 
-        Route::get("/bankAccounts",                                                                       ["as" => "report.bankAccounts","uses" => "ReportController@viewbankAccounts", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/bankAccounts/do",                                                                   ["as" => "report.bankAccountsDo","uses" => "ReportController@bankAccounts", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/bankAccounts",                                                              ["as" => "report.bankAccounts","uses" => "ReportController@viewbankAccounts", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/bankAccounts/do",                                                          ["as" => "report.bankAccountsDo","uses" => "ReportController@bankAccounts"]);
 
-        Route::get("/checks",                                                                       ["as" => "report.checks","uses" => "ReportController@viewchecks", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/checks/do",                                                                   ["as" => "report.checksDo","uses" => "ReportController@checks", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/checks",                                                                    ["as" => "report.checks","uses" => "ReportController@viewchecks", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/checks/do",                                                                ["as" => "report.checksDo","uses" => "ReportController@checks"]);
         
         Route::get("/stock",                                                                     ["as" => "report.stock","uses" => "ReportController@viewStock", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/stock/do",                                                                 ["as" => "report.stockDo","uses" => "ReportController@stock", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/stock/do",                                                                 ["as" => "report.stockDo","uses" => "ReportController@stock"]);
 
-        Route::get("/quotations",                                                                     ["as" => "report.quotations","uses" => "ReportController@viewQuotations", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/quotations/do",                                                                 ["as" => "report.quotationsDo","uses" => "ReportController@quotations", 'middleware'   =>  ['hasPermission']]);
+        Route::get("/quotations",                                                                     ["as" => "report.quotations","uses" => "ReportController@viewQuotations"]);
+        Route::post("/quotations/do",                                                                 ["as" => "report.quotationsDo","uses" => "ReportController@quotations"]);
 
         Route::get("/specificProfit",                                                                     ["as" => "report.specificProfit","uses" => "ReportController@viewSpecificProfit", 'middleware'   =>  ['hasPermission']]);
-        Route::post("/specificProfit/do",                                                                 ["as" => "report.specificProfitDo","uses" => "ReportController@specificProfit", 'middleware'   =>  ['hasPermission']]);
+        Route::post("/specificProfit/do",                                                                 ["as" => "report.specificProfitDo","uses" => "ReportController@specificProfit"]);
        
     });
 
