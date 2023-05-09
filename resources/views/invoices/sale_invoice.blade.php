@@ -479,7 +479,7 @@
             <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
               Emitir Espelho
             </button>
-            <button type="button" style="display: none" id="button-force-nf" onclick="$('#confirmaNfModal').modal('show');" class="btn btn-warning rounded-pill px-4">
+            <button type="button" id="button-force-nf" onclick="$('#confirmaNfModal').modal('show');" class="btn btn-warning rounded-pill px-4">
               Forçar Emissão NFe
             </button>
             <a href="{{route('invoices.index')}}">
@@ -1231,6 +1231,7 @@ function emitirNF(){
       $(".preloader").hide()
   })
   .fail(function(jqXHR, textStatus, msg){
+      enableForceNF()
       // chamar função de erro
       $(".preloader").hide()
       console.log(jqXHR.responseJSON.message.split(':')[5])
@@ -1239,15 +1240,19 @@ function emitirNF(){
 
   }
 
-  function enableForceNF(motivo){
-    var match = motivo.split(" ").every(function (palavra) {
+  function enableForceNF(motivo = null){
+    if(motivo){
+      var match = motivo.split(" ").every(function (palavra) {
       var regex = new RegExp(palavra, "i");
-      return regex.test('GW988890');
-    });
+        return regex.test('GW988890');
+      });
 
-    if(match){
-      $("#button-force-nf").show();
+      if(match){
+        $("#button-force-nf").show();
+      }
     }
+    else
+      $("#button-force-nf").show();
   }
 
 function ConfirmaNF(){
