@@ -30,15 +30,18 @@
                 </div>
               </div>
               <div class="col-md-3 mb-2">
-                <label>natureza da operação: <span class="text-danger">*</span>
+                <label>Natureza da operação: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <select class="form-select" aria-label="Default select example" name="naturezaOperacao" id="naturezaOperacao" required required data-validation-required-message="Esse campo é obrigatório" >
+                  <input autocomplete="off" value="" type="text" name="naturezaOperacao" id="naturezaOperacao" class="form-control"/>
+                  <!-- <select class="form-select" aria-label="Default select example" name="naturezaOperacao" id="naturezaOperacao" required required data-validation-required-message="Esse campo é obrigatório" >
                     <option selected>selecione a operação</option>
                     <option value="Saida" selected>Saida</option>
                     <option value="Entrada">Entrada</option>
                     <option value="Devolução">Devolução</option>
-                  </select>
+                    <option value="Outras">Outras</option>
+                    <option value="Devolução">Devolução</option>
+                  </select> -->
                 </div>
               </div>
               <div class="col-md-3 form-group">

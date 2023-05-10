@@ -772,9 +772,7 @@ class SalesController extends Controller
             "nfe" => [
                 "id" => $invoice->sale_invoice_code,
             ]
-        ]
-
-        $client = new \GuzzleHttp\Client();
+        ];
 
         $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/cartaCorrecao', [
             'headers' => [
