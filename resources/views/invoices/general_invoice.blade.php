@@ -33,7 +33,19 @@
                 <label>natureza da operação: <span class="text-danger">*</span>
                 </label>
                 <div class="controls">
-                  <input autocomplete="off" type="text" value="Venda" name="naturezaOperacao" id="naturezaOperacao" class="form-control " required data-validation-required-message="Esse campo é obrigatório" />
+                  <select class="form-select" aria-label="Default select example" name="naturezaOperacao" id="naturezaOperacao" required required data-validation-required-message="Esse campo é obrigatório" >
+                    <option selected>selecione a operação</option>
+                    <option value="Saida" selected>Saida</option>
+                    <option value="Entrada">Entrada</option>
+                    <option value="Devolução">Devolução</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-3 form-group">
+                <label>NFE Referenciada: <span class="text-danger">*</span>
+                </label>
+                <div class="controls">
+                  <input autocomplete="off" value="" type="text" name="reference_nfe" id="reference_nfe" class="form-control"/>
                 </div>
               </div>
               <div class="col-md-3 mb-2">

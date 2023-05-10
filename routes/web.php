@@ -567,7 +567,8 @@ Route::group(["middleware" => "auth"], function () {
         Route::post("/nfe/service/gen",                                                 ["as" => "invoices.nnfeServiceGen","uses" => "InvoiceServiceController@store"]);
         
         Route::get("/nfe/importation",                                                  ["as" => "invoices.nfeImportation","uses" => "InvoicesController@nfeImportation"]);
-        Route::post("/nfe/importation/gen",                                             ["as" => "invoices.nfeImportation","uses" => "InvoicesController@nfeImportation"]);
+        Route::post("/nfe/importation/Pregen",                                               ["as" => "invoices.nfeImportationPreGen","uses" => "InvoicesController@genPreImportation"]);
+        Route::post("/nfe/importation/gen",                                             ["as" => "invoices.nfeImportationGen","uses" => "InvoicesController@genImportation"]);
         
         Route::get("/nfe/devolution",                                                   ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);
         Route::post("/nfe/devolution/gen",                                              ["as" => "invoices.nfeDevolution","uses" => "InvoicesController@nfeDevolution"]);

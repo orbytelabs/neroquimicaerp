@@ -764,17 +764,17 @@ class SalesController extends Controller
 
         $count = SaleInvoiceCorrections::where('id_sale_invoice', $invoice->id_sale_invoice)->count();
 
-        $json = '{
-            "id": "correc-nfe'.$invoice->id_sale_invoice.'-'.($count+1).'",
-            "ambienteEmissao": "Homologacao",
-            "numero": '.($count+1).',
-            "correcao": "'.$text.'",
-            "nfe": {
-              "id": "'.$invoice->sale_invoice_code.'"
-            }
-        }';
+        $NFe = [
+            "id" => "correc-nfe".$invoice->id_sale_invoice."-".($count+1),
+            "ambienteEmissao" => "Producao",
+            "numero" => $count+1,
+            "correcao" => $text,
+            "nfe" => [
+                "id" => $invoice->sale_invoice_code,
+            ]
+        ]
 
-        $json = (str_replace("\n", "", $json));
+        $client = new \GuzzleHttp\Client();
 
         $response = $client->request('POST','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/cartaCorrecao', [
             'headers' => [
@@ -782,7 +782,7 @@ class SalesController extends Controller
               'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
               'Content-Type' => 'application/json',
             ],
-            'body' => $json
+            'body' => json_encode($NFe),
         ]);
 
         SaleInvoiceCorrections::create([
@@ -791,6 +791,11 @@ class SalesController extends Controller
             'sale_invoice_correction_description' => $text,
             'id_sale_invoice' => $invoice->id_sale_invoice,
         ]);
+
+        $data = json_decode( (string) $response2->getBody(), true );
+        echo json_encode($data);
+
+        return json_encode($data);
     }
 
     // public function limpaCPF_CNPJ($valor){
