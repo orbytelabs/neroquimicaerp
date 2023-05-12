@@ -1122,21 +1122,21 @@ function calculate(){
 
   // $('#produtovalorUnitario').val(vu)
 
-  total = qtd*(vu+ipi)+despesas;
+  total = qtd*vu;
 
   if($('#usaipi').is(':checked'))
     bicms = qtd*(vu)+despesas;
   else
     bicms = qtd*(vu+ipi)+despesas;
 
-  icms = total*(parseFloat($('#produtoicms').val() ? $('#produtoicms').val() : 0)/100);
-  total += icms;
+  icms = bicms*(parseFloat($('#produtoicms').val() ? $('#produtoicms').val() : 0)/100);
+  // total += icms;
 
   vs_ipi = vu-ipi
   
   $("#produtobcicms").val(bicms);
-  $('#produtovalortotal').val((bicms+icms));
-  $('#produtoImp').val(total);
+  $('#produtovalortotal').val((total));
+  $('#produtoImp').val(total+ipi);
   $("#val_s_ipi").val(vs_ipi);
 }
 
