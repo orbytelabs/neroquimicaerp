@@ -12,21 +12,49 @@
               <div class="card-body">
                 <form autocomplete="off" class="mt-4" novalidate id="form-create-providers" method="post" action="{{route('report.stockDo')}}">
                   @csrf
-                  <div class="mb-3 row">
-                    <div class="col-md-12" >
-                      <div class="form-check form-switch">
-                          <input class="form-check-input" type="checkbox" role="switch" id="by_client">
-                          <label class="form-check-label text-info" for="by_client">Filtrar Produto?</label>
+                  <div class="row">
+                    <div class="col-md-3 form-group">
+                      <label>Selecione o Mês <span class="text-danger"></span></label>
+                      <div class="controls">
+                        <input 
+                          type="month" 
+                          id="mes" 
+                          name="mes"
+                          autocomplete="off"
+                          class="form-control cnpj-inputmask"
+                        />
                       </div>
                       <br />
                     </div>
-                    <div class="col-md-4 mb-3 form-group" id="produto">
+                    <div class="col-md-12" >
+                      <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" role="switch" name="by_client" id="by_client">
+                          <label class="form-check-label text-info" for="by_client">Filtrar Produto?</label>
+                      </div>
+                    </div>
+                    <div class="col-md-4 form-group mb-3" id="produto">
                       <label>Produto</label>
                       <select class="form-control select2" multiple id="id_product" name="id_product[]">
 
                       </select>
                     </div>
-                    <div class="col-md-12">
+                    <div class="col-md-12 mt-3">
+                      <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" role="switch" name="by_type" id="by_type">
+                          <label class="form-check-label text-info" for="by_type">Filtrar Tipo de produto?</label>
+                      </div>
+                    </div>
+                    <div class="col-md-4 form-group mb-3" id="tipo">
+                      <label>Tipo<span class="text-danger">*</span></label>
+                      <div class="controls">
+                          <select 
+                              id="id_product_type"
+                              name="id_product_type"
+                              class="form-control select2">
+                          </select>
+                      </div>
+                    </div>
+                    <div class="col-md-12 mt-3">
                       <div class="form-check form-switch">
                           <input class="form-check-input" type="checkbox" id="zerados" name="zerados" value="1">
                           <label class="form-check-label text-info" for="zerados">Mostrar lotes zerados?</label>
@@ -99,8 +127,39 @@
           $("#produto").hide(500);
         }
       });
+
+      $(document).on('change', '#by_type', function() {
+        // verifica se o switch está ativado
+        console.log($("#by_type").is(':checked'))
+        if ($("#by_type").is(':checked')) {
+          // se o switch está ativado, mostra o elemento
+          $("#tipo").show(500);
+        } else {
+          // se o switch não está ativado, oculta o elemento
+          $("#tipo").hide(500);
+        }
+      });
       $(function(){
         $("#produto").hide()
+        $("#tipo").hide()
+
+        $("#id_product_type").select2({
+          placeholder: 'Escolha um tipo',
+          ajax: {
+            url: '{{route("product_type.getToSelect")}}',
+            type: 'get',
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+              return {
+                results: $.map(data, function(obj) {
+                  return { id: obj.id, text: obj.name };
+                })
+              };
+            },
+            cache: true
+          }
+        });
 
         $("#id_product").select2({
             placeholder: 'Escolha um produto',

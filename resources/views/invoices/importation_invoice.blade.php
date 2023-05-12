@@ -593,7 +593,7 @@
               <input autocomplete="off" disabled type="number" name="produtocodigo" id="produtocodigo" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
           </div>
         </div> 
-            <div class="col-md-7">
+            <div class="col-md-4">
                 <div class="mb-3 form-group">
                     <label>Produto <span class="text-danger">*</span></label>
                     <div class="controls">
@@ -618,22 +618,36 @@
             </div>
         </div>
 
-        <div class="col-md-4 mb-2">
-            <label>Quantidade: <span class="text-danger">*</span></label>
+        <div class="col-md-3 mb-2">
+            <label>Qtd: <span class="text-danger">*</span></label>
             <div class="controls">
                 <input autocomplete="off" onchange="calculate()" type="number" step="0.000001" name="produtoquantidade" id="produtoquantidade" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
             </div>
         </div>
 
-        <div class="col-md-4 mb-2">
-            <label>Valor unitário: <span class="text-danger">*</span></label>
+        <div class="col-md-3 mb-2">
+            <label>Val UN: <span class="text-danger">*</span></label>
             <div class="controls">
                 <input autocomplete="off" onchange="calculate()" type="number" step="0.000001" name="produtovalorUnitario" id="produtovalorUnitario" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
             </div>
         </div>
 
-        <div class="col-md-4 mb-2">
-            <label>Valor Total Produtos: <span class="text-danger">*</span></label>
+        <div class="col-md-3 mb-2">
+            <label>Val s/IPI: <span class="text-danger">*</span></label>
+            <div class="controls">
+                <input autocomplete="off" type="number" step="0.000001" name="val_s_ipi" id="val_s_ipi" class="form-control"/>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <label>Despesas Extras: <span class="text-danger">*</span></label>
+            <div class="controls">
+                <input autocomplete="off" onchange="calculate()" type="number" step="0.000001" name="product_expenses" id="product_expenses" class="form-control"/>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <label>Total Produtos: <span class="text-danger">*</span></label>
             <div class="controls">
                 <input autocomplete="off" type="number" disabled step="0.01" name="produtovalortotal" id="produtovalortotal" class="form-control " required data-validation-required-message="Esse campo é obrigatório"/>
             </div>
@@ -746,7 +760,7 @@
         <div class="col-12 mt-1">
           <label class="control-label "></label>
           <div class="form-check form-switch">
-            <input class="form-check-input" onclick="removerIPI()" type="checkbox" id="usaipi" name="usaipi" value="1">
+            <input class="form-check-input" onclick="calculate()" type="checkbox" id="usaipi" name="usaipi" value="1">
             <label class="form-check-label" for="flexSwitchCheckDefault">Remover IPI na BC do ICMS?</label>
           </div>
         </div>
@@ -960,22 +974,24 @@ $(function(){
 
           // pegar a taxa icms do produto.
             var state = $("#clienteuf").val();
-            $.ajax({
+            if(state){
+              $.ajax({
                 url : "/products/"+$('#id_product').val()+"/getStateTax/"+state,
                 type : 'get',
                 beforeSend : function(){
                     // chamar loading.
                 }
-            })
-            .done(function(data){
-                // chamar função de acerto.
-                console.log(data);
-                $("#produtoicms").val(data.product_tax_value);
-            })
-            .fail(function(jqXHR, textStatus, msg){
-                // chamar função de erro
-                errormsg();
-            });
+              })
+              .done(function(data){
+                  // chamar função de acerto.
+                  console.log(data);
+                  $("#produtoicms").val(data.product_tax_value);
+              })
+              .fail(function(jqXHR, textStatus, msg){
+                  // chamar função de erro
+                  errormsg();
+              });
+            }
         })
         
 
@@ -1099,40 +1115,29 @@ $('#dadosEnderecoDaEntrega').click(function(){
 //Calculos
 
 function calculate(){
-  qtd = $('#produtoquantidade').val()
-  vu = $('#produtovalorUnitario').val()
+  qtd = parseFloat($('#produtoquantidade').val() ? $('#produtoquantidade').val() : 0)
+  vu = parseFloat($('#produtovalorUnitario').val() ? $('#produtovalorUnitario').val() : 0)
+  despesas = parseFloat($("#product_expenses").val() ? $("#product_expenses").val() : 0);
+  ipi = vu*(parseFloat($('#produtoipi').val() ? $('#produtoipi').val() : 0)/100);
 
+  // $('#produtovalorUnitario').val(vu)
 
-  vu = vu/(1+($('#produtoipi').val()/100)) // total com ipi
+  total = qtd*(vu+ipi)+despesas;
 
-  $('#produtovalorUnitario').val(vu)
+  if($('#usaipi').is(':checked'))
+    bicms = qtd*(vu)+despesas;
+  else
+    bicms = qtd*(vu+ipi)+despesas;
 
-  total = qtd*vu
+  icms = total*(parseFloat($('#produtoicms').val() ? $('#produtoicms').val() : 0)/100);
+  total += icms;
+
+  vs_ipi = vu-ipi
   
-  $('#produtovalortotal').val(total)
-  $('#produtoImp').val(total)
-  removerIPI()  
-  produtoImp
-}
-
-function removerIPI(){
-
-  qtd = $('#produtoquantidade').val()
-  vu = $('#produtovalorUnitario').val()
-
-  if($('#usaipi').is(':checked')){
-
-     vIPI = (vu*qtd)*($('#produtoipi').val()/100)
-     $('#produtobcicms').val(Number($('#produtobcicms').val())-vIPI)
-     console.log(vIPI)
-
-
-  }else{
-    vIPI = (vu*qtd)*(1+$('#produtoipi').val()/100)
-    $('#produtobcicms').val(vIPI)
-
-  }
-    $('#produtoImp').val((vu*qtd)*(1+($('#produtoipi').val()/100)))
+  $("#produtobcicms").val(bicms);
+  $('#produtovalortotal').val((bicms+icms));
+  $('#produtoImp').val(total);
+  $("#val_s_ipi").val(vs_ipi);
 }
 
 // adiciona produto na variável post
@@ -1175,6 +1180,7 @@ function adicionaProduto(){
       "quantidade":  Number($('#produtoquantidade').val()),
       "unidadeMedida":  $('#produtounidadeMedida').val(),
       "valorUnitario":  Number($('#produtovalorUnitario').val()),
+      "DespesasExtras": Number($("#product_expenses").val()),
       "frete": 0,
       "impostos": {
         "percentualAproximadoTributos": {
@@ -1216,6 +1222,8 @@ function adicionaProduto(){
   $('#produtounidadeMedida').val("")
   $('#produtoquantidade').val("")
   $('#produtovalorUnitario').val("")
+  $("#product_expenses").val("");
+  $("#val_s_ipi").val("");
   $('#produtovalortotal').val("")
   $('#produtoicms').val("")
   $('#produtobcicms').val("")

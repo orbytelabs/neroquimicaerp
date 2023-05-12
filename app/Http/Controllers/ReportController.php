@@ -450,7 +450,8 @@ class ReportController extends Controller
         ->leftJoin('sys_purchase_invoice as spi', 'sc.id_purchase_order', '=', 'spi.id_purchase_order')
         ->leftJoin('sys_invoice_service as sis', 'sc.id_invoice_service', '=', 'sis.id_invoice_service')
         ->where('bt.bank_account_transation_date', '>=', $data_inicial)
-        ->where('bt.bank_account_transation_date', '<=', $data_final);
+        ->where('bt.bank_account_transation_date', '<=', $data_final)
+        ->where('bt.deleted_at', '=',NULL);
 
         if($input['id_bank'] != 'todas'){
             $contas = $contas->where('sys_bank_accounts.id_bank_account', $input['id_bank']);
@@ -459,7 +460,17 @@ class ReportController extends Controller
         $contas = $contas->orderBy('bank_account_transation_date')
         ->get();
 
-        return view('report.bank_accounts', compact("contas", "data_inicial","data_final", "code"));
+        $total_geral = BankAccounts::selectRaw('sum(bt.bank_account_transation_value) as total')
+        ->leftJoin('bank_account_transations as bt', 'sys_bank_accounts.id_bank_account', '=', 'bt.id_bank_account')
+        ->where('bt.deleted_at', '=',NULL);
+
+        if($input['id_bank'] != 'todas'){
+            $total_geral = $total_geral->where('sys_bank_accounts.id_bank_account', $input['id_bank']);
+        }
+
+        $total_geral = $total_geral->first();
+
+        return view('report.bank_accounts', compact("contas", "data_inicial","data_final", "code", 'total_geral'));
     }
 
     public function viewChecks(){
@@ -547,8 +558,25 @@ class ReportController extends Controller
                                  ->orderBy('sys_product_batches.id_product');
                                 //  ->orderBy('p.id_product_type');
 
-        if(isset($input['id_product'])){
-                $batches->whereIn('sys_product_batches.id_product', $input['id_product']);
+        // if($input['mes']){
+        //     list($ano, $mes) = explode("-", $input['mes']);
+
+        //     // define data inicial e data final
+        //     $data_inicial = new DateTime("$ano-$mes-01");
+        //     $data_final = new DateTime("$ano-$mes-" . $data_inicial->format('t'));
+    
+        //     $data_inicial = $data_inicial->format('Y-m-d');
+        //     $data_final = $data_final->format('Y-m-d');
+
+        //     $batches->
+        // }
+
+        if(isset($input['by_type']) && isset($input['id_product_type'])){
+            $batches->where('p.id_product_type', $input['id_product_type']);
+        }
+
+        if(isset($input['id_product']) && isset($input['by_client'])){
+            $batches->whereIn('sys_product_batches.id_product', $input['id_product']);
         }
 
         if(!isset($input['zerados'])){
