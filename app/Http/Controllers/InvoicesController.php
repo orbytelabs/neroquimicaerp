@@ -67,8 +67,7 @@ class InvoicesController extends Controller
         foreach($input['itens'] as $iten){
             $ipi = $iten['impostos']['ipi']['porAliquota']['aliquota']/100;
 
-            $formasValor = $formasValor + (($iten['valorUnitario'] * $iten['quantidade'])*(1+$ipi));
-
+            $formasValor = $formasValor + (($iten['valorUnitario'] * $iten['quantidade'])*(1+$ipi))+$iten['DespesasExtras'];
         }
         //Verifica se é prazo ou a vista
         if(count(explode('/', $input['condicaoPagamento'])) > 1){
@@ -242,6 +241,7 @@ class InvoicesController extends Controller
             unset($NFe['itens'][$v]['product_fabrication_code']);
             unset($NFe['itens'][$v]['product_drawback_number']);
             unset($NFe['itens'][$v]['product_discounts']);
+            unset($NFe['itens'][$v]['DespesasExtras']);
         }
         if($input['dadosDoTrasnporte'] == 'true'){
             unset($NFe['transporte']['transportadora']['tipoPessoa']);
@@ -278,8 +278,6 @@ class InvoicesController extends Controller
             'queue_invoice_status' => $data['status']
         ]);
 
-        dd($data);
-
         while($data['status'] != "Autorizada" && $data['status'] != "Negada"){
             $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'].$homologacao, [
                 'headers' => [
@@ -307,11 +305,12 @@ class InvoicesController extends Controller
         $input['transportadoracpfCnpj'] =  str_replace('/','',str_replace('.','',str_replace('-','',$input['transportadoracpfCnpj'])));
         //Valor formas de pagamento
         $formasValor = 0;
+        $despesas = 0;
         foreach($input['itens'] as $iten){
             $ipi = $iten['impostos']['ipi']['porAliquota']['aliquota']/100;
 
-            $formasValor = $formasValor + (($iten['valorUnitario'] * $iten['quantidade'])*(1+$ipi));
-
+            $formasValor = $formasValor + (($iten['valorUnitario'] * $iten['quantidade'])*(1+$ipi))+$iten['DespesasExtras'];
+            $despesas += $iten['DespesasExtras'];
         }
         //Verifica se é prazo ou a vista
         if(count(explode('/', $input['condicaoPagamento'])) > 1){
@@ -489,6 +488,7 @@ class InvoicesController extends Controller
             unset($NFe['itens'][$v]['product_fabrication_code']);
             unset($NFe['itens'][$v]['product_drawback_number']);
             unset($NFe['itens'][$v]['product_discounts']);
+            unset($NFe['itens'][$v]['DespesasExtras']);
         }
         if($input['dadosDoTrasnporte'] == 'true'){
             unset($NFe['transporte']['transportadora']['tipoPessoa']);
@@ -604,10 +604,13 @@ class InvoicesController extends Controller
                 "invoice_importation_product_icms" => $i['impostos']['icms']['aliquota'],
                 "invoice_importation_product_ipi" => $i['impostos']['ipi']['porAliquota']['aliquota'],
             ]);
-            $totalICMS += $i['impostos']['icms']['baseCalculo'] * ($i['impostos']['icms']['aliquota']/100);
-            $totalInvoice = $totalInvoice + $products->invoice_importation_product_total;
-            $totalIPI += $products->invoice_importation_product_total * ($i['impostos']['ipi']['porAliquota']['aliquota'] / 100);
+            
+            $totalInvoice += $products->invoice_importation_product_total;
         }
+
+        $totalIPI = $totalInvoice * ($i['impostos']['ipi']['porAliquota']['aliquota'] / 100);
+        $totalInvoice += $totalIPI + $despesas;
+        $totalICMS = $totalInvoice * ($i['impostos']['icms']['aliquota'] / 100);
 
         $invoice->invoice_importation_val_icms = $totalICMS;
         $invoice->invoice_importation_val_ipi = $totalIPI;
