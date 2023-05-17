@@ -58,7 +58,7 @@ class InvoicesController extends Controller
     public function genPreImportation(Request $request){
 
         $input = $request->all();
-
+        // dd($input);
         //formata cnpj
         $input['clientecpfCnpj'] = str_replace('/','',str_replace('.','',str_replace('-','',$input['clientecpfCnpj'])));
         $input['transportadoracpfCnpj'] =  str_replace('/','',str_replace('.','',str_replace('-','',$input['transportadoracpfCnpj'])));
@@ -199,7 +199,7 @@ class InvoicesController extends Controller
             'itens' => $input['itens'],
             "informacoesAdicionais" => PHP_EOL.'ID INTERNO DA NF: '.$input['id'].$homologacao.PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
         ];
-
+        // dd($input['itens'], $NFe['itens']);
         //converte variaveis
         foreach($NFe['itens'] as $v => $i){
             

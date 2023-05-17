@@ -554,6 +554,7 @@
                 <label class="control-label "></label>
               </div>
             </div>
+          </form>
         </div>
         <div class="text-xs-right">
             <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
@@ -739,21 +740,21 @@
         <div class="col-md-6 mb-2">
             <label>Código do Fabricante: <span class="text-danger">*</span></label>
             <div class="controls">
-                <input autocomplete="off" type="text" name="product_fabrication_code" id="fabrication_code" class="form-control" required data-validation-required-message="Esse campo é obrigatório"/>
+                <input autocomplete="off" type="text" name="product_fabrication_code" id="product_fabrication_code" class="form-control" required data-validation-required-message="Esse campo é obrigatório"/>
             </div>
         </div>
 
         <div class="col-md-6 mb-2">
             <label>Número DrawBack: <span class="text-danger">*</span></label>
             <div class="controls">
-                <input autocomplete="off" type="text" name="product_drawback_number" id="drawback_number" class="form-control" required data-validation-required-message="Esse campo é obrigatório"/>
+                <input autocomplete="off" type="text" name="product_drawback_number" id="product_drawback_number" class="form-control" required data-validation-required-message="Esse campo é obrigatório"/>
             </div>
         </div>
 
         <div class="col-md-6 mb-2">
             <label>Descontos: <span class="text-danger">*</span></label>
             <div class="controls">
-                <input autocomplete="off" type="number" name="product_discounts" id="discounts" class="form-control" required data-validation-required-message="Esse campo é obrigatório"/>
+                <input autocomplete="off" type="number" name="product_discounts" id="product_discounts" class="form-control" required data-validation-required-message="Esse campo é obrigatório"/>
             </div>
         </div>
 
@@ -1136,7 +1137,7 @@ function calculate(){
   
   $("#produtobcicms").val(bicms);
   $('#produtovalortotal').val((total));
-  $('#produtoImp').val(total+ipi);
+  $('#produtoImp').val(total+(ipi*qtd));
   $("#val_s_ipi").val(vs_ipi);
 }
 
@@ -1212,7 +1213,7 @@ function adicionaProduto(){
           }
         }
       }
-    },
+    };
   
   $('#produtocodigo').val("")
   $('#produtosku').val("")
@@ -1300,6 +1301,17 @@ function emitirNF(){
         "enviaNF" : $('#enviaNF').is(':checked'),
         "dadosEnderecoDaEntrega" : $('#dadosEnderecoDaEntrega').is(':checked'),
         "dadosDoTrasnporte" : $('#dadosDoTrasnporte').is(':checked'),
+        "importation_number": $("#importation_number").val(),
+        "importation_date": $("#importation_date").val(),
+        "importation_clearance": $("#importation_clearance").val(),
+        "uf_clearance": $("#uf_clearance").val(),
+        "date_clearance": $("#date_clearance").val(),
+        "transport_route": $("#transport_route").val(),
+        "value_afrmm": $("#value_afrmm").val(),
+        "intermed_type": $("#intermed_type").val(),
+        "importation_cnpj": $("#importation_cnpj").val(),
+        "uf_third": $("#uf_third").val(),
+        "export_code": $("#export_code").val(),
     },
     beforeSend : function(){
         // chamar loading.
