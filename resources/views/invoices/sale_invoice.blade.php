@@ -1329,11 +1329,11 @@ function ConfirmaNF(){
         }, 1500);
       }
       if(Json.status == 'Negada'){
-        errormsg(motivoStatus);
+        errormsg(Json.motivoStatus);
       }
 
       if(Json.status != 'Negada' && Json.status != 'Autorizada'){
-        errormsg(motivoStatus);
+        errormsg(Json.motivoStatus);
       }
   })
   .fail(function(jqXHR, textStatus, msg){

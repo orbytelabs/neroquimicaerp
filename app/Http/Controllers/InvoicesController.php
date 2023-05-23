@@ -19,6 +19,7 @@ use App\Models\InvoiceSingle;
 use App\Models\PurshaseInvoice;
 use App\Models\Quotations;
 use App\Models\QueueInvoices;
+use App\Models\InvoiceSingleProducts;
 use Auth;
 use URL;
 use DB;

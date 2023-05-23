@@ -69,12 +69,20 @@
 
                                         <div class="col-md-4 mb-3 form-group">
                                             <label>Vendedor</label>
-                                            <select class="form-control select2" required id="id_seller" value="{{$quotation->id_seller}}" name="id_seller">
+                                            <select class="form-control select2" required {{$quotation->id_seller != null ? '' : 'disabled'}} id="id_seller" value="{{$quotation->id_seller}}" name="id_seller">
                                                 @if($quotation->seller)
                                                 <option value="{{$quotation->seller->id_user}}" selected>{{$quotation->seller->user_f_name." ".$quotation->seller->user_s_name}}</option>
                                                 @endif
                                             </select>
                                         </div>
+
+                                        <div class="col-md-12 mt-2">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" {{$quotation->id_seller != null ? '' : 'checked'}} type="checkbox" role="switch" name="has_seller" id="has_seller">
+                                                <label class="form-check-label text-info" for="has_seller">Sem vendedor?</label>
+                                            </div>
+                                        </div>
+
                                         <div class="col-md-4 mb-3 form-group">
                                             <label>Regime Financeiro</label>
                                             <select class="form-control select2" required id="quotation_financial_regime" name="quotation_financial_regime">
@@ -716,6 +724,18 @@
     $(function(){
         $(".select2").select2();
         tab = 1;
+
+        $("#has_seller").on('change', function(){
+        
+            if($("#has_seller").is(':checked')){
+                $("#id_seller").prop('required', false)
+                $("#id_seller").attr('disabled', true)
+            }
+            else{
+                $("#id_seller").attr('disabled', false)
+                $("#id_seller").prop('required', true)
+            }
+        });
 
         setTimeout(() => {
             $.ajax({

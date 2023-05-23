@@ -97,7 +97,7 @@ class QuotationController extends Controller
                 'quotation_code' => $input['quotation_code'],
                 'quotation_date' => $input['quotation_date'],
                 'quotation_validation_date' => $input['quotation_validation_date'],
-                'id_seller' => $input['id_seller'],
+                'id_seller' => $input['has_seller'] == 'on' ? null :  $input['id_seller'],
                 'quotation_financial_regime' => $input['quotation_financial_regime'],
                 'id_client' => isset($input['id_client']) ? $input['id_client'] : null,
                 'quotation_delivery_method' => $input['quotation_delivery_method'],
@@ -117,7 +117,7 @@ class QuotationController extends Controller
                 'quotation_code' => $input['quotation_code'],
                 'quotation_date' => $input['quotation_date'],
                 'quotation_validation_date' => $input['quotation_validation_date'],
-                'id_seller' => $input['id_seller'],
+                'id_seller' => $input['has_seller'] == 'on' ? null :  $input['id_seller'],
                 'quotation_financial_regime' => $input['quotation_financial_regime'],
                 'id_client' => isset($input['id_client']) ? $input['id_client'] : null,
                 'quotation_delivery_method' => $input['quotation_delivery_method'],
@@ -375,7 +375,7 @@ class QuotationController extends Controller
         $Quotation->update([
             'quotation_date' => $input['quotation_date'],
             'quotation_validation_date' => $input['quotation_validation_date'],
-            'id_seller' => $input['id_seller'],
+            'id_seller' => $input['has_seller'] == 'on' ? null :  $input['id_seller'],
             'quotation_financial_regime' => $input['quotation_financial_regime'],
             'id_client' => isset($input['id_client']) ? $input['id_client'] : $Quotation->id_client,
             'quotation_delivery_method' => $input['quotation_delivery_method'],
@@ -472,16 +472,18 @@ class QuotationController extends Controller
 
         foreach($products as $index => $data){
 
-            foreach(explode('/', $Sale->sale_payment_terms) as $i => $dia){
-                SellerCommission::create([
-                    'id_sale' => $Sale->id_sale,
-                    'id_product' => $data->id_product,
-                    'id_seller' => $Quotation->id_seller,
-                    'value' => $data->quotation_product_total_price,
-                    'percent' => $data->quotation_product_seller_commission,
-                    'venciment_date' => date('Y-m-d', strtotime('+'.$dia.' days')),
-                    'paid' => 0,
-                ]);
+            if($Quotation->id_seller){
+                foreach(explode('/', $Sale->sale_payment_terms) as $i => $dia){
+                    SellerCommission::create([
+                        'id_sale' => $Sale->id_sale,
+                        'id_product' => $data->id_product,
+                        'id_seller' => $Quotation->id_seller,
+                        'value' => $data->quotation_product_total_price,
+                        'percent' => $data->quotation_product_seller_commission,
+                        'venciment_date' => date('Y-m-d', strtotime('+'.$dia.' days')),
+                        'paid' => 0,
+                    ]);
+                }
             }
 
             SellerCommission::create([

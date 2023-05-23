@@ -87,6 +87,12 @@
                                                 <option value="2">SEM FINANCEIRO INVERTIDO</option>
                                             </select>
                                         </div>
+                                        <div class="col-md-12 mt-2">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" role="switch" name="has_seller" id="has_seller">
+                                                <label class="form-check-label text-info" for="has_seller">Sem vendedor?</label>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <!-- FIM Informações da cotação -->
@@ -695,6 +701,19 @@
           }
         });
     })(window, document, jQuery);
+
+    
+    $("#has_seller").on('change', function(){
+        
+        if($("#has_seller").is(':checked')){
+            $("#id_seller").prop('required', false)
+            $("#id_seller").attr('disabled', true)
+        }
+        else{
+            $("#id_seller").attr('disabled', false)
+            $("#id_seller").prop('required', true)
+        }
+    });
 
     $(function(){
         $type = {{$type}}
