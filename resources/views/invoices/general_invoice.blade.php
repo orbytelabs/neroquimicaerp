@@ -494,6 +494,7 @@
             <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
               Emitir Espelho
             </button>
+            <button type="button" onclick="$('#confirmaNfModal').modal('show')" class="btn btn-warning rounded-pill px-4">Forçar Emissão</button>
             <a href="{{route('invoices.index')}}">
               <button type="button" class="btn btn-danger rounded-pill px-4">
                 Cancelar
