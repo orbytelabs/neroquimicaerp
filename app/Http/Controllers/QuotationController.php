@@ -72,7 +72,7 @@ class QuotationController extends Controller
     }
 
     public function store(Request $request){
-        $input['has_seller'] = null;
+        $input['has_seller'] = 'on';
         $input = $request->all();
         //dd($input);
         //Convertendo datas para o padrão americano.
