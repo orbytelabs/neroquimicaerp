@@ -72,9 +72,9 @@ class QuotationController extends Controller
     }
 
     public function store(Request $request){
+        $input['has_seller'] = null;
         $input = $request->all();
         //dd($input);
-
         //Convertendo datas para o padrão americano.
         $date = str_replace('/', '-', $input['quotation_date']);
         $input['quotation_date'] = date('Y-m-d H:i:s', strtotime($date));
