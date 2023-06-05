@@ -1307,7 +1307,7 @@ function ConfirmaNF(){
         }, 1500);
       }
       if(Json.status == 'Negada'){
-        errormsg(json.motivoStatus);
+        errormsg(Json.motivoStatus);
       }
 
       if(Json.status != 'Negada' && Json.status != 'Autorizada'){
