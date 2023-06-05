@@ -9,6 +9,8 @@ class InvoiceSingleProducts extends Model
 {
     use HasFactory;
 
+    public $timestamps = false;
+
     public $table = 'sys_invoice_single_products';
 
     protected $primaryKey = 'id_invoice_single_product';
