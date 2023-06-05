@@ -1138,7 +1138,7 @@ class InvoicesController extends Controller
                 'id_invoice_single' => $invoice->id_invoice_single
             ]);
             $totalICMS += $i['impostos']['icms']['baseCalculo'] * ($i['impostos']['icms']['aliquota']/100);
-            $totalInvoice = $totalInvoice + $products->invoice_single_product_total;
+            $totalInvoice = $totalInvoice + $Products->invoice_single_product_total;
 
         }
 
