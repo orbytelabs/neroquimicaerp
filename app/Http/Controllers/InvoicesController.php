@@ -444,10 +444,6 @@ class InvoicesController extends Controller
             "informacoesAdicionais" => PHP_EOL.'ID INTERNO DA NF: '.$input['id'].PHP_EOL.$input['informacoesAdicionais'] .PHP_EOL.' ICMS EXCLUSO DA BASE DE CALCULO PIS/COFINS CONFORME LIMINAR MS de NUMERO 1004280-77.2020.4.01.3800.'
         ];
 
-        if($input['naturezaOperacao'] == 'Devolução'){
-            $NFe['nfeReferenciada'] = [["chaveAcesso" => $input['reference_nfe']]];
-        }
-
         //converte variaveis
         foreach($NFe['itens'] as $v => $i){
             
