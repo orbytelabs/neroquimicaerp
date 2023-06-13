@@ -279,21 +279,21 @@ class InvoicesController extends Controller
             'queue_invoice_status' => $data['status']
         ]);
 
-        while($data['status'] != "Autorizada" && $data['status'] != "Negada"){
-            $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'].$homologacao, [
-                'headers' => [
-                    'Accept' => 'application/json',
-                    'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
-                    'Content-Type' => 'application/json',
-                ],
-                // 'body' => json_encode($NFe)
-            ]);
-            $data = json_decode( (string) $response2->getBody(), true );
+        // while($data['status'] != "Autorizada" && $data['status'] != "Negada"){
+        //     $response2 = $client->request('GET','https://api.enotasgw.com.br/v2/empresas/260930C1-3497-49F7-BB3A-D8A5F6700600/nf-e/'.$input['id'].$homologacao, [
+        //         'headers' => [
+        //             'Accept' => 'application/json',
+        //             'Authorization' => 'Basic YmQ3ZDU3Y2UtZDkzMy00MWVmLTkwZTUtOTM1Yzk2NmMwNjAw',
+        //             'Content-Type' => 'application/json',
+        //         ],
+        //         // 'body' => json_encode($NFe)
+        //     ]);
+        //     $data = json_decode( (string) $response2->getBody(), true );
             
-            //Atualiza Fila
-            $Queue->queue_invoice_status = $data['status'];
-            $Queue->save();
-        }
+        //     //Atualiza Fila
+        //     $Queue->queue_invoice_status = $data['status'];
+        //     $Queue->save();
+        // }
         echo json_encode($data);
     }
 
