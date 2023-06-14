@@ -124,7 +124,6 @@ class InvoiceImportation extends Model
         'invoice_importation_val_ipi' => 'float',
         'invoice_importation_val_icms' => 'float',
         'invoice_importation_type' => 'integer',
-        'invoice_importation_shipping_price' => 'float',
         'id_provider' => 'integer',
         'id_shipping' => 'integer',
         'id_sale' => 'integer',
