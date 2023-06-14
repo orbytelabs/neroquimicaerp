@@ -1405,6 +1405,17 @@ function ConfirmaNF(){
         "enviaNF" : $('#enviaNF').is(':checked'),
         "dadosEnderecoDaEntrega" : $('#dadosEnderecoDaEntrega').is(':checked'),
         "dadosDoTrasnporte" : $('#dadosDoTrasnporte').is(':checked'),
+        "importation_number": $("#importation_number").val(),
+        "importation_date": $("#importation_date").val(),
+        "importation_clearance": $("#importation_clearance").val(),
+        "uf_clearance": $("#uf_clearance").val(),
+        "date_clearance": $("#date_clearance").val(),
+        "transport_route": $("#transport_route").val(),
+        "value_afrmm": $("#value_afrmm").val(),
+        "intermed_type": $("#intermed_type").val(),
+        "importation_cnpj": $("#importation_cnpj").val(),
+        "uf_third": $("#uf_third").val(),
+        "export_code": $("#export_code").val(),
     },
     beforeSend : function(){
         // chamar loading.
