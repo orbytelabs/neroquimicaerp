@@ -20,6 +20,8 @@ use App\Models\PurshaseInvoice;
 use App\Models\Quotations;
 use App\Models\QueueInvoices;
 use App\Models\InvoiceSingleProducts;
+use App\Models\InvoiceImportation;
+use App\Models\InvoiceImportationProducts;
 use Auth;
 use URL;
 use DB;
