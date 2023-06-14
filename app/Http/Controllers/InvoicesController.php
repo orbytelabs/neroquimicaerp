@@ -566,7 +566,6 @@ class InvoicesController extends Controller
             'invoice_importation_protocol' => isset($data['protocolo']['numero']) ? $data['protocolo']['numero'] : '',
             'invoice_importation_cst_icms' => $NFe['itens'][$v]['impostos']['icms']['origem'] . $NFe['itens'][$v]['impostos']['icms']['situacaoTributaria'] ,
             'invoice_importation_cst_ipi' => $NFe['itens'][$v]['impostos']['ipi']['situacaoTributaria'],
-            'invoice_importation_shipping_price' => $input['valorFrete'],
             'id_provider' => $input['id_client'],
             'id_shipping' => $input['id_shipping'],
             "importation_number" => $input['importation_number'],
