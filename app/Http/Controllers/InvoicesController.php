@@ -563,7 +563,7 @@ class InvoicesController extends Controller
             'invoice_importation_serie' => $data['serie'],
             'invoice_importation_access_key' => $data['chaveAcesso'],
             'invoice_importation_auth_date' => isset($data['dataAutorizacao']) ? $data['dataAutorizacao'] : '',
-            'invoice_importation_protocol' => $data['protocolo']['numero'],
+            'invoice_importation_protocol' => isset($data['protocolo']['numero']) ? $data['protocolo']['numero'] : '',
             'invoice_importation_cst_icms' => $NFe['itens'][$v]['impostos']['icms']['origem'] . $NFe['itens'][$v]['impostos']['icms']['situacaoTributaria'] ,
             'invoice_importation_cst_ipi' => $NFe['itens'][$v]['impostos']['ipi']['situacaoTributaria'],
             'invoice_importation_shipping_price' => $input['valorFrete'],
