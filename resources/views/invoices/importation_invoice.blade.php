@@ -560,6 +560,7 @@
             <button type="button" onclick="emitirNF()" class="btn btn-info rounded-pill px-4">
               Emitir Espelho
             </button>
+            <button type="button" onclick="$('#confirmaNfModal').modal('show')" class="btn btn-warning rounded-pill px-4">Forçar Emissão</button>
             <a href="{{route('invoices.index')}}">
               <button type="button" class="btn btn-danger rounded-pill px-4">
                 Cancelar
@@ -806,7 +807,6 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
         <button type="button" onclick="ConfirmaNF()"class="btn btn-light-primary text-primary font-weight-medium">Emitir NF-e</button>
-        <button type="button" onclick="$('#confirmaNfModal').modal('show')" class="btn btn-warning rounded-pill px-4">Forçar Emissão</button>
       </div>
     </div>
     <!-- /.modal-content -->
