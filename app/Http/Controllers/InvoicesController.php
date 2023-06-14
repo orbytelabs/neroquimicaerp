@@ -603,7 +603,7 @@ class InvoicesController extends Controller
                 "invoice_importation_product_ipi" => $i['impostos']['ipi']['porAliquota']['aliquota'],
             ]);
             
-            $totalInvoice += $products->invoice_importation_product_total;
+            $totalInvoice += $Products->invoice_importation_product_total;
         }
 
         $totalIPI = $totalInvoice * ($i['impostos']['ipi']['porAliquota']['aliquota'] / 100);
