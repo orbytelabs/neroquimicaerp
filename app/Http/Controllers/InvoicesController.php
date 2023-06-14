@@ -586,7 +586,7 @@ class InvoicesController extends Controller
         $totalInvoice = 0;
         $totalIPI = 0;
 
-        foreach($NFe['itens'] as $v => $i){
+        foreach($input['itens'] as $v => $i){
             $Products = InvoiceImportationProducts::create([
                 'id_product' => $i['codigo'],
                 'invoice_importation_product_qty' => $i['quantidade'],
