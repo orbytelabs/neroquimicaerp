@@ -20,6 +20,10 @@ class InvoiceImportation extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'invoice_importation_type',
+        'invoice_importation_shipping_price',
+        'id_provider',
+        'id_shipping',
         'invoice_importation_code',
         'invoice_importation_description',
         'invoice_importation_nature',
@@ -119,6 +123,10 @@ class InvoiceImportation extends Model
         'invoice_importation_export_code' => 'string',
         'invoice_importation_val_ipi' => 'float',
         'invoice_importation_val_icms' => 'float',
+        'invoice_importation_type' => 'integer',
+        'invoice_importation_shipping_price' => 'float',
+        'id_provider' => 'integer',
+        'id_shipping' => 'integer',
         'id_sale' => 'integer',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
